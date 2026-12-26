@@ -32,7 +32,7 @@ theorem rep_block (h : 2 ≤ n) (a : Shell n p) :
 
 theorem rep_vector (h : 2 ≤ n) (a : Counts n) :
     matrixVector n (representative h a) = vector a := by
-  rw [representative,restore_read,vector,aligned,dif_pos h]
+  rw [representative,restore_read,vector,aligned,dite_eq_left h]
 
 theorem rep_basis (h : 2 ≤ n) (a : Counts n) :
     matrixVector n (representative h a) = fromTower n (basis a) := by

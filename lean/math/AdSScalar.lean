@@ -82,8 +82,8 @@ theorem mode_wave {L : ℝ} (hL : L ≠ 0) (d : ℕ) (Δ : ℝ) :
   rw [ads_wave hL]
   have hz : boundaryWave (smoothD (d + 1)) (mode d Δ) = 0 := by
     simp [boundaryWave, mode, expCoord_deriv, Ne.symm (Fin.succ_ne_zero _)]
-  rw [hz, mul_zero, add_zero, mode, expCoord_deriv, if_pos rfl, Derivation.map_smul,
-    expCoord_deriv, if_pos rfl, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, smul_smul,
+  rw [hz, mul_zero, add_zero, mode, expCoord_deriv, ite_eq_left rfl, Derivation.map_smul,
+    expCoord_deriv, ite_eq_left rfl, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, smul_smul,
     ← add_smul]
   congr 1
   ring
@@ -134,11 +134,11 @@ local notation "D" => smoothD (d + 1)
 
 theorem mode_radial (Δ : ℝ) :
     D 0 (mode d Δ) = -Δ • mode d Δ := by
-  rw [mode, expCoord_deriv, if_pos rfl]
+  rw [mode, expCoord_deriv, ite_eq_left rfl]
 
 theorem mode_tangential (Δ : ℝ) (i : Fin d) :
     D i.succ (mode d Δ) = 0 := by
-  rw [mode, expCoord_deriv, if_neg (Fin.succ_ne_zero i).symm]
+  rw [mode, expCoord_deriv, ite_eq_right (Fin.succ_ne_zero i).symm]
 
 theorem boundary_product (Δ : ℝ) (f : SmoothFn (d + 1)) :
     boundaryWave D (mode d Δ * f) = mode d Δ * boundaryWave D f := by
@@ -146,6 +146,11 @@ theorem boundary_product (Δ : ℝ) (f : SmoothFn (d + 1)) :
     mul_zero, add_zero, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring
 
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
+set_option maxHeartbeats 1000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- Factor out z^Δ from the exact field equation. In particular the coefficient of
 the undifferentiated profile is fixed by the curvature calculation. -/
 theorem profile_equation {L : ℝ} (hL : L ≠ 0) (Δ m2 : ℝ) (f : SmoothFn (d + 1)) :
@@ -254,7 +259,7 @@ theorem shift_kernel {f : SmoothFn (d + 1)} (hf : Radial f) (a : ℝ) :
       rw [Derivation.leibniz, expCoord_deriv]
       cases i using Fin.cases with
       | zero =>
-        rw [if_pos rfl, smul_eq_mul, smul_eq_mul, mul_smul_comm, mul_comm f,
+        rw [ite_eq_left rfl, smul_eq_mul, smul_eq_mul, mul_smul_comm, mul_comm f,
           ← mul_smul_comm, ← mul_add, ← shift, he, mul_zero]
       | succ j => simp [Fin.succ_ne_zero j |>.symm, hf j]
     obtain ⟨c, hc⟩ := smooth_constant _ hd
@@ -263,6 +268,11 @@ theorem shift_kernel {f : SmoothFn (d + 1)} (hf : Radial f) (a : ℝ) :
   · rintro ⟨c, rfl⟩
     rw [shift_smul, shift_mode, sub_self, zero_smul, smul_zero]
 
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
+set_option maxHeartbeats 1000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- The Klein-Gordon equation factors into two commuting first order equations. -/
 theorem factorization {f : SmoothFn (d + 1)} (hf : Radial f) {L : ℝ} (hL : L ≠ 0)
     (a b m2 : ℝ) (hs : a + b = d) (hm : -(a * b) = m2 * L ^ 2) :
@@ -292,7 +302,7 @@ theorem shift_second (d : ℕ) (a b : ℝ) : shift b (second d a b) = mode d a :
   unfold second
   split
   · subst b
-    rw [shift, Derivation.leibniz, mode_radial, coord_deriv, if_pos rfl]
+    rw [shift, Derivation.leibniz, mode_radial, coord_deriv, ite_eq_left rfl]
     simp only [smul_eq_mul, Algebra.smul_def, map_neg]
     ring
   · rename_i h
@@ -325,7 +335,7 @@ theorem radial_classification {f : SmoothFn (d + 1)} (hf : Radial f) {L : ℝ} (
 theorem threshold_log (y : Fin d → ℝ) {z : ℝ} (hz : 0 < z) :
     along y (second d (d / 2) (d / 2)) z =
       -Real.log z * z ^ ((d : ℝ) / 2) := by
-  rw [second, if_pos rfl, ← along_mode y _ hz]
+  rw [second, ite_eq_left rfl, ← along_mode y _ hz]
   rfl
 
 end RadialModes

@@ -62,7 +62,7 @@ theorem bulk_reduced (p : ℕ) (s t : Site) :
       simp [strength_primary, wave, zonal]
     · have hn : 2*n+l ≠ 0 := by simp only [Prod.mk.injEq] at hi; omega
       dsimp only
-      rw [zero_pow hn, mul_zero, if_neg hi]
+      rw [zero_pow hn, mul_zero, ite_eq_right hi]
   have hn := pow_ne_zero (p+2) h
   have e := (hasSum_response p (ratio_lt s t) (cosine_bound s.pole t.pole)).mul_left
     ((ratio s t ^ (p+2))⁻¹)
@@ -99,7 +99,7 @@ theorem free_pair (s t : Site) :
     rw [← Complex.ofReal_pow, Real.sq_sqrt (by positivity)]
     push_cast
     rfl
-  rw [freeCoeff, freeCoeff, inner_smul_left, inner_smul_right, axis_inner, if_pos rfl]
+  rw [freeCoeff, freeCoeff, inner_smul_left, inner_smul_right, axis_inner, ite_eq_left rfl]
   simp only [map_mul, map_pow, Complex.conj_ofReal, ratio, mul_pow]
   field_simp
   linear_combination (conj s.z)^l * t.z^l * (wave l s.pole t.pole:ℂ) * he
@@ -112,7 +112,7 @@ theorem bulk_pair (p : ℕ) (s t : Site) :
   have he : (Real.sqrt (strength p n l):ℂ)^2 = (strength p n l:ℂ) := by
     rw [← Complex.ofReal_pow, Real.sq_sqrt (strength_pos p n l).le]
   dsimp only [bulkCoeff]
-  rw [inner_smul_left, inner_smul_right, axis_inner, if_pos rfl]
+  rw [inner_smul_left, inner_smul_right, axis_inner, ite_eq_left rfl]
   simp only [map_mul, map_pow, map_add, map_natCast, map_one, Complex.conj_ofReal, ratio, mul_pow]
   field_simp
   linear_combination (conj s.z)^(2*n+l) * t.z^(2*n+l) *

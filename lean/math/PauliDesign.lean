@@ -210,8 +210,8 @@ theorem Symmetry.diag (h : Symmetry P e p σ) {g : G} (hg : g ≠ e) :
   have heq (k : G) : cov P p σ k k =
       cov P p σ g g + if k = e then 1 - cov P p σ g g else 0 := by
     by_cases hk : k = e
-    · rw [if_pos hk, hk, h.zero]; ring
-    rw [if_neg hk, add_zero]
+    · rw [ite_eq_left hk, hk, h.zero]; ring
+    rw [ite_eq_right hk, add_zero]
     obtain ⟨f, hf, ht⟩ := h.trans k g hk hg
     unfold cov
     conv_lhs => rw [← Equiv.sum_comp f]
@@ -219,7 +219,7 @@ theorem Symmetry.diag (h : Symmetry P e p σ) {g : G} (hg : g ≠ e) :
   have ht := h.total
   rw [Finset.sum_congr rfl (fun k _ => heq k)] at ht
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, h.count] at ht
-  simp only [nsmul_eq_mul, Nat.cast_pow, Finset.sum_ite_eq', Finset.mem_univ, if_true] at ht
+  simp only [nsmul_eq_mul, Nat.cast_pow, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at ht
   have hc : 1 < Fintype.card G := Fintype.one_lt_card_iff.mpr ⟨g, e, hg⟩
   rw [h.count] at hc
   have hn : Fintype.card I ≠ 1 := by intro hh; simp [hh] at hc
@@ -253,6 +253,7 @@ theorem Frame.expand_pair (P : Frame I G) (p : X → ℝ) (σ : X → Matrix I I
   rw [Finset.sum_comm]
   simp only [cov, Finset.sum_mul]
 
+set_option maxHeartbeats 1000000 in
 /-- The second moment of the logical states, with maximally mixed background.
 Encoding by the logical isometry now uses Second.encode. -/
 theorem Symmetry.logical [Nonempty I] (h : Symmetry P e p σ) :
@@ -266,10 +267,10 @@ theorem Symmetry.logical [Nonempty I] (h : Symmetry P e p σ) :
       1 / (Fintype.card I + 1 : ℂ) +
         if a = e then Fintype.card I / (Fintype.card I + 1 : ℂ) else 0 := by
     by_cases he : a = e
-    · rw [if_pos he, he, h.zero]
+    · rw [ite_eq_left he, he, h.zero]
       field_simp
       ring
-    rw [if_neg he, add_zero, h.diag he]
+    rw [ite_eq_right he, add_zero, h.diag he]
   have coll (a : G) : ∑ b, cov P p σ a b * (P.P a i j * P.P b k l) =
       cov P p σ a a * (P.P a i j * P.P a k l) := by
     exact Fintype.sum_eq_single a fun b hb => by rw [h.off hb.symm, zero_mul]
@@ -278,7 +279,7 @@ theorem Symmetry.logical [Nonempty I] (h : Symmetry P e p σ) :
   simp_rw [coll]
   simp_rw [hcov, add_mul]
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, P.complete]
-  simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, h.identity,
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, h.identity,
     Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   split_ifs <;> first | tauto | (field_simp <;> ring)
 

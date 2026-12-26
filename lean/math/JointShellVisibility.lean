@@ -24,7 +24,7 @@ theorem shell_strict (p : MassUV.Law F μ) :
     Measure.quasiMeasurePreserving_fst.ae (MassLaplace.supported.mp p.support)
   filter_upwards [k] with y q
   refine fun e => ⟨q,Classical.byContradiction fun n => e ?_⟩
-  rw [density,if_neg n,ENNReal.ofReal_zero]
+  rw [density,ite_eq_right n,ENNReal.ofReal_zero]
 
 theorem Conservation.domination (h : Conservation D B) (p : MassUV.Law F μ)
     (r : D.pairs = shells μ) : shells μ ≪ B.pairs := by
@@ -36,7 +36,7 @@ theorem Conservation.domination (h : Conservation D B) (p : MassUV.Law F μ)
 
 theorem shell_weight {x E : ℝ} (q : 0 ≤ x) (u : x < E) :
     0 < density 0 1 (x,E) := by
-  simp only [density,if_pos u,coefficient,Nat.mul_zero,pow_zero,one_mul,MassProfile.shell]
+  simp only [density,ite_eq_left u,coefficient,Nat.mul_zero,pow_zero,one_mul,MassProfile.shell]
   exact mul_pos (sqrt_pos.mpr (sub_pos.mpr (pow_lt_pow_left₀ u q (by decide : 2 ≠ 0))))
     (exp_pos _)
 

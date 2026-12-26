@@ -32,7 +32,7 @@ theorem normalized [DecidableEq I] (β : ℝ) (hu : Uᴴ * U = 1) :
     ∑ i, ∑ j, joint E β U i j = 1 := by
   have col (i : I) : ∑ j, ‖U j i‖ ^ 2 = 1 := by
     have e := congrArg (fun X : Matrix I I ℂ => X i i) hu
-    simp only [mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
+    simp only [Matrix.mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
       ← Complex.ofReal_pow,← Complex.ofReal_sum,one_apply_eq] at e
     exact_mod_cast e
   simp only [joint,← Finset.mul_sum,col,mul_one,gibbs_sum]
@@ -66,7 +66,7 @@ theorem crooks (hb : 0 < β) (w : ℝ) :
   simp only [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   by_cases h : F j - E i = w
-  · rw [if_pos h,if_pos (show E i - F j = -w by linarith),reversal E F U hb,h]
+  · rw [ite_eq_left h,ite_eq_left (show E i - F j = -w by linarith),reversal E F U hb,h]
   simp [h,show E i - F j ≠ -w by intro e; apply h; linarith]
 
 variable [DecidableEq I]

@@ -86,7 +86,7 @@ theorem Fits.bound {p : Record m} (f : Fits p d) : (response p).rank ≤ d+1 := 
     sign j * k.elim ((1 + c none - c (some j)) / 2) (fun l => y (some j) l - y none l)
   have a : response p = X*Y := by
     ext i j
-    rw [response_eq,h,h,mul_apply,Fintype.sum_option]
+    rw [response_eq,h,h,Matrix.mul_apply,Fintype.sum_option]
     simp only [X,Y,Matrix.of_apply,Option.elim_none,Option.elim_some,one_mul,c]
     simp_rw [mul_left_comm (x i _) (sign j),← Finset.mul_sum,mul_sub,Finset.sum_sub_distrib]
     ring

@@ -60,7 +60,7 @@ theorem product_ext (h : i ≠ j) {L R : Register m →ₗ[ℝ] Register m}
     rw [hs,ha']
     simp only [map_sum,map_smul]
     exact Finset.sum_congr rfl fun k _ => congrArg (p k • ·) (he _ (ketbra_mem
-      (show star (v k) ⬝ᵥ v k = 1 by rw [hv, if_pos rfl])) Y hy)
+      (show star (v k) ⬝ᵥ v k = 1 by rw [hv, ite_eq_left rfl])) Y hy)
   have hex : X = ∑ s : Labels m, ((X * pauliString s).trace.re / 2^m) • pauliString s := by
     conv_lhs => rw [expand_hermitian hx]
     simp only [decode,synth,LinearMap.coe_mk,AddHom.coe_mk,← Complex.coe_smul,

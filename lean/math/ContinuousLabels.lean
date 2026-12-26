@@ -45,7 +45,7 @@ theorem labels {r t : ℝ} (hr : 0 < r) (ht : 0 < t) (s b : Bool) :
     apply CircleSpectrum.cyclic hr s v w nw
     intro A
     have a := h (move 0 0 (2*Real.pi) * A)
-    rw [map_mul,map_mul,Module.End.mul_apply,Module.End.mul_apply,
+    rw [map_mul,map_mul,mul_apply_eq_comp,mul_apply_eq_comp,
       sheet,sheet,inner_smul_right,inner_smul_right,← h] at a
     have ne : (if s then (-1:ℂ) else 1) ≠ (if b then (-1:ℂ) else 1) := by
       cases s <;> cases b <;> first | exact (flip rfl).elim | norm_num
@@ -78,7 +78,7 @@ theorem not_helicity {r : ℝ} (hr : 0 < r) (s : Bool) (n : ℤ) :
   intro A
   have eq := CircleSpectrum.separate hr le_rfl hr.ne' s false v (D r s A w) v (D r s A w)
     (fun u => by
-      rw [zero_shift,← Module.End.mul_apply,← map_mul,h,h,map_mul,Module.End.mul_apply,
+      rw [zero_shift,← mul_apply_eq_comp,← map_mul,h,h,map_mul,mul_apply_eq_comp,
         helicity_shift])
   rw [L2.inner_def]
   exact integral_eq_zero_of_ae eq

@@ -20,7 +20,7 @@ theorem point_onto (x : Pt 4) : ∃ p, point p = x := by
 
 theorem tensor_one (p) : tensor 1 p = 1 := by
   ext i j
-  simp only [tensor,of_apply,one_apply,number.injective.eq_iff,apply_ite (⇑realize),
+  simp only [tensor,of_apply,Matrix.one_apply,number.injective.eq_iff,apply_ite (⇑realize),
     map_zero,map_one]
   split <;> rfl
 

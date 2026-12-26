@@ -117,7 +117,7 @@ theorem mass_bound (n : ℕ) : spacing n ^ 2 * (∑ i, shape n i * shape n i) �
   apply le_trans _ (area n)
   refine mul_le_mul_of_nonneg_left (sum_le_sum fun i _ => ?_) (sq_nonneg _)
   by_cases hi : i ∈ region n
-  · rw [mark,if_pos hi,← sq,← sq_abs]
+  · rw [mark,ite_eq_left hi,← sq,← sq_abs]
     exact pow_le_one₀ (abs_nonneg _) (bounded i)
   · simp [outside i hi,mark,hi]
 

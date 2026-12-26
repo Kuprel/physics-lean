@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Choosing an arbitrarily small positive density at a clock

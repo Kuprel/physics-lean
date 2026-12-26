@@ -42,16 +42,16 @@ theorem finite {m s : ℝ} (hm : 0 < m) (hs : 0 ≤ s) (e : ℝ) :
   refine ⟨hsA.congr (fun R => ?_),hsB.congr (fun R => ?_),hsP.congr (fun R => ?_)⟩
   · have h := (hz R).1
     simp only [kineticPart,fermionD,mul_zero,add_zero] at h
-    simp only [kineticPart,regulator,Bool.false_eq_true,if_false]
+    simp only [kineticPart,regulator,Bool.false_eq_true,ite_false]
     rw [add_comm] at h
     rw [eq_neg_of_add_eq_zero_left h,sub_eq_add_neg]
   · have h := (hz R).2.1
     simp only [scalarPart,fermionD,mul_zero,add_zero] at h
-    simp only [scalarPart,regulator,Bool.false_eq_true,if_false]
+    simp only [scalarPart,regulator,Bool.false_eq_true,ite_false]
     linear_combination -h
   · have h := (hz R).2.2.1
     simp only [photon,photonD,mul_zero,add_zero] at h
-    simp only [photon,regulator,if_true]
+    simp only [photon,regulator,ite_true]
     linear_combination -h
 
 

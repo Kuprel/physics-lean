@@ -28,7 +28,7 @@ theorem simultaneous (F : ι → Matrix n n ℂ)
     apply LinearMap.ext
     intro z
     apply WithLp.ofLp_injective 2
-    simp only [Module.End.mul_apply,T,toEuclideanLin,toLpLin_apply,WithLp.ofLp_toLp,
+    simp only [mul_apply_eq_comp,T,toEuclideanLin,toLpLin_apply,WithLp.ofLp_toLp,
       Matrix.mulVec_mulVec,(hc i j).eq]
   let V := fun a : ι → ℂ => ⨅ i, Module.End.eigenspace (T i) (a i)
   let J := {a : ι → ℂ // V a ≠ ⊥}
@@ -97,7 +97,7 @@ theorem iso (U : Matrix n r ℂ) (hu : Uᴴ * U = 1) :
       conjTranspose_apply,star_mul,Finset.sum_mul,Finset.mul_sum]
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
   rw [he,hu]
-  by_cases h : i = j <;> simp [one_apply,h]
+  by_cases h : i = j <;> simp [Matrix.one_apply,h]
 
 omit [DecidableEq n] in
 theorem reduce (U : Matrix n r ℂ) (hu : Uᴴ * U = 1) (d : r → ℂ) :
@@ -106,7 +106,7 @@ theorem reduce (U : Matrix n r ℂ) (hu : Uᴴ * U = 1) (d : r → ℂ) :
   have ht (k : r) : ∑ j, star (U j k) * U j k = 1 := by
     simpa [Matrix.mul_apply] using congrArg (fun M => M k k) hu
   constructor <;> ext i j <;>
-    simp only [ptraceA_apply,ptraceB_apply,Matrix.mul_apply,diagonal_apply,mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true,
+    simp only [ptraceA_apply,ptraceB_apply,Matrix.mul_apply,diagonal_apply,mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true,
       duplicate,of_apply,conjTranspose_apply,star_mul] <;> rw [Finset.sum_comm] <;>
     refine Finset.sum_congr rfl fun k _ => ?_
   all_goals

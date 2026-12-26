@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The Gaussian idempotent for the Weyl product

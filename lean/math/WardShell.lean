@@ -47,7 +47,7 @@ open Theory.QEDScattering
 open Theory.Soft (slash dot gam)
 open MeasureTheory
 open scoped Matrix.Norms.Elementwise
-local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toContinuousENorm
+local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-! ## Cutting the terms off outside a compact set -/
 
@@ -235,7 +235,7 @@ def traceCLM : SpinMatrix →L[ℝ] ℂ :=
     rw [Matrix.traceLinearMap_apply, Matrix.trace]
     calc ‖∑ i, A.diag i‖ ≤ ∑ i, ‖A.diag i‖ := norm_sum_le _ _
       _ ≤ ∑ _i : Fin 4, ‖A‖ :=
-        Finset.sum_le_sum fun _ _ => Matrix.norm_entry_le_entrywise_sup_norm A
+        Finset.sum_le_sum fun _ _ => Matrix.norm_apply_le_norm A
       _ = 4 * ‖A‖ := by simp
 
 /-- The imaginary part of the trace. -/
@@ -907,7 +907,7 @@ def loopBatch (hm : m ≠ 0) (hq : 0 < dot q q) (c : Four) (δ : ℝ)
   r x := x 0
   safe := Filter.Eventually.of_forall fun x => by
     by_cases hx : x ∈ cells c δ q
-    · simp only [cut, if_pos hx]
+    · simp only [cut, ite_eq_left hx]
       obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hx
       obtain ⟨h1, h2, -, -⟩ := cell_facts hq hc hj
       have hκ := kappa_pos hm hq
@@ -932,8 +932,8 @@ def loop (hm : m ≠ 0) (hq : 0 < dot q q) (c : Four) (δ : ℝ)
       cut (cells c δ q) (fun _ => [tadpole m]) x
     unfold cut
     by_cases hx : x ∈ cells c δ q
-    · rw [if_pos hx, if_pos ((mem_cells_shift x).2 hx)]
-    · rw [if_neg hx, if_neg fun h => hx ((mem_cells_shift x).1 h)]
+    · rw [ite_eq_left hx, ite_eq_left ((mem_cells_shift x).2 hx)]
+    · rw [ite_eq_right hx, ite_eq_right fun h => hx ((mem_cells_shift x).1 h)]
   routed := Filter.Eventually.of_forall fun _ => rfl
 
 /-- At each loop momentum the terms of the loop are none or the traced loop. -/
@@ -964,7 +964,7 @@ theorem loop_correction_ne (hm : m ≠ 0) (hq : 0 < dot q q) (hδ : 0 < δ)
     intro x
     change m * ∑ i, w i * imTrace (radiation (cut S (fun _ => [tadpole m]) x) (x 0) q i) = _
     by_cases hx : x ∈ S
-    · simp only [cut, if_pos hx, Set.indicator_of_mem hx, radiation_tadpole',
+    · simp only [cut, ite_eq_left hx, Set.indicator_of_mem hx, radiation_tadpole',
         imTrace_imag_smul_one]
       rw [hsum]
       simp only [ρ]
@@ -1042,7 +1042,7 @@ theorem loop_correction_centered (hm : m ≠ 0) (hq : 0 < dot q q)
     intro x
     by_cases hx : x ∈ cells 0 δ q
     · have hx' : (-(fun _ => q) - x : Loops 1) ∈ cells 0 δ q := (mem_cells_reflect x).2 hx
-      simp only [cut, if_pos hx, if_pos hx']
+      simp only [cut, ite_eq_left hx, ite_eq_left hx']
       exact radiation_tadpole_reflect m (x 0) q i
     · have hx' : (-(fun _ => q) - x : Loops 1) ∉ cells 0 δ q :=
         fun h => hx ((mem_cells_reflect x).1 h)
@@ -1471,7 +1471,7 @@ theorem radiation_weighted (x : Loops 1) (r : Four) (i : Fin 4) :
 theorem away_weighted (x : Loops 1) :
     away (weightedTerms m p q x) p ∧ away (weightedTerms m p q x) (p + q) := by
   by_cases hx : x ∈ offShells m p q
-  · simp only [weightedTerms, if_pos hx]
+  · simp only [weightedTerms, ite_eq_left hx]
     constructor
     · intro t ht
       simp only [List.mem_singleton] at ht

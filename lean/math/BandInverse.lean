@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Inverting a commutator on the off-diagonal blocks

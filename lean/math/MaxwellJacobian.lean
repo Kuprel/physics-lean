@@ -103,9 +103,7 @@ theorem jac_second (h : ContDiffAt ℝ ∞ φ p.2) (i j k) :
 theorem curl_jac (h : ContDiffAt ℝ ∞ φ p.2) : curlMatrix (coframe φ) p = 0 := by
   ext i j
   simp only [curlMatrix,of_apply,jac_second h,Matrix.zero_apply,sub_eq_zero]
-  exact congrFun ((h.isSymmSndFDerivAt (by
-    simp
-    exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))).eq _ _) j
+  exact congrFun ((h.isSymmSndFDerivAt (by simp)).eq _ _) j
 
 
 end

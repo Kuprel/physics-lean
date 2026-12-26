@@ -167,8 +167,8 @@ theorem induced_one : induced k L hL D 1 = 1 := by
 theorem induced_mul (g₁ g₂ : G) :
     induced k L hL D (g₁ * g₂) = induced k L hL D g₁ * induced k L hL D g₂ := by
   ext ψ x
-  simp only [induced_apply, Module.End.mul_apply]
-  rw [wignerElement_mul, map_mul, Module.End.mul_apply]
+  simp only [induced_apply, mul_apply_eq_comp]
+  rw [wignerElement_mul, map_mul, mul_apply_eq_comp]
   simp [mul_smul, _root_.mul_inv_rev]
 
 /-- **The construction gives a representation.** The action on wave functions respects the

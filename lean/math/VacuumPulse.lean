@@ -38,9 +38,9 @@ def pulse : F := frame 0 profile
 
 theorem pulse_eq : pulse = along (deriv Real.smoothTransition)
     (contDiff_infty_iff_deriv.mp Real.smoothTransition.contDiff).2 := by
-  rw [pulse, profile, along_deriv, if_pos rfl]
+  rw [pulse, profile, along_deriv, ite_eq_left rfl]
 
-theorem pulse_radial : frame 1 pulse = 0 := by rw [pulse_eq, along_deriv, if_neg (by decide)]
+theorem pulse_radial : frame 1 pulse = 0 := by rw [pulse_eq, along_deriv, ite_eq_right (by decide)]
 
 def mass (G M : ℝ) : F := constFn (G*M) * profile
 def flux (G M : ℝ) : F := constFn (G*M) * pulse
@@ -76,7 +76,7 @@ theorem lightlike : kinetic frame (inv G M H) phase = 0 := by
 theorem dilution : frame 1 (density M) = -(2*U*density M) := by
   have he := (ingoing_smooth_chart 0).reciprocal 1
   change frame 1 U = if (1 : Fin 4) = 1 then -U^2 else 0 at he
-  rw [if_pos rfl] at he
+  rw [ite_eq_left rfl] at he
   simp [density, constFn, Derivation.leibniz, Derivation.leibniz_pow, pulse_radial, he]
   ring
 

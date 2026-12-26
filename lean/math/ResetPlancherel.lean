@@ -54,7 +54,7 @@ theorem inverse_ae {k : ℝ → ℂ} (hi : Integrable k) {u : H} (hu : ⇑u =ᵐ
   have tg (x : ℝ) : t x = (g x : ℂ) := rfl
   trans ∫ x, ⟪(t.toLp 2 volume) x,(𝓕⁻ u : H) x⟫_ℂ
   · apply integral_congr_ae
-    filter_upwards [t.coeFn_toLp 2 volume] with x hx
+    filter_upwards [t.coeFn_toLp two_ne_zero volume] with x hx
     rw [hx,tg,RCLike.inner_apply,Complex.conj_ofReal,mul_comm,Complex.real_smul]
   rw [ho]
   simp only [tg,Complex.conj_ofReal,Complex.real_smul]

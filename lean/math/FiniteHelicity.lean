@@ -65,14 +65,14 @@ theorem trivial_by_small_turns {G : Type*} [Group G] (U : G →* Module.End ℂ 
   have est (w : W) : ‖U (rot t) w - w‖ ≤ ‖R t - R 0‖ * ‖w‖ := by
     have e := (R t - R 0).le_opNorm w
     change ‖U (rot t) w - U (rot 0) w‖ ≤ _ at e
-    rwa [rot0, map_one, Module.End.one_apply] at e
+    rwa [rot0, map_one, one_apply_eq_self] at e
   have first : ‖U g v - U g (U (rot t) v)‖ ≤ ‖R t - R 0‖ * ‖v‖ := by
     rw [← map_sub, unit, norm_sub_rev]
     exact est v
   have second : ‖U g (U (rot t) v) - v‖ ≤ ‖R t - R 0‖ * ‖v‖ := by
     have e := est (U q v)
-    rw [← Module.End.mul_apply, ← map_mul, eq, map_mul, map_mul, Module.End.mul_apply,
-      Module.End.mul_apply, ← map_sub, unit, unit] at e
+    rw [← mul_apply_eq_comp, ← map_mul, eq, map_mul, map_mul, mul_apply_eq_comp,
+      mul_apply_eq_comp, ← map_sub, unit, unit] at e
     exact e
   have bound := dist_triangle (U g v) (U g (U (rot t) v)) v
   simp only [dist_eq_norm] at bound
@@ -170,7 +170,7 @@ theorem common_eigenvector [Nontrivial W] {ι : Type*} (A : ι → Module.End �
   have ht : stable T := by
     intro j x hx
     refine ⟨hs j x hx.1, Module.End.mem_eigenspace_iff.mpr ?_⟩
-    rw [← Module.End.mul_apply, comm, Module.End.mul_apply,
+    rw [← mul_apply_eq_comp, comm, mul_apply_eq_comp,
       Module.End.mem_eigenspace_iff.mp hx.2, map_smul]
   have eq : T = S := Submodule.eq_of_le_of_finrank_le inf_le_left
     (rank.le.trans (Nat.find_min' ex ⟨T,nz,ht,rfl⟩))
@@ -196,10 +196,10 @@ theorem helicity_state [Nontrivial W] (U : littleGroup →* Module.End ℂ W)
     toFun := z
     map_one' := smul_left_injective ℂ hv (by
       change z 1 • v = (1 : ℂ) • v
-      rw [← hz, map_one, Module.End.one_apply, one_smul])
+      rw [← hz, map_one, one_apply_eq_self, one_smul])
     map_mul' := fun g k => smul_left_injective ℂ hv (by
       change z (g*k) • v = (z g * z k) • v
-      rw [← hz, map_mul, Module.End.mul_apply, hz, map_smul, hz, smul_smul, mul_comm]) }
+      rw [← hz, map_mul, mul_apply_eq_comp, hz, map_smul, hz, smul_smul, mul_comm]) }
   have hc : ContinuousAt (fun t => (χ.toHomUnits (rotation t) : ℂ)) 0 := by
     change ContinuousAt (fun t => z (rotation t)) 0
     rw [(isClosedEmbedding_smul_left (𝕜 := ℂ) hv).isInducing.continuousAt_iff]
@@ -250,19 +250,19 @@ theorem zero_helicity (U : fullLittleGroup →* Module.End ℂ W)
   have flip (a b t : ℝ) : U (moveM a b t) (U mirrorM v) = U mirrorM v := by
     have e := mirrorM_mul_moveM a (-b) (-t)
     rw [neg_neg,neg_neg] at e
-    rw [← Module.End.mul_apply, ← map_mul, ← e, map_mul, Module.End.mul_apply, fixed]
+    rw [← mul_apply_eq_comp, ← map_mul, ← e, map_mul, mul_apply_eq_comp, fixed]
   obtain ⟨w,hw,hwf,par⟩ : ∃ w : W, w ≠ 0 ∧ (∀ a b t, U (moveM a b t) w = w) ∧
       (U mirrorM w = w ∨ U mirrorM w = -w) := by
     by_cases h : v + U mirrorM v = 0
     · exact ⟨v,hv,fixed,Or.inr (eq_neg_of_add_eq_zero_left ((add_comm _ _).trans h))⟩
     refine ⟨_,h,fun a b t => ?_, Or.inl ?_⟩
     · rw [map_add, fixed, flip]
-    · rw [map_add, ← Module.End.mul_apply, ← map_mul, mirrorM_mul_mirrorM, map_one,
-        Module.End.one_apply, add_comm]
+    · rw [map_add, ← mul_apply_eq_comp, ← map_mul, mirrorM_mul_mirrorM, map_one,
+        one_apply_eq_self, add_comm]
   have line (g : fullLittleGroup) : ∃ z : ℂ, U g w = z • w := by
     obtain ⟨a,b,t,rfl|rfl⟩ := exists_moveM g
     · exact ⟨1,by rw [hwf, one_smul]⟩
-    · rw [map_mul, Module.End.mul_apply]
+    · rw [map_mul, mul_apply_eq_comp]
       rcases par with eq|eq
       · exact ⟨1,by rw [eq, hwf, one_smul]⟩
       · exact ⟨-1,by rw [eq, map_neg, hwf, neg_one_smul]⟩
@@ -274,11 +274,11 @@ theorem zero_helicity (U : fullLittleGroup →* Module.End ℂ W)
   · left
     ext x
     obtain ⟨a,rfl⟩ := (Submodule.span_singleton_eq_top_iff ℂ w).mp top x
-    rw [map_smul,eq,Module.End.one_apply]
+    rw [map_smul,eq,one_apply_eq_self]
   · right
     ext x
     obtain ⟨a,rfl⟩ := (Submodule.span_singleton_eq_top_iff ℂ w).mp top x
-    rw [map_smul,eq,smul_neg,LinearMap.neg_apply,Module.End.one_apply]
+    rw [map_smul,eq,smul_neg,LinearMap.neg_apply,one_apply_eq_self]
 
 /-- With reflections included there is one parity state at helicity
 zero, or a pair of opposite nonzero helicities. -/

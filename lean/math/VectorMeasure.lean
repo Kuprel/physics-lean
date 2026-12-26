@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Vector states as scalar measures
@@ -82,7 +83,7 @@ theorem integral (f : C(X, ℂ)) :
       (HasCompactSupport.of_compactSpace _))).symm.trans (integral_real Φ x g)
   apply Complex.ext (hr f)
   have hi := hr (I • f)
-  simp only [ContinuousMap.smul_apply, smul_eq_mul, integral_const_mul, map_smul,
+  simp only [smul_apply, smul_eq_mul, integral_const_mul, map_smul,
     smul_apply, inner_smul_right, mul_re, I_re, I_im, zero_mul, one_mul,
     zero_sub, neg_inj] at hi
   exact hi
@@ -105,7 +106,7 @@ theorem cutoff (r : C(X, ℂ)) {δ : ℝ} (h : 0 < δ) :
     rw [e, div_le_iff₀ (hp u), one_mul]
     exact le_add_of_nonneg_right (norm_nonneg _)
   · intro u
-    rw [ContinuousMap.mul_apply, norm_mul, e, div_mul_eq_mul_div, div_le_iff₀ (hp u)]
+    rw [mul_apply, norm_mul, e, div_mul_eq_mul_div, div_le_iff₀ (hp u)]
     nlinarith [sq_nonneg δ]
   · intro u
     change _ ≤ (↑(δ / (δ + ‖r u‖)) : ℂ).re

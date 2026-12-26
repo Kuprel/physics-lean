@@ -20,7 +20,7 @@ structure Slater (P : Op) : Prop where
   idem : ∀ x, P (P x) = P x
 
 def filled (v : H) : H :=
-  ((Lp.memLp v).indicator (measurableSet_Iic (a := (0:ℝ)))).toLp _
+  ((Lp.memLp v).indicator (measurableSet_Iic (a := (0:ℝ))).nullMeasurableSet).toLp _
 
 theorem filled_ae (v : H) : ⇑(filled v) =ᵐ[volume] (Iic (0:ℝ)).indicator v :=
   MemLp.coeFn_toLp _
@@ -32,7 +32,7 @@ def sea : Op where
     filter_upwards [filled_ae (v+w),Lp.coeFn_add v w,Lp.coeFn_add (filled v) (filled w),
       filled_ae v,filled_ae w] with ξ a b c d e
     rw [a,c,Pi.add_apply,d,e]
-    by_cases h : ξ ≤ 0 <;> simp only [indicator,mem_Iic,h,if_true,if_false,b,Pi.add_apply,add_zero]
+    by_cases h : ξ ≤ 0 <;> simp only [indicator,mem_Iic,h,ite_true,ite_false,b,Pi.add_apply,add_zero]
   map_smul' z v := by
     apply Lp.ext
     simp only [RingHom.id_apply]

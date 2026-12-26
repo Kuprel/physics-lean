@@ -113,7 +113,7 @@ omit [IsProbabilityMeasure ν] in
 theorem plaquette_prior (F : C(G,ℝ)) {i : I} (e : i ∈ S.links q) :
     prior μ {i} (plaquette S q F) = (∫ t, F t ∂ν) • (1 : C(I → G,ℝ)) := by
   ext x
-  rw [prior_apply,ContinuousMap.smul_apply,ContinuousMap.one_apply,smul_eq_mul,mul_one]
+  rw [prior_apply,smul_apply,one_apply,smul_eq_mul,mul_one]
   obtain ⟨u,v,b|b⟩ := face_haar_form S q r e x
   · simp only [plaquette,ContinuousMap.coe_mk,b,translated_link ν μ (a i)]
   · simp only [plaquette,ContinuousMap.coe_mk,b,inverted_link ν μ (a i)]
@@ -123,8 +123,8 @@ theorem plaquette_contrast (F : C(G,ℝ)) :
     Contrast μ (S.links q) (plaquette S q F - (∫ t, F t ∂ν) • (1 : C(I → G,ℝ))) := by
   refine ⟨?_,⟨S.a q,by simp [Sides.links]⟩,?_⟩
   · intro x y e
-    simp only [ContinuousMap.sub_apply,plaquette_local S q F _ _ e,
-      ContinuousMap.smul_apply,ContinuousMap.one_apply]
+    simp only [sub_apply,plaquette_local S q F _ _ e,
+      smul_apply,one_apply]
   intro i hi
   have b : Uses ({i} : Set I)ᶜ (1 : C(I → G,ℝ)) := fun _ _ _ => rfl
   rw [map_sub,map_smul,prior_const μ _ b,plaquette_prior S q ν μ a r F hi,sub_self]

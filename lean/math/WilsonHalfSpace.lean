@@ -145,7 +145,7 @@ theorem later_pow (n : ℕ) (F : Half G) (x : Cell → G) :
     rw [h]
     rfl
   | succ n ih =>
-    rw [pow_succ,Module.End.mul_apply,ih,later_apply]
+    rw [pow_succ,mul_apply_eq_comp,ih,later_apply]
     have k : (Pi.single 0 1 : Axis → ℤ) + Pi.single 0 (n:ℤ) = Pi.single 0 ((n+1 : ℕ) : ℤ) := by
       rw [add_comm,← Pi.single_add,Nat.cast_succ]
     congr 1
@@ -177,7 +177,7 @@ omit [Group G] [IsTopologicalGroup G] in
 theorem preserve [T2Space G] [IsProbabilityMeasure P] {m : (Cell → G) → Cell → G}
     (hm : Continuous m) (h : ∀ f : C(Cell → G,ℝ), ∫ x, f (m x) ∂P = ∫ x, f x ∂P) :
     MeasurePreserving m P P := by
-  have := Measure.isProbabilityMeasure_map (μ := P) hm.measurable.aemeasurable
+  have : IsProbabilityMeasure (P.map m) := inferInstance
   refine ⟨hm.measurable,ext_of_forall_integral_eq_of_IsFiniteMeasure fun f => ?_⟩
   rw [integral_map hm.measurable.aemeasurable f.continuous.aestronglyMeasurable]
   exact h f.toContinuousMap
@@ -326,7 +326,7 @@ theorem step_pow (h : Realizes P vec T) (n : ℕ) (F : Half G) :
     (T^n) (vec F) = vec ((later^n) F) := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [pow_succ',mul_apply_eq_comp,ih,h.step,← Module.End.mul_apply,← pow_succ']
+  | succ n ih => rw [pow_succ',mul_apply_eq_comp,ih,h.step,← mul_apply_eq_comp,← pow_succ']
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [BorelSpace G] in
 theorem fixed_pow (h : Realizes P vec T) (n : ℕ) : (T^n) (vec one) = vec one := by
@@ -334,7 +334,7 @@ theorem fixed_pow (h : Realizes P vec T) (n : ℕ) : (T^n) (vec one) = vec one :
   congr 1
   induction n with
   | zero => rfl
-  | succ n ih => rw [pow_succ,Module.End.mul_apply]; exact ih
+  | succ n ih => rw [pow_succ,mul_apply_eq_comp]; exact ih
 
 /-- The state of an observable with its vacuum part removed. -/
 def _root_.Theory.WilsonVacuum.excite (vec : Half G →ₗ[ℂ] H) (F : Half G) : H :=

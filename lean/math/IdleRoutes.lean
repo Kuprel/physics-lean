@@ -87,7 +87,7 @@ theorem insertion_reaches (hn : 1 ≤ n) (k : Fin (n+1)) (hk : 0 ≠ k) :
     partner (fun m => insertion m k.val) n = k := by
   have pos : 1 ≤ k.val := Nat.one_le_iff_ne_zero.mpr fun e => hk (Fin.ext e.symm)
   exact Fin.ext ((partner_iff _ hn pos (Nat.le_of_lt_succ k.isLt)).mpr
-    ⟨fun _ _ h => if_pos h,fun _ => if_neg (lt_irrefl _)⟩)
+    ⟨fun _ _ h => ite_eq_left h,fun _ => ite_eq_right (lt_irrefl _)⟩)
 
 end
 end Theory.IdlePlacement

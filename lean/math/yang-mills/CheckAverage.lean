@@ -64,13 +64,13 @@ def average (v : m < N) : C(Config G (A.S.side (m+1) p),ℝ) →ₗ[ℝ] C(Confi
     map_add' := by
       intro F H
       ext V
-      simp only [ContinuousMap.coe_mk,ContinuousMap.add_apply,mul_add,
-        ContinuousMap.coe_add]
+      simp only [ContinuousMap.coe_mk,add_apply,mul_add,
+        FunLike.coe_add]
       rw [StepData.push_add s _ _ (int_cont μ (W*F)) (int_cont μ (W*H)),Pi.add_apply,add_div]
     map_smul' := by
       intro r F
       ext V
-      simp only [ContinuousMap.coe_mk,ContinuousMap.smul_apply,StepData.push,ContinuousMap.mul_apply,
+      simp only [ContinuousMap.coe_mk,smul_apply,StepData.push,mul_apply,
         RingHom.id_apply,smul_eq_mul,mul_left_comm _ r,integral_const_mul,mul_div_assoc] }
 
 variable (v : m < N)
@@ -83,7 +83,7 @@ theorem weighted (F : C(Config G (A.S.side (m+1) p),ℝ)) (V) :
 theorem average_one : average h N p m v 1 = 1 := by
   ext V
   apply mul_left_cancel₀ (weight_pos h N p m v.le V).ne'
-  rw [weighted,ContinuousMap.one_apply,mul_one,mul_one]
+  rw [weighted,one_apply,mul_one,mul_one]
   exact congrFun (h.steps N p m v).1.symm V
 
 theorem average_nonneg (F : C(Config G (A.S.side (m+1) p),ℝ)) (a : ∀ U, 0 ≤ F U) (V) :

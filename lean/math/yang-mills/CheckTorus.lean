@@ -91,7 +91,7 @@ theorem weighted (F W : Row g l) (L : ℕ) (k : Fin l.val) :
   by_cases v : a = timeAxis
   · subst a
     rw [transverse_face b (F,W) p k u]
-    simp only [share,ne_eq,not_true_eq_false,false_and,if_false,if_neg u,if_true,or_true,
+    simp only [share,ne_eq,not_true_eq_false,false_and,ite_false,ite_eq_right u,ite_true,or_true,
       mul_zero,add_zero]
     split <;> simp
   rw [parallel_face b (F,W) p k u v]
@@ -164,23 +164,23 @@ theorem fill_agrees (h : l.val = 4*L) (U V : Configuration g l) (F W : Row g l) 
   by_cases f : (p,j) ∈ front l L
   · change (if (p,j) ∈ front l L then build F W (p,j) else
         if height p = 0 then U (p,j) else V (p,j)) = _
-    rw [if_pos f,build_apply]
+    rw [ite_eq_left f,build_apply]
     by_cases r : j = timeAxis
-    · rw [if_pos r,if_pos r]
+    · rw [ite_eq_left r,ite_eq_left r]
     have z : 0 < height p := f.2.resolve_right r
     have a : height p < L := f.1
-    simp only [if_neg r,endpoints,atTime,if_neg (ne_of_gt z),if_neg (ne_of_lt a)]
+    simp only [ite_eq_right r,endpoints,atTime,ite_eq_right (ne_of_gt z),ite_eq_right (ne_of_lt a)]
   obtain ⟨s,t⟩ := e.resolve_left f
   change j ≠ timeAxis at s
   change height p = 0 ∨ height p = L at t
-  rw [if_neg s]
+  rw [ite_eq_right s]
   change (if (p,j) ∈ front l L then build F W (p,j) else
       if height p = 0 then U (p,j) else V (p,j)) = _
-  rw [if_neg f]
+  rw [ite_eq_right f]
   rcases t with t|t
-  · simp only [endpoints,atTime,if_pos t,from_zero p t]
+  · simp only [endpoints,atTime,ite_eq_left t,from_zero p t]
   · have d : height p ≠ 0 := t.symm ▸ (quarter_pos h).ne'
-    simp only [endpoints,atTime,if_neg d,if_pos t,from_end p t]
+    simp only [endpoints,atTime,ite_eq_right d,ite_eq_left t,from_end p t]
 
 theorem mix (h : l.val = 4*L) (U V : Configuration g l) (F W : Row g l) :
     slabEnergy L (fill g l L ((U,V),build F W)) =
@@ -255,7 +255,8 @@ theorem insert_links (x : Shape) (i : Axis) {n m : ℕ} (ν : Measure g.image)
   have c : Continuous f := by
     apply Complex.continuous_ofReal.comp
     apply Continuous.rexp
-    refine continuous_const.mul ?_
+    refine continuous_const.mul
+      (g := fun z : Fin n → Field g x => ∑ k, price i (u k) (v k) (z k)) ?_
     apply continuous_finsetSum
     intro k _
     exact price_cont i continuous_const continuous_const (continuous_apply _)
@@ -274,7 +275,7 @@ theorem inner_path {n : ℕ} (h : l.val = 4*(n+1)) (ν : Measure g.image)
     (fun k => a (WilsonChain.next (within h k))) (within h) (within_injective h))
   refine integral_congr_ae ?_
   filter_upwards with W
-  simp only [dress,ContinuousMap.coe_mk,ContinuousMap.one_apply,mul_one,
+  simp only [dress,ContinuousMap.coe_mk,one_apply,mul_one,
     mix h,slab_prices h,a]
 
 theorem arc_power (h : l.val = 4*L) (ν : Measure g.image) [IsProbabilityMeasure ν]
@@ -348,7 +349,7 @@ theorem doubled_time (h : l.val = 4*L) (ν : Measure g.image) [IsProbabilityMeas
     funext i
     exact halfSide_eq h
   have v : up timeAxis (cube (halfSide h)) timeAxis = l := by
-    simp only [up,cube,if_true,halfSide_eq h]
+    simp only [WilsonBootstrap.up,cube,ite_true,halfSide_eq h]
   rw [u,v]
 
 theorem shortfall_axial (h : l.val = 4*L) (ν : Measure g.image) [IsProbabilityMeasure ν]

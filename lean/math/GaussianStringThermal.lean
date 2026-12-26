@@ -438,17 +438,17 @@ theorem tendsto_sq_mainSum {R T : ℕ} (hR : 1 ≤ R) (hT : 1 ≤ T) :
     · have h0 : thermalTerm R T 0 = 0 := by simp [thermalTerm]
       rw [h0]
       refine tendsto_const_nhds.congr fun d => ?_
-      rw [mainTerm, if_neg (by simp)]
+      rw [mainTerm, ite_eq_right (by simp)]
     · refine (tendsto_sq_mixed hR hT hj).congr' ?_
       filter_upwards [eventually_gt_atTop j] with d hd
       have hmem : j ∈ Ico 1 (R * d) := mem_Ico.mpr ⟨hj, by nlinarith⟩
-      rw [mainTerm, if_pos hmem]
+      rw [mainTerm, ite_eq_left hmem]
   have hbound : ∀ᶠ d in atTop, ∀ j, ‖mainTerm R T d j‖ ≤
       kernelConst (1 / R) * π / R ^ 2 * ((j : ℝ) ^ 1 * exp (-(T / R : ℝ) * j)) := by
     refine Eventually.of_forall fun d j => ?_
     rw [Real.norm_eq_abs]
     by_cases hmem : j ∈ Ico 1 (R * d)
-    · rw [mainTerm, if_pos hmem]
+    · rw [mainTerm, ite_eq_left hmem]
       have hj := (mem_Ico.mp hmem).1
       have hjr := (mem_Ico.mp hmem).2
       have hd : 1 ≤ d := by
@@ -456,14 +456,14 @@ theorem tendsto_sq_mainSum {R T : ℕ} (hR : 1 ≤ R) (hT : 1 ≤ T) :
         · simp at hjr
         · exact h
       exact abs_sq_mixed_le hR hT hd hj hjr
-    · rw [mainTerm, if_neg hmem, abs_zero]
+    · rw [mainTerm, ite_eq_right hmem, abs_zero]
       exact mul_nonneg (div_nonneg (mul_nonneg hC pi_pos.le) (by positivity)) (by positivity)
   have hfin : ∀ d : ℕ, ∑' j, mainTerm R T d j = ∑ j ∈ Ico 1 (R * d), (d : ℝ) ^ 2 * mixed R T d j := by
     intro d
     rw [tsum_eq_sum (s := Ico 1 (R * d))]
-    · exact sum_congr rfl fun j hj => by rw [mainTerm, if_pos hj]
+    · exact sum_congr rfl fun j hj => by rw [mainTerm, ite_eq_left hj]
     · intro j hj
-      rw [mainTerm, if_neg hj]
+      rw [mainTerm, ite_eq_right hj]
   exact (tendsto_tsum_of_dominated_convergence hsum hlim hbound).congr hfin
 
 /-- **Continuum limit of the excited states.** For `R, T ≥ 1`,

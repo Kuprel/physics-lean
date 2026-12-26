@@ -15,7 +15,7 @@ math/PathWalk.lean
   QuantumBounds/ReferenceFrame/TopEigenspace.lean
   Extracted and combined the sine-mode and matrix-exponential proofs with
   the full ordered-pair sufficiency argument. Adjusted imports, namespaces,
-  decidability and tactics for Mathlib 4.33.
+  decidability and tactics for Mathlib 4.38.
 
 math/PhaseOrbits.lean
   Fourier/TorusOrbitClosure.lean
@@ -25,7 +25,7 @@ math/PhaseOrbits.lean
   Extracted the torus character theorem, the real-flow criterion, convex
   transfer, and the relative-interior result for a full-support mean.
   Changed namespaces and imports and adapted the relative-interior proof
-  and isometry arguments to Mathlib 4.33.
+  and isometry arguments to Mathlib 4.38.
 
 A60/Transfer.lean
   Quantum/Dynamics/PathUniformMixing/PositiveOrbitTransfer.lean

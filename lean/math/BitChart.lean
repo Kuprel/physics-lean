@@ -74,7 +74,7 @@ part applied to the point minus `c`. -/
 theorem linear_sub_center [AddCommGroup E] [Module ℝ E] (T : V ≃ᵃ[ℝ] E) {c : V} (hT0 : T c = 0)
     (v : V) :
     T.linear (v - c) = T v := by
-  have h := T.toAffineMap.linearMap_vsub v c
+  have h := T.toAffineMap.linear_apply_vsub v c
   change T.linear (v - c) = T v - T c at h
   rw [hT0, sub_zero] at h
   exact h
@@ -136,7 +136,7 @@ theorem measurement_in_chart [FiniteDimensional ℝ E] (T : V ≃ᵃ[ℝ] E) (S 
     (hS : T '' S = closedBall 0 1) (f : V →ᵃ[ℝ] ℝ) (hf : ∀ s ∈ S, 0 ≤ f s ∧ f s ≤ 1) :
     ∃ (α : ℝ) (w : E), Ball.IsMeasurement α w ∧ ∀ s, f s = α + ⟪w, T s⟫ := by
   have hmem := (image_eq_closedBall_iff T S).1 hS
-  have := FiniteDimensional.complete ℝ E
+  have := FiniteDimensional.completeSpace ℝ E
   let φ : E →ₗ[ℝ] ℝ := f.linear ∘ₗ (T.symm.linear : E →ₗ[ℝ] V)
   let w : E := (InnerProductSpace.toDual ℝ E).symm (LinearMap.toContinuousLinearMap φ)
   have hw : ∀ x, ⟪w, x⟫ = φ x := fun x => by
@@ -145,11 +145,11 @@ theorem measurement_in_chart [FiniteDimensional ℝ E] (T : V ≃ᵃ[ℝ] E) (S 
     intro s
     rw [hw]
     have h1 : T.symm.linear (T s) = s - T.symm 0 := by
-      have h := T.symm.toAffineMap.linearMap_vsub (T s) 0
+      have h := T.symm.toAffineMap.linear_apply_vsub (T s) 0
       change T.symm.linear (T s - 0) = T.symm (T s) - T.symm 0 at h
       rw [sub_zero, T.symm_apply_apply] at h
       exact h
-    have h2 : f.linear (s - T.symm 0) = f s - f (T.symm 0) := f.linearMap_vsub s (T.symm 0)
+    have h2 : f.linear (s - T.symm 0) = f s - f (T.symm 0) := f.linear_apply_vsub s (T.symm 0)
     show f s = f (T.symm 0) + f.linear (T.symm.linear (T s))
     rw [h1, h2]
     ring
@@ -330,7 +330,7 @@ theorem isometries_satisfy_hypotheses :
         ∃ g, (unitary (E3 →L[ℝ] E3)).subtype g a = b) ∧
     BitAxioms.SureYesIsUnique (closedBall (0 : E3) 1) ∧
     Module.finrank ℝ E3 = 3 := by
-  refine ⟨fun v => continuous_subtype_val.clm_apply continuous_const,
+  refine ⟨fun v => continuous_subtypeVal.clm_apply continuous_const,
     isCompact_closedBall _ _, convex_closedBall _ _, ⟨0, ?_⟩, ?_, ?_,
     BitAxioms.sureYesIsUnique_of_no_two_best_states _
       fun f hf x hx y hy hxm hym => Ball.closedBall_faces_are_points f hf x hx y hy hxm hym,

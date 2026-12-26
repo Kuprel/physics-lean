@@ -42,7 +42,7 @@ theorem slots (ι κ : Type) [Fintype ι] [DecidableEq ι] [Fintype κ] [Decidab
   · ext a b
     by_cases e : a = b
     · subst b; simp [slot,Matrix.sum_apply]
-    · simp [slot,Matrix.sum_apply,one_apply,e]
+    · simp [slot,Matrix.sum_apply,Matrix.one_apply,e]
 
 theorem slot_compression (K : κ → M) (i : κ) :
     (writer K)ᴴ * slot ι i * writer K = (K i)ᴴ * K i := by
@@ -87,13 +87,13 @@ theorem POVM.repeatable_iff (h : POVM f E) :
       have p := same _ (table_law hx) i j
       rw [sequential_effect,h.read i _ (table_law hx),decode_table hx.1.isHermitian] at p
       by_cases e : i = j
-      · simpa only [if_pos e] using p
-      · rw [if_neg e] at p ⊢
+      · simpa only [ite_eq_left e] using p
+      · rw [ite_eq_right e] at p ⊢
         rw [p]
         simp [odds]
     have idem (i : κ) : E i * E i = E i := by
       have p := products i i
-      rw [if_pos rfl] at p
+      rw [ite_eq_left rfl] at p
       calc
         _ = roots E i * roots E i * (roots E i * roots E i) := by rw [h.square]
         _ = _ := by rw [Matrix.mul_assoc,← Matrix.mul_assoc (roots E i) (roots E i) (roots E i),
@@ -104,14 +104,14 @@ theorem POVM.repeatable_iff (h : POVM f E) :
     apply Matrix.conjTranspose_mul_self_eq_zero.mp
     rw [conjTranspose_mul,(h.pos i).isHermitian.eq,(h.pos j).isHermitian.eq,Matrix.mul_assoc,
       ← Matrix.mul_assoc (E i),idem,← Matrix.mul_assoc]
-    simpa only [root,if_neg hij.symm] using products j i
+    simpa only [root,ite_eq_right hij.symm] using products j i
   · intro proj p hp i j
     have root : roots E i = E i := CFC.sqrt_unique (proj.idem i) (h.pos i).nonneg
     rw [sequential_effect,root]
     by_cases e : i = j
     · subst j
-      rw [proj.idem,proj.idem,if_pos rfl,h.read _ _ hp]
-    · rw [proj.orthogonal i j e,Matrix.zero_mul,if_neg e]
+      rw [proj.idem,proj.idem,ite_eq_left rfl,h.read _ _ hp]
+    · rw [proj.orthogonal i j e,Matrix.zero_mul,ite_eq_right e]
       simp [odds]
 
 end

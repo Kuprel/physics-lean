@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Averaging a wall response over one width

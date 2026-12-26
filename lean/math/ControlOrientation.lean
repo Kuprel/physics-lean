@@ -62,7 +62,7 @@ theorem joined [Nontrivial (Fin n)] (states : O.states = (family n).states)
     (path : Joined (⟨1,1,map_one ρ⟩ : range ρ) f) : f.val ∈ side n false := by
   obtain ⟨p⟩ := path
   let a (t : unitInterval) := (p t).val
-  have c : Continuous a := continuous_subtype_val.comp p.continuous
+  have c : Continuous a := continuous_subtypeVal.comp p.continuous
   have sub : range a ⊆ side n false ∪ side n true := by
     rintro _ ⟨t,rfl⟩
     exact cases_of states actual (p t).property

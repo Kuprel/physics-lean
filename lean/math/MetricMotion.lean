@@ -129,6 +129,8 @@ theorem metric_derivative (hc : Compatible (smoothD n) Γ g) :
     Matrix.mul_sum, Matrix.map_add _ (map_add _), Matrix.map_mul, transpose_map,
     Matrix.smul_mul, Matrix.mul_smul, smul_add, Finset.sum_add_distrib]
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 theorem metric_force (hg : gᵀ = g) (ht : TorsionFree Γ) (hc : Compatible (smoothD n) Γ g)
     (a : Fin n) :
     (1/2 : ℝ) • metricGradient X g a = ((omega X Γ 0)ᵀ *ᵥ momentum X g) a := by

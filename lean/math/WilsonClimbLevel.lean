@@ -100,7 +100,7 @@ theorem climb (h : Limit R ν β P) {Z : Axis → ℤ} {f : (Cell → Uni N) →
       rfl
     have c := h.climb_fine (post_rail (R := R) (m := m) (j := i) (X := 0) (a := a) rfl)
       (post_rail (R := R) (m := m) (j := j) hZ)
-      (continuous_subtype_val.comp (hf.cont.comp (field_cont R)))
+      (continuous_subtypeVal.comp (hf.cont.comp (field_cont R)))
       (WilsonCarrier.needs_map (flat_slab (R := R) hf) fun u => (u : Matrix N N ℂ)) one T
     refine (c.comp (WilsonInfinite.shift_cont X) (h.translate X)).of_eq fun x => ?_
     simp only [rise_poles,Function.comp_apply,field_shift,hf.move,poles_shift,zero_add]
@@ -128,9 +128,9 @@ theorem fine_chain {p p' f g k : (Cell → G) → Uni N} (cp : Continuous p) (cp
     (h2 : Fine P n (fun x => ((p x * g x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) - (k x : Matrix N N ℂ)) B) :
     Fine P n (fun x => ((p x * f x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) - (k x : Matrix N N ℂ)) (A+B) := by
   have c1 : Continuous fun x => ((p x * f x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((cp.mul cf).mul cp'.inv)
+    continuous_subtypeVal.comp ((cp.mul cf).mul cp'.inv)
   have c2 : Continuous fun x => ((p x * g x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((cp.mul cg).mul cp'.inv)
+    continuous_subtypeVal.comp ((cp.mul cg).mul cp'.inv)
   exact ((h1.of_level_eq (c1.sub c2) fun x => level_sides n _ _ _ _).add h2).of_eq fun x =>
     (sub_add_sub_cancel _ _ _).symm
 
@@ -177,7 +177,7 @@ theorem leg_fine (cx : Continuous x) (cx' : Continuous x') (cκ : Continuous κ)
     have c1 := (((leg_cont v c (-(T:ℤ))).comp cx).mul (k (v + (-(T:ℤ)) • unit c))).mul
       ((leg_cont v c (-(T:ℤ))).comp cx').inv
     refine (leg_ahead_fine cx cx' cκ h (v - (T:ℤ) • unit c) T).of_level_eq
-      ((continuous_subtype_val.comp c1).sub (continuous_subtype_val.comp (k v))) fun ω => ?_
+      ((continuous_subtypeVal.comp c1).sub (continuous_subtypeVal.comp (k v))) fun ω => ?_
     rw [leg_neg,leg_neg,level_sub_rev,level_turn,level_sub_rev,sub_add_cancel,neg_smul,← sub_eq_add_neg]
 
 omit [Group G] [IsTopologicalGroup G] [T2Space G] in
@@ -204,7 +204,7 @@ theorem trek_fine (cx : Continuous x) (cx' : Continuous x') (cκ : Continuous κ
         rw [brick_flat hb,leg_zero,leg_zero,zero_smul,add_zero,one_mul,inv_one,mul_one,sub_self]
       · refine (leg_fine cx cx' cκ (h c hc) v (b c)).mono (mul_le_mul_of_nonneg_right ?_ δ0)
         have i := mem_brick.mp hb c
-        rw [if_pos (mem_others.mpr hc)] at i
+        rw [ite_eq_left (mem_others.mpr hc)] at i
         rw [abs_le]
         exact ⟨by exact_mod_cast i.1,by exact_mod_cast i.2⟩
     let w := v + b c • unit c
@@ -264,9 +264,9 @@ theorem member_fine (h : Limit R ν β P)
       knits (others a) m j (shift Z (field R x)) e := (continuous_apply e).comp (kn Z)
     have ep (v : Axis → ℤ) : Continuous fun x : Cell → G =>
       pole a m j (field R x) (wide m ^ j • v) := (continuous_apply v).comp kp
-    refine g.of_level_eq ((continuous_subtype_val.comp
+    refine g.of_level_eq ((continuous_subtypeVal.comp
       (((ev 0 (v,c)).mul (ep (v + unit c))).mul (ev (unit a) (v,c)).inv)).sub
-        (continuous_subtype_val.comp (ep v))) fun x => ?_
+        (continuous_subtypeVal.comp (ep v))) fun x => ?_
     rw [e,level_swap,knits_cord,knits_cord,gap,poles_one,poles_one,zero_add,one_smul,smul_add,
       add_comm (unit a)]
 
@@ -337,7 +337,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.slack_fine [Extra] (m : ℕ) : ∃ C : 
   have k := climb (n := n+1) h (trail_flat hb) (i := J+1) (j := J) (Z := wide m ^ J • b)
     (by simp [brick_flat hb]) t s X
   have := h.prob
-  refine (k.mono ?_).of_level_eq ((continuous_subtype_val.comp ((slack_cont a m J X b s).comp (field_cont R))).sub
+  refine (k.mono ?_).of_level_eq ((continuous_subtypeVal.comp ((slack_cont a m J X b s).comp (field_cont R))).sub
     continuous_const) fun y => level_swap_one _ _ _ _ _
   set δ := C₁*(2^(n+3)*√x) with hδ
   calc 10000 * √(2^(n+1+1) * |(s:ℝ)|) * (2 * ((Extra.D+3 : ℕ) * (m * δ)))

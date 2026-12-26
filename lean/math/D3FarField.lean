@@ -48,7 +48,7 @@ theorem emission_vector (h : k ≤ N) (d : q ≤ k) (u : 0 < q) :
     Tendsto (fun y => mode N q false y (giant N k h)) atTop
       (𝓝 (amplitude N k q • giant N (k-q) (by omega))) := by
   have e := strong (solve N (physical N k h)) q false
-  simp only [Droplet.Multipole.move,Bool.false_eq_true,if_false,giant_drop h d u,map_smul] at e
+  simp only [Droplet.Multipole.move,Bool.false_eq_true,ite_false,giant_drop h d u,map_smul] at e
   exact e
 
 theorem trace_insert (f : singlets N) (q : ℕ) :

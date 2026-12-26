@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Finite translation certificates for strict Haar inequalities
@@ -32,7 +33,7 @@ def Certifies (u : ℕ → G) (f : C(G,ℝ)) (a : Code) :=
 
 theorem formula (u : ℕ → G) (f : C(G,ℝ)) (a : Code) (x : G) :
     average u f a x = ∑ i, ((a.2 i).1 : ℝ)^2 * f (u (a.2 i).2 * x) := by
-  rw [average,ContinuousMap.sum_apply]
+  rw [average,sum_apply]
   rfl
 
 variable [CompactSpace G]
@@ -98,7 +99,7 @@ theorem necessary [μ.IsMulRightInvariant] {u : ℕ → G} (d : DenseRange u)
     exact integral_mul_right_eq_self f x
   rw [Metric.mem_ball,dist_eq_norm] at b
   have t := lt_of_le_of_lt (ContinuousMap.norm_coe_le_norm _ x) b
-  rw [ContinuousMap.sub_apply,e,Real.norm_eq_abs,abs_lt] at t
+  rw [sub_apply,e,Real.norm_eq_abs,abs_lt] at t
   linarith
 
 theorem criterion [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] {u : ℕ → G}

@@ -10,7 +10,7 @@ noncomputable section
 
 theorem momentLaw_apply (s : Set Momentum) :
     momentLaw s = volume (shell ∩ s) / ENNReal.ofReal (28*π/3) := by
-  rw [momentLaw, Measure.smul_apply, Measure.restrict_apply' shell_measurable, smul_eq_mul,
+  rw [momentLaw, smul_apply, Measure.restrict_apply' shell_measurable, smul_eq_mul,
     shell_volume, inter_comm, mul_comm, div_eq_mul_inv (volume _)]
 
 theorem normalized_strip (u : ℝ) :
@@ -68,7 +68,6 @@ theorem shift_uniform : MeasurePreserving halfShift momentLaw
       ← measure_univ (μ := momentLaw)]
     apply measure_congr
     filter_upwards [in_shell] with p hp
-    apply propext
     change 1/2 * cosine p ≤ x ↔ True
     rw [iff_true]
     linarith [(abs_le.mp (abs_cosine hp)).2]

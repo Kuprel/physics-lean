@@ -53,11 +53,11 @@ theorem iterate (e : ‖c‖ = 1) (n : ℕ) :
   induction n with
   | zero =>
     intro k p
-    rw [pow_zero,pow_zero,Module.End.one_apply,mul_one]
+    rw [pow_zero,pow_zero,one_apply_eq_self,mul_one]
     exact base v d p
   | succ n ih =>
     intro k p
-    rw [pow_succ,Module.End.mul_apply,LinearMap.smul_apply,lifted z a u v,map_smul,norm_smul,e,one_mul,
+    rw [pow_succ,mul_apply_eq_comp,LinearMap.smul_apply,lifted z a u v,map_smul,norm_smul,e,one_mul,
       pow_succ]
     exact one_step z a ih (pow_nonneg (nonneg_size _ _ _) _) d p
 

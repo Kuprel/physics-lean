@@ -353,7 +353,7 @@ theorem mult_sub (a b : C(X,ℝ)) : mult T a - mult T b = mult T (a - b) := by
   change ⇑(mult T a f - mult T b f) =ᵐ[T.μ] ⇑(mult T (a - b) f)
   filter_upwards [Lp.coeFn_sub (mult T a f) (mult T b f), mult_coe T a f, mult_coe T b f,
     mult_coe T (a - b) f] with x h1 h2 h3 h4
-  rw [h1, Pi.sub_apply, h2, h3, h4, ContinuousMap.sub_apply]
+  rw [h1, Pi.sub_apply, h2, h3, h4, sub_apply]
   push_cast
   ring
 

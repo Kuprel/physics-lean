@@ -28,7 +28,7 @@ theorem pair_sum {M : Type} [AddCommMonoid M] (h : i ≠ j) (a b : ℂ)
   rw [← sum_subset (subset_univ ({i,j} : Finset (Fin d))) (by
     intro r _ hr
     simp only [mem_insert,mem_singleton,not_or] at hr
-    simp only [pair,if_neg hr.1,if_neg hr.2,zero_add,hf])]
+    simp only [pair,ite_eq_right hr.1,ite_eq_right hr.2,zero_add,hf])]
   rw [sum_pair h,pair_left h,pair_right h]
 
 theorem pair_norm (h : i ≠ j) (a b : ℂ) :

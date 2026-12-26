@@ -54,10 +54,10 @@ theorem regular : ContinuousAt (extension P Q U V L G) 0 := by
   have hr : ContinuousAt (fun z => Real.sqrt (f P Q z)) 0 := hf.sqrt
   have hs : ContinuousAt (shift P Q) 0 := by
     unfold shift
-    exact ContinuousAt.div (by fun_prop) (hr.add continuousAt_const) (by norm_num [f])
+    exact ContinuousAt.div₀ (by fun_prop) (hr.add continuousAt_const) (by norm_num [f])
   have hb : ContinuousAt (finite P Q U V L) 0 := by
     have hd : ContinuousAt (fun z => 2*L*z / Real.sqrt (f P Q z)) 0 :=
-      ContinuousAt.div (by fun_prop) hr (by simp [f])
+      ContinuousAt.div₀ (by fun_prop) hr (by simp [f])
     apply continuousAt_pi.mpr
     intro i
     fin_cases i <;> simp [finite] <;> fun_prop
@@ -65,7 +65,7 @@ theorem regular : ContinuousAt (extension P Q U V L G) 0 := by
     simp only [tr,det_induced,co]
     have a := continuousAt_pi.mp hi
     have b := continuousAt_pi.mp hb
-    exact ContinuousAt.div ((((a 0).mul (b 2)).add ((a 2).mul (b 0))).sub
+    exact ContinuousAt.div₀ ((((a 0).mul (b 2)).add ((a 2).mul (b 0))).sub
       ((continuousAt_const.mul (a 1)).mul (b 1))) hf.neg (by simp [f])
   have hc : ContinuousAt (fun _ : ℝ => 1 / (8*π*G)) 0 := continuousAt_const
   exact hc.smul ((ht.smul hi).sub hb)

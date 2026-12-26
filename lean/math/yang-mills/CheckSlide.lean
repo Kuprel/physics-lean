@@ -131,7 +131,7 @@ theorem steps_bound (h : l.val = 4*L)
       q r - q m = ∫ U, (A r - A m) U * j (shifted g (opposite l L) U) ∂μ := by
     unfold q
     rw [← integral_sub (w r) (w m)]
-    simp only [ContinuousMap.sub_apply,sub_mul]
+    simp only [sub_apply,sub_mul]
     rfl
   have x : A 0 = f := by simp only [A,mul_zero,later_zero]
   have j0 := copies_nonneg ν h β i

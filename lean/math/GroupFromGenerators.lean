@@ -186,7 +186,7 @@ theorem phase [Nonempty n] {U : Mat} (hU : Uᴴ * U = 1) :
   let c := Complex.exp (Complex.log U.det / d)
   have hc : c ^ d = U.det := by
     unfold c
-    rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ (by exact_mod_cast hd : (d : ℂ) ≠ 0),
+    rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ (by exact_mod_cast hd : (d : ℂ) ≠ 0),
       Complex.exp_log hd0]
   have hcnorm : ‖c‖ = 1 := by
     have h : ‖c‖ ^ d = 1 := by rw [← norm_pow, hc, hnorm]

@@ -25,7 +25,7 @@ theorem start (N : ℕ) : eliminate N 0 = 1 := by simp [eliminate,coefficient]
 theorem add_term (x : Table N) (m : ℕ) :
     eliminate N (m+1) x = eliminate N m x + coefficient N (m+1) •
       ((rise N 1 ^ (m+1)) ((fall N 1 ^ (m+1)) x)) := by
-  rw [eliminate,eliminate,sum_range_succ,LinearMap.add_apply,LinearMap.smul_apply,Module.End.mul_apply]
+  rw [eliminate,eliminate,sum_range_succ,LinearMap.add_apply,LinearMap.smul_apply,mul_apply_eq_comp]
 
 theorem projection_orthogonal (x : Table N) (m : ℕ) :
     signal N (eliminate N m x) - signal N x ∈ (sector N)ᗮ := by
@@ -35,7 +35,7 @@ theorem projection_orthogonal (x : Table N) (m : ℕ) :
   | zero => simp [start]
   | succ m ih =>
     rw [add_term,map_add,add_sub_right_comm,inner_add_left,ih,zero_add,map_smul,inner_smul_left,
-      pow_succ',Module.End.mul_apply,continuous_test hy,mul_zero]
+      pow_succ',mul_apply_eq_comp,continuous_test hy,mul_zero]
 
 variable [NeZero N]
 
@@ -54,7 +54,7 @@ theorem boundary_term (m : ℕ) (x : Table N) :
   | zero => simp [start,coefficient]
   | succ m ih =>
     rw [add_term,map_add,ih,map_smul,through,smul_add,smul_smul,recurrence,neg_smul,
-      ← Module.End.mul_apply (fall N 1) (fall N 1 ^ (m+1)),← pow_succ',add_comm _ (-_),
+      ← mul_apply_eq_comp (fall N 1) (fall N 1 ^ (m+1)),← pow_succ',add_comm _ (-_),
       ← add_assoc,add_neg_cancel,zero_add]
 
 theorem eliminates {m : ℕ} {x : Table N} (h : (fall N 1 ^ (m+1)) x = 0) :

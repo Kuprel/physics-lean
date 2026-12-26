@@ -46,7 +46,7 @@ theorem sequence_exact (n : 0 < N) (h : k ≤ N)
 theorem single_exact (n : 0 < N) (h : k ≤ N) (q : ℕ) :
     Minor.reading N k [q] = extremal N k q := by
   let : NeZero N := ⟨n.ne'⟩
-  rw [Minor.reading,Minor.product,Minor.scale,extremal,dif_pos ⟨n,h⟩]
+  rw [Minor.reading,Minor.product,Minor.scale,extremal,dite_eq_left ⟨n,h⟩]
   simp only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,
     List.sum_cons,List.sum_nil,add_zero,same_column h,same_column (by omega : k-q ≤ N),same_probe]
   rfl

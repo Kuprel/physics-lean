@@ -34,7 +34,7 @@ theorem model_positive : Positive model :=
 theorem model_power (n : ℕ) :
     model (fun z => z^n) = (1/(n+1:ℝ))^2 := by
   have u (y : ℝ) : y*exp (-y)*damp 1 y^n = y*exp (-((n+1:ℝ)*y)) := by
-    rw [damp,mul_assoc,← Real.exp_nat_mul,← exp_add]
+    rw [damp,mul_assoc,← Real.exp_natCast_mul,← exp_add]
     congr 2
     ring
   have e := Real.integral_rpow_mul_exp_neg_mul_Ioi
@@ -61,7 +61,7 @@ theorem heated_power (r : LaplaceTests.Represents F μ) (q : 0 < t) (n : ℕ) :
   rw [heated,sample,r.value _ (by positivity)]
   apply integral_congr_ae
   filter_upwards with y
-  rw [damp,← exp_nat_mul,← exp_add]
+  rw [damp,← exp_natCast_mul,← exp_add]
   congr 1
   ring
 

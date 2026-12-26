@@ -66,7 +66,7 @@ theorem response (c : ι → ℝ) (A : ι → C(X,ℂ)) (f : C(X,ℂ)) :
     intro a
     simpa only [ContinuousMap.id_apply,mul_comm] using prod_int μ (ContinuousMap.id _) a f
   have e : moment μ f (combine c A) = ∑ i, moment μ f (c i • A i) := by
-    simp only [moment,combine,ContinuousMap.sum_apply,star_sum,mul_sum,
+    simp only [moment,combine,_root_.sum_apply,star_sum,mul_sum,
       integral_finsetSum _ (fun i _ => j (c i • A i)),Complex.re_sum]
   rw [e]
   exact sum_congr rfl fun i _ => by rw [pairing,pairing,scale_left]

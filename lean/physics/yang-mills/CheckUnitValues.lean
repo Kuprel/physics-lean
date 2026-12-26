@@ -105,7 +105,7 @@ theorem rate_of_samples (q : 0 < α)
   obtain ⟨n,b⟩ := exists_nat_gt t
   refine ⟨2+n,by linarith,?_⟩
   rw [M.radial_excess (by positivity),mul_assoc,← exp_add,
-    show α*2 + -α*(2+n) = (n:ℝ)* -α by ring,exp_nat_mul]
+    show α*2 + -α*(2+n) = (n:ℝ)* -α by ring,exp_natCast_mul]
   exact scaled_bound h (exp_pos _).le n
 
 /-- Only two adjacent finite-volume variances are compared. -/

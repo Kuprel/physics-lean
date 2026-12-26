@@ -132,23 +132,23 @@ theorem table_single (i : P) :
   have hr := g.pos.ne'
   have actL (x : X) : T.act (lat T g a []) x = g.r * lat T g a [] x := by
     change T.act ((‖ℓ[T] (cplx g.f)‖)⁻¹ • g.f) x = g.r * ((‖ℓ[T] (cplx g.f)‖)⁻¹ • g.f) x
-    rw [T.rescale, g.eigen, ContinuousMap.smul_apply, smul_eq_mul]
+    rw [T.rescale, g.eigen, smul_apply, smul_eq_mul]
     ring
   have fix : g.r⁻¹ • T.act (lat T g a []) = lat T g a [] := by
     ext x
-    rw [ContinuousMap.smul_apply, smul_eq_mul, actL, ← mul_assoc, inv_mul_cancel₀ hr, one_mul]
+    rw [smul_apply, smul_eq_mul, actL, ← mul_assoc, inv_mul_cancel₀ hr, one_mul]
   have e1 : ∫ x, lat T g a [] x * lat T g a [some i] x ∂T.μ =
       g.r⁻¹ * ∫ x, T.act (a i * lat T g a []) x * lat T g a [] x ∂T.μ := by
     change ∫ x, lat T g a [] x *
       (g.r⁻¹ • T.act (a i * (g.r⁻¹ • T.act (lat T g a [])))) x ∂T.μ = _
     rw [fix, ← integral_const_mul]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-    simp only [ContinuousMap.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     ring
   rw [table_eq, e1, act_symm T symm (a i * lat T g a []) (lat T g a []), ← integral_const_mul]
   congr 1
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [actL, ContinuousMap.mul_apply]
+  simp only [actL, mul_apply]
   linear_combination (a i x * lat T g a [] x ^ 2) * inv_mul_cancel₀ hr
 
 theorem admissible : Admissible (sample T g symm rp a ha).table :=

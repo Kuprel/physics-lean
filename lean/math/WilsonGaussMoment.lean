@@ -410,7 +410,7 @@ theorem kick_fine {c : ℝ} (hc : 0 < c) (n : ℕ) :
       (3 * √(2^(n+1) * (2 * Fintype.card N / c))) := by
   have := kick_prob (N := N) hc
   have cont : Continuous fun g : Uni N => (g : Matrix N N ℂ) - 1 :=
-    continuous_subtype_val.sub continuous_const
+    continuous_subtypeVal.sub continuous_const
   have B0 : 0 ≤ 3 * √(2^(n+1) * (2 * Fintype.card N / c)) := by positivity
   refine ⟨B0,cont,TraceNorm.Trace.norm_le_of_pow (n := n) B0 ?_⟩
   have cl : Continuous fun g : Uni N => level n ((g : Matrix N N ℂ) - 1) ^ 2^(n+1) :=

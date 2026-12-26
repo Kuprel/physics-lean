@@ -65,7 +65,7 @@ theorem ricci_of_curvature (k : ℝ)
     ricci δ Γ = (k * ((n : ℝ) - 1)) • g := by
   ext b e
   have hs : g e b = g b e := congrFun (congrFun hg b) e
-  simp only [ricci, h, if_true, ← Finset.smul_sum, Finset.sum_sub_distrib,
+  simp only [ricci, h, ite_true, ← Finset.smul_sum, Finset.sum_sub_distrib,
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, Finset.sum_ite_eq',
     Finset.mem_univ, hs, Matrix.smul_apply]
   rw [mul_smul, sub_smul, one_smul, Nat.cast_smul_eq_nsmul]
@@ -122,7 +122,7 @@ theorem radial_compatible (hw : Warp h δ) : Compatible δ (connection h) (radia
   ext a b
   cases c using Fin.cases <;> cases a using Fin.cases <;> cases b using Fin.cases <;>
     simp [connection, radial, Matrix.mul_apply, Fin.sum_univ_succ, hw.dr, hw.dx,
-      two_mul, ite_mul, mul_ite, hs]
+      two_mul, ite_mul, mul_ite, hs, Function.swap]
 
 /-- Every component of the Riemann tensor, before contraction. -/
 theorem radial_curvature (hw : Warp h δ) (a b c e : Fin (d + 1)) :
@@ -294,9 +294,9 @@ noncomputable def adsInv (d : ℕ) (L : ℝ) :=
 theorem smooth_warp (d : ℕ) :
     Warp (minkowski d (expCoord 0 2)) (smoothD (d + 1)) := by
   apply minkowski_warp
-  · rw [expCoord_deriv, if_pos rfl, two_smul, two_mul]
+  · rw [expCoord_deriv, ite_eq_left rfl, two_smul, two_mul]
   · intro i
-    rw [expCoord_deriv, if_neg (Fin.succ_ne_zero i).symm]
+    rw [expCoord_deriv, ite_eq_right (Fin.succ_ne_zero i).symm]
 
 theorem smooth_inverse (d : ℕ) {L : ℝ} (hL : L ≠ 0) :
     ads d L * adsInv d L = 1 :=

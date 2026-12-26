@@ -104,7 +104,7 @@ theorem coeff₂_g (Ψ : Formal) (m n : ℕ) :
 
 /-- `g` acts on each coefficient of `tᵐ` separately. -/
 theorem coeff_g (Ψ : Formal) (m : ℕ) : PowerSeries.coeff m (g Ψ) =
-    (1 - PowerSeries.X) * PowerSeries.derivative ℝ (PowerSeries.coeff m Ψ) -
+    (1 - PowerSeries.X) * PowerSeries.derivative (R := ℝ) (PowerSeries.coeff m Ψ) -
       2 * PowerSeries.coeff m Ψ := by
   unfold g
   rw [map_sub, coeff_one_sub_Y_mul, coeff_dy, coeff_two_mul]

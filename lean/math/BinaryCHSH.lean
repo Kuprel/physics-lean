@@ -68,7 +68,7 @@ theorem extremize (L : Q →ₗ[ℝ] ℝ) {X : Q} (hx : Binary X) :
     ∃ Y, Edge Y ∧ L X ≤ L Y := by
   obtain ⟨v,p,hv,e⟩ := StateAutomorphisms.spectral (binary_iff.mp hx).1
   let P (i : Fin 2) := ketbra (v i) (v i)
-  have norm (i) : star (v i) ⬝ᵥ v i = 1 := by rw [hv,if_pos rfl]
+  have norm (i) : star (v i) ⬝ᵥ v i = 1 := by rw [hv,ite_eq_left rfl]
   have unit : P 0 + P 1 = 1 := by
     simpa only [Fin.sum_univ_two,P] using (ortho_iff_sum v).mp hv
   have prob (i : Fin 2) : |p i| ≤ 1 := by

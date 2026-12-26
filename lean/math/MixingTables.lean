@@ -99,7 +99,7 @@ theorem Valid.at_pair (h : T.Valid) (w : T.Bits) (e : ↥T.pairs) :
 theorem Valid.diag_zero (h : T.Valid) (w : T.Bits) (v : V) : h.complete w v v = 0 := by
   have zero (e : V × V) (he : e ∈ T.fixed) : h.complete w e.1 e.2 = 0 := by
     have hn : e ∉ T.pairs \ T.fixed := fun hh => (mem_sdiff.mp hh).2 he
-    exact (h.at_pair w ⟨e,h.marked he⟩).trans (dif_neg hn)
+    exact (h.at_pair w ⟨e,h.marked he⟩).trans (dite_eq_right hn)
   have ha : h.complete w T.a T.a = 0 := zero (T.a,T.a) (by simp [fixed])
   have hb : h.complete w T.b T.b = 0 := zero (T.b,T.b) (by simp [fixed])
   obtain ⟨t,ht⟩ := h.loops.2 v

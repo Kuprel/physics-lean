@@ -72,24 +72,24 @@ theorem distinct (hv : Orthonormal ℂ v) (ha : Function.Injective a)
       exact diff ⟨h₁,h₂⟩
     obtain ⟨i,hi⟩ := not_forall.mp bad
     apply Finset.prod_eq_zero (Finset.mem_univ i)
-    simp only [col,ite_true,propagator,legs,Function.comp_apply,orthonormal_iff_ite.mp hv,if_neg hi]
+    simp only [col,ite_true,propagator,legs,Function.comp_apply,orthonormal_iff_ite.mp hv,ite_eq_right hi]
   obtain ⟨i,hi⟩ := not_forall.mp col
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 theorem diagonal (hv : Orthonormal ℂ v) (σ : Perm (Fin k)) (a : Fin k → Fin D) :
     ⟪component (legs v σ) a,component (legs v σ) a⟫_ℂ = 1 := by
   rw [component_inner,term,contractions,Finset.sum_eq_single_of_mem (Equiv.refl _) (Finset.mem_univ _)]
   · apply Finset.prod_eq_one
     intro i _
-    rw [Equiv.refl_apply,if_pos rfl,propagator,legs,Function.comp_apply,
-      orthonormal_iff_ite.mp hv,if_pos rfl]
+    rw [Equiv.refl_apply,ite_eq_left rfl,propagator,legs,Function.comp_apply,
+      orthonormal_iff_ite.mp hv,ite_eq_left rfl]
   intro e _ he
   have h : ¬ ∀ i, i = e i := fun eq => he (Equiv.ext fun i => (eq i).symm)
   obtain ⟨i,hi⟩ := not_forall.mp h
   apply Finset.prod_eq_zero (Finset.mem_univ i)
   split_ifs
   · rw [propagator,legs,Function.comp_apply,Function.comp_apply,orthonormal_iff_ite.mp hv,
-      if_neg ((move σ).injective.ne hi)]
+      ite_eq_right ((move σ).injective.ne hi)]
   rfl
 
 theorem exact_norm (D : ℕ) (hv : Orthonormal ℂ v) :

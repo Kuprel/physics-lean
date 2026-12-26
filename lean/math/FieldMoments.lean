@@ -47,7 +47,7 @@ private theorem contract_word (i : I) (p l : List I) :
   induction l generalizing p with
   | nil => simp [word,FreeField.contract]
   | cons j l ih =>
-    rw [word_cons,Module.End.mul_apply,lower_field,map_add,map_smul,map_add,map_smul,
+    rw [word_cons,mul_apply_eq_comp,lower_field,map_add,map_smul,map_add,map_smul,
       smul_eq_mul,FreeField.contract,← ih,word_append]
     unfold moment
     rw [word_append]
@@ -95,7 +95,7 @@ the scalar antisymmetric part of the two-point function. -/
 theorem moment_exchange (i j : I) (p l : List I) :
     moment a v (p ++ i :: j :: l) - moment a v (p ++ j :: i :: l) =
       (a i (v j) - a j (v i)) * moment a v (p ++ l) := by
-  simp only [moment,word_append,word_cons,Module.End.mul_apply]
+  simp only [moment,word_append,word_cons,mul_apply_eq_comp]
   rw [← map_sub,← map_sub,commutator,map_smul,map_smul,smul_eq_mul]
 
 theorem moment_zero {i : I} (h : field (a i) (v i) = 0) (p l : List I) :
@@ -118,7 +118,7 @@ private theorem contract_vanishes (i : I) (p l : List I)
 theorem odd_moment (l : List I) (h : Odd l.length) : moment a v l = 0 := by
   generalize hn : l.length = n at *
   induction n using Nat.strong_induction_on generalizing l with
-  | h n ih =>
+  | ind n ih =>
     obtain ⟨k,hk⟩ := h
     cases l with
     | nil => simp only [List.length_nil] at hn; omega

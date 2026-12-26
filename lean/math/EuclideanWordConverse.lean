@@ -68,7 +68,7 @@ theorem lower_time {U : E ≃ₗᵢ[ℂ] K} (e : ∀ t x, U ((time m).U t x) = (
   have a := HamiltonianDictionary.transport e
   rw [generates,generates] at a
   have d : DenseRange (fun v : (energy m).domain => v.val) :=
-    denseRange_subtype_val.mpr (HeatGenerator.dense _)
+    denseRange_subtypeVal.mpr (HeatGenerator.dense _)
   refine congrFun (d.equalizer (U.continuous.comp M.T.continuous)
     (N.T.continuous.comp U.continuous) (funext fun v => ?_))
   have k := heat_compare m n U.toLinearIsometry.toContinuousLinearMap

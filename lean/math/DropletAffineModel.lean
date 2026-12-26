@@ -26,14 +26,14 @@ theorem oscillator_iff (hn : 0 < N) (i : M) :
     have v : (Fintype.card M:ℂ)/2 = Complex.ofReal ((N:ℝ)^2/2) :=
       smul_left_injective ℂ (one_ne_zero : (1:Fock M) ≠ 0) e
     push_cast at v
-    exact_mod_cast (div_left_inj' (by norm_num : (2:ℂ) ≠ 0)).mp v
+    exact_mod_cast (div_left_inj₀ (by norm_num : (2:ℂ) ≠ 0)).mp v
   intro c
   refine ⟨CompletedFock.injective,Edge.normalized_vacuum,fockLower_one i,ground,?_,
       ladder_adjoint i,Oscillator.adjoint,⟨⟨1,2,4⟩,coefficients hn,?_,cross i,total⟩⟩
   · rw [Oscillator.bottom,disk_value,c]
     push_cast
     rfl
-  rw [fock_commutator,if_pos rfl,one_smul]
+  rw [fock_commutator,ite_eq_left rfl,one_smul]
 
 abbrev Modes (N : ℕ) := Option (Fin (N^2-1))
 abbrev center (N : ℕ) : Modes N := none

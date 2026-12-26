@@ -73,7 +73,7 @@ theorem unique {V W : Matrix (ι × m) n ℂ} (hv : Dilates Φ V) (hw : Dilates 
   refine ⟨U,mem_unitaryGroup_iff'.mpr hu,?_⟩
   ext ⟨i,a⟩ b
   have ht := congrArg (fun M : Matrix ι (n × m) ℂ => M i (b,a)) heq
-  simp [Matrix.mul_apply,Fintype.sum_prod_type,one_apply]
+  simp [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply]
   exact ht
 
 omit [Fintype m] in

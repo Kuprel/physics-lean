@@ -266,7 +266,7 @@ theorem extend_cont (E : Finset Cell) : Continuous (extend (N := N) E) := by
   · exact continuous_const
 
 theorem extend_mem {E : Finset Cell} (s : E → Uni N) {e : Cell} (h : e ∈ E) :
-    extend E s e = s ⟨e,h⟩ := dif_pos h
+    extend E s e = s ⟨e,h⟩ := dite_eq_left h
 
 /-- A pairing as a function of the matrices on the links E. -/
 theorem blind_extend {a : Axis} {E : Finset Cell} {F : (Cell → Uni N) → (Cell → Uni N) → ℝ}
@@ -345,7 +345,7 @@ theorem axis_step (l : Limit R ν β P) (hb : 0 < β) {a : Axis} {E : Finset Cel
   have e2 (x : Cell → G) (g : E → Uni N) (e : Cell) (he : e ∈ E) :
       dress g (field R (WilsonVacuum.turn (swap a) x)) e =
         extend E (pick (turned a) (field R x) * g) e := by
-    rw [extend_mem _ he,dress,dif_pos he]
+    rw [extend_mem _ he,dress,dite_eq_left he]
     rfl
   have l1 (x : Cell → G) : F (field R (WilsonVacuum.turn (swap a) x))
       (next a (field R (WilsonVacuum.turn (swap a) x))) =

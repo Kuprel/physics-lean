@@ -95,7 +95,7 @@ theorem moment_of_fourier (e : Integrable (fun p => exp (-p)) ν)
       (ENNReal.ofReal_lt_top (r:=k/2+1 + ∫ p, 2*exp (-p) ∂ν))
     apply Eventually.frequently
     filter_upwards [t.eventually (gt_mem_nhds (lt_add_of_pos_right _ zero_lt_one))] with n hn
-    rw [← ofReal_integral_norm_eq_lintegral_enorm (h n).1]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm (h n).1]
     apply ENNReal.ofReal_le_ofReal
     have a := integral_mono (h n).1.norm ((h n).1.add (e.const_mul 2)) (sine_tail (pos n))
     rw [integral_add' (h n).1 (e.const_mul 2),(h n).2] at a

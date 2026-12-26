@@ -31,8 +31,8 @@ theorem ensemble_mixed (p : ∀ i, 0 ≤ w i) (q : ∀ i, 0 < x i) (u : ∑ i, w
     mixed (counts (ensemble x w)) := by
   refine ⟨_,?_,?_,rfl⟩
   · constructor
-    rw [ensemble,Measure.finsetSum_apply]
-    simp only [Measure.smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),smul_eq_mul,
+    rw [ensemble,_root_.sum_apply]
+    simp only [smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),smul_eq_mul,
       mul_one,← ENNReal.ofReal_sum_of_nonneg (fun i _ => p i),u,ENNReal.ofReal_one]
   rw [ensemble,ae_finsetSum_measure_iff]
   intro i _

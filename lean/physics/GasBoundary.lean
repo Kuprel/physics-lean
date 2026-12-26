@@ -13,7 +13,7 @@ def start : ℝ := -1/4
 def rep (x : Circle₁) : ℝ := (AddCircle.equivIco 1 start x).val
 
 @[fun_prop] theorem measurable_rep : Measurable rep :=
-  measurable_subtype_coe.comp (AddCircle.measurableEquivIco 1 start).measurable
+  measurable_subtypeVal.comp (AddCircle.measurableEquivIco 1 start).measurable
 
 theorem rep_mk {x : ℝ} (hx : x ∈ Ico start (start+1)) : rep (↑x) = x := by
   unfold rep

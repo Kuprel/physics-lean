@@ -86,7 +86,7 @@ theorem active (hg : 0 < g) (hM : 0 < M) :
     have ht : third K i = -K.Y := by unfold third; linarith
     have hq : Q K i = 0 := by rw [Q,ht,neg_add_cancel]
     refine ⟨i,Finset.mem_range.mpr hi,?_⟩
-    rw [ratio g' K eligible hg,if_pos ⟨hc,he,hq⟩,ht,neutral_coupling hg,width]
+    rw [ratio g' K eligible hg,ite_eq_left ⟨hc,he,hq⟩,ht,neutral_coupling hg,width]
     have := neg_ne_zero.mpr hy
     positivity
 

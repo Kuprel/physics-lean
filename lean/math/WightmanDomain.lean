@@ -179,7 +179,7 @@ theorem local_commutation (f g : T)
     Commute (field M f) (field M g) := by
   apply on_words
   intro x
-  simp only [Module.End.mul_apply,field_vector,prepend_ket]
+  simp only [mul_apply_eq_comp,field_vector,prepend_ket]
   apply Subtype.ext
   apply word_ext M
   intro l

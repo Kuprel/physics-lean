@@ -30,10 +30,10 @@ theorem through (x : Table N) (d : ℕ) :
   induction d with
   | zero => simp [commutator]
   | succ d ih =>
-    rw [pow_succ' _ (d+1),Module.End.mul_apply,commutator,ih,map_add,map_smul,
-      Module.End.mul_apply,add_assoc,← Module.End.mul_apply,← pow_succ',
+    rw [pow_succ' _ (d+1),mul_apply_eq_comp,commutator,ih,map_add,map_smul,
+      mul_apply_eq_comp,add_assoc,← mul_apply_eq_comp,← pow_succ',
       show rise N 1 ((rise N 1 ^ d) x) = (rise N 1 ^ (d+1)) x by
-        rw [pow_succ',Module.End.mul_apply],← add_smul,Nat.cast_succ (d+1),add_mul,one_mul]
+        rw [pow_succ',mul_apply_eq_comp],← add_smul,Nat.cast_succ (d+1),add_mul,one_mul]
 
 theorem vanish_poly (p : MatrixOscillator.Poly (Fin N)) :
     ∃ k : ℕ, ∀ d ≥ k, (down N 1 ^ d) p = 0 := by
@@ -41,7 +41,7 @@ theorem vanish_poly (p : MatrixOscillator.Poly (Fin N)) :
   | C c =>
     refine ⟨1,fun d h => ?_⟩
     obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le h
-    rw [add_comm,pow_succ,Module.End.mul_apply,derivative_sum]
+    rw [add_comm,pow_succ,mul_apply_eq_comp,derivative_sum]
     simp
   | add p q hp hq =>
     obtain ⟨a,ha⟩ := hp
@@ -55,9 +55,9 @@ theorem vanish_poly (p : MatrixOscillator.Poly (Fin N)) :
       induction d with
       | zero => simp [derivative_mul]
       | succ d ih =>
-        rw [pow_succ' _ (d+1),Module.End.mul_apply,ih,map_add,derivative_mul,map_smul,
-          Module.End.mul_apply,add_assoc,← Module.End.mul_apply,← pow_succ',← one_smul ℂ
-            ((down N 1 ^ (d+1)) p),smul_smul,mul_one,← Module.End.mul_apply,← pow_succ',
+        rw [pow_succ' _ (d+1),mul_apply_eq_comp,ih,map_add,derivative_mul,map_smul,
+          mul_apply_eq_comp,add_assoc,← mul_apply_eq_comp,← pow_succ',← one_smul ℂ
+            ((down N 1 ^ (d+1)) p),smul_smul,mul_one,← mul_apply_eq_comp,← pow_succ',
           ← add_smul,Nat.cast_succ (d+1),add_comm (1:ℂ)]
     refine ⟨a+1,fun d h => ?_⟩
     cases d with
@@ -70,7 +70,7 @@ theorem locally_nilpotent (x : Table N) : ∃ k : ℕ, (fall N 1 ^ (k+1)) x = 0 
     induction u with
     | zero => simp
     | succ u ih =>
-      rw [pow_succ',Module.End.mul_apply,fall_formula,ih,pow_succ',Module.End.mul_apply]
+      rw [pow_succ',mul_apply_eq_comp,fall_formula,ih,pow_succ',mul_apply_eq_comp]
   exact ⟨k,faithful (by rw [d,h _ (by omega),map_zero])⟩
 
 end

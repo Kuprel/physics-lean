@@ -76,7 +76,7 @@ theorem pull_square (h : T.IsKernel β G) (a : 0 ≤ β) (e : 2 * β * T.kernel.
     rfl
   have y : m 1 = 1 := by
     rw [eq,pullMean]
-    simp only [ContinuousMap.one_apply,mul_one,h.total]
+    simp only [one_apply,mul_one,h.total]
   have u : 0 ≤ mean μ D (retentionTest r F (x • 1)) :=
     v.trans_eq (eq _).symm
   simp only [retentionTest,map_add,map_sub,map_smul,mul_smul_comm,

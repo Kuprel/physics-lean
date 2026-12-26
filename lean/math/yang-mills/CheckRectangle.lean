@@ -87,7 +87,7 @@ theorem level_extend (y : Shape) (p : Plane x i) (k : Fin (y i).val) :
     level i (extend y p k) = k := by
   apply Fin.ext
   change (extend y p k i).val = k.val
-  rw [extend,if_pos rfl,ZMod.val_natCast_of_lt k.isLt]
+  rw [extend,ite_eq_left rfl,ZMod.val_natCast_of_lt k.isLt]
 
 theorem base_extend (h : SameBase i x y) (p : Plane x i) (k : Fin (y i).val) :
     base x i (extend y p k) = p := by
@@ -97,7 +97,7 @@ theorem base_extend (h : SameBase i x y) (p : Plane x i) (k : Fin (y i).val) :
   · subst j
     exact (show (base x i (extend y p k)).val i = 0 by simp [base]).trans p.property.symm
   have t : (p.val j).val < (y j).val := by rw [h j b]; exact ZMod.val_lt _
-  simp only [base,extend,if_neg b,ZMod.val_natCast_of_lt t,ZMod.natCast_zmod_val]
+  simp only [base,extend,ite_eq_right b,ZMod.val_natCast_of_lt t,ZMod.natCast_zmod_val]
 
 theorem extend_base (h : SameBase i x y) (p : Vertex y) :
     extend y (base x i p) (level i p) = p := by
@@ -106,7 +106,7 @@ theorem extend_base (h : SameBase i x y) (p : Vertex y) :
   · subst j
     simp [extend,level]
   have t : (p j).val < (x j).val := by rw [← h j b]; exact ZMod.val_lt _
-  simp only [base,extend,if_neg b,level,ZMod.val_natCast_of_lt t,ZMod.natCast_zmod_val]
+  simp only [base,extend,ite_eq_right b,level,ZMod.val_natCast_of_lt t,ZMod.natCast_zmod_val]
 
 def coordinates (h : SameBase i x y) : Vertex y ≃ Fin (y i).val × Plane x i where
   toFun p := (level i p,base x i p)
@@ -131,7 +131,7 @@ theorem extend_move (h : SameBase i x y) (p : Plane x i) {j : Axis} (a : j ≠ i
   by_cases b : r = i
   · subst r
     simp [extend,Pi.single_eq_of_ne a.symm]
-  simp only [extend,move,if_neg b,Pi.add_apply]
+  simp only [extend,move,ite_eq_right b,Pi.add_apply]
   rw [resize_add (h r b).symm]
   by_cases e : r = j
   · subst r
@@ -149,7 +149,7 @@ theorem extend_next (y : Shape) (p : Plane x i) (k : Fin (y i).val) :
   funext j
   by_cases b : j = i
   · subst j
-    simp only [extend,Pi.add_apply,Pi.single_eq_same,if_true,WilsonChain.next]
+    simp only [extend,Pi.add_apply,Pi.single_eq_same,ite_true,WilsonChain.next]
     rw [ZMod.natCast_mod,Nat.cast_add,Nat.cast_one]
   simp [extend,b,Pi.single_eq_of_ne b]
 
@@ -176,8 +176,8 @@ theorem put_cont (g : GaugeGroup) (x y : Shape) (i : Axis) :
   refine continuous_pi fun e => ?_
   unfold put
   by_cases a : e.2 = i
-  · simp only [if_pos a]; fun_prop
-  · simp only [if_neg a]; fun_prop
+  · simp only [ite_eq_left a]; fun_prop
+  · simp only [ite_eq_right a]; fun_prop
 
 theorem put_onto (g : GaugeGroup) (h : SameBase i x y) :
     Function.Surjective (put (g := g) (x := x) y i) := by
@@ -248,8 +248,8 @@ theorem price_cont {A : Type} [TopologicalSpace A] {U V W : A → Field g x}
     apply continuous_finsetSum
     intro z _
     by_cases r : z.2.val.1 = i ∨ z.2.val.2 = i
-    · simp only [if_pos r]; exact continuous_const
-    simp only [if_neg r,traceFace]
+    · simp only [ite_eq_left r]; exact continuous_const
+    simp only [ite_eq_right r,traceFace]
     exact continuous_const.sub ((colour g).cont_trace.comp (by fun_prop))
   have b (p : Plane x i) (j : Axis) :
       Continuous (fun t => between p j (U t) (V t) (W t)) := by
@@ -260,10 +260,10 @@ theorem price_cont {A : Type} [TopologicalSpace A] {U V W : A → Field g x}
   apply continuous_finsetSum
   intro z _
   by_cases r : z.2.val.1 = i
-  · simp only [if_pos r]; exact b _ _
+  · simp only [ite_eq_left r]; exact b _ _
   by_cases s : z.2.val.2 = i
-  · simp only [if_neg r,if_pos s]; exact b _ _
-  simp only [if_neg r,if_neg s]
+  · simp only [ite_eq_right r,ite_eq_left s]; exact b _ _
+  simp only [ite_eq_right r,ite_eq_right s]
   exact continuous_const
 
 def boltzmann (β : ℝ) (i : Axis) (U V W : Field g x) : ℂ :=
@@ -310,7 +310,7 @@ theorem parallel_face (h : SameBase i x y) (w : Input g x (y i).val)
     traceFace (put y i w) (extend y p k) j a = traceFace (w.1 k) p.val j a := by
   unfold traceFace
   rw [← extend_move h p u k,← extend_move h p v k]
-  simp only [put_apply h,if_neg u,if_neg v,move]
+  simp only [put_apply h,ite_eq_right u,ite_eq_right v,move]
 
 theorem transverse_face (h : SameBase i x y) (w : Input g x (y i).val)
     (p : Plane x i) (k : Fin (y i).val) {j : Axis} (u : j ≠ i) :
@@ -318,7 +318,7 @@ theorem transverse_face (h : SameBase i x y) (w : Input g x (y i).val)
       between p j (w.1 k) (w.1 (WilsonChain.next k)) (w.2 k) := by
   unfold traceFace
   rw [← extend_move h p u k,← extend_next]
-  simp only [put_apply h,if_neg u,if_true,move,between]
+  simp only [put_apply h,ite_eq_right u,ite_true,move,between]
 
 theorem faces (h : SameBase i x y) (w : Input g x (y i).val) (k : Fin (y i).val) :
     (∑ z : CrossSection x i, (1 - traceFace (put y i w)
@@ -331,14 +331,14 @@ theorem faces (h : SameBase i x y) (w : Input g x (y i).val) (k : Fin (y i).val)
   change j < a at d
   by_cases u : j = i
   · subst j
-    simp only [if_true,true_or,add_zero]
+    simp only [ite_true,true_or,add_zero]
     rw [swap_face]
     exact transverse_face h w p k (ne_of_gt d)
   by_cases v : a = i
   · subst a
-    simp only [if_neg u,if_true,or_true,add_zero]
+    simp only [ite_eq_right u,ite_true,or_true,add_zero]
     exact transverse_face h w p k u
-  simp only [if_neg u,if_neg v,if_neg (not_or_intro u v),zero_add,parallel_face h w p k u v]
+  simp only [ite_eq_right u,ite_eq_right v,ite_eq_right (not_or_intro u v),zero_add,parallel_face h w p k u v]
 
 theorem planes (h : SameBase i x y) (f : Vertex y × Directions → ℝ) :
     ∑ z, f z = ∑ k : Fin (y i).val, ∑ z : CrossSection x i, f (extend y z.1 k,z.2) := by

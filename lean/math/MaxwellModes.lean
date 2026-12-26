@@ -127,11 +127,11 @@ theorem potential (z q : Column) (h : q 0 * star (z 1) - q 1 * star (z 0) = 1) :
     right (momentum z) (vecMulVec z q) = 0 := by
   constructor
   · ext i j
-    simp [left, momentum, strength, ε, mul_apply, vecMulVec, Fin.sum_univ_two]
+    simp [left, momentum, strength, ε, Matrix.mul_apply, vecMulVec, Fin.sum_univ_two]
     simp only [Complex.star_def] at h
     linear_combination z i * z j * h
   · ext i j
-    simp [right, momentum, ε, mul_apply, vecMulVec, Fin.sum_univ_two]
+    simp [right, momentum, ε, Matrix.mul_apply, vecMulVec, Fin.sum_univ_two]
     ring
 
 theorem potential_exists {z : Column} (hz : z ≠ 0) :
@@ -147,7 +147,7 @@ theorem gauge (z : Column) (A : Mat) (c : ℂ) :
     left (momentum z) (A + c • momentum z) = left (momentum z) A ∧
     right (momentum z) (A + c • momentum z) = right (momentum z) A := by
   constructor <;> ext i j <;>
-    simp [left, right, momentum, ε, mul_apply, vecMulVec, Fin.sum_univ_two] <;> ring
+    simp [Function.swap, left, right, momentum, ε, Matrix.mul_apply, vecMulVec, Fin.sum_univ_two] <;> ring
 
 /-- Minus twice the Minkowski contraction, extended to complex currents. -/
 def pairing (J A : Mat) := (J.adjugate * A).trace

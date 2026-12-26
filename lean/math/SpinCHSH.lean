@@ -72,7 +72,7 @@ theorem noisy_matrix (v : ℝ) : correlation (state v) = (-v) • (1 : Matrix (F
   simp only [correlation,of_apply,state,Matrix.add_mul,Matrix.smul_mul,Matrix.one_mul,
     trace_add,trace_smul,trace_kronecker,Locc.singlet_corr,smul_eq_mul]
   fin_cases i <;> fin_cases j <;>
-    norm_num [axis,Qubit.σx,Qubit.σy,Qubit.σz,trace_fin_two,one_apply]
+    norm_num [axis,Qubit.σx,Qubit.σy,Qubit.σz,trace_fin_two,Matrix.one_apply]
 
 theorem noisy_singular {v : ℝ} (hv : 0 ≤ v) (i : Fin 3) :
     (operator (state v)).singularValues i.val = v := by

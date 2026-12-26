@@ -33,9 +33,9 @@ theorem fixed_residue (hi : Isolated g n) (he : Tendsto e atTop (𝓝 (leading g
   have c : Tendsto (fun J => cos (angle J m)) atTop (𝓝 1) := by
     simpa [Function.comp_def] using (continuous_cos.tendsto _).comp (angle_zero m)
   by_cases h : m = n
-  · simp only [residue,channel,if_pos h,zero_add]
+  · simp only [residue,channel,ite_eq_left h,zero_add]
     exact ⟨_,(c.pow 2).const_mul 4⟩
-  simp only [residue,channel,if_neg h]
+  simp only [residue,channel,ite_eq_right h]
   exact ⟨_,(((coupling_limit g m).pow 2).div ((bare_limit g m).sub he)
     (sub_ne_zero.mpr (hi m h))).add ((c.pow 2).const_mul 4)⟩
 

@@ -55,16 +55,16 @@ theorem wave_sum (p : q ∈ box N) (s : r ∈ box N) :
     ∑ x : Grid N, wave x q * wave x (-r) = if q = r then (cost N:ℂ) else 0 := by
   simp only [wave_pair]
   by_cases e : q = r
-  · rw [if_pos e,e]
+  · rw [ite_eq_left e,e]
     simp [wave]
     simp [cost,period]
-  rw [if_neg e]
+  rw [ite_eq_right e]
   unfold wave
   rw [← Fintype.prod_sum (κ := fun _ : Fin 5 => ZMod (period N))
     (fun i j => ZMod.stdAddChar (j * ((q-r) i : ZMod (period N))))]
   obtain ⟨i,h⟩ := Function.ne_iff.mp e
   refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
-  rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar _),if_neg (mt (no_alias p s i) h),Nat.cast_zero]
+  rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar _),ite_eq_right (mt (no_alias p s i) h),Nat.cast_zero]
 
 end
 end Theory.ChargeGrowth

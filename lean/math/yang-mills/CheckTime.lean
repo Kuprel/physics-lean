@@ -138,7 +138,7 @@ theorem high_mass (h : T.Reconstructed) (a : ⟪T.theory.fields.vacuum.val,x⟫_
   let S := (spectrum T).low u
   have d : time ⁻¹' Ioi u =ᵐ[μ] univ \ S := by
     filter_upwards [above_zero h a] with p hp
-    change (u < time p) = (p ∈ univ \ (time ⁻¹' Ioc 0 u))
+    change u < time p ↔ p ∈ univ \ (time ⁻¹' Ioc 0 u)
     simp [hp]
   calc
     _ = μ.real (univ \ S) := measureReal_congr d
@@ -250,7 +250,7 @@ theorem product_vector (T : Hierarchy C) (w : Word T) :
     | nil => rfl
     | cons p w ih =>
       obtain ⟨a,f⟩ := p
-      rw [product,Module.End.mul_apply,ih,FieldSystem.vector]
+      rw [product,mul_apply_eq_comp,ih,FieldSystem.vector]
   exact congrArg Subtype.val e
 
 theorem product_pair {T : Hierarchy C} (h : T.Reconstructed) (w : Word T) :
@@ -260,7 +260,7 @@ theorem product_pair {T : Hierarchy C} (h : T.Reconstructed) (w : Word T) :
   | cons p w ih =>
     obtain ⟨a,f⟩ := p
     intro v y
-    rw [product, reversed, Module.End.mul_apply, h.axioms.w1.adjoint, ih, Module.End.mul_apply]
+    rw [product, reversed, mul_apply_eq_comp, h.axioms.w1.adjoint, ih, mul_apply_eq_comp]
 
 /-- Real and imaginary Hermitian parts use c=1 and c=i, up to a real factor. -/
 def observable (T : Hierarchy C) (w : Word T) (c : ℂ) : Op T :=
@@ -334,12 +334,12 @@ theorem centered_local {A : Op T} (a : LocalOp T R A) (pair : Paired T A A) :
   have l : LocalOp T R B := a.add (.smul _ .one)
   have p : Paired T B B := by
     intro v y
-    simp only [B, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
+    simp only [B, LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
       Submodule.coe_add, Submodule.coe_smul, inner_add_left, inner_add_right,inner_smul_left,
       inner_smul_right,pair v y,map_neg,real]
   have q : centered T (create T A) = create T B := by
     change create T A - c • Ω.val = _
-    simp only [B,create,LinearMap.add_apply,LinearMap.smul_apply, Module.End.one_apply,
+    simp only [B,create,LinearMap.add_apply,LinearMap.smul_apply, one_apply_eq_self,
       Submodule.coe_add,Submodule.coe_neg,Submodule.coe_smul,neg_smul,sub_eq_add_neg,Ω]
   exact subset_closure ⟨B,B,l,l,p,by rw [q]⟩
 

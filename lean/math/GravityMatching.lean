@@ -74,9 +74,9 @@ theorem leading (hu : 0 < u) (hv : 0 < v) (hc : 0 < c)
     V x = tree G u v ‖x‖ * relative G ℏ c ‖x‖ := by
   have h : ContinuousOn (fun y : Space => tree G u v ‖y‖ * relative G ℏ c ‖y‖) separated := by
     unfold tree relative
-    refine (ContinuousOn.div continuousOn_const (by fun_prop)
+    refine (ContinuousOn.div₀ continuousOn_const (by fun_prop)
       (fun y hy => norm_ne_zero_iff.mpr (show y ≠ 0 from hy))).mul
-      (ContinuousOn.div continuousOn_const (by fun_prop) ?_)
+      (ContinuousOn.div₀ continuousOn_const (by fun_prop) ?_)
     intro y hy
     have := norm_pos_iff.mpr (show y ≠ 0 from hy)
     positivity

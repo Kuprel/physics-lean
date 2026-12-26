@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Finite partitions of an independent sample by the number of hits
@@ -55,11 +56,11 @@ theorem pattern_cylinder (n : ℕ) (A : Set X) {s : Finset ℕ} (hs : s ⊆ Fins
     rw [hits, Finset.mem_filter]
     by_cases hi : i ∈ s
     · have hx := h i (hs hi)
-      simp only [if_pos hi] at hx
+      simp only [ite_eq_left hi] at hx
       exact iff_of_true ⟨hs hi,hx⟩ hi
     · refine iff_of_false (fun m => ?_) hi
       have hx := h i m.1
-      simp only [if_neg hi, mem_compl_iff] at hx
+      simp only [ite_eq_right hi, mem_compl_iff] at hx
       exact hx m.2
 
 variable [MeasurableSpace X]
@@ -75,8 +76,7 @@ theorem pattern_measurable (n : ℕ) (ha : MeasurableSet A) {s : Finset ℕ}
 
 theorem cell_measurable (n k : ℕ) (ha : MeasurableSet A) : MeasurableSet (cell n k A) := by
   rw [expand_cell]
-  apply MeasurableSet.biUnion (Finset.countable_toSet _)
-  exact fun _ h => pattern_measurable n ha (Finset.mem_powersetCard.mp h).1
+  exact Finset.measurableSet_biUnion _ fun _ h => pattern_measurable n ha (Finset.mem_powersetCard.mp h).1
 
 theorem tally_measurable (n : ℕ) (ha : MeasurableSet A) : Measurable (tally n A) :=
   measurable_to_countable' fun k => cell_measurable n k ha

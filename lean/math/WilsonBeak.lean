@@ -214,8 +214,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.beak_small (m : ℕ) : ∃ C : ℝ, 0 <
       rw [sum_range_succ,mul_add,fee]
       exact le_of_eq (by ring))
     refine s.of_le (cont_int P ?_).aestronglyMeasurable fun x => ?_
-    · exact (continuous_subtype_val.comp ((beak_cont A m c (j+1) X).comp (field_cont R))).sub
-        (continuous_subtype_val.comp ((cord_cont A c m (j+1) X).comp (field_cont R)))
+    · exact (continuous_subtypeVal.comp ((beak_cont A m c (j+1) X).comp (field_cont R))).sub
+        (continuous_subtypeVal.comp ((cord_cont A c m (j+1) X).comp (field_cont R)))
     · refine (beak_step hc m j (field R x) X).trans (le_of_eq ?_)
       ring
 

@@ -102,8 +102,8 @@ theorem isometry (r : Fin 2 → n → ℂ) (hr : ∀ i, star (r i) ⬝ᵥ r i = 
   rw [Matrix.mul_apply,Fintype.sum_prod_type]
   by_cases he : i = j
   · subst j
-    simpa [writer,one_apply,dotProduct] using hr i
-  · simp [writer,one_apply,he,Ne.symm he,mul_ite]
+    simpa [writer,Matrix.one_apply,dotProduct] using hr i
+  · simp [writer,Matrix.one_apply,he,Ne.symm he,mul_ite]
 
 theorem reduced (r : Fin 2 → n → ℂ) (ρ : Matrix (Fin 2) (Fin 2) ℂ) (i j : Fin 2) :
     ptraceB (writer r * ρ * (writer r)ᴴ) i j = ρ i j * (star (r j) ⬝ᵥ r i) := by

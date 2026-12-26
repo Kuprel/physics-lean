@@ -35,14 +35,14 @@ def oddPart (f : C(Configuration g l,ℂ)) := ((1:ℝ)/2) • (f - f.comp (middl
 
 theorem odd_value (f : C(Configuration g l,ℂ)) (U : Configuration g l) :
     oddPart L f (middle L g l U) = -oddPart L f U := by
-  simp only [oddPart,ContinuousMap.smul_apply,ContinuousMap.sub_apply,ContinuousMap.comp_apply,
+  simp only [oddPart,smul_apply,sub_apply,ContinuousMap.comp_apply,
     middle_twice,← smul_neg,neg_sub]
 
 theorem odd_fixed {a : C(Configuration g l,ℂ)} (p : ∀ U, a (middle L g l U) = -a U) :
     oddPart L a = a := by
   apply ContinuousMap.ext
   intro U
-  simp only [oddPart,ContinuousMap.smul_apply,ContinuousMap.sub_apply,
+  simp only [oddPart,smul_apply,sub_apply,
     ContinuousMap.comp_apply,p,sub_neg_eq_add,← two_smul ℝ,smul_smul]
   norm_num
 
@@ -115,7 +115,7 @@ theorem odd_best (A : Set (Link l)) (f : C(Configuration g l,ℂ)) :
     obtain ⟨p,q⟩ := (reads_common L A a).mp w
     have k : Reads A (oddPart L a) := by
       intro U V r
-      simp only [oddPart,ContinuousMap.smul_apply,ContinuousMap.sub_apply,p U V r,q U V r]
+      simp only [oddPart,smul_apply,sub_apply,p U V r,q U V r]
     exact ⟨_,k,odd_value L a,le_antisymm (bound _ k (odd_value L a))
       (b ▸ odd_better ν β L f a)⟩
   rintro _ ⟨a,p,e,rfl⟩

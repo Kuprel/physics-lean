@@ -27,11 +27,11 @@ def erase (ι : Type) [Fintype ι] [DecidableEq ι] (a : ℂ) : Choi.Map ι ι w
 theorem erase_matrix (ι : Type) [Fintype ι] [DecidableEq ι] (a : ℂ) :
     Choi.matrix (erase ι a) = a • 1 := by
   have tr (x y : ι) : (single x y (1 : ℂ)).trace = if x = y then 1 else 0 := by
-    simpa [one_apply,eq_comm] using trace_mul_single (1 : Matrix ι ι ℂ) x y (1 : ℂ)
+    simpa [Matrix.one_apply,eq_comm] using trace_mul_single (1 : Matrix ι ι ℂ) x y (1 : ℂ)
   ext ⟨x,i⟩ ⟨y,j⟩
   change ((a * (single x y (1 : ℂ)).trace) • (1 : Matrix ι ι ℂ)) i j = _
   by_cases hx : x = y <;> by_cases hi : i = j <;>
-    simp [tr,hx,hi,one_apply]
+    simp [tr,hx,hi,Matrix.one_apply]
 
 /-- An exact nonzero multiple of trace times the identity needs at
 least d² Kraus operators, even if the family has repetitions. -/
@@ -60,7 +60,7 @@ def op (j : Index n) : Square n :=
 
 theorem op_zero (n : ℕ) [NeZero n] : op (0 : Index n) = 1 := by
   ext a b
-  simp [op,one_apply]
+  simp [op,Matrix.one_apply]
 
 private theorem character (x : ZMod n) :
     star (ZMod.stdAddChar x) = ZMod.stdAddChar (-x) := by
@@ -73,9 +73,9 @@ theorem unitary (j : Index n) : (op j)ᴴ * op j = 1 := by
   rw [Matrix.mul_apply,Finset.sum_eq_single (a+j.1)]
   · by_cases h : a = b
     · subst b
-      simp only [op,conjTranspose_apply,of_apply,if_pos,one_apply_eq]
+      simp only [op,conjTranspose_apply,of_apply,ite_eq_left,one_apply_eq]
       rw [character,← AddChar.map_add_eq_mul,neg_add_cancel,AddChar.map_zero_eq_one]
-    · simp [op,h,one_apply]
+    · simp [op,h,Matrix.one_apply]
   · intro i _ hi; simp [op,hi]
   · simp
 
@@ -87,7 +87,7 @@ theorem coefficients (a b c d : ZMod n) :
   rw [Fintype.sum_prod_type,Finset.sum_eq_single (a-b)]
   · have aux : a = b+(a-b) := by abel
     by_cases e : c = d + (a-b)
-    · simp only [op,of_apply,if_pos aux,if_pos e,character,← AddChar.map_add_eq_mul,
+    · simp only [op,of_apply,ite_eq_left aux,ite_eq_left e,character,← AddChar.map_add_eq_mul,
         ← sub_eq_add_neg,← mul_sub,AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar n)]
       by_cases h : b = d
       · subst d; rw [← aux] at e; subst c; simp [ZMod.card]
@@ -110,7 +110,7 @@ theorem twirl (X : Square n) :
     rw [Matrix.mul_apply]
     change (∑ j : Index n, op j a b * star (op j c d)) = _
     rw [coefficients]
-    simp [one_apply,and_comm]
+    simp [Matrix.one_apply,and_comm]
   exact DFunLike.congr_fun eq X
 
 end

@@ -24,14 +24,14 @@ theorem from_states (P : M → Prop) (zero : P 0) (add : ∀ A B, P A → P B �
     (scale : ∀ (z : ℂ) A, P A → P (z • A))
     (base : ∀ A ∈ densities (Fin N), P A) (A : M) : P A := by
   let S : Submodule ℂ M :=
-    { carrier := P
+    { carrier := {A | P A}
       add_mem' := add _ _
       zero_mem' := zero
       smul_mem' := scale }
   have herm (B : M) (hb : B.IsHermitian) : B ∈ S := by
     obtain ⟨v,p,hv,rfl⟩ := spectral hb
-    exact S.sum_mem fun i _ => S.smul_of_tower_mem _ (base _
-      (ketbra_mem (by simpa using hv i i)))
+    exact S.sum_mem fun i _ => S.smul_of_tower_mem _ (show Universal.ketbra (v i) (v i) ∈ S from
+      base _ (ketbra_mem (by simpa using hv i i)))
   rw [← realPart_add_I_smul_imaginaryPart A]
   exact add _ _ (herm _ (realPart A).property)
     (scale _ _ (herm _ (imaginaryPart A).property))
@@ -66,7 +66,7 @@ theorem matrix_coefficients {U : ℝ → M} (hu : ∀ t, (U t)ᴴ * U t = 1)
 
 theorem single_entry (U : M) (i j a b : Fin N) :
     conjN U (single j b 1) i a = U i j * conj (U a b) := by
-  simp [conjN_apply,mul_apply,single_apply,ite_and]
+  simp [conjN_apply,Matrix.mul_apply,single_apply,ite_and]
 
 theorem products {U : ℝ → M} (hu : ∀ t, (U t)ᴴ * U t = 1)
     (p : Readings U) (i j a b : Fin N) :
@@ -88,7 +88,7 @@ theorem phase {U V : M} (a : Fin N) (hv : Vᴴ * V = 1)
   obtain ⟨b,hb⟩ : ∃ b, V a b ≠ 0 := by
     by_contra! h
     have d := congrArg (fun Z : M => Z a a) (mul_eq_one_comm.mp hv)
-    simp [mul_apply,h] at d
+    simp [Matrix.mul_apply,h] at d
   have q (i j : Fin N) : U i j * conj (U a b) = V i j * conj (V a b) := by
     rw [← single_entry,← single_entry,determine e]
   have hn : ‖U a b‖ = ‖V a b‖ := by

@@ -31,7 +31,7 @@ theorem skew_bound (v : Axis) : ‖skew v‖ ≤ 2*‖v‖ := by
   apply Finset.sup_le
   intro i _
   apply NNReal.coe_le_coe.mp
-  simp only [NNReal.coe_sum,coe_nnnorm,Real.norm_eq_abs]
+  simp only [NNReal.coe_sum,coe_nnNorm,Real.norm_eq_abs]
   change _ ≤ 2*‖v‖
   fin_cases i <;> simp [skew,Fin.sum_univ_three] <;> linarith [h 0,h 1,h 2]
 

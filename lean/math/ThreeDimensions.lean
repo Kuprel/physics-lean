@@ -185,7 +185,7 @@ theorem mixer_mul_transpose (hn : n ≠ 0) : mixer n * (mixer n)ᵀ = 1 := by
     intro c
     split_ifs <;> ring
   simp only [key, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ,
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul]
   by_cases hab : a = b
   · subst hab
@@ -1191,7 +1191,7 @@ theorem trace_onMatching (M A B : Matrix (Fin 2) (Fin 2) ℂ) :
         M 1 0 * (A 0 1 * B 0 1) + M 1 1 * (A 1 1 * B 1 1) := by
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
     Fin.sum_univ_two, onMatching, Matrix.kronecker_apply, fin_zero_ne_one, fin_one_ne_zero,
-    eq_self, and_true, and_false, if_true, if_false]
+    eq_self, and_true, and_false, ite_true, ite_false]
   ring
 
 private lemma expect_corners (a b s : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -1309,8 +1309,8 @@ theorem onMatching_isHermitian {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : M.IsHermit
 theorem onMatching_trace (M : Matrix (Fin 2) (Fin 2) ℂ) :
     (onMatching M).trace = M.trace := by
   simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
-    onMatching, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, if_true,
-    if_false]
+    onMatching, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, ite_true,
+    ite_false]
   ring
 
 theorem onMatching_mulVec (M : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 × Fin 2 → ℂ)
@@ -1319,16 +1319,16 @@ theorem onMatching_mulVec (M : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 × Fin 2 �
       if p.1 = p.2 then (M *ᵥ fun i => v (i, i)) p.1 else 0 := by
   simp only [Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, onMatching]
   by_cases hp : p.1 = p.2
-  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, if_true,
-      if_false, zero_mul, add_zero, zero_add]
-  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, false_and, and_false, if_false, zero_mul,
+  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, eq_self, and_true, and_false, ite_true,
+      ite_false, zero_mul, add_zero, zero_add]
+  · simp only [hp, fin_zero_ne_one, fin_one_ne_zero, false_and, and_false, ite_false, zero_mul,
       add_zero]
 
 theorem onMatching_quad (M : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 × Fin 2 → ℂ) :
     star v ⬝ᵥ (onMatching M *ᵥ v) =
       star (fun i : Fin 2 => v (i, i)) ⬝ᵥ (M *ᵥ fun i => v (i, i)) := by
   simp only [dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, onMatching_mulVec,
-    fin_zero_ne_one, fin_one_ne_zero, eq_self, if_true, if_false, Pi.star_apply]
+    fin_zero_ne_one, fin_one_ne_zero, eq_self, ite_true, ite_false, Pi.star_apply]
   ring
 
 /-- Placing a matrix on the span of `00` and `11` keeps positive semidefiniteness, and

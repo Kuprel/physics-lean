@@ -150,10 +150,10 @@ private theorem eliminate (hw : Wᴴ * W = 1) (gates : AtBasis O W)
       unfold q
       rw [mul_assoc]
       by_cases h1 : k = i
-      · simp only [pair,h1,if_true,cancel (unit i),mul_one]
+      · simp only [pair,h1,ite_true,cancel (unit i),mul_one]
       by_cases h2 : k = r
       · have hz := mul_comm (d i) (star (d i)) |>.trans (cancel (unit i))
-        simp only [pair,Ne.symm e,if_false,h2,if_true,star_star,hz,mul_one]
+        simp only [pair,Ne.symm e,ite_false,h2,ite_true,star_star,hz,mul_one]
       simp [pair,h1,h2]
     exact eq ▸ b
 

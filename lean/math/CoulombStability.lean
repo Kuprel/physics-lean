@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Stability from the fermionic kinetic and electrostatic bounds

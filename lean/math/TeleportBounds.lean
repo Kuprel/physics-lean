@@ -40,7 +40,7 @@ theorem overlap_scale (L : Choi.Map ι ι) {a : ℂ} (h : ∀ X, L X = a • X) 
 theorem overlap_fixed (L : Choi.Map ι ι) {σ : M} (ht : σ.trace = 1)
     (h : ∀ X, L X = X.trace • σ) : overlap L = 1 := by
   have tr (a b : ι) : (single a b (1 : ℂ)).trace = if a = b then 1 else 0 := by
-    simpa [one_apply,eq_comm] using trace_mul_single (1 : M) a b (1 : ℂ)
+    simpa [Matrix.one_apply,eq_comm] using trace_mul_single (1 : M) a b (1 : ℂ)
   have hi := congrArg Complex.re ht
   simp only [overlap,h,tr,ite_smul,one_smul,zero_smul]
   simp [trace,Complex.re_sum] at hi

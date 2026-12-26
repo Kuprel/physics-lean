@@ -36,7 +36,7 @@ omit [CompactSpace X] [MeasurableSpace X] [BorelSpace X] in
 theorem outer_budget {a : ι → C(X,ℂ)} {A : ℝ} (h : ∀ x, ∑ i, ‖a i x‖^2 ≤ A)
     (x : X) : ∑ ij, ‖outer a ij x‖^2 ≤ A^2 := by
   rw [Fintype.sum_prod_type]
-  simp only [outer,ContinuousMap.mul_apply,ContinuousMap.star_apply,norm_mul,norm_star,
+  simp only [outer,mul_apply,ContinuousMap.star_apply,norm_mul,norm_star,
     mul_pow,← Finset.mul_sum,← Finset.sum_mul]
   rw [← sq]
   exact pow_le_pow_left₀ (by positivity) (h x) _
@@ -49,7 +49,7 @@ theorem predict_moment (ν : Measure X) [IsFiniteMeasure ν] (T : C(X,X))
     ((f.continuous.mul (a i).continuous).mul ((b i).continuous.comp T.continuous).star).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   rw [moment,← Complex.re_sum,← integral_finsetSum _ (fun i _ => u i)]
-  simp only [predict,ContinuousMap.sum_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+  simp only [predict,sum_apply,mul_apply,ContinuousMap.star_apply,
     ContinuousMap.comp_apply,star_sum,star_mul',star_star,Finset.mul_sum,mul_assoc]
 
 theorem predict_square (ν : Measure X) [IsFiniteMeasure ν] (T : C(X,X))
@@ -63,7 +63,7 @@ theorem predict_square (ν : Measure X) [IsFiniteMeasure ν] (T : C(X,X))
   congr 1
   apply integral_congr_ae
   refine ae_of_all _ fun x => ?_
-  simp only [predict,ContinuousMap.sum_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+  simp only [predict,sum_apply,mul_apply,ContinuousMap.star_apply,
     ContinuousMap.comp_apply,star_sum,star_mul',star_star,Fintype.sum_prod_type,Finset.sum_mul,
     Finset.mul_sum,outer]
   rw [Finset.sum_comm]
@@ -85,7 +85,7 @@ theorem moment_split (f a : C(I → G,ℂ)) :
     (f.continuous.mul a.continuous.star).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   rw [moment,← RCLike.re_eq_complex_re,← integral_re i,← map_add,← integral_tilt μ D p]
-  simp only [RCLike.re_eq_complex_re,ContinuousMap.add_apply,ContinuousMap.mul_apply,realPart,imagPart,
+  simp only [RCLike.re_eq_complex_re,add_apply,mul_apply,realPart,imagPart,
     ContinuousMap.coe_mk,Complex.star_def,Complex.mul_re,Complex.conj_im,Complex.conj_re,
     mul_neg,sub_neg_eq_add]
 

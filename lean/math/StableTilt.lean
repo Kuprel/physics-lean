@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Differentiating a stable Gibbs weight
@@ -43,7 +44,7 @@ theorem mul (hf : Observable μ f) (hg : Observable μ g) :
     rw [← two_mul,ENNReal.mul_inv (Or.inl (by norm_num)) (Or.inl (by simp)),
       ENNReal.mul_inv_cancel_left (by norm_num) (by simp)]
   have h2 : 2*p ≠ ∞ := ENNReal.mul_ne_top (by simp) hp
-  exact (hg.lp _ h2).mul' (hf.lp _ h2)
+  exact (hf.lp _ h2).fun_mul (r := p) (hg.lp _ h2)
 
 theorem pow [IsProbabilityMeasure μ] (hf : Observable μ f) (n : ℕ) : Observable μ (fun x => f x^n) := by
   induction n with

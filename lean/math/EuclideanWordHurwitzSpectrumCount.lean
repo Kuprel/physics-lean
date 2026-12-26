@@ -39,9 +39,9 @@ def cycleParts (n : ℕ) (δ : Strings.Diagram) : Multiset ℕ :=
 theorem count_cycleParts (n : ℕ) (δ : Strings.Diagram) {j : ℕ} (hj : j ∈ Ico 1 n) :
     Multiset.count (j + 1) (cycleParts n δ) = δ j := by
   rw [cycleParts, Multiset.count_sum', Finset.sum_eq_single j]
-  · rw [Multiset.count_replicate, if_pos rfl]
+  · rw [Multiset.count_replicate, ite_eq_left rfl]
   · intro b _ hb
-    rw [Multiset.count_replicate, if_neg (by omega)]
+    rw [Multiset.count_replicate, ite_eq_right (by omega)]
   · intro h
     exact absurd hj h
 
@@ -134,9 +134,9 @@ theorem typeFun_mem (n : ℕ) (g : ↥(diagrams n) → ℚ) : typeFun n g ∈ cl
 theorem typeFun_rep (n : ℕ) (g : ↥(diagrams n) → ℚ) (δ' : ↥(diagrams n)) :
     typeFun n g (rep n δ') = g δ' := by
   rw [typeFun, Finset.sum_eq_single δ']
-  · rw [if_pos (cycleType_rep n δ')]
+  · rw [ite_eq_left (cycleType_rep n δ')]
   · intro δ _ hne
-    refine if_neg fun heq => hne (Subtype.ext ?_)
+    refine ite_eq_right fun heq => hne (Subtype.ext ?_)
     exact (cycleParts_inj (mem_diagrams.mp δ'.2) (mem_diagrams.mp δ.2)
       ((cycleType_rep n δ').symm.trans heq)).symm
   · intro h

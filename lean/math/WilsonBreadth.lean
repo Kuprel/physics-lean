@@ -148,16 +148,16 @@ theorem path_swing (r : ℕ) {n : ℕ} (hn : n ≤ r) (z : Cell → G) :
   | succ n ih =>
     have e : swing r z (0 + n • unit 1,1) = (z ((r-(n+1)) • unit 1,1))⁻¹ := by
       change reflectAlong 1 (shift (ahead r) z) _ = _
-      rw [mirror_apply,if_pos rfl]
+      rw [mirror_apply,ite_eq_left rfl]
       refine congrArg (fun e => (z e)⁻¹) (?_ : flip r (0 + n • unit 1,1) = _)
       refine Prod.ext (funext fun b => ?_) rfl
       by_cases k : b = 1
       · subst k
-        rw [flip_side,if_pos rfl]
-        simp only [zero_add,WilsonStaircase.unit_steps,if_true]
+        rw [flip_side,ite_eq_left rfl]
+        simp only [zero_add,WilsonStaircase.unit_steps,ite_true]
         omega
       rw [flip_ne r _ k]
-      simp only [zero_add,WilsonStaircase.unit_steps,if_neg k]
+      simp only [zero_add,WilsonStaircase.unit_steps,ite_eq_right k]
     have a := path_add 1 ((r-(n+1)) • unit 1) 1 n z
     have q : ((r-(n+1)) • unit 1 + 1 • unit 1 : Axis → ℤ) = (r-n) • unit 1 := by
       rw [← add_smul]

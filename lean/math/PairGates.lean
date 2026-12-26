@@ -212,7 +212,7 @@ theorem zz_mem (ho : Orientation J) (hj : ⇑J '' S = qubitPairs)
   have hv : NormedSpace.exp ((t : ℂ) • (I • IZ)) ∈ available D J := (local_step ho hl 2 t).2
   have hsym : IZᵀ = IZ := by
     ext ⟨a,b⟩ ⟨c,d⟩
-    simp [transpose_apply, Qubit.σz, one_apply, eq_comm]
+    simp [transpose_apply, Qubit.σz, Matrix.one_apply, eq_comm]
     fin_cases b <;> fin_cases d <;> simp
   have h' := move_gate ht hu h hv (by
     rw [← Matrix.exp_transpose, transpose_smul, transpose_smul, hsym])

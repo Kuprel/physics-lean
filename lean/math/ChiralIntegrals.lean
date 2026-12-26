@@ -67,7 +67,7 @@ theorem intensity (j : ℕ) :
     apply setIntegral_congr_fun measurableSet_Ioo
     intro y hy
     dsimp only
-    rw [angle_integral,if_pos rfl]
+    rw [angle_integral,ite_eq_left rfl]
     exact diagonal_flux _ (sample_inside hx hy)
   rw [f]
   simp_rw [integral_complex_ofReal,integral_const_mul,moment (j+2)]

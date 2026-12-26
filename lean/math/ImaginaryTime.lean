@@ -26,7 +26,7 @@ theorem Imaginary.sub (h : Imaginary U x w) (k : Imaginary U y u) : Imaginary U 
   intro a
   obtain ⟨F,f,l,r⟩ := h a
   obtain ⟨G,g,l',r'⟩ := k a
-  exact ⟨F-G,f.sub g,by simp [l,l'],by simp [r,r']⟩
+  exact ⟨F-G,f.sub g,by simp [l,l',inner_sub_right],by simp [r,r',inner_sub_right]⟩
 
 variable [CompleteSpace E]
 
@@ -39,12 +39,12 @@ theorem midpoint (F : E → ℂ → ℂ) (r : ∀ a, Regular (F a))
       map_add' := by
         intro a b
         have e := (r (a+b)).unique (StripTransforms.add (r a) (r b))
-          (fun t => by simp [l]) StripTransforms.mid
+          (fun t => by simp [l,inner_add_left]) StripTransforms.mid
         rw [e,Pi.add_apply,map_add]
       map_smul' := by
         intro c a
         have e := (r (c • a)).unique (StripTransforms.mul (r a) (conj c))
-          (fun t => by simp [l,mul_comm]) StripTransforms.mid
+          (fun t => by simp [l,mul_comm,inner_smul_left]) StripTransforms.mid
         simp only [e, map_mul, starRingEnd_self_apply, RingHom.id_apply, smul_eq_mul] }
   have bd (a : E) : ‖L a‖ ≤ (‖x‖ + ‖w‖) * ‖a‖ := by
     change ‖conj (F a (1/2))‖ ≤ _

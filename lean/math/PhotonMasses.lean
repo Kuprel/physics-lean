@@ -63,7 +63,7 @@ theorem pair_atomless (f : realTests) (s : ℝ) : massLaw (pair f) {s} = 0 := by
     rw [mass_sum,hp,hq] at h
     linarith
   rw [massLaw,masses,Measure.map_apply IsolatedMass.measurable (measurableSet_singleton s),
-    pair_law,Measure.add_apply]
+    pair_law,add_apply]
   exact (congrArg₂ (· + ·) h h).trans (zero_add 0)
 
 theorem mass_positive (x : space.F) : (massLaw x).support ⊆ Set.Ici 0 :=

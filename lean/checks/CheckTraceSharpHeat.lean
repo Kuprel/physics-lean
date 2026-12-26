@@ -51,7 +51,7 @@ theorem heat_floor (p : threshold M < m) :
     _ ≤ _ := by
       refine integral_mono_ae (integrable_const _) w ?_
       filter_upwards [g] with z u
-      rw [square_heat,if_pos u.1]
+      rw [square_heat,ite_eq_left u.1]
       exact exp_le_exp.mpr (neg_le_neg u.2.le)
 
 theorem sharp_heat (p : 0 ≤ A) :

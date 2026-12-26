@@ -205,7 +205,7 @@ def idleRead (s : N → Bool) (q : Q) : Read Unit Unit Q s where
     ext a b
     rw [Matrix.mul_apply,Fintype.sum_prod_type]
     rw [Finset.univ_unique,Finset.sum_singleton,Finset.sum_eq_single a]
-    · simp [one_apply]
+    · simp [Matrix.one_apply]
     · intro x _ hx
       simp [hx]
     · simp
@@ -240,10 +240,10 @@ theorem idle_cost (s : N → Bool) (q : Q) : (idle N q).cost s = 0 := by
   change (∑ b : Wires Q s false, (if z'.2 = b then (1:ℂ) else 0) *
     (if ((parts Unit Q s).symm (a,b)).2 = (fun _ => q) then 1 else 0)) =
     (if k = z'.1 then (if (a.2,z'.2) = divide s Q (fun _ => q) then 1 else 0) else 0)
-  rw [if_pos (Subsingleton.elim k z'.1),Finset.sum_eq_single z'.2]
-  · simp only [he,if_true,one_mul]
+  rw [ite_eq_left (Subsingleton.elim k z'.1),Finset.sum_eq_single z'.2]
+  · simp only [he,ite_true,one_mul]
   · intro b _ hb
-    rw [if_neg (Ne.symm hb),zero_mul]
+    rw [ite_eq_right (Ne.symm hb),zero_mul]
   · simp
 
 theorem zero [Nonempty Q] (p : ℝ) : Achieves Q p 0 := by

@@ -78,7 +78,7 @@ theorem coords (u : range ρ) :
 theorem continuous_realize : Continuous (realize ρ stable) := by
   rw [(symmetry_chart_embedding S).continuous_iff]
   simp only [Function.comp_def,coords]
-  exact continuous_subtype_val.prodMk continuous_const
+  exact continuous_subtypeVal.prodMk continuous_const
 
 /-- A path staying in the realized subgroup uniquely specifies its
 operator at every time, continuously in the operator norm. -/

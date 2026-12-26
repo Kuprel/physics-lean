@@ -126,7 +126,7 @@ theorem Screen.bounded : ∃ C : ℝ, ∀ r, potential S P r ≤ C := by
   have k := H m (le_max_left _ _) (Real.exp (-V/2)) 1 (Real.exp_pos _).le zero_le_one
     (Eventually.of_forall fun n => by
       refine (s.loops_exp h hb q (2*n)).trans_eq ?_
-      rw [one_mul,← Real.exp_nat_mul,← Real.exp_nat_mul]
+      rw [one_mul,← Real.exp_natCast_mul,← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring)

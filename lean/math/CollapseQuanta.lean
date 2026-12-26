@@ -28,7 +28,7 @@ def number (a b c d e : ℂ) : ℝ :=
   (constantCoeff ((create a b c d e * destroy a b c d e) 1)).re
 
 theorem vacuum (a b c d e : ℂ) : number a b c d e = ‖d‖^2 + ‖e‖^2 := by
-  simp only [number,Module.End.mul_apply,destroy,LinearMap.add_apply,LinearMap.smul_apply,
+  simp only [number,mul_apply_eq_comp,destroy,LinearMap.add_apply,LinearMap.smul_apply,
     fockLower_one,smul_zero,zero_add,fockRaise_apply,mul_one,create,map_add,map_smul]
   simp [fockLower_apply,pderiv_X,constantCoeff_smul,Complex.mul_conj',← Complex.ofReal_pow]
 

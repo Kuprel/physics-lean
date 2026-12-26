@@ -4,6 +4,7 @@ import CheckOddProjectionValues
 import CheckPlaneCoverValues
 import CheckWalkLimitValues
 import CheckWallGradientValues
+import math.AxiomScan
 
 /-! Audit every declaration in the local Wilson checks at fixed values, including private
 proofs. The public interface must contain no proof of the desired gap. -/
@@ -15,6 +16,7 @@ private def physicalName (n : Name) : Bool :=
 
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut modules : Nat := 0
   let mut decls : Nat := 0
   let mut proofs : Nat := 0
@@ -31,7 +33,7 @@ run_cmd do
       if physicalName n then throwError "Physical premise {n} in {m}"
       for d in ci.getUsedConstantsAsSet do
         if physicalName d then throwError "Physical premise {d} referenced by {n} in {m}"
-      for a in ← collectAxioms n do
+      for a in ← axiomsOf n do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
           throwError "Unexpected axiom {a} in {n} from {m}"
       decls := decls + 1

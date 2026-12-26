@@ -57,7 +57,7 @@ theorem same_actions : range (action ρ stable) = range ρ := by
     exact ⟨embed ρ stable ⟨f,hf⟩,apply_embed ρ stable ⟨f,hf⟩⟩
 
 theorem continuous_action : Continuous (action ρ stable) :=
-  ((symmetry_chart_embedding S).continuous.comp continuous_subtype_val).fst
+  ((symmetry_chart_embedding S).continuous.comp continuous_subtypeVal).fst
 
 theorem observable (u : realized ρ stable) (x : V) :
     action ρ stable u x = u.val.val x := by
@@ -96,7 +96,7 @@ def devices (cont : ∀ x, Continuous fun g => ρ g x) (faith : Function.Injecti
     have eq : ρ ∘ e.symm = (Subtype.val : range ρ → (V →L[ℝ] V)) :=
       funext fun u => congrArg Subtype.val (e.apply_symm_apply u)
     rw [eq]
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 end Faithful
 end
 end Theory.ObservableControls

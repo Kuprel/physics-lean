@@ -75,7 +75,7 @@ theorem compact_closure (hp : Nonneg S) : IsCompact (closure S) := by
     have mm := hp ω hω (-a) (-b) (by simp [a]) (by simp [b])
     simp [weight, a, b, Matrix.mulVec_neg] at pp pm mp mm
     simp only [mem_Icc]
-    constructor <;> repeat' first | constructor | linarith
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
   exact ⟨fun i => (bound i i).1, fun j => (bound j j).2.1, fun i j => (bound i j).2.2⟩
 
 

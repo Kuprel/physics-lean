@@ -26,7 +26,7 @@ theorem curve_pos {h : ℝ} (hh : 0 < h) : 0 < curve h := by
   have t : Tendsto curve (𝓝[>] 0) (𝓝 0) := by
     simpa only [curve_zero] using (curve_cont.tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
-  apply lt_of_le_of_lt (b := curve (h/2)) _ (curve_strict p hh (by linarith))
+  apply lt_of_le_of_lt (b := curve (h/2)) _ (curve_strict p hh (half_lt_self hh))
   apply le_of_tendsto t
   filter_upwards [self_mem_nhdsWithin,
     mem_nhdsWithin_of_mem_nhds (gt_mem_nhds p)] with x a b

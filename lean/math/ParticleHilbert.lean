@@ -50,9 +50,11 @@ theorem wigner_measurable (hL : Measurable (representatives k moves)) :
 theorem joint (hL : Measurable (representatives k moves))
     (hD : Continuous (fun z : MulAction.stabilizer Spinor k × V => D z.1 z.2))
     (f : Shell m → V) (hf : Measurable f) :
-    Measurable (fun z : Lifted × Shell m => particle k moves D z.1 f z.2) :=
-  phase_cont.measurable.smul (hD.measurable.comp
-    ((wigner_measurable k moves hL).prodMk (hf.comp back_cont.measurable)))
+    Measurable (fun z : Lifted × Shell m => particle k moves D z.1 f z.2) := by
+  have e := hD.measurable.comp
+    ((wigner_measurable k moves hL).prodMk (hf.comp back_cont.measurable))
+  have r := phase_cont.measurable.smul e
+  exact r
 
 def action (μ : Measure (Shell m))
     (inv : ∀ A : Spinor, MeasurePreserving (fun p => A • p) μ μ)
@@ -71,9 +73,9 @@ theorem spin_cont (hm : 0 < m) (n : ℕ) :
     Continuous (fun z : Massive hm × space n => spin hm n z.1 z.2) := by
   apply continuous_induced_rng.mpr
   have c : Continuous (fun z : Massive hm × space n => mat z.1.1) :=
-    SpinTopology.continuous_mat.comp (continuous_subtype_val.comp continuous_fst)
+    SpinTopology.continuous_mat.comp (continuous_subtypeVal.comp continuous_fst)
   have v (y : Bits n) : Continuous (fun z : Massive hm × space n => z.2.1 y) :=
-    (PiLp.continuous_apply 2 _ y).comp (continuous_subtype_val.comp continuous_snd)
+    (PiLp.continuous_apply 2 _ y).comp (continuous_subtypeVal.comp continuous_snd)
   apply (PiLp.continuous_toLp 2 (fun _ : Bits n => ℂ)).comp
   apply continuous_pi
   intro x
@@ -85,7 +87,7 @@ theorem spin_cont (hm : 0 < m) (n : ℕ) :
 theorem helicity_cont (n : ℤ) :
     Continuous (fun z : Light × ℂ => helicity n z.1 z.2) := by
   have c : Continuous (fun z : Light × ℂ => mat z.1.1 1 1) :=
-    (SpinTopology.continuous_mat.comp (continuous_subtype_val.comp continuous_fst)).matrix_elem 1 1
+    (SpinTopology.continuous_mat.comp (continuous_subtypeVal.comp continuous_fst)).matrix_elem 1 1
   simp only [helicity_apply,HelicityCover.spin,MonoidHom.comp_apply,
     zpowGroupHom_apply,Units.val_zpow_eq_zpow_val]
   exact (c.zpow₀ (-n) (fun z => Or.inl (entry.toHomUnits z.1).ne_zero)).mul continuous_snd

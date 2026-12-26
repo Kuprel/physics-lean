@@ -21,9 +21,9 @@ theorem part_X (k : ℕ) (f : Poly ι) (i : ι) :
   induction f using MvPolynomial.induction_on' with
   | add f g hf hg => rw [add_mul, map_add, map_add, add_mul, hf, hg]
   | monomial s a =>
-    rw [X, monomial_mul, homogeneousComponent_of_mem (isHomogeneous_monomial _ rfl),
+    rw [X, monomial_mul_monomial, homogeneousComponent_of_mem (isHomogeneous_monomial _ rfl),
       homogeneousComponent_of_mem (isHomogeneous_monomial _ rfl)]
-    simp only [map_add, Finsupp.degree_single, Nat.add_right_cancel_iff, ite_mul, monomial_mul, zero_mul]
+    simp only [map_add, Finsupp.degree_single, Nat.add_right_cancel_iff, ite_mul, monomial_mul_monomial, zero_mul]
 
 theorem part_d (k : ℕ) (f : Poly ι) (i : ι) :
     homogeneousComponent k (pderiv i f) = pderiv i (homogeneousComponent (k+1) f) := by

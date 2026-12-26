@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From a positive form with decaying correlations to an operator with a gap
@@ -113,10 +114,10 @@ theorem transfer (sym : ∀ x y, ⟪j (T x),j y⟫_ℂ = ⟪j x,j (T y)⟫_ℂ)
     induction n generalizing x y with
     | zero => rfl
     | succ n ih =>
-      rw [pow_succ,Module.End.mul_apply,ih,sym,← Module.End.mul_apply,← pow_succ',pow_succ]
+      rw [pow_succ,mul_apply_eq_comp,ih,sym,← mul_apply_eq_comp,← pow_succ',pow_succ]
   have dbl (n : ℕ) (x : V) : ‖j ((T^n) x)‖^2 = (⟪j x,j ((T^(2*n)) x)⟫_ℂ).re := by
     have e : ⟪j ((T^n) x),j ((T^n) x)⟫_ℂ = ⟪j x,j ((T^(2*n)) x)⟫_ℂ := by
-      rw [psym,← Module.End.mul_apply,← pow_add,two_mul]
+      rw [psym,← mul_apply_eq_comp,← pow_add,two_mul]
     rw [← e,inner_self_eq_norm_sq_to_K]
     norm_cast
   have bd (x : V) : ‖j (T x)‖ ≤ 1 * ‖j x‖ := by
@@ -155,7 +156,7 @@ theorem gap (ψ : H) (hψ : ⟪j w,ψ⟫_ℂ = 0) : ‖S ψ‖ ≤ q * ‖ψ‖ 
   have en (n : ℕ) (x : V) : (S^n) (j x) = j ((T^n) x) := by
     induction n generalizing x with
     | zero => rfl
-    | succ n ih => rw [pow_succ,mul_apply_eq_comp,e,ih,pow_succ,Module.End.mul_apply]
+    | succ n ih => rw [pow_succ,mul_apply_eq_comp,e,ih,pow_succ,mul_apply_eq_comp]
   have ww : ⟪j w,j w⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K,unit]; norm_num
   have all (x : V) : ‖S (P (j x))‖ ≤ q * ‖P (j x)‖ := by
     obtain ⟨C,hC⟩ := decay x

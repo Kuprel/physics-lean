@@ -28,7 +28,7 @@ theorem tensor_cont (r : Longitudinal) : Continuous (tensor (Y:=Plane) r) := by
     apply tensor_inner_ext
     intro f g
     rw [inner_sub_right,tensor_inner,tensor_inner,tensor_inner,inner_sub_right,mul_sub]
-  rw [dist_eq_norm,dist_eq_norm,← e,coe_nnnorm]
+  rw [dist_eq_norm,dist_eq_norm,← e,coe_nnNorm]
   apply le_of_eq
   apply (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp
   have h := tensor_inner r r (x-y) (x-y)

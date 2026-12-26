@@ -111,7 +111,7 @@ theorem reduced {K : Set W} (stable : ∀ g, σ g '' K = K) :
   intro u hu
   let change : range (action σ stable) → range σ := fun v =>
     ⟨v.val,(same_actions σ stable).subset v.property⟩
-  have hc : Continuous change := continuous_subtype_val.subtype_mk _
+  have hc : Continuous change := continuous_subtypeVal.subtype_mk _
   have path := (hu.map hc).map (identification σ stable).continuous
   refine ⟨embed σ stable (change u),?_,apply_embed σ stable (change u)⟩
   exact (embed_one σ stable) ▸ path

@@ -91,9 +91,9 @@ theorem small_chain (hn : 1 ≤ n) {p p' f g k : (Cell → G) → Uni N} (cp : C
     rw [mul_sub,sub_mul]
     rfl
   have c1 : Continuous fun x => ((p x * f x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((cp.mul cf).mul cp'.inv)
+    continuous_subtypeVal.comp ((cp.mul cf).mul cp'.inv)
   have c2 : Continuous fun x => ((p x * g x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((cp.mul cg).mul cp'.inv)
+    continuous_subtypeVal.comp ((cp.mul cg).mul cp'.inv)
   have s : Small P n (fun x => ((p x * f x * (p' x)⁻¹ : Uni N) : Matrix N N ℂ) -
       (p x * g x * (p' x)⁻¹ : Uni N)) A :=
     h1.of_norm_le (WilsonField.cont_int P (c1.sub c2)).aestronglyMeasurable fun x => by
@@ -146,8 +146,8 @@ theorem leg_small (hn : 1 ≤ n) (cx : Continuous x) (cx' : Continuous x') (cκ 
     have c1 := (((leg_cont v c (-(T:ℤ))).comp cx).mul (k (v + (-(T:ℤ)) • unit c))).mul
       ((leg_cont v c (-(T:ℤ))).comp cx').inv
     refine (leg_ahead_small hn cx cx' cκ h (v - (T:ℤ) • unit c) T).of_norm_le
-      (WilsonField.cont_int P ((continuous_subtype_val.comp c1).sub
-        (continuous_subtype_val.comp (k v)))).aestronglyMeasurable fun ω => ?_
+      (WilsonField.cont_int P ((continuous_subtypeVal.comp c1).sub
+        (continuous_subtypeVal.comp (k v)))).aestronglyMeasurable fun ω => ?_
     rw [leg_neg,leg_neg,norm_sub_rev,norm_turn,norm_sub_rev,sub_add_cancel,neg_smul,
       ← sub_eq_add_neg]
 
@@ -176,7 +176,7 @@ theorem trek_small (hn : 1 ≤ n) (cx : Continuous x) (cx' : Continuous x') (cκ
       · refine (leg_small hn cx cx' cκ (h c hc) v (b c)).mono ?_
         refine mul_le_mul_of_nonneg_right ?_ δ0
         have i := mem_brick.mp hb c
-        rw [if_pos (mem_others.mpr hc)] at i
+        rw [ite_eq_left (mem_others.mpr hc)] at i
         rw [abs_le]
         exact ⟨by exact_mod_cast i.1,by exact_mod_cast i.2⟩
     let w := v + b c • unit c
@@ -250,9 +250,9 @@ theorem member_small (h : Limit R ν β P) (hn : 1 ≤ n)
       knits (others a) m j (shift Z (field R x)) e := (continuous_apply e).comp (kn Z)
     have ep (v : Axis → ℤ) : Continuous fun x : Cell → G =>
       pole a m j (field R x) (wide m ^ j • v) := (continuous_apply v).comp kp
-    refine g.of_norm_le (WilsonField.cont_int P ((continuous_subtype_val.comp
+    refine g.of_norm_le (WilsonField.cont_int P ((continuous_subtypeVal.comp
       (((ev 0 (v,c)).mul (ep (v + unit c))).mul (ev (unit a) (v,c)).inv)).sub
-        (continuous_subtype_val.comp (ep v)))).aestronglyMeasurable fun x => ?_
+        (continuous_subtypeVal.comp (ep v)))).aestronglyMeasurable fun x => ?_
     rw [e,norm_swap,knits_cord,knits_cord,gap,poles_one,poles_one,zero_add,one_smul,smul_add,
       add_comm (unit a)]
 

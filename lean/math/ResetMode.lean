@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A compact mode and the sign of its stress integrand

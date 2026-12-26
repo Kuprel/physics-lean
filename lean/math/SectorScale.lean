@@ -29,7 +29,7 @@ theorem convergent (N L : ℕ) {A q : ℝ} (ha : 0 < A) (hq : 0 ≤ q)
     (by positivity : 0 < (k:ℝ)+1) (add_pos_of_pos_of_nonneg ha hq)
   simp only [add_sub_cancel_right,Gamma_nat_eq_factorial,Real.rpow_natCast] at e
   rw [← Nat.cast_succ, Real.rpow_natCast] at e
-  rw [scale,if_pos h]
+  rw [scale,ite_eq_left h]
   change _ = (1/(A+q))^(N-2*L) * (k.factorial:ℝ)
   convert e using 2
   rw [h₀]
@@ -56,7 +56,7 @@ theorem subtracted (N L : ℕ) {A q u : ℝ} (ha : 0 < A) (hq : 0 ≤ q)
       scale N L A q u := by
   have he := integral_exp_mul_Ioi (neg_lt_zero.mpr (add_pos_of_pos_of_nonneg ha
     (mul_nonneg hu hq))) 0
-  rw [integral_const_mul,scale,if_neg (not_lt_of_ge h)]
+  rw [integral_const_mul,scale,ite_eq_right (not_lt_of_ge h)]
   simp only [neg_mul,mul_zero,exp_zero] at he
   rw [he,neg_div_neg_eq]
   ring

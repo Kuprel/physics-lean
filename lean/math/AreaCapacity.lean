@@ -255,7 +255,7 @@ theorem sheet_entropy_pos (hG : 0 < G) (hh : 0 < ℏ) : 0 < (sheetBeam G ℏ).en
   unfold Beam.entropy
   simp only [sheet_area]
   apply intervalIntegral.intervalIntegral_pos_of_pos_on _ _ one_pos
-  · exact (by fun_prop : Continuous fun x => (sheetBeam G ℏ).s x * Real.cos x ^ 2)
+  · exact (by simp only [sheetBeam]; fun_prop : Continuous fun x => (sheetBeam G ℏ).s x * Real.cos x ^ 2)
       |>.intervalIntegrable _ _
   · intro x hx
     have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo

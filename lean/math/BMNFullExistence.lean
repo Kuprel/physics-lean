@@ -33,7 +33,7 @@ theorem shrinking {a b : ℕ → ℝ} {c : ℝ} (ha : Tendsto a atTop (𝓝 c))
   intro x hx
   by_contra k
   have d : bad i := ⟨x,hx,k⟩
-  rw [show u i = d.choose from dif_pos d] at hi
+  rw [show u i = d.choose from dite_eq_left d] at hi
   exact d.choose_spec.2 hi
 
 theorem scalar_continuous {J : ℕ} {e : ℝ} (r : Regular J g n e) :
@@ -44,9 +44,9 @@ theorem scalar_continuous {J : ℕ} {e : ℝ} (r : Regular J g n e) :
     refine tendsto_finsetSum _ ?_
     intro i _
     by_cases h : i.val = n
-    · simp only [channel,if_pos h]
+    · simp only [channel,ite_eq_left h]
       exact tendsto_const_nhds
-    simp only [channel,if_neg h]
+    simp only [channel,ite_eq_right h]
     exact (continuousAt_const.div (continuousAt_const.sub continuousAt_id)
       (r _ (within i) h)).tendsto
   exact ((continuousAt_id.sub continuousAt_const).mul
@@ -58,7 +58,7 @@ theorem select {P : ℕ → ℝ → Prop} (h : ∀ᶠ J in atTop, ∃ y, P J y) 
   let e (J : ℕ) := if u : ∃ y, P J y then u.choose else 0
   refine ⟨e,?_⟩
   filter_upwards [h] with J hJ
-  simp only [e,dif_pos hJ]
+  simp only [e,dite_eq_left hJ]
   exact hJ.choose_spec
 
 theorem exists_root (hg : 0 < g) (hi : Isolated g n) :

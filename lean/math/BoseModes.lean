@@ -91,7 +91,7 @@ theorem saturation (ha : ∀ n, 0 < a n) (hl : Tendsto a atTop (𝓝 0))
   · simp [excited]
   · intro n y hy
     have h := norm_pos_iff.mpr hy
-    rw [excited,if_neg hy,Real.norm_of_nonneg (positive ht (hb n) h)]
+    rw [excited,ite_eq_right hy,Real.norm_of_nonneg (positive ht (hb n) h)]
     exact upper ht (hb n) h
   exact approach ht hu
 end

@@ -23,7 +23,7 @@ theorem level_nonneg (he : ∀ i, 0 < E i) (n : Counts ι) : 0 ≤ level E n :=
 
 theorem counted (he : ∀ i, 0 < E i) {x : Fock ι} (h : x ∈ (free E).domain) (i : ι) :
     Memℓp (fun n : Counts ι => (n i:ℂ) * x n) 2 := by
-  have h' := (free E ⟨x,h⟩).property.const_smul ((E i : ℂ)⁻¹)
+  have h' := (lp.memℓp (free E ⟨x,h⟩)).const_smul ((E i : ℂ)⁻¹)
   refine h'.mono' ?_
   intro n
   change ‖(n i:ℂ) * x n‖ ≤ ‖(E i:ℂ)⁻¹ * ((level E n : ℂ) * x n)‖
@@ -37,7 +37,7 @@ omit [Fintype ι] in
 theorem root_bound {x : Fock ι} (i : ι)
     (h : Memℓp (fun n : Counts ι => (n i:ℂ) * x n) 2) (r : Counts ι → ℕ)
     (hr : ∀ n, r n ≤ n i + 1) : Memℓp (fun n => root (r n) * x n) 2 := by
-  refine (h.norm.add x.property.norm).mono ?_
+  refine (h.norm.add (lp.memℓp x).norm).mono ?_
   intro n
   change ‖root (r n) * x n‖ ≤ ‖(n i:ℂ) * x n‖ + ‖x n‖
   rw [root,norm_mul,norm_mul,norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _),
@@ -110,12 +110,12 @@ theorem free_coord (E : ι → ℝ) (v : Family x) (n : Counts ι) :
     (∑ i, (E i:ℂ) • (v i).count) n = (level E n:ℂ) * x n := by
   rw [lp.coeFn_sum,Finset.sum_apply,level]
   push_cast
-  simp only [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,Mode.coord,Finset.sum_mul,mul_assoc]
+  simp only [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,Mode.coord,Finset.sum_mul,mul_assoc]
 
 theorem Family.mem (v : Family x) (E : ι → ℝ) : x ∈ (free E).domain := by
   change Memℓp (fun n => (level E n:ℂ) * x n) 2
   simp_rw [← free_coord E v]
-  exact (∑ i, (E i:ℂ) • (v i).count).property
+  exact (lp.memℓp (∑ i, (E i:ℂ) • (v i).count))
 
 theorem domain_iff (he : ∀ i, 0 < E i) :
     x ∈ (free E).domain ↔ Nonempty (Family x) :=

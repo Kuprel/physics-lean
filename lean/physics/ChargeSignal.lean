@@ -34,7 +34,7 @@ theorem signal_bounds (f : localFinite Q) (n : 2 ≤ N) (b : 0 < δ) (d : δ ≤
     {phase : ℕ → QuantumNumbers → ℂ} (p : ∀ q, ‖phase N q‖ = 1) :
     (count Q N δ:ℝ) ≤ signal f phase N δ ∧
       signal f phase N δ ≤ cost N * (count Q N δ:ℝ) := by
-  rw [signal,dif_pos n,dif_pos b]
+  rw [signal,dite_eq_left n,dite_eq_left b]
   obtain ⟨x,y⟩ := power_bounds f n b d p
   refine ⟨le_sqrt_of_sq_le x,sqrt_le_iff.mpr ⟨by positivity,y.trans ?_⟩⟩
   rw [mul_pow]

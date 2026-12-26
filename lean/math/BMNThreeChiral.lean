@@ -42,7 +42,7 @@ theorem braid_ch {a b c : G} (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
   have w := h b c
   rcases classify x with rfl|rfl|rfl|⟨xa,xb,xc⟩ <;>
     rcases classify y with rfl|rfl|rfl|⟨ya,yb,yc⟩ <;>
-    simp only [ch,Pi.sub_apply,permute,swap_apply_def, *,if_true,if_false] <;> ring
+    simp only [ch,Pi.sub_apply,permute,swap_apply_def, *,ite_true,ite_false] <;> ring
 
 theorem ch_comm (a b : G) : ch a b = ch b a := by
   funext F x y

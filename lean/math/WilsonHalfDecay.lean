@@ -21,7 +21,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {B : V →ₗ[ℝ] V →ₗ
 theorem Slow.steps {c : ℝ} {x : V} (h : Frame B W Z) (s : Slow B W Z c x) (hx : x ∈ W)
     (c0 : 0 ≤ c) (n : ℕ) : B x ((Z^n) x) ≤ c^n * B x x := by
   have a := s.uniform h (I := 0) (by simpa using hx) n
-  rw [add_zero,pow_zero,Module.End.one_apply] at a
+  rw [add_zero,pow_zero,one_apply_eq_self] at a
   have b := schwarz (h.symm _ _) h.pos hx (h.iterate_keep hx n)
   have p := h.pos x hx
   refine (le_abs_self _).trans (abs_le_of_sq_le_sq ?_ (mul_nonneg (pow_nonneg c0 n) p))
@@ -94,7 +94,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.half_decay (h : Limit R ν β P) (hb : 
     rw [k (u,1) (by simp),k (v,1) (by simp)]⟩
   have turned (w : Axis → ℤ) (w1 : w 1 = 0) (z : Cell → G) :
       R.ρ (reflectAlong 1 (shift (WilsonRail.ahead 1) z) (w,1)) = (R.ρ (z (w,1)))ᴴ := by
-    rw [mirror_apply,if_pos rfl,R.unitary]
+    rw [mirror_apply,ite_eq_left rfl,R.unitary]
     refine congrArg (fun e => (R.ρ (z e))ᴴ) (Prod.ext (funext fun b => ?_) rfl)
     by_cases k : b = 1
     · subst k; simp [facing,unit,w1]

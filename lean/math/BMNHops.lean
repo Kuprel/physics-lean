@@ -70,7 +70,7 @@ theorem hop_formula [Fintype G] {d : G} (hd : d ≠ 0)
       neg_neg]
     simp only [sub_eq_iff_eq_add]
   unfold hops
-  simp_rw [each,Finset.sum_add_distrib,Finset.sum_ite_eq,if_pos (Finset.mem_univ _)]
+  simp_rw [each,Finset.sum_add_distrib,Finset.sum_ite_eq,ite_eq_left (Finset.mem_univ _)]
   ring
 
 end

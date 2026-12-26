@@ -130,7 +130,7 @@ theorem restore_bound (l : GasData S A f) (q : Allow S L valid)
   apply restore_induction D _ base
   intro T x h t first ih k u
   have g := sector_recursion l.inside l.occupied l.paid (l.finite x) D (notMem_erase x T)
-  rw [free,if_neg t,one_mul,insert_erase h] at g
+  rw [free,ite_eq_right t,one_mul,insert_erase h] at g
   rw [eq_sub_of_add_eq g.symm]
   have m := first k (q.shrink (erase_subset ..) u)
   rw [toll_erase h,mul_left_comm] at m

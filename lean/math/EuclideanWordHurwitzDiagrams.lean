@@ -121,12 +121,12 @@ def exponentRows (n : ℕ) (α : Fin n →₀ ℕ) (i : ℕ) : ℤ :=
 /-- The row lengths read off from an exponent vector, at the places below `n`. -/
 theorem exponentRows_lt {n : ℕ} (α : Fin n →₀ ℕ) {i : ℕ} (h : i < n) :
     exponentRows n α i = (α ⟨i, h⟩ : ℤ) - ((n - 1 - i : ℕ) : ℤ) :=
-  dif_pos h
+  dite_eq_left h
 
 /-- The row lengths read off from an exponent vector are zero from `n` on. -/
 theorem exponentRows_ge {n : ℕ} (α : Fin n →₀ ℕ) {i : ℕ} (h : n ≤ i) :
     exponentRows n α i = 0 :=
-  dif_neg (not_lt.mpr h)
+  dite_eq_right (not_lt.mpr h)
 
 /-- For a strictly decreasing exponent vector the row lengths are weakly decreasing, down to
 zero at `n`. -/

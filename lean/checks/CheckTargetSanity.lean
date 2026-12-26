@@ -86,7 +86,7 @@ theorem noiseless_identity_code (n : ℕ) : (1 : ℝ) ∈ Depolarizing.fidelity 
     · subst h
       simp [Depolarizing.weight]
     · simp
-  simp only [key, Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.univ_unique,
+  simp only [key, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.univ_unique,
     Finset.sum_singleton]
   field_simp
 
@@ -416,7 +416,7 @@ theorem gaussian_iff (F : ℝ → (Test3 →L[ℝ] ℝ)) (meas : ∀ f, Measurab
   constructor
   · intro h f
     have : IsProbabilityMeasure (ν.map fun t => F t f) :=
-      Measure.isProbabilityMeasure_map (meas f).aemeasurable
+      inferInstance
     by_cases sq : Integrable (fun t => F t f ^ 2) ν
     · obtain ⟨v, hv⟩ : ∃ v : NNReal, (v : ℝ) = ∫ t, F t f ^ 2 ∂ν :=
         ⟨⟨_, integral_nonneg fun t => sq_nonneg _⟩, rfl⟩

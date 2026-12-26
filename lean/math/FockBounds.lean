@@ -17,7 +17,7 @@ variable {G : ℕ → Type*} [∀ n, NormedAddCommGroup (G n)]
 
 private theorem sumsq (f : lp G 2) :
     HasSum (fun n => ‖f n‖^2) (‖f‖^2) := by
-  have hs := (memℓp_gen_iff (p := 2) (by norm_num)).mp f.property
+  have hs := (memℓp_gen_iff (p := 2) (by norm_num)).mp (lp.memℓp f)
   have hm := lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ℝ≥0∞).toReal) f
   have hh := hs.hasSum
   rw [← hm] at hh

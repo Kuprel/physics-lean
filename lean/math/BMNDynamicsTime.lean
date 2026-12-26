@@ -32,7 +32,7 @@ theorem operator_bound (M : ℕ) (hg : 0 ≤ g) :
     · subst i
       rfl
     · rename_i h
-      rw [diagonal_difference,if_neg h,Complex.ofReal_zero]
+      rw [diagonal_difference,ite_eq_right h,Complex.ofReal_zero]
   rw [e,l2_opNorm_diagonal]
   apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
   intro i

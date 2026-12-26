@@ -54,7 +54,7 @@ theorem gaussian_domain (s : ℝ) (hn : ‖f‖ = 1) (hg : Gaussian f) :
     ∃ q p, FiniteMoments s f q p := by
   obtain ⟨A,B,C,ha,_,h⟩ := hg
   let φ := schwartz A B C ha
-  have e : f = j φ := Lp.ext (h.trans (φ.coeFn_toLp 2 volume).symm)
+  have e : f = j φ := Lp.ext (h.trans (φ.coeFn_toLp two_ne_zero volume).symm)
   rw [e] at hn ⊢
   exact ⟨_,_,hn,position_test _ φ,momentum_test _ _ φ⟩
 
@@ -155,7 +155,7 @@ theorem gaussian_solution (hg : Gaussian f) :
       HasDerivAt (fun u => U u f) ((-I/(s:ℂ)) • U t g) t := by
   obtain ⟨A,B,C,ha,hC,h⟩ := hg
   let φ := schwartz A B C ha
-  have e : f = j φ := Lp.ext (h.trans (φ.coeFn_toLp 2 volume).symm)
+  have e : f = j φ := Lp.ext (h.trans (φ.coeFn_toLp two_ne_zero volume).symm)
   have hf : (f,j (differential s m w φ)) ∈ (hamiltonian hs hm hw).graph :=
     e.symm ▸ on_tests hs hm hw φ
   exact ⟨_,hf,fun t => ⟨gaussian hs hm hw ⟨A,B,C,ha,hC,h⟩ t,schrodinger hs hm hw hf t⟩⟩

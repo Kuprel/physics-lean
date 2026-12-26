@@ -10,7 +10,7 @@ set_option autoImplicit false
 open HeatGenerator Set
 
 def weight : FunctionOnBand :=
-  ⟨fun z => Real.negMulLog z.val,Real.continuous_negMulLog.comp continuous_subtype_val⟩
+  ⟨fun z => Real.negMulLog z.val,Real.continuous_negMulLog.comp continuous_subtypeVal⟩
 
 /-- Differentiation is in the uniform norm, including spectral value zero. -/
 theorem power_derivative :

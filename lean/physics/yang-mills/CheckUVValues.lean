@@ -37,7 +37,7 @@ theorem scaled_pair (p : 0 < r) :
     M.hierarchy.stress timeAxis timeAxis)) = _
   simp only [map_smul]
   rw [MultilinearMap.map_smul_univ,Finset.prod_const,Finset.card_univ,Fintype.card_fin,
-    smul_eq_mul,← Complex.ofReal_pow,← pow_mul]
+    smul_eq_mul,RingHom.id_apply,← Complex.ofReal_pow,← pow_mul]
 
 theorem scaled_re (p : 0 < r) :
     (M.hierarchy.correlation none (fun _ => M.scaledEnergy r) (r • oneStep)).re =

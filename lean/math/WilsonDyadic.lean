@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From mean square increments to exponential decay in almost every phase
@@ -93,7 +94,7 @@ theorem decay {F : ℝ → ℂ} (l : LipschitzOrbit F) (a : BddAbove (range (gri
     exact b n j hj
   have u := dist_le_of_le_geometric_of_tendsto _ _ hg d hc n
   have p : (1/2:ℝ)^n ≤ 2 * Real.exp (-Real.log 2 * t) := by
-    rw [one_div,inv_pow,← Real.exp_log (by norm_num : (0:ℝ) < 2),← Real.exp_nat_mul,
+    rw [one_div,inv_pow,← Real.exp_log (by norm_num : (0:ℝ) < 2),← Real.exp_natCast_mul,
       ← Real.exp_neg,Real.log_exp,← Real.exp_add,Real.exp_le_exp]
     linarith [mul_le_mul_of_nonneg_left hu (Real.log_nonneg (by norm_num : (1:ℝ) ≤ 2))]
   rw [← dist_eq_norm]
@@ -112,15 +113,15 @@ theorem ae_bounded {q : ℕ → X → ℝ} (h : ∀ n, Integrable (q n) μ)
     (s : Summable fun n => ∫ x, q n x ∂μ) :
     ∀ᵐ x ∂μ, BddAbove (range fun n => q n x) := by
   have e (n) : eLpNorm (q n) 1 μ = ENNReal.ofReal (∫ x, q n x ∂μ) := by
-    rw [eLpNorm_one_eq_lintegral_enorm,ofReal_integral_eq_lintegral_ofReal (h n)
+    rw [eLpNorm_one_eq_lintegral_eNorm (h n).aestronglyMeasurable,
+      ofReal_integral_eq_lintegral_ofReal (h n)
       (ae_of_all _ (p n))]
-    exact lintegral_congr fun x => by rw [Real.enorm_eq_ofReal (p _ _)]
+    exact lintegral_congr fun x => by rw [Real.eNorm_eq_ofReal (p _ _)]
   have b : (∑' n, eLpNorm (q n) 1 μ) ≠ ⊤ := by
     simp_rw [e]
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => integral_nonneg (p n)) s]
     exact ENNReal.ofReal_ne_top
-  filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top le_rfl
-    (fun n => (h n).aestronglyMeasurable) b] with x hx
+  filter_upwards [summable_norm_of_tsum_eLpNorm_ne_top le_rfl b] with x hx
   simp_rw [Real.norm_of_nonneg (p _ x)] at hx
   exact hx.tendsto_atTop_zero.bddAbove_range
 

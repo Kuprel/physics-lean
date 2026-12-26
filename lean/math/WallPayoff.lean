@@ -41,7 +41,7 @@ theorem net (θ : C(X,X)) (F f a : C(X,ℂ)) (ε : ℝ) :
     x.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   rw [excess,score,WallProjection.pairing,WallProjection.pairing]
   let e := ContinuousMap.id X
-  simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,smul_eq_mul]
+  simp only [sub_apply,smul_apply,smul_eq_mul]
   have l : Integrable (fun x => 2 * pair e a f x - pair e a a x) μ :=
     ((k (pair e a f)).const_mul 2).sub (k (pair e a a))
   rw [integral_sub l ((k (pair θ F F)).const_mul ε),

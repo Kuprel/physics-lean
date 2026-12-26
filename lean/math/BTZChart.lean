@@ -50,19 +50,19 @@ theorem inverse_cont (hk : 0 ≤ k) (hl : 0 ≤ l) {X : SL} (h : X ∈ region k 
   have w := weight_cont k l h.2.1 c (by linarith)
   have u : ContinuousAt (fun Y : SL => uCoord k l (outer k l Y) Y.val) X := by
     by_cases e : k = 0
-    · simp only [uCoord,if_pos e]
-      refine ContinuousAt.sub (ContinuousAt.div ?_ (beam_cont k l).continuousAt h.2.1.ne')
+    · simp only [uCoord,ite_eq_left e]
+      refine ContinuousAt.sub (ContinuousAt.div₀ ?_ (beam_cont k l).continuousAt h.2.1.ne')
         (continuousAt_const.div (c.add continuous_const).continuousAt (by dsimp; linarith))
       fun_prop
-    simp only [uCoord,if_neg e]
+    simp only [uCoord,ite_eq_right e]
     exact (w.sub (weight_cont (-k) l h.2.2.1 c (by linarith))).div_const _
   have v : ContinuousAt (fun Y : SL => vCoord k l (outer k l Y) Y.val) X := by
     by_cases e : l = 0
-    · simp only [vCoord,if_pos e]
-      refine ContinuousAt.sub (ContinuousAt.div ?_ (beam_cont k l).continuousAt h.2.1.ne')
+    · simp only [vCoord,ite_eq_left e]
+      refine ContinuousAt.sub (ContinuousAt.div₀ ?_ (beam_cont k l).continuousAt h.2.1.ne')
         (continuousAt_const.div (c.add continuous_const).continuousAt (by dsimp; linarith))
       fun_prop
-    simp only [vCoord,if_neg e]
+    simp only [vCoord,ite_eq_right e]
     exact (w.sub (weight_cont k (-l) h.2.2.2 c (by linarith))).div_const _
   exact ((u.sub v).div_const 2).prodMk_nhds (((u.add v).div_const 2).prodMk_nhds c.continuousAt)
 
@@ -71,9 +71,9 @@ def exteriorChart (hk : 0 ≤ k) (hl : 0 ≤ l) : outside k l ≃ₜ region k l 
   invFun X := ⟨inversePoint k l X.val,X.2.1⟩
   left_inv p := Subtype.ext (inverse_image hk hl p.2)
   right_inv X := Subtype.ext (image_inverse hk hl X.2)
-  continuous_toFun := ((image_cont k l).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((image_cont k l).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := Continuous.subtype_mk (continuous_iff_continuousAt.mpr
-    fun X => (inverse_cont hk hl X.2).comp continuousAt_subtype_val) _
+    fun X => (inverse_cont hk hl X.2).comp continuousAt_subtypeVal) _
 
 theorem acts (k l s : ℝ) (p : Coordinates) :
     orbit (hill (k^2)) (hill (l^2)) (imagePoint k l p) s =

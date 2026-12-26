@@ -59,7 +59,7 @@ theorem Isotropic.pairing_lower (h : Isotropic C) {x b : ι → Letter}
     (hx : x ∈ C) (hb : b ∈ C) (wb : weight b = 4) :
     (if (overlap x b).card = 4 then -4 else 0) ≤ pairingSum x b := by
   by_cases hk : (overlap x b).card = 4
-  · rw [if_pos hk,show (-4:ℤ) = -(((overlap x b).card.choose 3):ℤ) by rw [hk];decide,
+  · rw [ite_eq_left hk,show (-4:ℤ) = -(((overlap x b).card.choose 3):ℤ) by rw [hk];decide,
       ← triple_count,← sum_neg_distrib]
     refine sum_le_sum fun T ht => ?_
     split
@@ -67,7 +67,7 @@ theorem Isotropic.pairing_lower (h : Isotropic C) {x b : ι → Letter}
       exact color_min _
     · rename_i he
       rw [pairing_support _ _ _ he,neg_zero]
-  rw [if_neg hk]
+  rw [ite_eq_right hk]
   have le := card_le_card (show overlap x b ⊆ supp b from inter_subset_right)
   rw [show (supp b).card = 4 from wb] at le
   refine sum_nonneg fun T ht => ?_

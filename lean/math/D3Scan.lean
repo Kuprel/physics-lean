@@ -26,10 +26,10 @@ theorem scan_limit (N k q : ℕ) :
   by_cases h : 0 < N ∧ k ≤ N
   · let : NeZero N := ⟨h.1.ne'⟩
     unfold scan extremal
-    simp only [dif_pos h,← giant_boundary,← quantum_light,LinearIsometryEquiv.norm_map]
+    simp only [dite_eq_left h,← giant_boundary,← quantum_light,LinearIsometryEquiv.norm_map]
     exact (far_field h.2 q).div_const _
   · unfold scan extremal
-    simp only [dif_neg h]
+    simp only [dite_eq_right h]
     exact tendsto_const_nhds
 
 theorem read_extremal (N k q : ℕ) : limUnder atTop (scan N k q) = extremal N k q :=

@@ -75,14 +75,14 @@ theorem contact_formula (hJ : 2 ≤ J) (hm : 2*m ≤ J) (hn : 2*n ≤ J) (g : �
   simp only [← factor_eigen] at t ⊢
   by_cases e : m = n
   · subst m
-    rw [if_pos rfl,if_pos rfl]
+    rw [ite_eq_left rfl,ite_eq_left rfl]
     linear_combination -g^2*cos (angle J n)*cos (angle J n)/2*t
-  rw [if_neg e,if_neg e]
+  rw [ite_eq_right e,ite_eq_right e]
   linear_combination -g^2*cos (angle J m)*cos (angle J n)/2*t
 
 theorem trace_diag (hJ : 2 ≤ J) (hn : 2*n ≤ J) (g : ℝ) :
     amplitude J n n g = quadratic J n g := by
-  rw [contact_formula hJ hn hn,if_pos rfl,quadratic,secondCoeff]
+  rw [contact_formula hJ hn hn,ite_eq_left rfl,quadratic,secondCoeff]
   ring
 
 end

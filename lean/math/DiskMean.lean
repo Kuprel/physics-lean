@@ -38,7 +38,7 @@ theorem radial_zero (g : ℝ → ℝ) {f : ℂ → ℂ} (hf : DifferentiableOn �
       simp [circleMap, Complex.exp_mul_I]
     simp only [q, e, Set.indicator, mem_ball, dist_zero_right, norm_circleMap_zero]
     by_cases hr : |r| < 1
-    · simp only [if_pos hr, integral_smul, angular_zero hf h hr, smul_zero, Pi.zero_apply]
+    · simp only [ite_eq_left hr, integral_smul, angular_zero hf h hr, smul_zero, Pi.zero_apply]
     · simp [hr]
   · exact integral_undef hi
 

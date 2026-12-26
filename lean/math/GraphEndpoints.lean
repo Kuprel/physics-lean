@@ -104,11 +104,11 @@ theorem form_integrable (cyc : Cyclic M a) (ha : ‖a‖ = 1) (hx : ‖x‖ = 1)
     exact tendsto_const_nhds.div l (sub_pos.mpr hz).ne'
   have m (n) := (integrable_kernel M a x (r n)).aestronglyMeasurable
   refine ⟨aestronglyMeasurable_of_tendsto_ae _ m t,lt_of_le_of_lt
-    (le_trans ?_ (lintegral_liminf_le' (u:=atTop) (fun n => (m n).aemeasurable.enorm)))
+    (le_trans ?_ (lintegral_liminf_le' (u:=atTop) (fun n => (m n).aemeasurable.eNorm)))
     (lt_of_le_of_lt (liminf_le_of_frequently_le ?_) (ENNReal.ofReal_lt_top (r:=1)))⟩
-  · exact (lintegral_congr_ae (by filter_upwards [t] with z h using h.enorm.liminf_eq.symm)).le
+  · exact (lintegral_congr_ae (by filter_upwards [t] with z h using h.eNorm.liminf_eq.symm)).le
   refine Eventually.frequently (.of_forall fun n => ?_)
-  rw [← ofReal_integral_norm_eq_lintegral_enorm (integrable_kernel M a x (r n))]
+  rw [← ofReal_integral_norm_eq_lintegral_eNorm (integrable_kernel M a x (r n))]
   apply ENNReal.ofReal_le_ofReal
   have e (z : Space M a x) : ‖kernel (r n) (value z)‖ = kernel (r n) (value z) :=
     Real.norm_of_nonneg (kernel_bounds (r n) (bounds z)).1

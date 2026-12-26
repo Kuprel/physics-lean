@@ -13,7 +13,7 @@ variable {j l : ℕ} {f g : ℝ → ℝ}
 theorem integrand_cont (j l : ℕ) (hf : Continuous f) :
     Continuous (fun p => harmonicS (j+l) p.1 * harmonicS l p.2 * f (gap p)) := by
   unfold harmonicS
-  exact Continuous.mul (by fun_prop) (hf.comp gap_cont)
+  exact Continuous.fun_mul (by fun_prop) (hf.comp gap_cont)
 
 theorem moment_add (j l : ℕ) (hf : Continuous f) (hg : Continuous g) :
     moment j l (fun z => f z + g z) = moment j l f + moment j l g := by
@@ -51,7 +51,7 @@ theorem moment_linear (hj : 0 < j) (l : ℕ) : moment j l (fun z => z) = 0 := by
       4*(sinPair (j+l) p.1*sinPair l p.2) := by
     unfold gap sinPair
     ring
-  simp only [moment,e,square_mul,square_product,sinPair_mean,if_neg (by omega : j+l ≠ 0),
+  simp only [moment,e,square_mul,square_product,sinPair_mean,ite_eq_right (by omega : j+l ≠ 0),
     zero_mul,mul_zero]
 
 theorem moment_cube : moment 1 0 (fun z => z^3) = -3 := by

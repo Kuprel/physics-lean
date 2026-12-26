@@ -50,7 +50,7 @@ theorem accounting_iff {W : ℕ} (hW : 0 < W) {M : ℝ} (p : Transfer M) :
     let P : Fin W → Fin W → ℝ := fun i j => if i = j then 1 else 0
     let Q : Fin W → Fin W → ℝ := fun _ j => if j = k then 1 else 0
     have hit (i) : P i i = 1 := by simp [P]
-    have miss (i j) (hij : i ≠ j) : P i j = 0 := if_neg hij
+    have miss (i j) (hij : i ≠ j) : P i j = 0 := ite_eq_right hij
     have reset (i j) : Q i j = if j = k then 1 else 0 := rfl
     refine ⟨P,Q,k,hit,miss,reset,?_⟩
     have he : shannon 1 (average P) = recordEntropy W := perfect_readout hW P hit miss

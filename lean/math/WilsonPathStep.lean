@@ -77,9 +77,9 @@ theorem Route.gauge {p q : Axis → ℤ} {l : List Step} (r : Route p l q) (h : 
     obtain ⟨e,b⟩ := a
     rw [hol,hol,ih,regauge_apply]
     cases b
-    · simp only [source,target,Bool.false_eq_true,if_false]
+    · simp only [source,target,Bool.false_eq_true,ite_false]
       group
-    simp only [source,target,if_true]
+    simp only [source,target,ite_true]
     group
 
 variable {N : Type} [TopologicalSpace G] [Fintype N] [DecidableEq N] (R : Colour G N)
@@ -92,7 +92,7 @@ theorem hol_word (l : List Step) (x : Cell → G) :
     obtain ⟨e,b⟩ := a
     rw [hol,word,map_mul,ih]
     cases b
-    · simp only [Bool.false_eq_true,if_false,R.unitary]
+    · simp only [Bool.false_eq_true,ite_false,R.unitary]
       rfl
     rfl
 
@@ -251,7 +251,7 @@ theorem torus_step (hL : L = 2*H) (hH : 1 ≤ H) {β : ℝ} (hb : 0 < β) {E : F
   have ca := ch.cont
   have one := f 1 (fun _ _ _ => rfl) (fun _ _ _ _ _ _ => rfl)
   have two := f (gap ch) (gap_gauge ch) (gap_uses ch)
-  simp only [Q,ContinuousMap.one_apply,mul_one,integral_const,smul_eq_mul,
+  simp only [Q,one_apply,mul_one,integral_const,smul_eq_mul,
     gap,ContinuousMap.coe_mk,value] at one two
   have pl := probability R ν L β
   rw [probReal_univ] at one

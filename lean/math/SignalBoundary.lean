@@ -54,7 +54,7 @@ theorem identity {W V : (ι → ℂ) → ℂ} (a : ∀ Z : ℂ → (ι → ℂ),
         intro j hj
         by_cases k : j = i
         · exact ⟨s,hs,by simp [path,k]⟩
-        simpa only [path,if_neg k] using q j (by simp [k,hj])
+        simpa only [path,ite_eq_right k] using q j (by simp [k,hj])
       have e : path (z i) = z := by
         funext j
         by_cases k : j = i <;> simp [path,k]

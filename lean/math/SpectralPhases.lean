@@ -48,7 +48,7 @@ theorem square (x : H) (g : C(X,ℂ)) :
   apply integral_congr_ae
   refine ae_of_all _ fun z => ?_
   change ((star g * g) z).re = ‖g z‖^2
-  rw [ContinuousMap.mul_apply,ContinuousMap.star_apply,mul_comm,star_def,mul_conj,
+  rw [mul_apply,ContinuousMap.star_apply,mul_comm,star_def,mul_conj,
     normSq_eq_norm_sq,ofReal_re]
 
 theorem unit (x : H) (n : ℕ) (t : ℝ) : ‖Φ (phase p n t) x‖ = ‖x‖ := by
@@ -82,7 +82,8 @@ theorem converges (t : ℝ) (x : H) :
     have l := phase_limit p z t
     simpa only [sub_self,norm_zero,zero_pow (by decide : 2 ≠ 0)] using!
       (((l.comp a).sub (l.comp b)).norm.pow 2)
-  simp only [integral_zero,← square, g,map_sub,sub_apply,← dist_eq_norm] at e
+  simp only [integral_zero,← square] at e
+  simp only [g,map_sub,sub_apply,← dist_eq_norm] at e
   simpa only [Real.sqrt_sq dist_nonneg,Real.sqrt_zero] using e.sqrt
 
 def act (t : ℝ) (x : H) := (converges Φ p t x).choose

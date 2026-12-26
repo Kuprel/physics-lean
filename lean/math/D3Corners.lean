@@ -38,7 +38,7 @@ theorem hole (a : Diagram N) (i : Fin N) (h : 0 < gaps N a i) :
   · have s : ∑ k ∈ Iic j, gaps N a k < ∑ k ∈ Iic i, gaps N a k :=
       sum_lt_sum_of_subset (Iic_subset_Iic.mpr u.le) (mem_Iic.mpr le_rfl)
         (by rw [mem_Iic]; exact not_le.mpr u) h (fun _ _ _ => Nat.zero_le _)
-    change j.val + _ ≠ i.val + _ - 1
+    change j.val + ∑ k ∈ Iic j, gaps N a k ≠ i.val + ∑ k ∈ Iic i, gaps N a k - 1
     have : j.val < i.val := u
     omega
   have w := (strict a).monotone (le_of_not_gt u)

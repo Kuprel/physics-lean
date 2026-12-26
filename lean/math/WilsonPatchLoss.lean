@@ -36,8 +36,8 @@ theorem LocalCost.majorant (h : LocalCost D S K) (p : ∀ x, 0 < D x) :
     have a : mask Sᶜ x = mask Sᶜ y := by
       funext i
       by_cases b : i ∈ Sᶜ
-      · simp only [mask,if_pos b,e b]
-      simp only [mask,if_neg b]
+      · simp only [mask,ite_eq_left b,e b]
+      simp only [mask,ite_eq_right b]
     change ‖F.curry x‖ = ‖F.curry y‖
     congr 1
     ext z
@@ -81,7 +81,7 @@ theorem total_cost (f : C(I → G,ℝ)) :
   let a := resample μ D p univ f
   have z : a = a 1 • (1 : C(I → G,ℝ)) := by
     ext x
-    rw [ContinuousMap.smul_apply,ContinuousMap.one_apply,smul_eq_mul,mul_one]
+    rw [smul_apply,one_apply,smul_eq_mul,mul_one]
     exact resample_outside μ D p univ f x 1 fun _ h => (h trivial).elim
   let v := covariance μ D p
   have k (g) : v.pair g a = 0 := by
@@ -123,16 +123,16 @@ theorem local_product {J : Type*} [Fintype J] (s : Finset J) (u v : J → ℝ)
     ∏ i, u i ≤ exp (s.card * K) * ∏ i, v i := by
   calc
     _ ≤ ∏ i, (if i ∈ s then exp K else 1) * v i := by
-      apply Finset.prod_le_prod (fun i _ => z i)
+      apply Finset.prod_le_prod₀ (fun i _ => z i)
       intro i _
       by_cases b : i ∈ s
-      · rw [if_pos b]
+      · rw [ite_eq_left b]
         exact l i b
-      rw [if_neg b,one_mul,h i b]
+      rw [ite_eq_right b,one_mul,h i b]
     _ = _ := by
       rw [Finset.prod_mul_distrib,← Finset.prod_filter,
         show Finset.univ.filter (fun i => i ∈ s) = s by ext; simp,
-        Finset.prod_const,exp_nat_mul]
+        Finset.prod_const,exp_natCast_mul]
 
 
 end

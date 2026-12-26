@@ -323,10 +323,10 @@ theorem single (g : Generators R K C) (hC : 0 < C) (h : Limit R ν β P) (hb : 0
     (S := fun j => {(j • unit 0,(0:Axis))}) (B := fun j => around unit (j • unit 0,(0:Axis)))
     (J := fun _ => 2 * (Extra.D + 2)) (fun j _ => rest_frames T j) (fun j _ => ⟨fun e he => by
       rw [Finset.mem_singleton.mp he]
-      exact ⟨rfl,tick_self j⟩,fun y _ ne => if_neg fun e => ne (by rw [e]; simp)⟩)
+      exact ⟨rfl,tick_self j⟩,fun y _ ne => ite_eq_right fun e => ne (by rw [e]; simp)⟩)
     (fun j _ e he => by rw [Finset.mem_singleton.mp he])
     (fun j _ p hp => (around_stands (tick_self j) hp).1) (fun j hj => ⟨hj,fun _ => rfl,
-      if_pos rfl,if_neg fun e => by
+      ite_eq_left rfl,ite_eq_right fun e => by
         have := congrFun e 1
         rw [Pi.add_apply,tick_ne j axis10,add_zero] at this
         simp [unit] at this
@@ -339,12 +339,12 @@ theorem single (g : Generators R K C) (hC : 0 < C) (h : Limit R ν β P) (hb : 0
     have q : (a j p.1 = 0 ∨ a j (p.1 + unit p.2.val.2) = 0) ∧
         (a j p.1 - a j (p.1 + unit p.2.val.2))^2 = 1 := by
       rcases e with e | e
-      · have u : a j p.1 = 1 := if_pos e
-        have v : a j (p.1 + unit p.2.val.2) = 0 := if_neg fun z => ne (z.trans e.symm)
+      · have u : a j p.1 = 1 := ite_eq_left e
+        have v : a j (p.1 + unit p.2.val.2) = 0 := ite_eq_right fun z => ne (z.trans e.symm)
         rw [u,v]
         norm_num
-      have u : a j p.1 = 0 := if_neg fun z => ne (e.trans z.symm)
-      have v : a j (p.1 + unit p.2.val.2) = 1 := if_pos e
+      have u : a j p.1 = 0 := ite_eq_right fun z => ne (e.trans z.symm)
+      have v : a j (p.1 + unit p.2.val.2) = 1 := ite_eq_left e
       rw [u,v]
       norm_num
     exact (g.bend_single q.1 _ _).trans_eq (by rw [q.2])

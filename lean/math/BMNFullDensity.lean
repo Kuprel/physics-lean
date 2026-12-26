@@ -34,7 +34,7 @@ theorem edge_component (hJ : 2 ≤ J) (i : Index J) :
     field_simp
     ring
   have e : i.val ≠ 0 := fun a => h (Fin.ext a)
-  rw [Modes.multiplicity,if_neg e,if_neg h]
+  rw [Modes.multiplicity,ite_eq_right e,ite_eq_right h]
   field_simp
   ring
 
@@ -42,7 +42,7 @@ theorem cosine_sum (hJ : 2 ≤ J) :
     4 * (∑ i : Index J, cos (angle J i.val)^2) = (J:ℝ)+3 := by
   have a := congrArg (((J:ℝ)+1) * ·) (parseval hJ (edge_even J))
   rw [edge_sq hJ,mul_sum] at a
-  simp only [edge_component hJ,sum_sub_distrib,← mul_sum,sum_ite_eq',mem_univ,if_true] at a
+  simp only [edge_component hJ,sum_sub_distrib,← mul_sum,sum_ite_eq',mem_univ,ite_true] at a
   linarith
 
 end

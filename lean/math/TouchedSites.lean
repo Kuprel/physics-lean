@@ -42,7 +42,7 @@ theorem frozen_outside (Q : Finset V) (gs : List (Gate V)) {v : V}
   classical
   have h : Frozen (vacuum : Wave V) v := by
     intro s hs
-    exact if_neg (fun he => hs (congrFun he v))
+    exact ite_eq_right (fun he => hs (congrFun he v))
   exact h.run gs fun g hg ht => hx (Finset.mem_filter.mpr ⟨hv, g, hg, ht⟩)
 
 /-- Expand on X only. All bits on Q outside X are known to be false. -/

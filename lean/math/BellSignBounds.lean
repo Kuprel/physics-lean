@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Even moments of random signed sums
@@ -55,7 +56,7 @@ theorem sign_pair (i j : ι) :
     (𝔼 s, sign s i * sign s j) = if i = j then 1 else 0 := by
   by_cases hij : i = j
   · subst j; simp
-  rw [if_neg hij]
+  rw [ite_eq_right hij]
   have h := flip_avg i (fun s => sign s i * sign s j)
   simp only [sign_flip,sign_other _ (Ne.symm hij),neg_mul,expect_neg_distrib] at h
   linarith

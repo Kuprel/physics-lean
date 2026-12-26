@@ -97,7 +97,7 @@ theorem weight_drop [Fintype I] {n : I → Finset I} {a w : I → ℝ}
     exact v.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast size i)
       (mul_nonneg (by norm_num) (hw i)))
   simp only [moved,add_mul,sub_mul,ite_mul,zero_mul,sum_add_distrib,sum_sub_distrib,
-    sum_ite_eq',mem_univ,if_true,← sum_filter,filter_mem_eq_inter,univ_inter,← mul_sum]
+    sum_ite_eq',mem_univ,ite_true,← sum_filter,filter_mem_eq_inter,univ_inter,← mul_sum]
   linarith only [mul_le_mul_of_nonneg_left l (ha i)]
 
 end
@@ -204,10 +204,10 @@ theorem avg_range (x y : X) (f : C(X,ℝ)) (A : ℝ) (h : ∀ u v, |f u - f v| �
     |avg T x f - avg T y f| ≤ (1 - T.δ) * A := by
   obtain ⟨v,_,hv⟩ := isCompact_univ.exists_isMinOn ⟨x,Set.mem_univ _⟩ f.continuous.continuousOn
   have l (u) : f v * (1 : C(X,ℝ)) u ≤ f u := by
-    rw [ContinuousMap.one_apply,mul_one]
+    rw [one_apply,mul_one]
     exact hv (Set.mem_univ u)
   have r (u) : f u ≤ (A + f v) * (1 : C(X,ℝ)) u := by
-    rw [ContinuousMap.one_apply,mul_one,← sub_le_iff_le_add]
+    rw [one_apply,mul_one,← sub_le_iff_le_add]
     exact (le_abs_self _).trans (h u v)
   have a := T.ratio (g := 1) (fun _ => one_pos) l r 1 x y
   rw [pow_one,add_sub_cancel_right] at a
@@ -268,14 +268,14 @@ theorem resample_osc [Nonempty G] {f : C(I → G,ℝ)} {a : I → ℝ} (hf : Osc
   intro j x y h
   by_cases e : j = i
   · subst j
-    rw [fixed T i (own x y h) f h,sub_self,abs_zero,moved,if_pos rfl,sub_self,zero_add]
+    rw [fixed T i (own x y h) f h,sub_self,abs_zero,moved,ite_eq_left rfl,sub_self,zero_add]
     split
     · exact div_nonneg (hf.pos i) (by norm_num)
     exact le_rfl
   have b : |avg T x (vary i f x) - avg T x (vary i f y)| ≤ a j :=
     avg_close T x _ _ _ (fun z => hf j _ _ (replace_apart i j h z))
   change |avg T x (vary i f x) - avg T y (vary i f y)| ≤ _
-  rw [moved,if_neg e,sub_zero]
+  rw [moved,ite_eq_right e,sub_zero]
   refine (abs_sub_le _ (avg T x (vary i f y)) _).trans (add_le_add b ?_)
   split
   · have q := avg_range T x y (vary i f y) (a i) (fun z w => hf i _ _ (replace_same i y z w))
@@ -458,7 +458,7 @@ theorem conditional (i : I) (F f : C(I → G,ℝ))
     ∫ z, A.weight univ (replace i x z) * F (replace i x z) * g (replace i x z) ∂μ
   simp only [d,r,mul_assoc,integral_const_mul,integral_mul_const]
   have a : T.act 1 x = ∫ z, T.K x z ∂μ := by
-    simp only [Step.act,ContinuousMap.coe_mk,ContinuousMap.one_apply,mul_one]
+    simp only [Step.act,ContinuousMap.coe_mk,one_apply,mul_one]
     rfl
   have b := T.act_pos (g := 1) (fun _ => one_pos) x
   rw [← a]
@@ -522,7 +522,7 @@ theorem weighted {w : I → ℝ} (hw : ∀ j, 0 ≤ w j)
   refine decay hw A.size nearby (A.pair μ F) (mul_nonneg hm (A.mass μ).le) ?_
     (A.lip μ F hm hF) ?_ hf
   · intro c
-    simpa only [pair,ContinuousMap.one_apply,ContinuousMap.const_apply,mul_one,
+    simpa only [pair,one_apply,ContinuousMap.const_apply,mul_one,
       integral_mul_const,zero_mul] using congrArg (fun x => x * c) center
   intro u b hb i
   let T := A.step μ i
@@ -555,7 +555,7 @@ theorem expected (F : C(I → G,ℝ)) {M : ℝ} (hm : 0 ≤ M) (hF : ∀ x, |F x
     |A.expect μ F| ≤ M := by
   have b := A.lip μ F hm hF 1 0 1 (by intro; simp)
   rw [expect,abs_div,abs_of_pos (A.mass μ),div_le_iff₀ (A.mass μ)]
-  simpa only [pair,ContinuousMap.one_apply,ContinuousMap.zero_apply,mul_one,mul_zero,
+  simpa only [pair,one_apply,zero_apply,mul_one,mul_zero,
     integral_zero,sub_zero] using b
 
 omit [T2Space G] in
@@ -576,7 +576,7 @@ theorem covariance (F f : C(I → G,ℝ)) :
 omit [T2Space G] in
 theorem centered_zero (F : C(I → G,ℝ)) : A.pair μ (A.centered μ F) 1 = 0 := by
   have e : A.expect μ 1 = 1 := by
-    simp only [expect,ContinuousMap.one_apply,mul_one]
+    simp only [expect,one_apply,mul_one]
     exact div_self (A.mass μ).ne'
   have h := A.covariance μ F 1
   rw [mul_one,e,mul_one,sub_self,div_eq_iff (A.mass μ).ne',zero_mul] at h
@@ -633,7 +633,7 @@ theorem cluster (d : I → ℕ)
     exact (abs_sub _ _).trans (add_le_add (hF x) (A.expected μ F hm hF))
   have v (i) (hi : w i < 1) (x y) (h : Apart i x y) : A.centered μ F x = A.centered μ F y := by
     have p : d i ≠ 0 := by intro p; simp [w,p] at hi
-    simp only [centered,ContinuousMap.sub_apply,ContinuousMap.const_apply,left i p x y h]
+    simp only [centered,sub_apply,ContinuousMap.const_apply,left i p x y h]
   have a₀ := A.weighted μ hw e (A.centered μ F) f (show 0 ≤ 2 * M by positivity) c (A.centered_zero μ F) v u
   have k : ∑ i, a i * w i ≤ (s.card : ℝ) * (2 * B * (1/2 : ℝ)^r) := by
     simp only [a,ite_mul,zero_mul,← sum_filter,filter_mem_eq_inter,univ_inter]
@@ -948,7 +948,7 @@ theorem haar_right : ν.IsMulRightInvariant := by
   constructor
   intro g
   have : IsProbabilityMeasure (ν.map (· * g)) :=
-    Measure.isProbabilityMeasure_map (measurable_mul_const g).aemeasurable
+    inferInstance
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 /-- Product Haar prior, tilted by the normalized Wilson density. -/

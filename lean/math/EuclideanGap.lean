@@ -33,14 +33,15 @@ theorem gap (S : Heat H) (h : IsSelfAdjoint H) (unit : ‖Ω‖ = 1)
   let u := x - a • Ω
   let z := y - (r:ℂ) • x
   have hΩ : ⟪Ω,u⟫_ℂ = 0 := by
-    simp [u,inner_self_eq_norm_sq_to_K,unit,a]
+    rw [inner_sub_right,inner_smul_right,inner_self_eq_norm_sq_to_K,unit]
+    simp [a]
   have hΩ' : ⟪u,Ω⟫_ℂ = 0 := inner_eq_zero_symm.mp hΩ
   have hu : (u,y) ∈ H.graph := by
     simpa [u] using H.graph.sub_mem hp (H.graph.smul_mem a vac)
   have vz : ‖a • Ω‖ ≤ r⁻¹ * ‖z‖ := by
     have b := norm_inner_le_norm (𝕜 := ℂ) Ω z
     rw [show ⟪Ω,z⟫_ℂ = -(r:ℂ)*a by
-      simp [z,a,orth],norm_mul,norm_neg,Complex.norm_real,
+      rw [inner_sub_right,inner_smul_right,orth,zero_sub,neg_mul],norm_mul,norm_neg,Complex.norm_real,
       Real.norm_eq_abs,abs_of_pos pos,unit,one_mul] at b
     rw [norm_smul,unit,mul_one,le_inv_mul_iff₀ pos]
     exact b

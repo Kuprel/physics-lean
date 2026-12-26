@@ -129,7 +129,7 @@ theorem from_gram (a : E → X) (ht : Total a)
                        map_zero' := inner_zero_right _
                        map_add' := fun _ _ => inner_add_right _ _ _}
     map_zero' := by ext; simp
-    map_add' := by intros; ext; simp
+    map_add' := by intros; ext; exact inner_add_left _ _ _
   }
   have hs : ∀ f g, C g f = conj (C f g) := fun f g => (inner_conj_symm g f).symm
   obtain ⟨W,h₀,hstar,hm,hv,hc⟩ := WeylConstruction.vacuum C hs a ht ha

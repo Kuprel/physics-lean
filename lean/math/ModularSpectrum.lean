@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A thermal bound from the two-temperature modular identity

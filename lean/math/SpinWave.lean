@@ -57,15 +57,15 @@ theorem wave_one : wave k move D 1 = 1 := by
   ext ψ p
   rw [wave_apply,induced_apply]
   change phase 0 p • D (wignerElement _ _ _ 1 ((1:Spinor)⁻¹ • p)) (ψ ((1:Spinor)⁻¹ • p)) = ψ p
-  rw [phase_zero,one_smul,wignerElement_one,map_one,inv_one,one_smul,Module.End.one_apply]
+  rw [phase_zero,one_smul,wignerElement_one,map_one,inv_one,one_smul,one_apply_eq_self]
 
 theorem wave_mul (g h : Lifted) :
     wave k move D (g*h) = wave k move D g * wave k move D h := by
   ext ψ p
-  rw [Module.End.mul_apply,wave_apply,wave_apply]
+  rw [mul_apply_eq_comp,wave_apply,wave_apply]
   change phase (g.shift + matrix g.linear *ᵥ h.shift) p •
     induced k (representatives k move) (carries k move) D (g.linear*h.linear) ψ p = _
-  rw [phase_law,induced_mul,Module.End.mul_apply,induced_apply,induced_apply _ _ _ _ g.linear
+  rw [phase_law,induced_mul,mul_apply_eq_comp,induced_apply,induced_apply _ _ _ _ g.linear
     (wave k move D h ψ),wave_apply,map_smul,mul_smul]
 
 def particle : Lifted →* Module.End ℂ (Shell m → V) where
@@ -76,7 +76,7 @@ def particle : Lifted →* Module.End ℂ (Shell m → V) where
 theorem translation (a : Four) (ψ : Shell m → V) (p : Shell m) :
     particle k move D ⟨a,1⟩ ψ p = phase a p • ψ p := by
   change phase a p • induced k (representatives k move) (carries k move) D 1 ψ p = _
-  rw [induced_one,Module.End.one_apply]
+  rw [induced_one,one_apply_eq_self]
 
 theorem reference (h : MulAction.stabilizer Spinor k) (ψ : Shell m → V) :
     particle k move D ⟨0,h.1⟩ ψ k = D h (ψ k) := by

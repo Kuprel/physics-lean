@@ -128,7 +128,7 @@ theorem localized (R : Regular N W) (h : LocalTest N W A)
       estimate W A (g t) (u t)ᶜ
   apply e.congr
   filter_upwards [eventually_ge_atTop (d/8 / (r/2))] with t ht
-  rw [if_pos ((div_le_iff₀' (half_pos hr)).mp ht)]
+  rw [ite_eq_left ((div_le_iff₀' (half_pos hr)).mp ht)]
   change _ = (∫ a, W.integrand A (g t) a) - L t
   rw [← integral_add_compl (show MeasurableSet (u t) from measurable ..)
     (W.integrable A (g t) hc),add_sub_cancel_left]

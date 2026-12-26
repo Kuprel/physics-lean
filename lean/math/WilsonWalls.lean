@@ -29,24 +29,24 @@ theorem prod_int (f g : C(X,ℂ)) : Integrable (fun x => star (f (θ x)) * g x) 
     (HasCompactSupport.of_compactSpace _)
 
 theorem sub_left (f g k : C(X,ℂ)) : reflect μ θ (f-g) k = reflect μ θ f k - reflect μ θ g k := by
-  simp only [reflect,ContinuousMap.sub_apply,star_sub,sub_mul,
+  simp only [reflect,sub_apply,star_sub,sub_mul,
     integral_sub (prod_int μ θ f k) (prod_int μ θ g k),Complex.sub_re]
 
 theorem sub_right (f g k : C(X,ℂ)) : reflect μ θ f (g-k) = reflect μ θ f g - reflect μ θ f k := by
-  simp only [reflect,ContinuousMap.sub_apply,mul_sub,
+  simp only [reflect,sub_apply,mul_sub,
     integral_sub (prod_int μ θ f g) (prod_int μ θ f k),Complex.sub_re]
 
 theorem scale_left (a : ℝ) (f g : C(X,ℂ)) :
     reflect μ θ (a • f) g = a * reflect μ θ f g := by
   have r (x : X) : star ((a • f) (θ x)) * g x = (a:ℂ)*(star (f (θ x))*g x) := by
-    rw [ContinuousMap.smul_apply,Complex.real_smul,star_mul',Complex.star_def,
+    rw [smul_apply,Complex.real_smul,star_mul',Complex.star_def,
       Complex.conj_ofReal,mul_assoc]
   simp only [reflect,r,integral_const_mul,Complex.re_ofReal_mul]
 
 theorem scale_right (a : ℝ) (f g : C(X,ℂ)) :
     reflect μ θ f (a • g) = a * reflect μ θ f g := by
   have r (x : X) : star (f (θ x)) * (a • g) x = (a:ℂ)*(star (f (θ x))*g x) := by
-    rw [ContinuousMap.smul_apply,Complex.real_smul,mul_left_comm]
+    rw [smul_apply,Complex.real_smul,mul_left_comm]
   simp only [reflect,r,integral_const_mul,Complex.re_ofReal_mul]
 
 theorem test_eq (a : ℝ) (f g j k : C(X,ℂ)) :
@@ -85,12 +85,12 @@ theorem Uses.intersection {A B : Set I} {f : C(I → G,ℝ)} (u : Uses A f) (v :
     Uses (A ∩ B) f := by
   intro x y e
   let w := fun i => if i ∈ A then x i else y i
-  have a : EqOn x w A := fun i hi => (if_pos hi).symm
+  have a : EqOn x w A := fun i hi => (ite_eq_left hi).symm
   have b : EqOn w y B := by
     intro i j
     by_cases h : i ∈ A
-    · exact (show w i = x i from if_pos h).trans (e ⟨h,j⟩)
-    exact if_neg h
+    · exact (show w i = x i from ite_eq_left h).trans (e ⟨h,j⟩)
+    exact ite_eq_right h
   exact (u x w a).trans (v w y b)
 
 omit [μ.IsMulLeftInvariant] in
@@ -125,7 +125,7 @@ theorem reflected_mean (l : LocalRatio D H (H ∪ W)) (o : W ⊆ Hᶜ)
   have w : Uses W R := wall_projection μ D hd l u
   have e : (R * f.comp θ).comp θ = f*R := by
     ext x
-    simp only [ContinuousMap.comp_apply,ContinuousMap.mul_apply,inv,w _ x (fixed x),mul_comm]
+    simp only [ContinuousMap.comp_apply,mul_apply,inv,w _ x (fixed x),mul_comm]
   calc
     _ = mean μ D (R * f.comp θ) := mean_condition μ D hd H f v
     _ = mean μ D (f*R) := by rw [← symm (R * f.comp θ),e]
@@ -179,7 +179,7 @@ theorem tilt_invariant (θ : C(I → G,I → G)) (m : MeasurePreserving θ μ μ
     (e : ∀ x, D (θ x) = D x) (f : C(I → G,ℝ)) : mean μ D (f.comp θ) = mean μ D f := by
   have w := integral_map (μ := μ) m.measurable.aemeasurable (D*f).continuous.aestronglyMeasurable
   rw [m.map_eq] at w
-  simp only [ContinuousMap.mul_apply,e] at w
+  simp only [mul_apply,e] at w
   change ((∫ x, D x * f (θ x) ∂μ) / (∫ x, D x ∂μ)) = (∫ x, D x * f x ∂μ) / (∫ x, D x ∂μ)
   rw [w]
 
@@ -192,7 +192,7 @@ omit [T2Space G] [SecondCountableTopology G] in
 theorem inv_haar : ν.IsInvInvariant := by
   have := WilsonLocal.haar_right ν
   have : IsProbabilityMeasure ν.inv :=
-    Measure.isProbabilityMeasure_map (measurable_inv (G := G)).aemeasurable
+    by unfold Measure.inv; infer_instance
   have : ν.inv.IsHaarMeasure := by constructor
   exact ⟨Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _⟩
 
@@ -215,8 +215,8 @@ theorem reverse_haar (A : Set I) :
   let f : I → G → G := fun i x => if i ∈ A then x⁻¹ else x
   have m (i) : MeasurePreserving (f i) ν ν := by
     by_cases g : i ∈ A
-    · simp only [f,if_pos g]; exact Measure.measurePreserving_inv ν
-    · simp only [f,if_neg g]; exact MeasurePreserving.id _
+    · simp only [f,ite_eq_left g]; exact Measure.measurePreserving_inv ν
+    · simp only [f,ite_eq_right g]; exact MeasurePreserving.id _
   exact measurePreserving_pi (fun _ => ν) (fun _ => ν) (f := f) m
 
 end
@@ -305,7 +305,7 @@ theorem reflect_eq (θ : C(I → G,I → G)) (f : C(I → G,ℂ)) :
   rw [← map_add,← integral_tilt μ D hd,WilsonPairing.reflect,
     ← RCLike.re_eq_complex_re, ← integral_re (WilsonPairing.prod_int (tilt μ D) θ f f),
     RCLike.re_eq_complex_re]
-  simp only [realPart,imagPart,ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.comp_apply,
+  simp only [realPart,imagPart,add_apply,mul_apply,ContinuousMap.comp_apply,
     ContinuousMap.coe_mk,Complex.star_def,Complex.mul_re,Complex.conj_re,Complex.conj_im,
     mul_neg,sub_neg_eq_add,mul_comm]
 
@@ -463,7 +463,7 @@ theorem resample_change (a : ∀ x i, T x i = x (σ i)) (t : MeasurePreserving T
     resample μ D hd A (f.comp T) = (resample μ D hd (σ ⁻¹' A) f).comp T := by
   have z : D * f.comp T = (D*f).comp T := by
     ext x
-    simp only [ContinuousMap.comp_apply,ContinuousMap.mul_apply,d]
+    simp only [ContinuousMap.comp_apply,mul_apply,d]
   have r (x : I → G) : prior μ A D x = prior μ (σ ⁻¹' A) D (T x) := by
     have u := prior_change μ σ T a t A D x
     rwa [show D.comp T = D from ContinuousMap.ext d] at u

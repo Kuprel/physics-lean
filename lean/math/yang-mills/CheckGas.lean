@@ -52,7 +52,7 @@ theorem gas_paid (h : H.KBound p w) (a : w ≤ 1)
   intro i _
   split
   next v =>
-    rw [if_pos ((H.forced i).inventory_sup v)]
+    rw [ite_eq_left ((H.forced i).inventory_sup v)]
     exact (r i).trans (mul_le_mul_of_nonneg_left ((z i).2 U) (exp_pos _).le)
   next => exact (m x).1 i
 
@@ -66,7 +66,7 @@ theorem gas_bound (h : H.KBound p w) (a : w ≤ 1) (U : Config G c) :
   unfold Activities.gasOccurrence at g ⊢
   split
   next y => exact ⟨gas_exact y,(norm_prod _ _).le⟩
-  next y => exact (g (if_neg y)).elim
+  next y => exact (g (ite_eq_right y)).elim
 
 theorem marked_bound (h : R.activities.KBound R.p w) (a : w ≤ 1)
     (y : Summable (fun i => ‖P.forced i U‖)) :
@@ -83,7 +83,7 @@ theorem marked_bound (h : R.activities.KBound R.p w) (a : w ≤ 1)
     refine ⟨gas_exact z,(norm_sum_le _ _).trans ?_⟩
     simp only [norm_mul,norm_prod,Complex.norm_real]
     exact le_rfl
-  next z => exact (g (if_neg z)).elim
+  next z => exact (g (ite_eq_right z)).elim
 
 theorem marked_remote (h : R.activities.KBound R.p w) (a : w ≤ 1)
     (s : P.Format o A R) (r : P.remBound o R κ B)

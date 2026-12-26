@@ -39,7 +39,7 @@ theorem band_real (z : ↥(spectrum ℂ M.T)) : z.val.re ∈ unitInterval := by
 
 def bandMap : C(↥(spectrum ℂ M.T),Band) :=
   ⟨fun z => ⟨z.val.re,M.band_real z⟩,
-    (continuous_re.comp continuous_subtype_val).subtype_mk _⟩
+    (continuous_re.comp continuous_subtypeVal).subtype_mk _⟩
 
 def cc : ComplexBand →⋆ₐ[ℂ] (E →L[ℂ] E) :=
   (cfcHom (R := ℂ) M.pos.isSelfAdjoint.isStarNormal).comp

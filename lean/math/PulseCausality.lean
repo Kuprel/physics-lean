@@ -57,7 +57,7 @@ theorem contraction {p q : Site} {ζ : ℝ} {value : ℂ}
   have law (v : H) : a (b v) = -(ζ : ℂ) • b (a v) := by
     apply inj
     have h := LinearMap.congr_fun (loc.commute X Y Z hx hy adj) (J₀ v)
-    rw [Module.End.mul_apply, Module.End.mul_apply, right, left, left, flip] at h
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, right, left, left, flip] at h
     rw [map_smul]
     exact h
   rw [law, neg_smul, neg_add_cancel, inner_zero_right]

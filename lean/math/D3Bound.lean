@@ -60,8 +60,8 @@ theorem saturates (hN : 0 < N) (hr : r ∈ Ioc (0:ℝ) 1) (h : 0 < lapseSq r v w
     have hd : defect r v w = 0 := by
       apply (mul_eq_zero.mp _).resolve_left hp.ne'
       rw [← difference N h,e,sub_self,mul_zero]
-    rw [defect,add_eq_zero_iff_of_nonneg (by positivity) (sq_nonneg _),
-      add_eq_zero_iff_of_nonneg (sq_nonneg _) (by positivity)] at hd
+    rw [defect,add_eq_zero_iff_of_nonneg_left (by positivity) (sq_nonneg _),
+      add_eq_zero_iff_of_nonneg_left (sq_nonneg _) (by positivity)] at hd
     refine ⟨sq_eq_zero_iff.mp hd.1.1,?_⟩
     rcases mul_eq_zero.mp hd.1.2 with a|a
     · left; nlinarith

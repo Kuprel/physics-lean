@@ -29,7 +29,6 @@ theorem tensor_control {a b : ℕ} {g : Module.End ℝ (Space a)} {h : Module.En
   apply K.injective
   rw [K.apply_symm_apply]
   induction t with
-  | zero => simp
   | add s t hs ht => simp only [map_add,hs,ht]
   | tmul x y =>
     rw [TensorProduct.map_tmul]

@@ -30,7 +30,7 @@ theorem projection_trace (P : Q) (h : P * P = P) (h0 : P ≠ 0) (h1 : P ≠ 1) :
       · exact (h0 (by ext a b; fin_cases a <;> fin_cases b <;> simp [ha,hd,h01,h10])).elim
       · simp [ha,hd]
       · simp [ha,hd]
-      · exact (h1 (by ext a b; fin_cases a <;> fin_cases b <;> simp [ha,hd,h01,h10,one_apply])).elim
+      · exact (h1 (by ext a b; fin_cases a <;> fin_cases b <;> simp [ha,hd,h01,h10,Matrix.one_apply])).elim
     · apply mul_left_cancel₀ h10
       linear_combination eq 1 0
   · apply mul_left_cancel₀ h01
@@ -109,7 +109,7 @@ theorem grouped_mixture {X : Pair} {P : Fin m → Bool → Q} {R : Fin n → Boo
       Complex.re_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
-    by_cases hu : f x u = r <;> by_cases hv : g y v = s <;> simp only [hu,hv,if_pos,if_neg,not_false_eq_true,and_true,
+    by_cases hu : f x u = r <;> by_cases hv : g y v = s <;> simp only [hu,hv,ite_eq_left,ite_eq_right,not_false_eq_true,and_true,
       and_false,zero_kronecker,kronecker_zero,Matrix.mul_zero,trace_zero,Complex.zero_re]
   rw [e]
   have dist (T : Prop) [Decidable T] (k : ι → ℝ) :

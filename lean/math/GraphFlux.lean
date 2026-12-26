@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Discrete flux, work and electrostatic energy
@@ -132,8 +133,7 @@ theorem poisson (a : E → ℝ) : ∃ φ, G.laplace φ = G.boundary a := by
     apply Submodule.eq_of_le_of_finrank_eq
     · rw [mulVecLin_mul]
       exact LinearMap.range_comp_le_range _ _
-    · change (Bᵀ * B).rank = Bᵀ.rank
-      rw [rank_transpose_mul_self, rank_transpose]
+    · rw [finrank_range_mulVecLin, finrank_range_mulVecLin, rank_transpose_mul_self, rank_transpose]
   have h : G.boundary a ∈ LinearMap.range (Bᵀ * B).mulVecLin := by
     rw [eq]
     exact ⟨a,G.incidence_boundary a⟩

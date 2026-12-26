@@ -24,7 +24,7 @@ theorem contract_pair (p q : V) (c d : Fin 4) :
   have e (b : Fin 4) : (∑ a, B.lower p a * B.rm c d a b) =
       B.sec c d * (B.lower p c * B.g d b - B.lower p d * B.g c b) := by
     simp only [rm,← mul_assoc,mul_sub,mul_ite,mul_zero,Finset.sum_sub_distrib,
-      Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      Finset.sum_ite_eq',Finset.mem_univ,ite_true]
     ring
   simp only [e]
   simp only [lower,Matrix.mulVec,dotProduct,Finset.mul_sum,Finset.sum_sub_distrib,mul_sub]

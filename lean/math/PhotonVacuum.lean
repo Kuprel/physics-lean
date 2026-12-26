@@ -103,7 +103,7 @@ theorem boundary (t r : ℝ) (hn : r^2 - t^2 ≠ 0) :
     push_cast
     linear_combination (((t:ℂ)-r) * (t+r)) * Complex.I_sq
   have h : ContinuousAt (fun ε => part ε t r) 0 := by
-    apply ContinuousAt.div continuousAt_const
+    apply ContinuousAt.div₀ continuousAt_const
     · unfold rate; fun_prop
     · exact pow_ne_zero _ (eq.symm ▸ (by exact_mod_cast hn : (↑(r^2-t^2):ℂ) ≠ 0))
   simpa only [part,eq] using (h.tendsto.mono_left
@@ -126,7 +126,7 @@ theorem limit (ζ : ℝ) (x : Event) (hx : interval x ≠ 0) :
   rw [D,D,interval_neg]
   refine (h₁.add (h₂.const_mul (ζ:ℂ))).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ε he
-  simp only [reading,dif_pos (show 0 < ε from he),contraction, Bool.true_eq_false,
+  simp only [reading,dite_eq_left (show 0 < ε from he),contraction, Bool.true_eq_false,
     Bool.false_eq_true, ↓reduceIte, overlap, sub_zero, zero_sub]
 
 def C (ζ : ℝ) (x : Event) :=
@@ -136,7 +136,7 @@ theorem given_field (ζ : ℝ) : GivenField (C ζ) D 1 1 1 ζ := by
   refine ⟨Or.inl one_ne_zero, fun x => ?_, ?_⟩
   · by_cases hx : interval x = 0
     · simp [C,D,interval_neg,hx]
-    · rw [C,if_neg hx,(limit ζ x hx).limUnder_eq]
+    · rw [C,ite_eq_right hx,(limit ζ x hx).limUnder_eq]
       simp
   · have h : 0 < interval ![0,1,0,0] := by simp [interval]
     exact ⟨_, h, div_ne_zero (by norm_num) (pow_ne_zero _ (by exact_mod_cast h.ne'))⟩

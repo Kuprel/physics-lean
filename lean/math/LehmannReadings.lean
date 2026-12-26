@@ -24,7 +24,7 @@ def energy (p : ℝ × Space) := Real.sqrt (p.1 + p.2 0 ^ 2 + p.2 1 ^ 2 + p.2 2 
 def point (p : ℝ × Space) : Four := ![energy p,p.2 0,p.2 1,p.2 2]
 
 theorem measurable_point : Measurable point := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   fin_cases i <;> simp [point,energy] <;> fun_prop
 

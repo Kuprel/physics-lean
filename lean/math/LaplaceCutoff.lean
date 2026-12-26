@@ -25,7 +25,7 @@ theorem integrable_limit {μ : Measure ℝ} {G : ℕ → ℝ → ℝ} {f : ℝ �
   refine liminf_le_of_le (h := fun y a => ?_)
   obtain ⟨n,k⟩ := a.exists
   refine k.trans ?_
-  rw [← ofReal_integral_norm_eq_lintegral_enorm (i n)]
+  rw [← ofReal_integral_norm_eq_lintegral_eNorm (i n)]
   apply ENNReal.ofReal_le_ofReal
   refine le_trans (le_of_eq (integral_congr_ae ?_)) (b n)
   exact (p n).mono fun _ x => Real.norm_of_nonneg x

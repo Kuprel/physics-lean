@@ -86,7 +86,7 @@ theorem quotient_weighted (D : SectionData F) (i : 0 < R.eval U) (j : 0 < R.eval
     gas R U * gas R V * ‖quotient P o D R U - quotient P o D R V‖ ≤
       2 * exp (-R.p.supportExponent*n) * B * (1 + κ) := by
   have p := mul_pos (gas_pos i) (gas_pos j)
-  have q := mul_le_one₀ (gas_le_one h a U) (gas_pos j).le (gas_le_one h a V)
+  have q := (mul_le_of_le_one_left (gas_pos j).le (gas_le_one h a U)).trans (gas_le_one h a V)
   have y := quotient_bound D i j h a f s r l e
   obtain ⟨b,z,g,u,v,_⟩ := r
   have b' : 0 ≤ B := by linarith

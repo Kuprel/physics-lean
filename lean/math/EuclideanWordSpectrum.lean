@@ -38,7 +38,7 @@ theorem band (r : ↥(spectrum ℝ M.T)) : r.val ∈ unitInterval := by
     (le_abs_self _).trans ((spectrum.norm_le_norm_of_mem r.property).trans M.bound)⟩
 
 def restrictBand : C(↥(spectrum ℝ M.T),Band) :=
-  ⟨fun r => ⟨r.val,M.band r⟩,continuous_subtype_val.subtype_mk _⟩
+  ⟨fun r => ⟨r.val,M.band r⟩,continuous_subtypeVal.subtype_mk _⟩
 
 def calculus : FunctionOnBand →⋆ₐ[ℝ] (H →L[ℂ] H) :=
   (cfcHom (R := ℝ) M.pos.isSelfAdjoint).comp (ContinuousMap.compStarAlgHom' ℝ ℝ M.restrictBand)
@@ -71,10 +71,10 @@ theorem eigen {v : H} {z : Band} (e : M.T v = (z:ℝ) • v) (f : FunctionOnBand
   | constant r => exact M.const_apply r _
   | coordinate => rw [M.identity]; exact e
   | add f g hf hg => rw [map_add,add_apply,hf,hg,
-      ContinuousMap.add_apply,add_smul]
+      add_apply,add_smul]
   | mul f g hf hg =>
     rw [map_mul,mul_apply_eq_comp,hg,← Complex.coe_smul,map_smul,
-      Complex.coe_smul,hf,ContinuousMap.mul_apply,mul_comm,mul_smul]
+      Complex.coe_smul,hf,mul_apply,mul_comm,mul_smul]
   | closed =>
     exact isClosed_eq (M.continuous.clm_apply continuous_const)
       (show Continuous (fun f : FunctionOnBand => f z • v) by fun_prop)

@@ -39,8 +39,8 @@ theorem fix_and_turn (ne : i ≠ j) {x y : V}
   obtain ⟨A,a,h⟩ := MeasurementMixtures.gram e
   have val (l : Fin n) : A *ᵥ (columns i x).col l = (columns i y).col l := by
     rw [← mulVec_single_one,mulVec_mulVec,h,mulVec_single_one]
-  exact ⟨A,a,by simpa only [col,if_true] using val i,
-    by simpa only [col,ne.symm,if_false] using val j⟩
+  exact ⟨A,a,by simpa only [col,ite_true] using val i,
+    by simpa only [col,ne.symm,ite_false] using val j⟩
 
 theorem compress (ne : i ≠ j) (ki : k ≠ i) (kj : k ≠ j) {x : V}
     (hx : star x ⬝ᵥ x = 1) :

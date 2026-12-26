@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Lines adapted to arbitrary distinct overlap orders

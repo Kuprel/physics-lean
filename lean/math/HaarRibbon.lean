@@ -84,12 +84,12 @@ theorem vanish (h k : ℕ) (b : Finset (Fin (k+1))) (e : b.Nonempty) (d : b ≠ 
   obtain ⟨i,q⟩ := e
   have w : ¬∀ i, i ∉ b := fun a => a i q
   rw [integrate]
-  simp only [if_neg v,if_neg w,integral_zero]
+  simp only [ite_eq_right v,ite_eq_right w,integral_zero]
 
 theorem all_faces (h k : ℕ) :
     connected R ν h k = R.coeff ν ^ k / (Fintype.card n : ℝ)^(2*h) := by
   rw [connected,minimal _ (vanish R ν h k),integrate]
-  simp only [mem_univ,implies_true,if_true,integral_const_mul,handles,Colour.χ_one,mul_one_div]
+  simp only [mem_univ,implies_true,ite_true,integral_const_mul,handles,Colour.χ_one,mul_one_div]
 
 end
 end Theory.HaarGraph

@@ -146,9 +146,9 @@ theorem compatible_lorentz (hc : Compatible (tangent D) C h) (hs : Kᵀ = K) (hh
   intro a
   ext i j
   cases a using Fin.cases <;> cases i using Fin.cases <;> cases j using Fin.cases <;>
-    simp [ambient,connection,block,lorentz,Fin.sum_univ_succ,Matrix.mul_apply,h1,h2]
+    simp [Function.swap, ambient,connection,block,lorentz,Fin.sum_univ_succ,Matrix.mul_apply,h1,h2]
   · simpa using congrFun (congrFun hd _ ) _
-  · simp [h3]
+  · simp [Function.swap, h3]
   · simpa [tangent,Matrix.mul_apply] using congrFun (congrFun (hc _) _) _
 
 theorem connection_is_metric (hc : Compatible (tangent D) C h) (ht : TorsionFree C)

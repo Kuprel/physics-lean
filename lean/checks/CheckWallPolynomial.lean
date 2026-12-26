@@ -24,7 +24,7 @@ abbrev Index (g : GaugeGroup) (l : ℕ+) := Link l × Fin (g.n+1) × Fin (g.n+1)
 
 def entries (i : Index g l) : C(Configuration g l,ℂ) :=
   ⟨fun U => (U i.1).1.1 i.2.1 i.2.2,
-    (continuous_subtype_val.comp (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp (continuous_subtypeVal.comp
       (continuous_apply i.1))).matrix_elem i.2.1 i.2.2⟩
 
 theorem separate (U V : Configuration g l) (e : ∀ i, entries i U = entries i V) : U = V := by
@@ -47,14 +47,14 @@ theorem reads_hide (A : Set (Link l)) (a : C(Configuration g l,ℂ)) :
   funext i
   change mask A U i = mask A V i
   by_cases w : i ∈ A
-  · simp only [mask,if_pos w,h w]
-  simp only [mask,if_neg w]
+  · simp only [mask,ite_eq_left w,h w]
+  simp only [mask,ite_eq_right w]
 
 theorem fixed_hide (A : Set (Link l)) {P : C(Configuration g l,ℂ)}
     (h : Reads A P) : P.comp (hide g A) = P := by
   apply ContinuousMap.ext
   intro U
-  exact h _ _ fun i hi => if_pos hi
+  exact h _ _ fun i hi => ite_eq_left hi
 
 def poly (A : Set (Link l)) (p : Code g l) :=
   (MatrixTests.eval entries p).comp (hide g A)

@@ -50,9 +50,9 @@ theorem reading_continuous (A : WightmanTheory H L) (w : FieldWord L) :
     change Continuous fun t : ℝ => (PiLp.single 2 (Fin.last 3) t : Spacetime) i
     simp only [PiLp.single_apply]
     by_cases hi : i = Fin.last 3
-    · simp only [if_pos hi]
+    · simp only [ite_eq_left hi]
       exact continuous_id
-    · simp only [if_neg hi]
+    · simp only [ite_eq_right hi]
       exact continuous_const
   exact Complex.continuous_re.comp
     ((continuous_const (y := x)).inner (𝕜 := ℂ) ((A.translations.stronglyContinuous x).comp c))

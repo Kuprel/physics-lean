@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Separated Schwartz tests determine a continuous kernel
@@ -77,7 +78,7 @@ theorem separates {F : X → ℂ} (c : Continuous F)
     by_cases z : w y = 0
     · simp [z]
     exact mul_nonneg (le_of_lt (t y z)) (a y)
-  have h' := integral_pos_of_integrable_nonneg_nonzero (x := x)
+  have h' := integral_pos_of_integrable_nonneg_ne_zero (x := x)
     (Complex.continuous_re.comp q) j.re n (by change (u x).re ≠ 0; rw [m,e,mul_one]; exact g.ne')
   have y : (∫ x, (u x).re ∂μ) = (∫ x, u x ∂μ).re := integral_re j
   have z : (∫ x, u x ∂μ) = 0 := by unfold u; rw [integral_const_mul,r,mul_zero]

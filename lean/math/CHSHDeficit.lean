@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The CHSH deficit is a sum of two squared residuals

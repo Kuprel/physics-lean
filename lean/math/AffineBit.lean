@@ -63,7 +63,7 @@ theorem fixed_state (hS : IsCompact S) (hi : (interior S).Nonempty) (hc : Convex
     ∃ c ∈ S, ∀ g : Symmetry S, g.val c = c := by
   have := symmetry_topologicalGroup hS hi
   have := symmetry_compactSpace hS hi
-  have := FiniteDimensional.complete ℝ V
+  have := FiniteDimensional.completeSpace ℝ V
   borelize ↥(Symmetry S)
   let μ := haarMeasure (⊤ : TopologicalSpace.PositiveCompacts (Symmetry S))
   have : IsProbabilityMeasure μ := ⟨Averaging.haarMeasure_top_univ⟩

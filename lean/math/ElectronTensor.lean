@@ -50,7 +50,7 @@ theorem parallel_value (a b c d : Four) (m : ℂ) :
   have hf : parallelTrace a b c d m = pair c a d b (I*m) +
       16*m^2*(∑ i, sign i * bilinear d b (I*m) (unit i) (unit i)) := by
     simp only [parallelTrace,he,Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,
-      if_true,mul_add,pair,Finset.mul_sum]
+      ite_true,mul_add,pair,Finset.mul_sum]
     congr 1
     apply Finset.sum_congr rfl
     intro i _

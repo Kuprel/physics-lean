@@ -206,7 +206,7 @@ theorem square_code (a b : Bool) :
   have tst {x z : ℝ} (h : x^2 + 0^2 + z^2 = 1) : Test (ρ x 0 z) := by
     have hs := (ρ_posSemidef_iff x 0 z).mpr h.le
     have hc : 1 - ρ x 0 z = ρ (-x) 0 (-z) := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [ρ_eq,one_apply] <;> ring
+      ext i j; fin_cases i <;> fin_cases j <;> simp [ρ_eq,Matrix.one_apply] <;> ring
     refine ⟨hs,?_⟩
     rw [hc,ρ_posSemidef_iff,neg_sq,neg_sq,h]
   have s (c : Bool) : (sign c / √2)^2 = 1/2 := by

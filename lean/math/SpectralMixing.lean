@@ -149,7 +149,7 @@ theorem gram : D.mixing = D.feature * D.featureᵀ := by
     change (∑ i : V with D.energy i = r, f i) * _ = _
     rw [sum_mul]
     exact sum_congr rfl fun i hi => by rw [(mem_filter.mp hi).2]
-  simp only [mixing, of_apply, h, mul_apply, transpose_apply, Fintype.sum_prod_type]
+  simp only [mixing, of_apply, h, Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type]
   rw [sum_fiberwise_of_maps_to (g := D.energy) (fun _ hi => mem_image_of_mem _ hi)]
   apply sum_congr rfl
   intro i _
@@ -204,11 +204,11 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {A : Matrix V V ℝ} (D : Modes
 
 theorem cross {i j : V} (h : i ≠ j) : ∑ a, D.Q a i * D.Q a j = 0 := by
   have eq := congrArg (fun M : Matrix V V ℝ => M i j) D.cols
-  simpa [mul_apply, Matrix.one_apply, h] using eq
+  simpa [Matrix.mul_apply, Matrix.one_apply, h] using eq
 
 theorem norm_sq (i : V) : ∑ a, D.Q a i * D.Q a i = 1 := by
   have eq := congrArg (fun M : Matrix V V ℝ => M i i) D.cols
-  simpa [mul_apply] using eq
+  simpa [Matrix.mul_apply] using eq
 
 /-- Two orthonormal columns have an invertible two-row restriction. -/
 theorem minor_exists {i j : V} (hne : i ≠ j) :
@@ -363,7 +363,7 @@ theorem signs (u v : V) (h : D.feature.row u = D.feature.row v) :
   refine ⟨fun r => if good r then 1 else -1, fun i => ?_⟩
   by_cases he : good (D.energy i)
   · simp [he, he i rfl]
-  · simp only [if_neg he]
+  · simp only [ite_eq_right he]
     unfold good at he
     push Not at he
     obtain ⟨j,hj,hd⟩ := he

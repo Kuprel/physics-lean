@@ -25,7 +25,7 @@ def source (x y w : ℝ) : Measure ℝ :=
 
 theorem source_prob (x y : ℝ) (p : 0 ≤ w) (q : w ≤ 1) : IsProbabilityMeasure (source x y w) := by
   constructor
-  simp only [source,Measure.add_apply,Measure.smul_apply,Measure.dirac_apply_of_mem (mem_univ _),
+  simp only [source,add_apply,smul_apply,Measure.dirac_apply_of_mem (mem_univ _),
     smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_add p (sub_nonneg.mpr q),show w+(1-w) = 1 by ring,ENNReal.ofReal_one]
 
@@ -73,7 +73,7 @@ theorem binary_counts (m : ℕ) (p : 0 < w) (q : w < 1) (t : ℝ) :
     exact a.congr_fun fun n => source_counts _ _ r.le s.le n
   rw [e]
   congr 1
-  simp only [powers,mix,← exp_nat_mul,mul_assoc,← exp_add]
+  simp only [powers,mix,← exp_natCast_mul,mul_assoc,← exp_add]
   congr 3 <;> ring
 
 end

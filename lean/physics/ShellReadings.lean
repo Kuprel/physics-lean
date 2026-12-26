@@ -15,7 +15,7 @@ theorem fixed_area_capture (lab : ShellExperiment R G A) :
     Capturable R G A := by
   intro W read hW
   obtain ⟨M,p,available,shell,account⟩ := lab W read hW
-  exact ⟨M,p,available,M.property,shell,
+  exact ⟨M,p,available,M.val_nonneg,shell,
     (record_entropy hW).trans (show p.net = log W from account).symm |>.le⟩
 
 /-- Recover a perfect reader, a reset output and an exact entropy

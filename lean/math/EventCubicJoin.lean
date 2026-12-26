@@ -20,7 +20,7 @@ theorem glue_left {s x : ℝ} {l r : ℝ → ℝ} (v : l s = r s) (z : x ≤ s) 
   · simp [glue,w]
 
 theorem glue_right {s x : ℝ} {l r : ℝ → ℝ} (z : s ≤ x) : glue s l r x = r x :=
-  if_neg (not_lt.mpr z)
+  ite_eq_right (not_lt.mpr z)
 
 theorem glue_deriv {s x : ℝ} {l r p q : ℝ → ℝ} (v : l s = r s) (w : p s = q s)
     (a : HasDerivAt l (p x) x) (b : s ≤ x → HasDerivAt r (q x) x) :

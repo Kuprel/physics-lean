@@ -50,7 +50,7 @@ theorem truncated (f : localFinite Q) (n : 2 ≤ N) (b : 0 < δ) (l : δ ≤ d) 
 theorem lower (f : localFinite Q) (n : 2 ≤ N) (b : 0 < δ) (l : δ ≤ d)
     (u : 0 < d) (p : 0 ≤ t) :
     (count Q N δ:ℝ)*growth (-t*(5*δ)) N ≤ Z f u t N := by
-  rw [Z,dif_pos n,← card_members f n b]
+  rw [Z,dite_eq_left n,← card_members f n b]
   calc
     _ = ∑ _v ∈ members f n b, growth (-t*(5*δ)) N := by
       rw [Finset.sum_const,nsmul_eq_mul]
@@ -66,7 +66,7 @@ theorem lower (f : localFinite Q) (n : 2 ≤ N) (b : 0 < δ) (l : δ ≤ d)
 theorem upper (f : localFinite Q) (n : 2 ≤ N) (b : 0 < δ) (l : δ ≤ d)
     (u : 0 < d) (p : 0 ≤ r) (e : r ≤ t) :
     Z f u t N ≤ count Q N δ + growth (-(t-r)*δ) N * Z f u r N := by
-  rw [Z,Z,dif_pos n,dif_pos n,Finset.mul_sum]
+  rw [Z,Z,dite_eq_left n,dite_eq_left n,Finset.mul_sum]
   have k : (count Q N δ : ℝ) = ∑ v ∈ members f n u,
       (if window N δ (Q N v) then (1:ℝ) else 0) := by
     rw [← Finset.sum_filter,truncated f n b l u,Finset.sum_const,nsmul_eq_mul,

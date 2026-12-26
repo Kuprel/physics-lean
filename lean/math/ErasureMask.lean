@@ -38,7 +38,7 @@ theorem embed_iso {A B : Type} [Fintype B] [DecidableEq B] [DecidableEq A]
     {f : A → B} (h : Function.Injective f) : (embed f)ᴴ * embed f = 1 := by
   ext a b
   rw [Matrix.mul_apply,Finset.sum_eq_single (f b)]
-  · simp [embed,h.eq_iff,one_apply,eq_comm]
+  · simp [embed,h.eq_iff,Matrix.one_apply,eq_comm]
   · intro y _ hy
     simp [embed,hy]
   · simp
@@ -67,7 +67,7 @@ theorem masked_iso [Nonempty L] {f : K × L → N → Q} (hf : Function.Injectiv
   rw [Matrix.mul_apply,Fintype.sum_prod_type,Finset.sum_eq_single b]
   · by_cases h : b = a
     · subst b
-      simp only [H,of_apply,conjTranspose_apply,if_true,hw,one_apply_eq]
+      simp only [H,of_apply,conjTranspose_apply,ite_true,hw,one_apply_eq]
       simp [div_eq_mul_inv,(Fintype.card_pos (α := L)).ne']
     · simp [H,h,Ne.symm h]
   · intro i _ hi

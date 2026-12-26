@@ -86,7 +86,7 @@ theorem restrict {k : ℕ} (Q : Complete (O (k+1)) (k+1))
     (tests : ∀ f ∈ (O (k+1)).effects, ∃ g ∈ (O k).effects, ∀ x ∈ (O k).states, f (j x) = g x) :
     ∃ U : Complete (O k) k, ∀ i y, y ∈ (O k).states → U.p i y = Q.p i.succ (j y) := by
   have left (i : Fin k) : ∃ x ∈ (O k).states, j x = Q.x i.succ :=
-    image.symm.subset ⟨Q.state _,by rw [Q.exact_on,if_neg (Fin.succ_ne_zero i).symm]⟩
+    image.symm.subset ⟨Q.state _,by rw [Q.exact_on,ite_eq_right (Fin.succ_ne_zero i).symm]⟩
   choose x hx xeq using left
   choose p hp peq using fun i : Fin k => tests _ (Q.test i.succ)
   refine ⟨⟨x,p,hx,hp,?_,?_⟩,fun i y hy => (peq i y hy).symm⟩

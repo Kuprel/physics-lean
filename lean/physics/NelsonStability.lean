@@ -130,7 +130,7 @@ private theorem decay {T c K : ℝ} (ht : 0 ≤ T) (hc : 0 < c) (hk : 0 ≤ K) :
         (show 0 ≤ K/2^j by positivity)) (exp_pos r).le using 1 <;> try rfl
     ring
   have h : cap T c (j+1) ≤ exp r ^ (j^2+1) := by
-    rw [cap,← Real.exp_nat_mul,exp_le_exp]
+    rw [cap,← Real.exp_natCast_mul,exp_le_exp]
     push_cast
     unfold r
     nlinarith only [mul_nonneg ht (sq_nonneg (j:ℝ)),mul_nonneg (mul_nonneg ht hc.le)

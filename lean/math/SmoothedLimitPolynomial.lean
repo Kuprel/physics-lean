@@ -61,7 +61,7 @@ theorem poly_dense (f : ComplexBand) {ε : ℝ} (hε : 0 < ε) : ∃ q : ℂ[X],
 def divided (f : ComplexBand) (k : ℕ) {δ : ℝ} (hδ : 0 < δ) : ComplexBand :=
   ⟨fun z => f z / ((max z.val δ : ℝ) : ℂ) ^ k, by
     refine f.continuous.div ((continuous_ofReal.comp
-      (continuous_subtype_val.max continuous_const)).pow k) fun z => ?_
+      (continuous_subtypeVal.max continuous_const)).pow k) fun z => ?_
     exact pow_ne_zero _ (ofReal_ne_zero.mpr (lt_max_of_lt_right hδ).ne')⟩
 
 theorem vanishing_approx (f : ComplexBand) (h0 : f 0 = 0) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :

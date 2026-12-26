@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # One spanning tree controls every scale in a Hepp sector

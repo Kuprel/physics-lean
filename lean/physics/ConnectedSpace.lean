@@ -35,8 +35,8 @@ theorem continuous_pair (i j : Index) : Continuous (pair ht (d := d) i j) := by
     apply continuous_pi
     intro k
     fin_cases k
-    · exact continuous_subtype_val.comp (continuous_apply i)
-    · exact continuous_subtype_val.comp (continuous_apply j)
+    · exact continuous_subtypeVal.comp (continuous_apply i)
+    · exact continuous_subtypeVal.comp (continuous_apply j)
   unfold pair
   simpa only [Function.comp_def,q,Fin.prod_univ_two,Matrix.cons_val_zero,
     Matrix.cons_val_one] using (BulkDistribution.joint ht 2).comp a

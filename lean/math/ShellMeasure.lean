@@ -38,7 +38,7 @@ theorem light_measurable : Measurable LightMeasure.point := by
       if v ∈ LightMeasure.domain then ![energyOf 0 v,v 0,v 1,v 2] else lightRay.momentum := by
     funext v
     by_cases h : v ∈ LightMeasure.domain
-    · simp only [Function.comp_apply,LightMeasure.coordinates h,if_pos h]
+    · simp only [Function.comp_apply,LightMeasure.coordinates h,ite_eq_left h]
     · simp [LightMeasure.point,h]
   rw [e]
   refine Measurable.ite LightMeasure.measurable (Continuous.measurable ?_) measurable_const

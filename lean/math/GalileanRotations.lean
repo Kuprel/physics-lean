@@ -118,7 +118,7 @@ theorem motion_eq (f : Momentum → V) (c : Set.Ioi (0 : ℝ)) :
   funext p
   unfold motion
   dsimp only
-  rw [map_mul, Module.End.mul_apply, rotation_on_shell]
+  rw [map_mul, mul_apply_eq_comp, rotation_on_shell]
   rfl
 
 variable {f : Momentum → V} (hD : ContinuousSpin D) (hf : ContDiff ℝ ∞ f)

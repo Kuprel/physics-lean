@@ -232,7 +232,7 @@ theorem odd_cfc {s : State A} {m : Mirror s} {u f : A} (o : m.Odd u f) (sa : IsS
   rh := by
     -- the automorphism x ↦ u σθ(x) u* maps f to -f
     let U : unitary A := ⟨u,Unitary.mem_iff.mpr ⟨o.uu,o.uu'⟩⟩
-    let φ : A →⋆ₐ[ℂ] A := ((Unitary.conjStarAlgAut ℂ A U : A ≃⋆ₐ[ℂ] A) : A →⋆ₐ[ℂ] A).comp (m.σ.comp m.θ)
+    let φ : A →⋆ₐ[ℂ] A := (Unitary.conjStarAlgAut ℂ A U : A ≃⋆ₐ[ℂ] A).toStarAlgHom.comp (m.σ.comp m.θ)
     have e (x : A) : φ x = u * m.σ (m.θ x) * star u := rfl
     have back (x : A) : m.σ (m.θ x) = star u * φ x * u := by
       have q : star u * φ x * u = (star u * u) * m.σ (m.θ x) * (star u * u) := by

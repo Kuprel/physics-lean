@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A real diagonal Hamiltonian on a Hilbert space of sequences
@@ -25,13 +26,13 @@ def domain : Submodule ℂ (Space J) where
     change Memℓp (fun j => (E j : ℂ) * f j) 2 at hf
     change Memℓp (fun j => (E j : ℂ) * g j) 2 at hg
     change Memℓp _ 2
-    simpa only [lp.coeFn_add, Pi.add_apply, mul_add, ← Pi.add_def] using hf.add hg
+    simpa only [FunLike.coe_add, Pi.add_apply, mul_add, ← Pi.add_def] using hf.add hg
   smul_mem' c f hf := by
     change Memℓp (fun j => (E j : ℂ) * f j) 2 at hf
     change Memℓp _ 2
     convert hf.const_smul c using 1
     funext j
-    simp [lp.coeFn_smul, mul_left_comm]
+    simp [FunLike.coe_smul, mul_left_comm]
 
 def energy : Space J →ₗ.[ℂ] Space J where
   domain := domain E
@@ -67,7 +68,7 @@ theorem scale_ket (j : J) (z : ℂ) :
 theorem ket_mem (j : J) (z : ℂ) : ket j z ∈ (energy E).domain := by
   change Memℓp (fun i => (E i : ℂ) * ket j z i) 2
   rw [scale_ket]
-  exact (ket _ _).property
+  exact lp.memℓp (ket _ _)
 
 theorem energy_ket (j : J) (z : ℂ) :
     energy E ⟨ket j z, ket_mem E j z⟩ = ket j (E j * z) :=
@@ -107,7 +108,7 @@ theorem self_adjoint : IsSelfAdjoint (energy E) := by
   · intro x hx
     change Memℓp (fun i => (E i : ℂ) * x i) 2
     simp_rw [← adjoint_apply E (⟨x, hx⟩ : (energy E).adjoint.domain)]
-    exact ((energy E).adjoint ⟨x, hx⟩).property
+    exact lp.memℓp ((energy E).adjoint ⟨x, hx⟩)
   · intro x y h
     apply lp.ext
     funext i

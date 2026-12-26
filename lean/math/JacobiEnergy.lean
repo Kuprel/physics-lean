@@ -44,20 +44,20 @@ theorem difference (r s : ℝ) (x : Space n) (i : Fin (n+1)) :
   change step (wall n r) coupling x i - step (wall n s) coupling x i = _
   by_cases e : i = Fin.last n
   · subst i
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simpa [wall] using (wall_prefix n r s coupling).diagonal
       (x := x) (fun _ h => by omega) (Fin.last n) rfl
-  · rw [if_neg e,sub_eq_zero]
+  · rw [ite_eq_right e,sub_eq_zero]
     exact (wall_prefix n r s coupling).same (x := x) (fun _ h => by omega) i
       (fun h => (e (Fin.ext h)).elim) (by omega)
 
 theorem branch_gap (r s : ℝ) (x : Space n) :
     ‖operator n r x - operator n s x‖^2 = (r-s)^2 * ‖x (Fin.last n)‖^2 := by
   rw [EuclideanSpace.norm_sq_eq,Finset.sum_eq_single (Fin.last n)]
-  · rw [difference,if_pos rfl,norm_mul,mul_pow,← Complex.ofReal_sub,
+  · rw [difference,ite_eq_left rfl,norm_mul,mul_pow,← Complex.ofReal_sub,
       Complex.norm_real,Real.norm_eq_abs,sq_abs]
   · intro i _ hi
-    rw [difference,if_neg hi,norm_zero,zero_pow (by decide)]
+    rw [difference,ite_eq_right hi,norm_zero,zero_pow (by decide)]
   · simp
 
 theorem gap (r s : ℝ) (x : Joint R (Space n)) :

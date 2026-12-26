@@ -41,7 +41,7 @@ theorem binary_model :
       obtain ⟨q,hq⟩ := conditional (sub_pos.mpr hp) z.no
       exact ⟨q,fun _ => hq⟩
   · exact ⟨low,high,fun h => zero_ne_one (congrArg Subtype.val h)⟩
-  · exact A6.of_compact (fun _ => continuous_subtype_val)
+  · exact A6.of_compact (fun _ => continuous_subtypeVal)
   · exact fun z w l r h => table_ext z w (congrFun l ()) (congrFun r ())
       (congrFun (congrFun h ()) ())
 

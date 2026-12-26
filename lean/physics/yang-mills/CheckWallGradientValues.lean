@@ -39,7 +39,7 @@ theorem gradient_upper (n : ℕ) :
   refine Finset.sum_le_sum fun i hi => ?_
   have bound (t : ℝ) : M.sideGradient b n H a i t ≤
       M.planeCost b H a * (2*(M.reading b n - M.lateral b n i t)) := by
-    rw [sideGradient,dif_pos hi,lateral,dif_pos hi]
+    rw [sideGradient,dite_eq_left hi,lateral,dite_eq_left hi]
     exact gradient_box M.data.lattice M.probe_future M.data.periods b M.data.trajectory
       n v r _ H d e
   rw [mul_add,mul_add]

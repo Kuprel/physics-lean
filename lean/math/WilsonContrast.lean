@@ -66,7 +66,7 @@ theorem Contrast.missing (h : Contrast μ S φ) (a : ¬ S ⊆ T) (b : Uses T f) 
     have v : Uses ({i} : Set I)ᶜ f := b.mono (fun j hj w => ht ((mem_singleton_iff.mp w) ▸ hj))
     have u := (prior_outside μ S D).mono (compl_subset_compl.mpr (singleton_subset_iff.mpr hi))
     intro x y c
-    simp only [ContinuousMap.mul_apply,u _ _ c,v _ _ c]
+    simp only [mul_apply,u _ _ c,v _ _ c]
   rw [dual_mean]
   change (∫ x, (prior μ S D * (φ*f)) x ∂μ) / (∫ x, prior μ S D x ∂μ) = 0
   rw [mul_left_comm,← prior_integral μ {i},prior_product μ {i} e,h.centered i hi,zero_mul]
@@ -90,7 +90,7 @@ theorem Contrast.pair (h : Contrast μ S φ) (f : C(I → G,ℝ)) :
 
 theorem Contrast.diagonal (h : Contrast μ S φ) :
     (covariance μ D p).pair (dual μ p S φ) φ = haarVariance μ φ := by
-  have a : Uses S (φ*φ) := fun x y e => by simp only [ContinuousMap.mul_apply,h.localizes _ _ e]
+  have a : Uses S (φ*φ) := fun x y e => by simp only [mul_apply,h.localizes _ _ e]
   rw [h.pair,outside_mean μ (prior_pos μ S p) (prior_outside μ S D) a]
   change _ = mean μ 1 (φ*φ) - mean μ 1 φ * mean μ 1 φ
   rw [h.zero,zero_mul,sub_zero]
@@ -116,7 +116,7 @@ theorem Contrast.dual_bound (h : Contrast μ S φ) (l : LocalCost D S K) :
   rw [mean_scaled μ A (prior_pos μ S p),mean_scaled μ A (prior_pos μ S p)]
   apply integral_mono (int_cont μ _) (int_cont μ _)
   intro x
-  simp only [ContinuousMap.mul_apply,ContinuousMap.smul_apply,smul_eq_mul]
+  simp only [mul_apply,smul_apply,smul_eq_mul]
   apply mul_le_mul_of_nonneg_left _ (prior_pos μ S p x).le
   change φ x * (A x / D x * φ x) ≤ exp K * (φ x * φ x)
   rw [mul_left_comm]
@@ -199,7 +199,7 @@ theorem weighted_floor (ind : ∀ i, LocalRatio D (s i) (s i))
     obtain ⟨T,u,v⟩ := w i
     refine ⟨T,u,?_⟩
     intro x y k
-    simp only [a,ContinuousMap.sub_apply,ContinuousMap.smul_apply,ContinuousMap.one_apply,v x y k]
+    simp only [a,sub_apply,smul_apply,one_apply,v x y k]
   have y (i : J) : haarVariance μ (Y i) = (r i)^2 * haarVariance μ (ψ i) := by
     let H := covariance μ (1 : C(I → G,ℝ)) (fun _ => zero_lt_one)
     have c (f) : H.pair f 1 = 0 := by

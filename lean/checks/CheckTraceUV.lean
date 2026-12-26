@@ -28,7 +28,7 @@ theorem high_mass_interval (r : Law M.tracePair μ) :
   refine (M.high_mass r).congr fun R => ?_
   have e : Iic R =ᵐ[μ] Icc 0 R := by
     filter_upwards [Theory.MassLaplace.supported.mp r.support] with x v
-    exact propext ⟨fun h => ⟨v,h⟩,fun h => h.2⟩
+    exact ⟨fun h => ⟨v,h⟩,fun h => h.2⟩
   rw [measureReal_congr e]
 
 end

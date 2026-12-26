@@ -85,14 +85,14 @@ theorem privacy_iff (hv : Vᴴ * V = 1) : Represents V ↔ Factors V := by
   obtain ⟨k⟩ := ‹Nonempty Y›
   refine ⟨of fun x z => lost V (single (z,k) (x,k) 1) b a,?_⟩
   ext ⟨x,i⟩ ⟨z,j⟩
-  rw [← lost_unit,kronecker_apply,of_apply,one_apply]
+  rw [← lost_unit,kronecker_apply,of_apply,Matrix.one_apply]
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl,mul_one,h _ (single (z,k) (x,k) 1) (by simp [restrict_unit])]
+    rw [ite_eq_left rfl,mul_one,h _ (single (z,k) (x,k) 1) (by simp [restrict_unit])]
   have zero : ptraceB (0 : Matrix (X × Y) (X × Y) ℂ) = 0 := by
     ext i j
     simp [ptraceB_apply]
-  rw [if_neg hij,mul_zero,h _ 0 (by rw [zero,restrict_unit,if_neg (Ne.symm hij)])]
+  rw [ite_eq_right hij,mul_zero,h _ 0 (by rw [zero,restrict_unit,ite_eq_right (Ne.symm hij)])]
   simp [lost,ptraceB_apply]
 
 omit [Nonempty X] [Nonempty Y] [DecidableEq A] [DecidableEq B] [Fintype A] [Fintype B]

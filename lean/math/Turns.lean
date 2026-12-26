@@ -478,13 +478,13 @@ theorem BitGroup.core {𝒢 : Set (Matrix (Coord n) (Coord n) ℝ)} (h : BitGrou
   have mul_mem : ∀ A ∈ C, ∀ B ∈ C, A * B ∈ C := by
     intro A hA B hB
     have h1 : JoinedIn 𝒢 B (A * B) := by
-      have := hA.map (f := fun X => X * B) (continuous_id.matrix_mul continuous_const)
+      have := hA.map (f := fun X => X * B) (continuous_id.matrix_mul continuous_const).continuousOn
       simp only [Matrix.one_mul] at this
       exact this.mono (by rintro _ ⟨X, hX, rfl⟩; exact h.mul_mem X hX B (hC𝒢 hB))
     exact JoinedIn.trans hB h1
   have tr_mem : ∀ A ∈ C, Aᵀ ∈ C := by
     intro A hA
-    have := hA.map (f := Matrix.transpose) continuous_id.matrix_transpose
+    have := hA.map (f := Matrix.transpose) continuous_id.matrix_transpose.continuousOn
     rw [Matrix.transpose_one] at this
     exact this.mono (by rintro _ ⟨X, hX, rfl⟩; exact h.transpose_mem X hX)
   let S₀ : Submonoid (Matrix (Coord n) (Coord n) ℝ) :=
@@ -706,7 +706,7 @@ theorem joinedIn_mul {ι : Type*} [Fintype ι] [DecidableEq ι] {F : Set (Matrix
     (hmul : ∀ A ∈ F, ∀ B ∈ F, A * B ∈ F) {A B : Matrix ι ι ℝ}
     (hA : JoinedIn F 1 A) (hB : JoinedIn F 1 B) : JoinedIn F 1 (A * B) := by
   have h1 : JoinedIn F A (A * B) := by
-    have := hB.map (f := fun X => A * X) (continuous_const.matrix_mul continuous_id)
+    have := hB.map (f := fun X => A * X) (continuous_const.matrix_mul continuous_id).continuousOn
     simp only [Matrix.mul_one] at this
     exact this.mono (by rintro _ ⟨X, hX, rfl⟩; exact hmul A hA.target_mem X hX)
   exact hA.trans h1
@@ -714,7 +714,7 @@ theorem joinedIn_mul {ι : Type*} [Fintype ι] [DecidableEq ι] {F : Set (Matrix
 /-- In a set closed under transposes, being joined to the identity is kept by transposes. -/
 theorem joinedIn_transpose {ι : Type*} [Fintype ι] [DecidableEq ι] {F : Set (Matrix ι ι ℝ)}
     (htr : ∀ A ∈ F, Aᵀ ∈ F) {A : Matrix ι ι ℝ} (hA : JoinedIn F 1 A) : JoinedIn F 1 Aᵀ := by
-  have := hA.map (f := Matrix.transpose) continuous_id.matrix_transpose
+  have := hA.map (f := Matrix.transpose) continuous_id.matrix_transpose.continuousOn
   rw [Matrix.transpose_one] at this
   exact this.mono (by rintro _ ⟨X, hX, rfl⟩; exact htr X hX)
 

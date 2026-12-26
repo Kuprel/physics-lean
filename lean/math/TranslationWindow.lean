@@ -46,8 +46,8 @@ theorem window (t : ℝ) (f : C(X,ℂ)) (x : H) :
   apply integral_congr_ae
   refine ae_of_all _ fun z => ?_
   dsimp only
-  rw [ContinuousMap.mul_apply,ContinuousMap.star_apply,star_def,
-    ← normSq_eq_norm_sq,← mul_conj,ContinuousMap.mul_apply,ContinuousMap.mul_apply,mode_at]
+  rw [mul_apply,ContinuousMap.star_apply,star_def,
+    ← normSq_eq_norm_sq,← mul_conj,mul_apply,mul_apply,mode_at]
   ring
 
 theorem kill_window (b : ∀ x, Both (flow M).U x x)

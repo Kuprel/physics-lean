@@ -42,7 +42,7 @@ theorem vacuum : IsLeast M.energies (level M.ω 0) := by
   exact (fock_energy_floor M.ω M.positive s).1
 
 theorem vacuum_unique (f : Fock V) (h : M.field f = ((level M.ω 0 : ℝ) : ℂ) • f) :
-    f = MvPolynomial.C (MvPolynomial.coeff 0 f) := by
+    f = MvPolynomial.C (f.coeff 0) := by
   rw [M.diagonal_field] at h
   exact fock_vacuum_unique M.ω M.positive f h
 

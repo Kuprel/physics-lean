@@ -45,7 +45,7 @@ theorem rotated_coord (v : Family x) (he : ∀ i, 0 < E i) (n : Counts ι) :
   obtain ⟨u,rfl⟩ := (W (alpha E f)).surjective x
   let v' : Family u := mode he ((preserves he _).mp (v.mem E))
   have h : v = v'.displace (alpha E f) := funext fun i => (v i).unique _
-  rw [h,diagonalizes f v' he,cancel,cancel,lp.coeFn_sub,Pi.sub_apply,lp.coeFn_smul,
+  rw [h,diagonalizes f v' he,cancel,cancel,FunLike.coe_sub,Pi.sub_apply,FunLike.coe_smul,
     Pi.smul_apply,smul_eq_mul,ofReal_sub,sub_mul]
   rfl
 
@@ -60,16 +60,16 @@ def H (he : ∀ i, 0 < E i) (f : ι → ℂ) : Fock ι →ₗ.[ℂ] Fock ι wher
         apply (W (-alpha E f)).injective
         apply lp.ext
         funext n
-        rw [map_add,lp.coeFn_add,Pi.add_apply,rotated_coord f _ he,
+        rw [map_add,FunLike.coe_add,Pi.add_apply,rotated_coord f _ he,
           rotated_coord f _ he,rotated_coord f _ he]
-        simp only [Submodule.coe_add,map_add,lp.coeFn_add,Pi.add_apply,mul_add]
+        simp only [Submodule.coe_add,map_add,FunLike.coe_add,Pi.add_apply,mul_add]
       map_smul' := by
         intro c u
         apply (W (-alpha E f)).injective
         apply lp.ext
         funext n
-        rw [map_smul,lp.coeFn_smul,Pi.smul_apply,rotated_coord f _ he,rotated_coord f _ he]
-        simp only [Submodule.coe_smul,map_smul,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,
+        rw [map_smul,FunLike.coe_smul,Pi.smul_apply,rotated_coord f _ he,rotated_coord f _ he]
+        simp only [Submodule.coe_smul,map_smul,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,
           RingHom.id_apply,mul_left_comm] }
 
 theorem H_apply (v : Family x) :
@@ -99,10 +99,10 @@ theorem shifted_domain (h : ∀ n, W (-alpha E f) y n =
   have e : (fun n => (level E n:ℂ) * W (-alpha E f) x n) = ⇑z := by
     funext n
     unfold z
-    rw [lp.coeFn_add,Pi.add_apply,lp.coeFn_smul,Pi.smul_apply,
+    rw [FunLike.coe_add,Pi.add_apply,FunLike.coe_smul,Pi.smul_apply,
       smul_eq_mul,h,shiftedLevel,ofReal_sub,sub_mul,sub_add_cancel]
   rw [e]
-  exact z.property
+  exact (lp.memℓp z)
 
 
 theorem H_graph :

@@ -214,7 +214,7 @@ theorem path_mirror {v : Axis → ℤ} (hv : v 0 = 0) (x : Cell → G) (k m : �
       refine Prod.ext (funext fun a => ?_) rfl
       by_cases h : a = 0
       · subst h
-        simp only [WilsonVacuum.flip,Function.update_self,Pi.add_apply,tick_self,hv,if_true,
+        simp only [WilsonVacuum.flip,Function.update_self,Pi.add_apply,tick_self,hv,ite_true,
           Pi.single_eq_same]
         ring
       simp only [WilsonVacuum.flip,Function.update_of_ne h,Pi.add_apply,tick_ne k h,
@@ -227,7 +227,7 @@ theorem path_mirror {v : Axis → ℤ} (hv : v 0 = 0) (x : Cell → G) (k m : �
     rw [path,show k+1+m = k+(m+1) by ring,ih,← show k+1+m = k+(m+1) by ring]
     change _ * (if (0:Axis) = 0 then (shift _ x (WilsonVacuum.flip (v + k • unit 0,0)))⁻¹
       else _) = _
-    rw [if_pos rfl,e]
+    rw [ite_eq_left rfl,e]
     change _ * (x (v + Pi.single 0 (-(k:ℤ)-1) + (k+1+m) • unit 0,0))⁻¹ = _
     rw [t,← mul_inv_rev,add_comm k 1,path_add,path_one,one_smul,add_smul,one_smul,
       add_assoc v]
@@ -241,7 +241,7 @@ theorem carry_mirror (n : ℕ) (x : Cell → G) {e : Cell} (h0 : e.1 0 = 0) (h :
     refine Prod.ext (funext fun a => ?_) rfl
     by_cases k : a = 0
     · subst k
-      simp only [WilsonVacuum.flip,Function.update_self,Pi.add_apply,tick_self,h0,if_neg h,
+      simp only [WilsonVacuum.flip,Function.update_self,Pi.add_apply,tick_self,h0,ite_eq_right h,
         Pi.single_eq_same,zero_add]
     simp only [WilsonVacuum.flip,Function.update_of_ne k,Pi.add_apply,tick_ne n k,
       Pi.single_eq_of_ne k]
@@ -254,7 +254,7 @@ theorem carry_mirror (n : ℕ) (x : Cell → G) {e : Cell} (h0 : e.1 0 = 0) (h :
   rw [regauge_apply,carry_apply,a,b]
   change _ * (_ * (if e.2 = 0 then _ else
     shift _ x (WilsonVacuum.flip (e.1 + n • unit 0,e.2))) * _) * _ = _
-  rw [if_neg h,f]
+  rw [ite_eq_right h,f]
   change _ * (_ * x (e.1 + Pi.single 0 (-(n:ℤ)) + n • unit 0,e.2) * _) * _ = _
   rw [t]
   group
@@ -478,7 +478,7 @@ theorem Charged.after (k : Charged R E p q A) (hL : L = 2*H) {s : ℕ} (hs : s <
     have f : back (wrapSite L v) = wrapSite L v := fixed_site hL _ (Or.inl s0) apart
     change glue H x (midway y) (wrapSite L v,0) =
       (y (wrapSite L v,0))⁻¹ * x (wrapSite L v,0)
-    rw [glue_time,if_pos s0,midway_time,f]
+    rw [glue_time,ite_eq_left s0,midway_time,f]
   have l : A (carry s (shift (1 • unit 0) (unroll L (glue H x (midway y))))) =
       A (carry s (shift (1 • unit 0) (unroll L x))) :=
     k.uses _ _ fun e he => carry_local (fun i hi => by

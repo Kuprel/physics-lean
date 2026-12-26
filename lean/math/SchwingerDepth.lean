@@ -25,18 +25,18 @@ theorem fixed (h : Regular W) (l : Trace W L) (p : Test ι) :
   intro y hy
   rcases hy.1.eq_or_lt with e|e
   · subst y
-    rw [continuousWithinAt_Icc_iff_Ici zero_lt_one,← Ioi_insert,continuousWithinAt_insert_self]
+    rw [continuousWithinAt_Icc_iff_Ici zero_lt_one,← insert_Ioi,continuousWithinAt_insert_self]
     unfold ContinuousWithinAt
     rw [show value W L p 0 = L p by simp [value]]
     apply (l p).congr'
     filter_upwards [self_mem_nhdsWithin] with x hx
-    exact (if_neg (show x ≠ 0 from (show 0 < x from hx).ne')).symm
+    exact (ite_eq_right (show x ≠ 0 from (show 0 < x from hx).ne')).symm
   obtain ⟨d,B,b,g⟩ := h.growth
   have q := (SchwartzEdge.derivative (FiniteEdge.family h.analytic b g) p y e hy.2).continuousAt
   apply ContinuousAt.continuousWithinAt
   refine q.congr ?_
   filter_upwards [lt_mem_nhds e] with x hx
-  simp only [value,if_neg (show x ≠ 0 from hx.ne')]
+  simp only [value,ite_eq_right (show x ≠ 0 from hx.ne')]
 
 theorem estimate (h : Regular W) (l : Trace W L) :
     ∃ A : Test ι → ℝ, Continuous A ∧ A 0 = 0 ∧
@@ -100,10 +100,10 @@ theorem linear {E : Type} [AddCommGroup E] [Module ℝ E] [UniformSpace E]
     (p : Test ι) (y : unitInterval) : Linear (fun x => value (F x) (T x) p y) := by
   have r (x : E) := SchwingerTube.representation (u x) (l x) (v x)
   by_cases q : (y:ℝ) = 0
-  · simp only [value,if_pos q]
+  · simp only [value,ite_eq_left q]
     exact ParameterTube.boundary r b p
   have e : 0 < (y:ℝ) := lt_of_le_of_ne y.property.1 (Ne.symm q)
-  simp only [value,if_neg q,pairing]
+  simp only [value,ite_eq_right q,pairing]
   refine ParameterTube.integrate (G := fun x w => p w * slice (F x) y w) ?_ ?_ ?_
   · intro w
     refine ParameterTube.Linear.smul (p w) (ParameterTube.joint (fun x => (u x).analytic)

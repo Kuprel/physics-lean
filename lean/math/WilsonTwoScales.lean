@@ -62,9 +62,9 @@ theorem deep_near (h : Limit R ν β P) (hb : 0 ≤ β) {K r : ℕ} (hr : 4 * 2^
     (s' := fun i => if i = J then S % 2^J else 0) (t' := fun _ => V) (n := 1)
     (fun i hi c l l' => ⟨height_level hr S U hi l l',rfl⟩)
     (fun i hi c l l' => ⟨core_level hr U _ hi l l',rfl⟩)
-    ⟨by dsimp only [s]; rw [rJ,if_pos rfl],rfl⟩ fun i hi ne => by
+    ⟨by dsimp only [s]; rw [rJ,ite_eq_left rfl],rfl⟩ fun i hi ne => by
       dsimp only [s]
-      rw [if_neg ne,slab_height h]
+      rw [ite_eq_right ne,slab_height h]
       split_ifs with z
       · rw [z,pow_zero,Nat.mod_one,lack_zero h,Real.sqrt_zero,mul_zero]
       rw [one_mul]
@@ -83,10 +83,10 @@ theorem deep_near (h : Limit R ν β P) (hb : 0 ≤ β) {K r : ℕ} (hr : 4 * 2^
     (s' := s) (t' := fun i => V % 2^((rank J i + 1)/2)) (n := 2)
     (fun i hi c l l' => ⟨core_level hr U _ hi l l',core_level hr U V hi l l'⟩)
     (fun i hi c l l' => ⟨height_level hr S U hi l l',depth_level hr V U hi l l'⟩)
-    ⟨by dsimp only [s]; rw [rJ,if_pos rfl],by
-      rw [rJ,if_pos rfl,show (J+1)/2 = K by omega,Nat.mod_eq_of_lt hV]⟩ fun i hi ne => by
+    ⟨by dsimp only [s]; rw [rJ,ite_eq_left rfl],by
+      rw [rJ,ite_eq_left rfl,show (J+1)/2 = K by omega,Nat.mod_eq_of_lt hV]⟩ fun i hi ne => by
       dsimp only [s]
-      rw [if_neg ne,if_neg ne,far_symm]
+      rw [ite_eq_right ne,ite_eq_right ne,far_symm]
       refine (far_tri (slab_cont _ _ _ _) (slab_cont (mark J r U i)
         (mark J r U (i+1) - mark J r U i) 0 (V % 2^((rank J i + 1)/2)))
         (slab_cont _ _ _ _)).trans ?_
@@ -196,10 +196,10 @@ theorem stair_deep {y : ℕ → ℕ} {n : ℕ} (h0 : y 0 = 0) (hn : y n = 0) (V 
     rw [Function.comp_apply,Pi.add_apply,Pi.add_apply,e,WilsonStaircase.unit_steps,
       WilsonStaircase.unit_steps]
     by_cases h : a = 0
-    · rw [h,Equiv.swap_apply_left,if_neg axis30,if_neg axis30.symm]
+    · rw [h,Equiv.swap_apply_left,ite_eq_right axis30,ite_eq_right axis30.symm]
     by_cases k : a = 3
-    · rw [k,Equiv.swap_apply_right,if_pos rfl,if_pos rfl]
-    rw [Equiv.swap_apply_of_ne_of_ne h k,if_neg h,if_neg k]
+    · rw [k,Equiv.swap_apply_right,ite_eq_left rfl,ite_eq_left rfl]
+    rw [Equiv.swap_apply_of_ne_of_ne h k,ite_eq_right h,ite_eq_right k]
   have t := WilsonStaircase.hol_stair y n (shift (V • unit 3) x)
   rw [h0,hn,WilsonStaircase.rise_zero,WilsonStaircase.rise_zero,inv_one,one_mul,mul_one] at t
   rw [carry,(WilsonStaircase.stair_route y n).gauge,h0,hn,path_turn,path_turn,s0,p,p,track_deep,← t]

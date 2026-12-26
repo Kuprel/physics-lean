@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Strict negative type from fractional powers of finite Gram matrices
@@ -85,8 +86,8 @@ theorem lower_limit (h : Correlation G) (c : I → ℝ) :
   apply tendsto_finsetSum
   intro j _
   by_cases e : i = j
-  · simpa only [if_pos e] using (tendsto_const_nhds (x := c i^2) (f := atTop (α := ℕ)))
-  simp only [if_neg e]
+  · simpa only [ite_eq_left e] using (tendsto_const_nhds (x := c i^2) (f := atTop (α := ℕ)))
+  simp only [ite_eq_right e]
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (h.nonneg i j)
     (h.separated i j e)).const_mul (-|c i*c j|)
 
@@ -109,7 +110,7 @@ theorem uniform_lower (h : Correlation G) (c : I → ℝ) (ha : α < 1) (hn : 1 
   by_cases e : i = j
   · subst j
     simp [h.diag,sq]
-  rw [if_neg e]
+  rw [ite_eq_right e]
   have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hg := h.nonneg i j
   have p := h.base ⟨ht.1.le,ht.2⟩ i j

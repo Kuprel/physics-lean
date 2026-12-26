@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # An entropy bound from a low-rank approximate ground-state projector

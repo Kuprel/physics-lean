@@ -20,7 +20,7 @@ variable {ε : ℝ}
 
 theorem square_integrable (m : ℝ) (he : 0 < ε) (r : ℝ) :
     MemLp ((region m).indicator (ScalarField.profile ε 0 r)) 2 VacuumModes.quadrant :=
-  (ScalarField.square_integrable he 0 r).indicator (isOpen_region m).measurableSet
+  (ScalarField.square_integrable he 0 r).indicator (isOpen_region m).measurableSet.nullMeasurableSet
 
 def packet (m : ℝ) (he : 0 < ε) (r : ℝ) : ScalarField.H :=
   (square_integrable m he r).toLp _

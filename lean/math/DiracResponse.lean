@@ -140,7 +140,7 @@ theorem supported (m : ℝ) (p k k' a b : Four) (u : Spinor) (r : Four)
   have h₂ : r - -k' ≠ p := fun h => ht (by rw [sub_eq_iff_eq_add.mp h, sub_eq_add_neg])
   change DiracModes.insertion m (r-k) a *ᵥ incoming p u (r-k) +
     DiracModes.insertion m (r - -k') b *ᵥ incoming p u (r - -k') = _
-  rw [incoming, incoming, if_neg h₁, if_neg h₂, Matrix.mulVec_zero, Matrix.mulVec_zero, add_zero]
+  rw [incoming, incoming, ite_eq_right h₁, ite_eq_right h₂, Matrix.mulVec_zero, Matrix.mulVec_zero, add_zero]
 
 theorem exists_solution (hu : dirac m p *ᵥ u = 0)
     (hs : Soft.dot (p+k) (p+k) + m^2 ≠ 0) (ht : Soft.dot (p-k') (p-k') + m^2 ≠ 0)

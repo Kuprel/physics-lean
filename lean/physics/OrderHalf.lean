@@ -39,7 +39,7 @@ theorem separate (r : Times (k+1)) (p : 0 < y) (g : Profiles (k+1)) :
   refine ⟨decode z (List.ofFn b),SliceRun.regular (TimeGaps.below r p) _,fun a => ?_⟩
   have e : word label (update g 0 a) = (none,choose a)::List.ofFn b := by
     rw [word,List.ofFn_succ]
-    simp only [label,if_true,update_self,b,update_of_ne (Fin.succ_ne_zero _)]
+    simp only [label,ite_true,update_self,b,update_of_ne (Fin.succ_ne_zero _)]
   rw [half,e,← SliceRun.run_decode A (TimeGaps.below r p)]
   rfl
 

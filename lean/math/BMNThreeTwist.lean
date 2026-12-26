@@ -48,7 +48,7 @@ theorem localized_twist {a b c d x y : G} (ab : a ≠ b) (ac : a ≠ c) (ad : a 
     first
     | exact (xy rfl).elim
     | simp only [localized,hit,twist,ch,Pi.sub_apply,permute,swap_apply_def,
-        *,true_and,false_and,and_false,if_false,if_true]
+        *,true_and,false_and,and_false,ite_false,ite_true]
       ring
 
 variable [AddCommGroup G] [Fintype G]

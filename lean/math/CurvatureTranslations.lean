@@ -50,7 +50,7 @@ def translation (L : Shift) : Space →ₗᵢ[ℂ] Space where
     intro f
     rw [Lp.norm_def,Lp.norm_def]
     apply congrArg ENNReal.toReal
-    apply eLpNorm_congr_norm_ae
+    refine eLpNorm_congr_norm_ae (Lp.aestronglyMeasurable _) (Lp.aestronglyMeasurable f) ?_
     filter_upwards [at_point L f] with p hp
     simp [hp,phase]
 

@@ -94,7 +94,7 @@ theorem mirror_iff (X Y : Mat K) :
       ((X ⊗ₖ (1 : Mat K)) *ᵥ pair E β) (i,j) =
         mirror E β X j i * amplitude E β i := by
     rw [left_action]
-    simp only [pair,mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true,
+    simp only [pair,mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true,
       mirror,transpose_apply,evolve,of_apply]
     rw [← shift E β i j]
     ring
@@ -154,12 +154,12 @@ theorem unique {ψ : K × K → ℂ} (h : ∀ X : Mat K,
   by_cases hk : j = k
   · subst k
     simp [single_apply,mirror,evolve] at e
-    rw [if_pos rfl,e,← shift E β i j]
+    rw [ite_eq_left rfl,e,← shift E β i j]
     field_simp
     push_cast
     ring
   simp [single_apply,mirror,evolve,hk] at e
-  rw [if_neg hk,mul_zero,e]
+  rw [ite_eq_right hk,mul_zero,e]
 
 /-- Conversely, two-sided correlations of the pure state evaluate the
 one-sided thermal two-point function halfway across its analytic strip. -/

@@ -155,7 +155,7 @@ theorem limit (κ lam : ℂ) (ζ : ℝ) {x : Event} (hx : interval x ≠ 0) :
   rw [interval_neg]
   refine ((h₁.const_mul _).add (h₂.const_mul _)).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ε he
-  rw [regulated, dif_pos (show 0 < ε from he), value_eq, packet_inner, packet_inner,
+  rw [regulated, dite_eq_left (show 0 < ε from he), value_eq, packet_inner, packet_inner,
     sub_zero, sub_zero, zero_sub, zero_sub]
 
 def C (κ lam : ℂ) (ζ : ℝ) (x : Event) :=
@@ -167,7 +167,7 @@ theorem given_field (κ lam : ℂ) (hw : κ ≠ 0 ∨ lam ≠ 0) (ζ : ℝ) :
   refine ⟨hw, fun x => ?_, ?_⟩
   · by_cases hx : interval x = 0
     · simp [C, D, interval_neg, hx]
-    · rw [C, if_neg hx, (limit κ lam ζ hx).limUnder_eq, mul_one]
+    · rw [C, ite_eq_right hx, (limit κ lam ζ hx).limUnder_eq, mul_one]
   · have h : 0 < interval ![0, 1, 0, 0] := by simp [interval]
     exact ⟨_, h, nonzero h⟩
 

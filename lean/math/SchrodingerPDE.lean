@@ -37,7 +37,7 @@ theorem pairing (f : 𝓢(X, ℂ)) (u : Space X) :
     ⟪f.toLp 2 volume,u⟫_ℂ = ∫ x, star (f x) * u x := by
   rw [L2.inner_def]
   refine integral_congr_ae ?_
-  filter_upwards [f.coeFn_toLp 2 volume] with x hx
+  filter_upwards [f.coeFn_toLp two_ne_zero volume] with x hx
   rw [RCLike.inner_apply,hx,Complex.star_def,mul_comm]
 
 theorem potential_pairing (h : Admissible volume V) (f : 𝓢(X, ℂ)) (u : Space X) (t : ℝ) :

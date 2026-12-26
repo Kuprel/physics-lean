@@ -264,7 +264,7 @@ theorem act_pos {g : C(X,ℝ)} (hg : ∀ y, 0 < g y) (x : X) : 0 < T.act g x :=
   (mul_pos T.pos (T.mean_pos hg)).trans_le (T.compare hg x).1
 
 theorem rescale (f : C(X,ℝ)) (r : ℝ) (x : X) : T.act (r • f) x = r * T.act f x := by
-  simp only [act,ContinuousMap.coe_mk,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [act,ContinuousMap.coe_mk,smul_apply,smul_eq_mul,
     mul_left_comm (T.K x _) r,integral_const_mul]
 
 theorem lower {f g : C(X,ℝ)} {a : ℝ} (hg : ∀ y, 0 < g y)
@@ -297,7 +297,7 @@ theorem upper {f g : C(X,ℝ)} {b : ℝ} (hg : ∀ y, 0 < g y)
     (hb : ∀ y, f y ≤ b * g y) (x : X) :
     T.act f x ≤ (b + T.δ * (T.mean f / T.mean g - b)) * T.act g x := by
   have h := T.lower (f := -f) (a := -b) hg
-    (fun y => by rw [neg_mul,ContinuousMap.neg_apply]; exact neg_le_neg (hb y)) x
+    (fun y => by rw [neg_mul,neg_apply]; exact neg_le_neg (hb y)) x
   have a : T.mean (-f) = -T.mean f := by simp [mean,integral_neg]
   have c : T.act (-f) x = -T.act f x := by simp [act,integral_neg]
   rw [a,c,neg_div] at h
@@ -376,7 +376,7 @@ def normalized (z : X) (n : ℕ) : C(X,ℝ) :=
 
 theorem normalized_apply (z : X) (n : ℕ) (x : X) :
     T.normalized z n x = T.partition n x / T.partition n z := by
-  rw [normalized,ContinuousMap.smul_apply,smul_eq_mul,div_eq_inv_mul]
+  rw [normalized,smul_apply,smul_eq_mul,div_eq_inv_mul]
 
 theorem normalized_bound (z : X) (n : ℕ) (x : X) :
     T.δ ≤ T.normalized z n x ∧ T.normalized z n x ≤ 1 / T.δ := by
@@ -395,6 +395,7 @@ theorem successive (n : ℕ) (x y : X) :
     simpa [mean,integral_const] using a
   have e := T.ratio (g := 1) (fun _ => one_pos) h k n x y
   rw [sub_zero,mul_one] at e
+  rw [show T.partition (n+1) = T.evolve n (T.act 1) from Function.iterate_succ_apply _ _ _]
   exact e
 
 theorem normalized_dist (z : X) (n : ℕ) :
@@ -510,7 +511,7 @@ theorem eigen_bound {h : C(X,ℝ)} {r : ℝ} (hr : 0 < r) (hh : ∀ x, 0 < h x)
     apply False.elim
     apply hs
     apply mul_right_cancel₀ hx
-    rw [← hf,a,T.rescale,he,ContinuousMap.smul_apply,smul_eq_mul,mul_left_comm]
+    rw [← hf,a,T.rescale,he,smul_apply,smul_eq_mul,mul_left_comm]
   exact q
 
 omit [CompactSpace X] [T2Space X] [SecondCountableTopology X] [BorelSpace X] in

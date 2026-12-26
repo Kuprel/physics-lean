@@ -43,7 +43,7 @@ private theorem pointwise (u : Lp ℂ 2 μ) {C : ℝ} (b : ∀ᵐ x ∂μ, |v x|
 theorem Bounded.mem (h : Bounded μ v) (u : Lp ℂ 2 μ) :
     MemLp (fun x => (v x : ℂ) * u x) 2 μ :=
   (Lp.memLp u).of_le_mul
-    (h.measurable.complex_ofReal.aestronglyMeasurable.mul (Lp.memLp u).1)
+    (h.measurable.complex_ofReal.aestronglyMeasurable.mul (Lp.memLp u).aestronglyMeasurable)
     (pointwise u h.bound.choose_spec)
 
 private def linear (h : Bounded μ v) : Lp ℂ 2 μ →ₗ[ℂ] Lp ℂ 2 μ where

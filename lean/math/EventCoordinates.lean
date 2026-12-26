@@ -23,7 +23,7 @@ theorem Patch.rechart [CompleteSpace V] (C : Patch D p V) {f : E → W}
     (d : HasFDerivAt (f ∘ C.write) (L : V →L[ℝ] W) (C.read p)) : LocalTest D p f := by
   have g := (C.smooth_iff (f := f)).mp s
   have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-  have a := g.hasStrictFDerivAt' d hn
+  have a := g.hasStrictFDerivAt d hn
   let u := g.localInverse d hn
   have u0 : u (f p) = C.read p := by
     simpa only [Function.comp_apply,C.base] using g.localInverse_apply_image d hn

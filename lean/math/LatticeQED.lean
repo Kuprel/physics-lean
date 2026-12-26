@@ -40,7 +40,7 @@ theorem diag_density (f : (E → ℤ) → ℂ) (x : V) :
     Commute (density D x) (diag f : Module.End ℂ (State E W)) := by
   show _ * _ = _ * _
   ext ψ a
-  simp [density, Module.End.mul_apply]
+  simp [density, mul_apply_eq_comp]
 
 theorem loop_density (b : E → ℤ) (x : V) :
     Commute (density D x) (dress b (1 : Module.End ℂ W)) := by

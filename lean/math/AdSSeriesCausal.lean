@@ -62,20 +62,20 @@ theorem coeff₂_truncT (M : ℕ) (U : Formal) (m n : ℕ) :
   unfold coeff₂
   rw [coeff_truncT]
   by_cases hm : m ≤ M
-  · rw [if_pos hm, if_pos hm]
-  · rw [if_neg hm, if_neg hm, map_zero]
+  · rw [ite_eq_left hm, ite_eq_left hm]
+  · rw [ite_eq_right hm, ite_eq_right hm, map_zero]
 
 /-- A series agrees with its truncation at order `M` up to `tᴹ`. -/
 theorem eqT_truncT (M : ℕ) (U : Formal) : EqT M (truncT M U) U := fun m hm => by
-  rw [coeff_truncT, if_pos hm]
+  rw [coeff_truncT, ite_eq_left hm]
 
 /-- Truncation in `t` commutes with the derivative in `y`. -/
 theorem dy_truncT (M : ℕ) (U : Formal) : dy (truncT M U) = truncT M (dy U) := by
   refine PowerSeries.ext fun m => ?_
   rw [coeff_dy, coeff_truncT, coeff_truncT, coeff_dy]
   by_cases hm : m ≤ M
-  · rw [if_pos hm, if_pos hm]
-  · rw [if_neg hm, if_neg hm, map_zero]
+  · rw [ite_eq_left hm, ite_eq_left hm]
+  · rw [ite_eq_right hm, ite_eq_right hm, map_zero]
 
 /-! ## Ring operations -/
 

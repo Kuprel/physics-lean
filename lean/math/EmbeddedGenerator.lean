@@ -26,7 +26,7 @@ theorem eigen_coordinates (x : (generator F).domain) (j : J) :
   let L := (lp.evalCLM ℂ (fun _ : J => ℂ) 2 j).comp U.toContinuousLinearMap
   have d := (L.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt 0 (at_zero F x)
   change HasDerivAt (fun t => U (F.U t x.val) j) (U (-Complex.I • generator F x) j) 0 at d
-  simp only [h,FockMotion.flow_apply,map_smul,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul] at d
+  simp only [h,FockMotion.flow_apply,map_smul,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul] at d
   have k := (QuantumField.phase_derivative ((hasDerivAt_id' (0:ℝ)).mul_const (-E j))).mul_const
     (U x.val j)
   apply mul_left_cancel₀ (neg_ne_zero.mpr Complex.I_ne_zero)
@@ -41,7 +41,7 @@ theorem domain_iff_energy (x : H) :
     change Memℓp (fun j => (E j : ℂ) * U x j) 2
     have e := eigen_coordinates E U h ⟨x,hx⟩
     rw [← show (U (generator F ⟨x,hx⟩) : J → ℂ) = fun j => (E j : ℂ) * U x j from funext e]
-    exact (U (generator F ⟨x,hx⟩)).property
+    exact (lp.memℓp (U (generator F ⟨x,hx⟩)))
   · intro hx
     let V := U.toContinuousLinearMap.adjoint
     have inv (y : H) : V (U y) = y := by

@@ -23,7 +23,7 @@ theorem valid (w : ℂ) (b : Bool) : test w b ∈ Set.Icc (0:ℝ) 1 := by
   · next h =>
     have re := abs_le.mp ((Complex.abs_re_le_norm w).trans h)
     have im := abs_le.mp ((Complex.abs_im_le_norm w).trans h)
-    cases b <;> simp only [Bool.false_eq_true, if_false, if_true, Set.mem_Icc] <;>
+    cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true, Set.mem_Icc] <;>
       constructor <;> linarith
   · norm_num
 
@@ -56,7 +56,7 @@ theorem sensitivity {p v : Four} {m : ℝ} (hp : minkowski p p = -m^2)
   constructor
   · refine ⟨‖a⁻¹‖₊,fun x => ?_⟩
     filter_upwards [eq] with h he
-    rw [he,coe_nnnorm, ← norm_smul, inv_smul_smul₀ hn]
+    rw [he,coe_nnNorm, ← norm_smul, inv_smul_smul₀ hn]
   · intro y
     refine ⟨a⁻¹ • y,?_⟩
     filter_upwards [eq] with h he

@@ -54,7 +54,7 @@ theorem Conserved.spatial (h : Conserved G) (p : 0 < r) (b : i ≠ last) :
     filter_upwards [k.continuousAt.eventually_ne v] with s u
     have y : z s i = s := by simp [z,along,WilsonAxes.axis,b]
     have w : z s last = r := by simp [z,along,WilsonAxes.axis,b.symm]
-    rw [h.cov.shape u,if_neg b,zero_mul,zero_sub,y,w,neg_mul]
+    rw [h.cov.shape u,ite_eq_right b,zero_mul,zero_sub,y,w,neg_mul]
   have l := ((h.smooth_correction (show 0 < ‖z 0‖^2 by
     rw [a,norm_along p]; positivity)).differentiableAt (by norm_num)).hasDerivAt.comp 0 k.norm_sq
   have j := (((hasDerivAt_id' (0:ℝ)).mul_const r).neg.mul l).congr_of_eventuallyEq eq

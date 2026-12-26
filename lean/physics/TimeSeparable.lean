@@ -30,7 +30,7 @@ theorem continuous (k : ℕ) : Continuous (generate A k) :=
   continuous_iff_continuousAt.mpr fun p =>
     (SharpAnalytic.joint_vec A p.1.property p.2).comp (x := p)
       (f := fun u : tube k × Profiles k => (u.1.val,u.2))
-      (((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousAt)
+      (((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd).continuousAt)
 
 def core : Submodule ℂ (K A) := Submodule.span ℂ (⋃ k, Set.range (generate A k))
 def sector := (core A).topologicalClosure

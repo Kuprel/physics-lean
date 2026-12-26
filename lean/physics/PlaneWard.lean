@@ -40,6 +40,7 @@ def ordinary (ht : Weak t) (k : ℕ) : Form k ℝ where
   map_update_smul' := by
     intro _ F i c f
     rw [prod_update,prod_update,map_smul,smul_mul_assoc,map_smul]
+    rfl
 
 theorem euclidean (hs : 2*t ≤ UniformClustering.radius) (F : Fin k → Test) :
     variation rotation (ordinary ht k) F = 0 := by

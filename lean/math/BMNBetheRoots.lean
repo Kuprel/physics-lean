@@ -69,7 +69,7 @@ theorem Near.roots (h : Near G c) :
   let y (t : ℝ) := if h : ∃ u ∈ Icc (a t) (b t), u - c = t * G t u then h.choose else c
   have k : ∀ᶠ t in 𝓝[>] (0:ℝ), y t ∈ Icc (a t) (b t) ∧ y t-c = t*G t (y t) := by
     filter_upwards [r] with t q
-    simp only [y,dif_pos q]
+    simp only [y,dite_eq_left q]
     exact q.choose_spec
   exact ⟨y,tendsto_of_tendsto_of_tendsto_of_le_of_le' ha hb
     (k.mono fun _ d => d.1.1) (k.mono fun _ d => d.1.2),k.mono fun _ d => d.2⟩

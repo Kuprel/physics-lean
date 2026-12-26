@@ -18,7 +18,7 @@ variable {N k q : ℕ}
 def lift (N : ℕ) : Cell.Space →ₗ[ℂ] Hole N where
   toFun x := ∑ k ∈ range (N+1), (x k / (Real.sqrt (weight N k):ℂ)) • column N k
   map_add' x y := by simp [add_div,add_smul,sum_add_distrib]
-  map_smul' c x := by simp [lp.coeFn_smul,Finset.smul_sum,smul_smul,mul_div_assoc]
+  map_smul' c x := by simp [FunLike.coe_smul,Finset.smul_sum,smul_smul,mul_div_assoc]
 
 def field (N q : ℕ) : Module.End ℂ Cell.Space :=
   (project N).comp ((observable N q).comp (lift N))

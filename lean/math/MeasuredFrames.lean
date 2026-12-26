@@ -66,13 +66,13 @@ theorem spin (hm : 0 < m) (n : ℕ) :
     Outputs c g (fun u x => massive hm n u x) ((-1:ℂ)^n) := by
   apply outputs h r hg
   intro u x
-  rw [turn,map_mul,Module.End.mul_apply,massive_sign,map_smul]
+  rw [turn,map_mul,mul_apply_eq_comp,massive_sign,map_smul]
 
 theorem helicity (n : ℤ) :
     Outputs c g (fun u x => lightParticle n u x) ((-1:ℂ)^(-n)) := by
   apply outputs h r hg
   intro u x
-  rw [turn,map_mul,Module.End.mul_apply,massless_sign,map_smul]
+  rw [turn,map_mul,mul_apply_eq_comp,massless_sign,map_smul]
 
 theorem hilbert (hm : 0 < m) (n : ℕ) (k : ℤ) :
     Outputs c g (fun u x => ParticleHilbert.massive hm n u x) ((-1:ℂ)^n) ∧

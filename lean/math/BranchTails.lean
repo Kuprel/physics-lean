@@ -65,9 +65,9 @@ theorem one_branch (M : Matrix I J ℂ) (t : ℝ) :
   have hu : ‖M * Mᴴ‖ ≤ weight M := psd_norm_le_trace (posSemidef_self_mul_conjTranspose M)
   have hw := (norm_nonneg _).trans hu
   by_cases hf : minEntropy (background M) < t
-  · rw [if_pos hf]
+  · rw [ite_eq_left hf]
     exact hu.trans (le_add_of_nonneg_right (by positivity))
-  rw [if_neg hf, zero_add]
+  rw [ite_eq_right hf, zero_add]
   have hh : ‖background M‖ ≤ (2 : ℝ) ^ (-t) := by
     rcases (norm_nonneg (background M)).eq_or_lt with hz | hp
     · rw [← hz]; positivity

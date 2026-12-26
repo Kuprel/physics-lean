@@ -201,7 +201,7 @@ theorem bitGroup_of_paths (hcont : ∀ v, Continuous fun g => ρ g v)
   · intro u v hu hv
     obtain ⟨g, hj, hg⟩ := hp _ (pure_of_unit K hK hu) _ (pure_of_unit K hK hv)
     refine ⟨_, ⟨g, rfl⟩, ?_, ?_⟩
-    · have h := (joinedIn_univ.mpr hj).map hM
+    · have h := (joinedIn_univ.mpr hj).map hM.continuousOn
       rwa [image_univ, coordMatrix_one] at h
     · have h := congrArg K hg
       rwa [coordMatrix_mulVec ρ K h0 hc, K.apply_symm_apply, K.apply_symm_apply] at h

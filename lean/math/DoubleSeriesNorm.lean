@@ -142,7 +142,7 @@ theorem pnorm_C (ρ c : ℝ) : pnorm ρ (PowerSeries.C c) = ENNReal.ofReal |c| :
   rw [tsum_eq_single (0 : ℕ)]
   · rw [PowerSeries.coeff_zero_C, pow_zero, mul_one]
   · intro n hn
-    rw [PowerSeries.coeff_C, if_neg hn, abs_zero, zero_mul, ENNReal.ofReal_zero]
+    rw [PowerSeries.coeff_C, ite_eq_right hn, abs_zero, zero_mul, ENNReal.ofReal_zero]
 
 /-- A constant factor comes out of the norm. -/
 theorem pnorm_C_mul (ρ c : ℝ) (f : PowerSeries ℝ) :
@@ -276,10 +276,10 @@ theorem nrm_const (ρ c : ℝ) (m : ℕ) :
   · exact pnorm_zero ρ
 
 theorem nrm_const_zero (ρ c : ℝ) : nrm ρ 0 (const c) = ENNReal.ofReal |c| := by
-  rw [nrm_const, if_pos rfl]
+  rw [nrm_const, ite_eq_left rfl]
 
 theorem nrm_const_succ (ρ c : ℝ) (m : ℕ) : nrm ρ (m + 1) (const c) = 0 := by
-  rw [nrm_const, if_neg (Nat.add_one_ne_zero m)]
+  rw [nrm_const, ite_eq_right (Nat.add_one_ne_zero m)]
 
 /-- A constant factor comes out of the norm. -/
 theorem nrm_const_mul (ρ c : ℝ) (m : ℕ) (U : Formal) :

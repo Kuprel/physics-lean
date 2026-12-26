@@ -22,7 +22,7 @@ def coord (b : Bool) (τ x : ℝ) := time b τ x - space b τ x
 theorem null (b : Bool) (τ x : ℝ) :
     coord b τ x = if b then Real.exp (-(2*Real.pi*x-τ)) else -Real.exp (2*Real.pi*x-τ) := by
   cases b <;> simp only [coord,time,space,radius,Real.sinh_eq,Real.cosh_eq,
-    Bool.false_eq_true,if_false,if_true,sub_eq_add_neg,neg_add_rev,neg_neg,Real.exp_add] <;> ring
+    Bool.false_eq_true,ite_false,ite_true,sub_eq_add_neg,neg_add_rev,neg_neg,Real.exp_add] <;> ring
 
 theorem reflection (b : Bool) (τ x : ℝ) :
     time b τ x + space b τ x = coord (!b) τ (-x) := by
@@ -103,7 +103,7 @@ theorem restriction (s : ℝ) (b d : Bool) (τ x : ℝ) :
   have e : scale (-s) = scale s := by simp [scale]
   rw [raw,null,mode,mode,e,plane,plane,← show L = 2*Real.pi*x-τ from rfl]
   cases b <;> cases d <;> simp only [signed,Bool.false_eq_true,Bool.true_eq_false,
-    if_true,if_false, (phase s L).1,(phase (-s) (-L)).2,
+    ite_true,ite_false, (phase s L).1,(phase (-s) (-L)).2,
     (phase (-s) L).1,(phase s (-L)).2, ofReal_neg,mul_neg,neg_mul,neg_div,neg_neg]
   · linear_combination (scale s : ℂ)⁻¹ * Complex.exp (I*s*L) * h₁
   · linear_combination (scale s : ℂ)⁻¹ * Complex.exp (-(I*s*L)) * h₂

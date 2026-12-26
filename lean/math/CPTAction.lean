@@ -23,8 +23,8 @@ theorem adjoint {a : Letter A} {p : H × H} (hp : p ∈ W.graph a) (w : Word A) 
     have e : F.adj (F.adj a) = a := Prod.ext (F.invol _) rfl
     simp [W.gram,Fields.dagger,e]
   | zero => simp
-  | add p q _ _ x y => simp [x,y]
-  | smul c p _ h => simp [h]
+  | add p q _ _ x y => simp [inner_add_right, x,y]
+  | smul c p _ h => simp [inner_smul_right, h]
 
 theorem functional {a : Letter A} {x y z : H} (hy : (x,y) ∈ W.graph a)
     (hz : (x,z) ∈ W.graph a) : y = z := by

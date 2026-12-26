@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A compactly supported time average with an exponential frequency bound

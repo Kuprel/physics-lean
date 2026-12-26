@@ -40,7 +40,7 @@ theorem cascade_column (h : k ≤ N) (d : w.sum ≤ k) (u : ∀ j ∈ w, 2 ≤ j
     have e : response N (q :: w) = harmonic N q / unit N q * response N w := by
       rw [response,response,List.map_cons,List.prod_cons,List.map_cons,List.prod_cons,
         mul_div_mul_comm]
-    rw [cascade,Module.End.mul_apply,field_column (u q (by simp)) h a,map_smul,
+    rw [cascade,mul_apply_eq_comp,field_column (u q (by simp)) h a,map_smul,
       ih (by omega) (by omega) (fun j b => u j (by simp [b])),
       smul_smul,e,List.sum_cons,Nat.sub_sub]
 

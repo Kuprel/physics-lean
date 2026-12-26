@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # The transverse traceless projection of a spatial tensor -/
 namespace Theory.TransverseTrace

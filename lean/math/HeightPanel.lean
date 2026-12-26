@@ -28,11 +28,11 @@ noncomputable def read : Option ℂ :=
 
 theorem present (h : p.complete) : p.read = some p.ratio := by
   unfold complete at h
-  rw [read,dif_pos h]
+  rw [read,dite_eq_left h]
 
 theorem missing (h : ¬p.complete) : p.read = none := by
   unfold complete at h
-  rw [read,dif_neg h]
+  rw [read,dite_eq_right h]
 
 theorem test (h : p.complete) : p.det = 0 ↔ p.ratio = 1 := by
   rw [det,ratio,sub_eq_zero,div_eq_one_iff_eq (mul_ne_zero h.2.1 h.2.2.1)]
@@ -89,8 +89,8 @@ theorem normalize {x y : ℂ} (a : x ≠ 0 ∨ y ≠ 0) :
     positivity
   refine ⟨_,⟨div_nonneg (sq_nonneg _) h.le,(div_le_one h).mpr
     (le_add_of_nonneg_right (sq_nonneg _))⟩,?_,?_⟩
-  · rw [port,if_neg h.ne']
-  rw [port,add_comm (‖y‖^2),if_neg h.ne']
+  · rw [port,ite_eq_right h.ne']
+  rw [port,add_comm (‖y‖^2),ite_eq_right h.ne']
   congr 1
   field_simp
   ring

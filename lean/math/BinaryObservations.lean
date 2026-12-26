@@ -25,7 +25,7 @@ theorem one_state : (observed D 1).states.Subsingleton := by
     count_multiplies F (tables L) 1 1 le_rfl le_rfl
   have dim : Module.finrank ℝ (F 1).Space = 1 :=
     Nat.eq_of_mul_eq_mul_left hp (prod.symm.trans (mul_one _).symm)
-  obtain ⟨r,hr⟩ := (finrank_eq_one_iff_of_nonzero' x ne).mp dim y
+  obtain ⟨r,hr⟩ := (finrank_eq_one_iff_of_ne_zero' x ne).mp dim y
   have h : r = 1 := by
     have eq := congrArg w hr
     rwa [map_smul,smul_eq_mul,ex,ey,mul_one] at eq

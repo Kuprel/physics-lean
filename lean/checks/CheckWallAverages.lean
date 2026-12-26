@@ -26,11 +26,11 @@ def collect (n : ℕ) (a : C(Configuration g l,ℂ)) :=
 
 theorem collected (u : InSlab T a) (n : ℕ) : InSlab T (collect z n a) := by
   intro U V e
-  simp only [collect,ContinuousMap.sum_apply,fun i => half_copies z u i U V e]
+  simp only [collect,sum_apply,fun i => half_copies z u i U V e]
 
 theorem collected_wall (u : OnWalls T a) (n : ℕ) : OnWalls T (collect z n a) := by
   intro U V e
-  simp only [collect,ContinuousMap.sum_apply,fun i => copies_wall z u i U V e]
+  simp only [collect,sum_apply,fun i => copies_wall z u i U V e]
 
 theorem copies_sub (a f : C(Configuration g l,ℂ)) (n : ℕ) :
     copiesAt z (a-f) n = copiesAt z a n - copiesAt z f n := by

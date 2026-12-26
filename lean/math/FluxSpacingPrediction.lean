@@ -18,7 +18,7 @@ variable {K : ℕ → ℕ} {a : ℝ} {q : ℕ}
 
 theorem relative_eq (u : 4 ≤ q) :
     relativeCorrection q = -(q:ℝ)*(q-1)*(q+1)*(q-2)/24 + q*(q-1) := by
-  rw [relativeCorrection,traceCorrection,if_neg (by omega),genusOne]
+  rw [relativeCorrection,traceCorrection,ite_eq_right (by omega),genusOne]
   field_simp
   ring
 

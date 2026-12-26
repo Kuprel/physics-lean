@@ -19,7 +19,7 @@ def ramp (a b z : ℝ) :=
 
 theorem ramp_cont (a b : ℝ) : Continuous (ramp a b) := by
   unfold ramp
-  exact Continuous.div (by fun_prop) (by fun_prop) (fun _ => (lt_of_lt_of_le
+  exact Continuous.div₀ (by fun_prop) (by fun_prop) (fun _ => (lt_of_lt_of_le
     (exp_pos _) (le_max_right _ _)).ne')
 
 theorem ramp_low (h : a < b) (q : x ≤ a) :

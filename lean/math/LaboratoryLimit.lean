@@ -108,7 +108,7 @@ def representation : A →ₐ[ℂ] Module.End ℂ s.Domain where
     apply LinearMap.ext
     intro v
     obtain ⟨x,rfl⟩ := s.onto v
-    rw [apply_ket,one_mul,Module.End.one_apply]
+    rw [apply_ket,one_mul,one_apply_eq_self]
   map_add' a b := by
     apply LinearMap.ext
     intro v
@@ -118,13 +118,13 @@ def representation : A →ₐ[ℂ] Module.End ℂ s.Domain where
     apply LinearMap.ext
     intro v
     obtain ⟨x,rfl⟩ := s.onto v
-    rw [Module.End.mul_apply,apply_ket,apply_ket,apply_ket,mul_assoc]
+    rw [mul_apply_eq_comp,apply_ket,apply_ket,apply_ket,mul_assoc]
   commutes' z := by
     apply LinearMap.ext
     intro v
     obtain ⟨x,rfl⟩ := s.onto v
     rw [apply_ket,Algebra.algebraMap_eq_smul_one,smul_mul_assoc,one_mul,map_smul,
-      Algebra.algebraMap_eq_smul_one,LinearMap.smul_apply,Module.End.one_apply]
+      Algebra.algebraMap_eq_smul_one,LinearMap.smul_apply,one_apply_eq_self]
 
 theorem adjoint (a : A) (u v : s.Domain) :
     inner ℂ u (s.representation a v) = inner ℂ (s.representation (star a) u) v := by

@@ -44,7 +44,7 @@ theorem onPair_pauli (h : i ≠ j) {s : Labels m} (hs : sites s ⊆ {i,j}) :
   have hm : j ∈ Finset.univ.erase i := Finset.mem_erase.mpr ⟨h.symm, Finset.mem_univ _⟩
   change f i * f j * (1 : Matrix (Rest i j) (Rest i j) ℂ) (r x) (r y) = ∏ k, f k
   rw [← Finset.mul_prod_erase Finset.univ f (Finset.mem_univ i),
-    ← Finset.mul_prod_erase _ f hm, ← mul_assoc, one_apply]
+    ← Finset.mul_prod_erase _ f hm, ← mul_assoc, Matrix.one_apply]
   congr 1
   have h0 (k : Fin m) (hi : k ≠ i) (hj : k ≠ j) : s k = 0 := by
     by_contra hn
@@ -61,7 +61,7 @@ theorem onPair_pauli (h : i ≠ j) {s : Labels m} (hs : sites s ⊆ {i,j}) :
     change x k ≠ y k at hk
     symm
     apply Finset.prod_eq_zero (i := k) (by simp [hi,hj])
-    simp [f, pauli4_zero, h0 k hi hj, one_apply, hk]
+    simp [f, pauli4_zero, h0 k hi hj, Matrix.one_apply, hk]
 
 theorem onPair_rotation (h : i ≠ j) {s : Labels m} (hs : sites s ⊆ {i,j}) (t : ℝ) :
     ∃ V : PairMat, Vᴴ * V = 1 ∧

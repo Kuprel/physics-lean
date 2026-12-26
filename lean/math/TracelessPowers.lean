@@ -57,7 +57,7 @@ theorem restrict_power (n k : ℕ) : restrict (matrixPower n k) = particlePower 
       P, AlgHom.comp_apply, center, aeval_X, diagonal_apply]
     rw [map_sub, restrict_X]
     by_cases d : i = j
-    · rw [if_pos d, if_pos d, if_pos d, map_mul, restrict_trace, psum_one]
+    · rw [ite_eq_left d, ite_eq_left d, ite_eq_left d, map_mul, restrict_trace, psum_one]
       simp [mean, restrict]
     · simp [d]
   change P (trace (generic n ^ k)) = _

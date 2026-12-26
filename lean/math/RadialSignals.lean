@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Radial signals and the limiting proper distance to a comoving observer

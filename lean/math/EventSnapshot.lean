@@ -41,7 +41,7 @@ def spin (p : Record m) : Screen m := by
 
 theorem Good.spin_eq (g : Good p) (a : Solves p Ω) : spin p = Ω := by
   have e : ∃ W, Solves p W := ⟨_,a⟩
-  rw [spin,dif_pos e]
+  rw [spin,dite_eq_left e]
   exact g.unique e.choose_spec a
 
 def initialForce (p : Record m) :=
@@ -96,7 +96,7 @@ theorem shows_iff (h : Rotating F Ω) (s : Ωᵀ = -Ω) (g : Good (sample F t))
 theorem read_time (h : Rotating F Ω) (s : Ωᵀ = -Ω) (g : Good (sample F t))
     (a : HasDrift (F.K 0) Ω) : clock (sample F t) = t := by
   have e : ∃ u, Shows (sample F t) u := ⟨t,(shows_iff h s g a t).mpr rfl⟩
-  rw [clock,dif_pos e]
+  rw [clock,dite_eq_left e]
   exact (shows_iff h s g a _).mp e.choose_spec
 
 end

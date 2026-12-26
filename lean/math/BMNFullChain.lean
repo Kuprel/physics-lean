@@ -35,7 +35,7 @@ theorem act (hJ : 2 ≤ J) (g : ℝ) (x : Coefficients J) :
   rw [project,assembled,dotProduct_mulVec,dotProduct_sum]
   simp only [dotProduct_smul,smul_eq_mul,← dotProduct_mulVec]
   change (∑ j, x j * amplitude J i.val j.val g) = _
-  simp only [entry hJ,mul_sub,sum_sub_distrib,mul_ite,mul_zero,sum_ite_eq,mem_univ,if_true]
+  simp only [entry hJ,mul_sub,sum_sub_distrib,mul_ite,mul_zero,sum_ite_eq,mem_univ,ite_true]
   rw [action,moment,mul_sum,mul_comm (x i)]
   congr 1
   apply sum_congr rfl

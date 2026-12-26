@@ -223,7 +223,7 @@ private theorem even_of_balanced (S : Finset V) (s : V → ℤ)
   have hp (u : V) (hu : u ∈ S) :
       s u = 2 * (if s u = 1 then (1 : ℤ) else 0) - 1 := by
     have hh := hv u
-    rw [if_pos hu] at hh
+    rw [ite_eq_left hu] at hh
     rcases hh with h|h <;> simp [h]
   rw [sum_congr rfl hp,sum_sub_distrib,← mul_sum,← sum_filter] at he
   simp only [sum_const,nsmul_eq_mul,mul_one] at he

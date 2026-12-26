@@ -72,7 +72,7 @@ theorem massive_waves (hm : 0 < m) (n : ℕ) :
   refine ⟨at_rest hm n,SpinParticle.probability hm n,?_⟩
   apply outputs same records gap trials compare
   intro u x
-  rw [MeasuredFrames.turn,map_mul,Module.End.mul_apply,massive_sign,map_smul]
+  rw [MeasuredFrames.turn,map_mul,mul_apply_eq_comp,massive_sign,map_smul]
 
 theorem spin_labels (hm : 0 < m) (n : ℕ) :
     Module.finrank ℂ (space n) = n+1 ∧
@@ -94,7 +94,7 @@ theorem helicity_labels {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   refine ⟨d,k,e,?_⟩
   apply outputs same records gap trials compare
   intro u x
-  rw [MeasuredFrames.turn,map_mul,Module.End.mul_apply,massless_sign,map_smul]
+  rw [MeasuredFrames.turn,map_mul,mul_apply_eq_comp,massless_sign,map_smul]
 
 /-- The same sheet ambiguity survives completion to square-integrable waves. -/
 theorem hilbert (hm : 0 < m) (n : ℕ) (k : ℤ) :

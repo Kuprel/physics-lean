@@ -51,7 +51,7 @@ variable {ι : Type*} [Fintype ι] {H : ι → Type*}
 def oddLegs (ε : ι → ℂ) := (univ.filter fun i => ε i = -1).card
 
 theorem parity (n : ι → ℕ) (ε : ι → ℂ) (p : ∀ i, Probe A (n i) (ε i))
-    (V : MultilinearMap ℂ H ℂ) (hv : ∃ w, V w ≠ 0)
+    (V : MultilinearMap (RingHom.id ℂ) H ℂ) (hv : ∃ w, V w ≠ 0)
     (sym : ∀ w, V (fun i => ((-1:ℂ)^n i) • w i) = V w) :
     Even (oddLegs ε) := by
   obtain ⟨w,hw⟩ := hv

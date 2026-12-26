@@ -80,7 +80,7 @@ theorem exists_limit (β : ℝ) : ∃ P, Limit R ν β P := by
   obtain ⟨P,_,hP⟩ := isCompact_univ.ultrafilter_le_nhds' (U.map q) Filter.univ_mem
   refine ⟨P,⟨inferInstance,U,U.neBot,Ultrafilter.of_le atTop,fun f => ?_⟩⟩
   have v : Continuous fun Q : ProbabilityMeasure (Cell → G) => ∫ x, f x ∂(Q : Measure (Cell → G)) :=
-    ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact f)
   exact (v.tendsto P).comp (show Tendsto q U (𝓝 P) from hP)
 

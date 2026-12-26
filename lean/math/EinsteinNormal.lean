@@ -45,7 +45,7 @@ theorem connection_zero (d i j : Idx) : x (P.connection d i j) = 0 := by
 theorem inverse (i j : Idx) : x (P.inv i j) = eta i j := by
   have e := congrArg x (congrArg (fun B => B i j) P.right)
   simp only [Matrix.mul_apply,map_sum,map_mul,h.metric,eta,ite_mul,zero_mul,Finset.sum_ite_eq,
-    Finset.mem_univ,if_true,Matrix.one_apply,apply_ite x,map_one,map_zero] at e
+    Finset.mem_univ,ite_true,Matrix.one_apply,apply_ite x,map_one,map_zero] at e
   calc
     _ = sign i * (sign i * x (P.inv i j)) := by rw [← mul_assoc,sign_sq,one_mul]
     _ = _ := by rw [e]; simp [eta,mul_ite]

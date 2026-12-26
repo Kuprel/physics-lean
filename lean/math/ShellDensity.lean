@@ -19,7 +19,7 @@ variable {m : ℝ} {μ : Measure (Shell m)}
 def base (μ : Measure (Shell m)) := μ.map Shell.momentum
 
 theorem measurable_spatial : Measurable spatial := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   fin_cases i
   · exact measurable_pi_apply 1
@@ -133,7 +133,7 @@ theorem approximate (x : H) : Tendsto (O.truncate x) atTop (nhds x) := by
       (show (i : ℝ≥0∞) ≤ j from Nat.cast_le.mpr a)
   have e : (⋃ n, O.region x n) =ᵐ[(data h).μ x] Set.univ := by
     filter_upwards [(O.ac x).ae_le (Measure.rnDeriv_lt_top ((data h).μ x) O.ρ)] with p hp
-    exact propext (iff_of_true (Set.mem_iUnion.mpr (ENNReal.exists_nat_gt hp.ne)) trivial)
+    exact iff_of_true (Set.mem_iUnion.mpr (ENNReal.exists_nat_gt hp.ne)) trivial
   have t := tendsto_measure_iUnion_atTop (μ := (data h).μ x) m
   rw [measure_congr e] at t
   have v := (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp t

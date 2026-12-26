@@ -43,7 +43,7 @@ theorem realize [Nonempty K] [Nonempty L] (f : K × L → N → Q) (h : risk p f
     ∃ c : Code Q, c.size = Fintype.card K ∧ c.uses = Fintype.card N ∧ c.error p = risk p f := by
   have hi : Function.Injective f := by
     by_contra hn
-    have he (s) : bad f s = 1 := if_neg fun hs => hn (fun _ _ e => hs.1 (congrArg (cut s false) e))
+    have he (s) : bad f s = 1 := ite_eq_right fun hs => hn (fun _ _ e => hs.1 (congrArg (cut s false) e))
     have hh : risk p f = 1 := by
       rw [risk,show bad f = fun _ => 1 from funext he,mean_const]
     exact h.ne hh
@@ -156,8 +156,7 @@ theorem row_surjective (M : Matrix A B F)
   change Function.Surjective M.mulVecLin
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
-  change M.rank = _
-  rw [← rank_transpose,Matrix.rank]
+  rw [finrank_range_mulVecLin,← rank_transpose,← finrank_range_mulVecLin]
   exact LinearMap.finrank_range_of_inj (show Function.Injective Mᵀ.mulVecLin from hi)
 
 omit [Fintype F] [DecidableEq F] [Fintype A] in
@@ -178,7 +177,7 @@ theorem kernel_bound [AddCommGroup R] [DecidableEq A] [DecidableEq B]
   let f (x : R) (v : B → F) := mark (v ≠ 0 ∧ H x *ᵥ v = 0)
   have he (x) : mark (¬ Function.Injective (H x).mulVec) ≤ ∑ v, f x v := by
     by_cases hi : Function.Injective (H x).mulVec
-    · simp only [hi,not_true_eq_false,mark,if_false]
+    · simp only [hi,not_true_eq_false,mark,ite_false]
       exact Finset.sum_nonneg fun v _ => mark_nonneg _
     obtain ⟨v,hn,hv⟩ := defect hi
     have h₁ : mark (¬ Function.Injective (H x).mulVec) ≤ f x v := by simp [f,mark,hi,hn,hv]

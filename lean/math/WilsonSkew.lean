@@ -23,9 +23,9 @@ theorem fill_mul (u v : S → G) : fill S (u * v) = fill S u * fill S v := by
   funext e
   by_cases h : e ∈ S <;> simp [fill,h]
 
-theorem fill_away (u : S → G) {e : Cell} (h : e ∉ S) : fill S u e = 1 := dif_neg h
+theorem fill_away (u : S → G) {e : Cell} (h : e ∉ S) : fill S u e = 1 := dite_eq_right h
 
-theorem fill_here (u : S → G) (e : S) : fill S u e.1 = u e := dif_pos e.2
+theorem fill_here (u : S → G) (e : S) : fill S u e.1 = u e := dite_eq_left e.2
 
 end
 
@@ -45,7 +45,7 @@ theorem Limit.move_all (h : Limit R ν β P) (hB : ∀ e ∈ S, around unit e �
   have := h.prob
   have c := load_cont R β B
   have one := h.move hB u (s := ∅) (f := 1) fun _ _ _ => rfl
-  simp only [ContinuousMap.one_apply,one_mul,integral_const,probReal_univ,smul_eq_mul,
+  simp only [one_apply,one_mul,integral_const,probReal_univ,smul_eq_mul,
     mul_one] at one
   refine eq_of_abs_sub_le_all fun ε hε => ?_
   obtain ⟨s,g,hg,k⟩ := uses_dense f (half_pos hε)

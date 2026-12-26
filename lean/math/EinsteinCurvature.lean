@@ -51,9 +51,9 @@ theorem contract_outer (B : Mat n A) :
     contract (outer B) = ((n : ℝ)-2) • B + B.trace • (1 : Mat n A) := by
   ext b d
   rw [Matrix.add_apply,Matrix.smul_apply,Matrix.smul_apply]
-  simp only [contract,of_apply,outer,if_true,Finset.sum_add_distrib,Finset.sum_sub_distrib,
+  simp only [contract,of_apply,outer,ite_true,Finset.sum_add_distrib,Finset.sum_sub_distrib,
     Finset.sum_const,Finset.card_univ,Fintype.card_fin,Finset.sum_ite_eq,Finset.sum_ite_eq',
-    Finset.mem_univ,← Finset.ite_sum_zero,one_apply,
+    Finset.mem_univ,← Finset.ite_sum_zero,Matrix.one_apply,
     sub_smul,Nat.cast_smul_eq_nsmul,two_smul,smul_eq_mul,mul_ite,mul_one,mul_zero,trace,diag_apply]
   abel
 

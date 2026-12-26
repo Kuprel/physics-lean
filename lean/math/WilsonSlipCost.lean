@@ -55,7 +55,7 @@ theorem mismatch_next (a c : Axis) (m J : ℕ) (y : Cell → Uni N) :
 theorem box_links {a c : Axis} (hc : c ≠ a) {m J : ℕ} {e : Cell}
     (he : e ∈ crate (low (others a) m J 0) (high (others a) m J (unit c))) : e.1 a = 0 ∧ e.2 ≠ a := by
   have w := mem_crate.mp he
-  have ra (n : ℤ) : rad (others a) n a = 0 := if_neg (by simp [others])
+  have ra (n : ℤ) : rad (others a) n a = 0 := ite_eq_right (by simp [others])
   have l0 : low (others a) m J 0 a = 0 := by simp [low,ra]
   have u1 : (unit c : Axis → ℤ) a = 0 := by simp [unit,hc.symm]
   have u0 : high (others a) m J (unit c) a = 0 := by simp [high,ra,u1]
@@ -157,7 +157,7 @@ def hitch (R : Colour G N) (a c : Axis) (m J : ℕ) (x : Cell → G) : Matrix N 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] in
 theorem hitch_cont (a c : Axis) (m J : ℕ) : Continuous (hitch R a c m J) :=
-  ((continuous_subtype_val.comp (cord_cont _ c m J 0)).sub (continuous_subtype_val.comp
+  ((continuous_subtypeVal.comp (cord_cont _ c m J 0)).sub (continuous_subtypeVal.comp
     (((pole_cont a m J 0).mul (cord_cont _ c m J _)).mul (pole_cont a m J _).inv))).comp (field_cont R)
 
 omit [IsTopologicalGroup G] [T2Space G] in

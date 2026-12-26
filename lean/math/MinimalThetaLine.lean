@@ -196,7 +196,7 @@ theorem chain {y : ℝ} (hy1 : 1 / 2 ≤ y) (hy2 : y ≤ 9 / 5) (hne : y ≠ √
 /-- `e^{-π y (n+1)²} ≤ e^{-π y} (e^{-π y})ⁿ` for `y > 0`. -/
 theorem gauss_succ_le {y : ℝ} (hy : 0 < y) (n : ℕ) :
     Real.exp (-π * y * ((n : ℝ) + 1) ^ 2) ≤ Real.exp (-π * y) * Real.exp (-π * y) ^ n := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   nlinarith [mul_nonneg (mul_nonneg Real.pi_pos.le hy.le) (mul_nonneg hn hn),
     mul_nonneg (mul_nonneg Real.pi_pos.le hy.le) hn]
@@ -232,7 +232,7 @@ theorem exp_neg_pi_corner_le : Real.exp (-π * (√3 / 2)) ≤ 1 / 12 := by
     have := Real.quadratic_le_exp_of_nonneg (by linarith : (0 : ℝ) ≤ π * (√3 / 2) / 4)
     nlinarith
   have h2 : Real.exp (π * (√3 / 2) / 4) ^ 4 = Real.exp (π * (√3 / 2)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

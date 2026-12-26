@@ -35,7 +35,7 @@ theorem represented (h : Regular V B L) (m : ℝ) (ψ : Packet) :
     ⇑(hamiltonian h m ψ) =ᵐ[volume] fun x => kinetic m ψ x + interaction V ψ x := by
   unfold hamiltonian
   filter_upwards [Lp.coeFn_add (state (kinetic m ψ)) ((in_L2 h ψ).toLp _),
-    (kinetic m ψ).coeFn_toLp 2 volume, (in_L2 h ψ).coeFn_toLp] with x ha hb hc
+    (kinetic m ψ).coeFn_toLp two_ne_zero volume, (in_L2 h ψ).coeFn_toLp] with x ha hb hc
   exact ha.trans (congrArg₂ (· + ·) hb hc)
 
 /-- The common invariant domain is dense and consists of actual
@@ -47,7 +47,7 @@ theorem invariant_domain (h : Regular V B L) (m : ℝ) :
   refine ⟨PacketDomain.dense, ?_⟩
   intro ψ hψ
   obtain ⟨hop, f, hf, he⟩ := PacketDomain.invariant h m hψ
-  exact ⟨hop, f, hf, Lp.ext ((f.coeFn_toLp 2 volume).trans
+  exact ⟨hop, f, hf, Lp.ext ((f.coeFn_toLp two_ne_zero volume).trans
     ((Filter.EventuallyEq.of_eq (funext he)).trans (represented h m ψ).symm))⟩
 
 theorem matrix_element (h : Regular V B L) (m : ℝ) (f g : Packet) :
@@ -56,7 +56,7 @@ theorem matrix_element (h : Regular V B L) (m : ℝ) (f g : Packet) :
   congr 1
   rw [L2.inner_def, form]
   refine integral_congr_ae ?_
-  filter_upwards [f.coeFn_toLp 2 volume, (in_L2 h g).coeFn_toLp] with x hf hg
+  filter_upwards [f.coeFn_toLp two_ne_zero volume, (in_L2 h g).coeFn_toLp] with x hf hg
   change inner ℂ ((f.toLp 2 volume) x) _ = _
   rw [hf, hg, RCLike.inner_apply']
 

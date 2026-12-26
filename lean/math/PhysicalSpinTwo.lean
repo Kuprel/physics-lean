@@ -137,7 +137,8 @@ theorem floor : PremiseLinks.EnergyFloor (energies (closure gravitons)) 0 := by
   rw [null_closure]
   rintro _ ⟨q,hq,rfl⟩
   have h : IsClosed {q : Vec | 0 ≤ q 0} := isClosed_le continuous_const (continuous_apply _)
-  exact closure_minimal (fun _ (hp : Null _) => hp.1.le) h hq
+  exact closure_minimal (s := {q : Vec | Null q}) (t := {q : Vec | 0 ≤ q 0})
+    (fun _ hp => hp.1.le) h hq
 
 theorem light_only (hc : Conserves a b c d e) (hs : Stable a b c d e) :
     joint a b c d e = closure gravitons := by

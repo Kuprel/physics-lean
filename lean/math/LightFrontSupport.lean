@@ -16,11 +16,11 @@ open WedgeWave WedgeTest WedgeCorrelation LightFrontShell ModularStrip
 
 variable {S : Set Plane}
 
-def mask (hs : MeasurableSet S) (x : K) : K := ((Lp.memLp x).indicator hs).toLp _
+def mask (hs : MeasurableSet S) (x : K) : K := ((Lp.memLp x).indicator hs.nullMeasurableSet).toLp _
 
 theorem mask_ae (hs : MeasurableSet S) (x : K) :
     ⇑(mask hs x) =ᵐ[volume] S.indicator ⇑x :=
-  ((Lp.memLp x).indicator hs).coeFn_toLp
+  ((Lp.memLp x).indicator hs.nullMeasurableSet).coeFn_toLp
 
 theorem mask_cont (hs : MeasurableSet S) : Continuous (mask hs) := by
   refine (LipschitzWith.of_dist_le_mul (K:=1) (fun x y => ?_)).continuous

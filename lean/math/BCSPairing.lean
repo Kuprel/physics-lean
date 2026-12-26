@@ -33,8 +33,8 @@ theorem thermal_strict {R : ℝ} (hr : 0 ≤ R) : StrictMonoOn thermal (Icc 0 R)
     fun_prop
   have ht : ContinuousAt (fun t => Real.tanh (t/2)/t) x := by
     simp_rw [Real.tanh_eq_sinh_div_cosh]
-    apply ContinuousAt.div _ continuousAt_id h.ne'
-    exact ContinuousAt.div (by fun_prop) (by fun_prop) (Real.cosh_pos _).ne'
+    apply ContinuousAt.div₀ _ continuousAt_id h.ne'
+    exact ContinuousAt.div₀ (by fun_prop) (by fun_prop) (Real.cosh_pos _).ne'
   have hd : HasDerivAt thermal (Real.tanh (x/2)/x) x :=
     intervalIntegral.integral_hasDerivAt_right (thermal_finite h.le)
       hm.stronglyMeasurable.stronglyMeasurableAtFilter ht
@@ -66,7 +66,7 @@ def cutoffRatio (w : ℝ) := if hw : 0 < w then (solve hw).choose else 0
 def critical (E w : ℝ) := E / cutoffRatio w
 
 theorem spec {w : ℝ} (hw : 0 < w) : 0 < cutoffRatio w ∧ thermal (cutoffRatio w) = w⁻¹ := by
-  rw [cutoffRatio,dif_pos hw]
+  rw [cutoffRatio,dite_eq_left hw]
   exact (solve hw).choose_spec.1
 
 theorem critical_equation {E T w : ℝ} (he : 0 < E) (ht : 0 < T) (hw : 0 < w) :

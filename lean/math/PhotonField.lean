@@ -76,13 +76,13 @@ theorem axis_locality {l r : ℝ} (hr : l ≠ r) (b c : Bool) (i j : Fin 3)
         (MaxwellPackets.limit i (sub_ne_zero.mpr hr))
       have hsym : kernel i 0 (l-r) = kernel i 0 (r-l) := by
         rw [← neg_sub r l, reflection]
-      simpa only [coefficient, if_neg ha, if_neg (Ne.symm ha), ↓reduceIte, hsym, sub_self] using ht
+      simpa only [coefficient, ite_eq_right ha, ite_eq_right (Ne.symm ha), ↓reduceIte, hsym, sub_self] using ht
     · simp [coefficient, ha,Ne.symm ha,hi,Ne.symm hi]
   have ht := h.mul_const (u ψ)
   rw [zero_mul] at ht
   refine ht.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ε he
-  rw [bracket, dif_pos (show 0 < ε from he), axis, map_smul, smul_eq_mul]
+  rw [bracket, dite_eq_left (show 0 < ε from he), axis, map_smul, smul_eq_mul]
 
 
 abbrev Index := Bool × Fin 3
@@ -102,7 +102,7 @@ theorem expand (l r : ℝ) (a d : Test) (ψ : State) (ε : ℝ) :
     comm l r a d ψ ε =
       ∑ i : Index, ∑ j : Index, (a i * d j) • bracket l r i.1 j.1 i.2 j.2 ψ ε := by
   by_cases he : 0 < ε
-  · simp only [comm, bracket, dif_pos he, observable, LinearMap.sum_apply, LinearMap.smul_apply,
+  · simp only [comm, bracket, dite_eq_left he, observable, LinearMap.sum_apply, LinearMap.smul_apply,
       map_sum, map_smul, Finset.smul_sum, smul_smul, smul_sub, Finset.sum_sub_distrib]
     apply congrArg₂ (· - ·)
     · rw [Finset.sum_comm]

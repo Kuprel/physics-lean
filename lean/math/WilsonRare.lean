@@ -100,8 +100,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.rare_rate (h : Limit R ν β P) {E : Fi
   classical
   have hp := h.prob
   obtain ⟨g,g0,hg⟩ := h.heat_fill hE u f0 fun x =>
-    ⟨fun e => if e ∈ E then z₀ e else x e,fun e he => if_neg he,by
-      rwa [u _ z₀ fun e he => if_pos he]⟩
+    ⟨fun e => if e ∈ E then z₀ e else x e,fun e he => ite_eq_right he,by
+      rwa [u _ z₀ fun e he => ite_eq_left he]⟩
   obtain ⟨y,_,hy⟩ := isCompact_univ.exists_isMinOn ⟨z₀,Set.mem_univ _⟩ g.continuous.continuousOn
   have low (z : Cell → G) : min (g y) 1 ≤ g z := (min_le_left _ _).trans (hy (Set.mem_univ z))
   have pos : 0 < min (g y) 1 := lt_min (g0 y) one_pos
@@ -110,7 +110,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.rare_rate (h : Limit R ν β P) {E : Fi
   refine ⟨1-δ,sub_nonneg.mpr one,sub_lt_self 1 pos,fun a d K => ?_⟩
   let F (K : ℕ) : C(Cell → G,ℝ) := ∏ i ∈ Finset.range K, (1 - f.comp (shiftMap (a i)))
   have eF (K : ℕ) (z : Cell → G) : F K z = ∏ i ∈ Finset.range K, (1 - f (shift (a i) z)) :=
-    ContinuousMap.prod_apply _ _ _
+    prod_apply _ _ _
   simp only [← eF]
   induction K with
   | zero => simp [F]

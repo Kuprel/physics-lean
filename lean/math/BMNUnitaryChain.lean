@@ -20,7 +20,7 @@ def traceRate (g : ℝ) (m n : ℕ) :=
 theorem rate_symmetric (g : ℝ) (m n : ℕ) : traceRate g m n = traceRate g n m := by
   by_cases e : m = n
   · rw [e]
-  rw [traceRate,traceRate,if_neg e,if_neg (Ne.symm e)]
+  rw [traceRate,traceRate,ite_eq_right e,ite_eq_right (Ne.symm e)]
   ring
 
 theorem chain_rate (m n : ℕ) (g : ℝ) :
@@ -28,14 +28,14 @@ theorem chain_rate (m n : ℕ) (g : ℝ) :
       atTop (𝓝 (traceRate g m n)) := by
   by_cases e : m = n
   · subst m
-    simp only [traceRate,if_true]
+    simp only [traceRate,ite_true]
     have a := ((first_rate n).const_mul g).add ((second_cancellation n).const_mul (g^2))
     rw [mul_zero,add_zero,show g*(-2*(n:ℝ)^2) = Modes.shift g n by unfold Modes.shift; ring] at a
     apply a.congr'
     filter_upwards [eventually_ge_atTop 2,eventually_ge_atTop (2*n)] with J hJ hn
     simp only [trace_diag hJ hn,quadratic,leading]
     ring
-  simp only [traceRate,if_neg e]
+  simp only [traceRate,ite_eq_right e]
   have c (i : ℕ) : Tendsto (fun J => cos (angle J i)) atTop (𝓝 1) := by
     simpa [Function.comp_def] using (continuous_cos.tendsto _).comp (angle_zero i)
   have a := ((((spacing_scaled.mul (first_limit m)).mul (first_limit n)).mul
@@ -45,7 +45,7 @@ theorem chain_rate (m n : ℕ) (g : ℝ) :
   apply a.congr'
   filter_upwards [eventually_ge_atTop 2,eventually_ge_atTop (2*m),
     eventually_ge_atTop (2*n)] with J hJ hm hn
-  simp only [contact_formula hJ hm hn,if_neg e,spacing]
+  simp only [contact_formula hJ hm hn,ite_eq_right e,spacing]
   ring
 
 /-- Compression to a fixed low-mode sector. In the limit 2M ≤ J holds. -/
@@ -70,7 +70,7 @@ theorem particle_rate (M : ℕ) (g : ℝ) :
   refine Eventually.of_forall fun J => ?_
   by_cases e : i = j
   · subst i
-    simp only [Matrix.smul_apply,Matrix.sub_apply,particle,of_apply,plane,diagonal_apply,if_true,
+    simp only [Matrix.smul_apply,Matrix.sub_apply,particle,of_apply,plane,diagonal_apply,ite_true,
       smul_eq_mul,add_sub_add_left_eq_sub]
   simp [particle,plane,e,show i.val ≠ j.val from fun h => e (Fin.ext h)]
 

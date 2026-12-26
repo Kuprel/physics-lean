@@ -63,7 +63,7 @@ theorem decrease (hr : 0 ≤ r) (j k : Site n) : S.D j k r ≤ S.D j k 0 := by
         simp [inc,f,hx]
       rw [e]
       exact (ray S p i j k (hr i)).trans h
-  simpa only [f,mem_univ,if_true] using b univ
+  simpa only [f,mem_univ,ite_true] using b univ
 
 end
 end Theory.MassMonotonicity

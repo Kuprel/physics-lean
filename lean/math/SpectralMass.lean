@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The finite upper endpoint of an empty spectral interval

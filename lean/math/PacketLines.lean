@@ -52,7 +52,7 @@ theorem cutoff_at (m j : ℕ) (q : Address) :
       mul_zero]
   split_ifs with h
   · rw [Finset.sum_eq_single_of_mem j (Finset.mem_range.mpr h) (fun i _ => d i)]
-    rw [contribution,inner_smul_right,orthonormal_iff_ite.mp BosonLevels.orthonormal,if_pos rfl,mul_one]
+    rw [contribution,inner_smul_right,orthonormal_iff_ite.mp BosonLevels.orthonormal,ite_eq_left rfl,mul_one]
   · exact Finset.sum_eq_zero fun i hi => d i (fun e => h (e ▸ Finset.mem_range.mp hi))
 
 theorem device_at (m : Depth) (j : ℕ) (q : Address) :
@@ -62,7 +62,7 @@ theorem device_at (m : Depth) (j : ℕ) (q : Address) :
   | top =>
     change probe q ground (oneIndex j) = _
     have hj : (j:Depth) < ⊤ := WithTop.coe_lt_top j
-    rw [if_pos hj,probe_at,packet,embed_apply,hit]
+    rw [ite_eq_left hj,probe_at,packet,embed_apply,hit]
     rfl
   | coe m =>
     change cutoff m q ground (oneIndex j) = _

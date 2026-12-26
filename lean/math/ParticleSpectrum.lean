@@ -19,6 +19,7 @@ omit [InnerProductSpace ℂ V] in
 theorem support (f : Lp V 2 μ) :
     ∀ᵐ p ∂distribution f, 0 < p 0 ∧ Wigner.interval p = -m^2 := by
   have me : MeasurableSet {p : Four | 0 < p 0 ∧ Wigner.interval p = -m^2} := by
+    rw [Set.ofPred_and]
     apply MeasurableSet.inter (measurableSet_lt measurable_const (measurable_pi_apply 0))
     apply IsClosed.measurableSet
     apply isClosed_eq _ continuous_const

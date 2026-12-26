@@ -29,8 +29,8 @@ theorem partial_rule (s : Finset ι) (c : Continuous F)
     have h : Continuous G := by
       refine continuous_pi fun k => ?_
       by_cases p : k ∈ s
-      · simpa only [G,piecewise,if_pos p,Function.comp_def] using (continuous_apply k).comp c
-      simp only [G,piecewise,if_neg p]
+      · simpa only [G,piecewise,ite_eq_left p,Function.comp_def] using (continuous_apply k).comp c
+      simp only [G,piecewise,ite_eq_right p]
       exact continuous_const
     have u : Tendsto (fun x : ℝ => G (a+x)) (𝓝[≠] 0) (𝓝 (F a)) := by
       simpa only [Function.comp_def,Pi.add_apply,id_eq,add_zero,ga] using (h.comp

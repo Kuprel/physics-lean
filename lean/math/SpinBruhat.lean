@@ -203,7 +203,7 @@ theorem continuous_build [TopologicalSpace G] [IsTopologicalGroup G]
     filter_upwards [hb.eventually_ne hn] with g hg
     change _ = sectionMap x w h g
     symm
-    simp only [sectionMap, if_neg (show mat g 1 0 ≠ 0 from hg)]
+    simp only [sectionMap, ite_eq_right (show mat g 1 0 ≠ 0 from hg)]
     rfl
   rw [continuous_iff_continuousAt]
   intro g

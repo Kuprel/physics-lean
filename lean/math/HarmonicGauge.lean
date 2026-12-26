@@ -44,7 +44,7 @@ theorem expand (h : Tensor V) (j : Index) :
   simp only [constraint, div, reverse, map_sub, map_smul, smul_sub, Finset.sum_sub_distrib]
   congr 1
   rw [Finset.sum_eq_single j]
-  · rw [eta, if_pos rfl, smul_smul]
+  · rw [eta, ite_eq_left rfl, smul_smul]
     fin_cases j <;> norm_num [sgn]
   · intro i _ hij
     simp [eta, hij]

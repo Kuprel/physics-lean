@@ -80,7 +80,7 @@ theorem gauss_eq (c : ℝ) :
   withDensity_smul_measure _ _
 
 theorem gauss_prob {c : ℝ} (hc : 0 < c) : IsProbabilityMeasure (gauss V c) := ⟨by
-  rw [gauss_eq,Measure.smul_apply,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
+  rw [gauss_eq,smul_apply,withDensity_apply _ MeasurableSet.univ,Measure.restrict_univ,
     smul_eq_mul,ENNReal.inv_mul_cancel (mass_ne_zero hc) (mass_ne_top hc)]⟩
 
 theorem gauss_ac (c : ℝ) : gauss V c ≪ volume := by
@@ -96,7 +96,7 @@ theorem gauss_isometry (c : ℝ) (T : V ≃ₗᵢ[ℝ] V) : MeasurePreserving T 
     refine lintegral_congr fun n => ?_
     unfold bell
     rw [T.norm_map]
-  rw [Measure.map_apply m.measurable hs,gauss_eq,Measure.smul_apply,Measure.smul_apply,
+  rw [Measure.map_apply m.measurable hs,gauss_eq,smul_apply,smul_apply,
     withDensity_apply _ (m.measurable hs),withDensity_apply _ hs,e]
 
 theorem gauss_exp {c : ℝ} (hc : 0 < c) :
@@ -242,7 +242,8 @@ def kick (c : ℝ) : Measure (Uni N) :=
 
 theorem kick_prob {c : ℝ} (hc : 0 < c) : IsProbabilityMeasure (kick N c) := by
   have := gauss_prob (V := Matrix N N ℂ) hc
-  exact Measure.isProbabilityMeasure_map (shift_meas 1).aemeasurable
+  unfold kick
+  infer_instance
 
 /-- An isometry T of the matrices which acts on the nearest unitary matrix as τ. -/
 theorem kick_move (c : ℝ) (T : Matrix N N ℂ ≃ₗᵢ[ℝ] Matrix N N ℂ) {τ : Uni N → Uni N}
@@ -294,7 +295,7 @@ theorem kick_small {c : ℝ} (hc : 0 < c) {k : ℕ} (hk : 1 ≤ k) :
       (4 * (k * √(2 * spread (Matrix N N ℂ) / c))) := by
   have a := (gauss_small (V := Matrix N N ℂ) hc hk).norm.const_mul (show (0:ℝ) ≤ 4 by norm_num)
   have mg : Continuous fun g : Uni N => (g : Matrix N N ℂ) - 1 :=
-    continuous_subtype_val.sub continuous_const
+    continuous_subtypeVal.sub continuous_const
   have := kick_prob (N := N) hc
   have m := (WilsonField.cont_int (kick N c) mg).aestronglyMeasurable
   have b : Small (gauss (Matrix N N ℂ) c) (2*k)
@@ -318,7 +319,7 @@ theorem kick_shift {c : ℝ} (hc : 0 < c) (s : ι → Uni N) {h : (ι → Uni N)
   have := gauss_prob (V := Matrix N N ℂ) hc
   have (i : ι) : IsProbabilityMeasure
       ((gauss (Matrix N N ℂ) c).map fun n => near ((s i : Matrix N N ℂ) + (2:ℝ) • n)) :=
-    Measure.isProbabilityMeasure_map (shift_meas _).aemeasurable
+    inferInstance
   have a := measurePreserving_pi (fun _ : ι => gauss (Matrix N N ℂ) c)
     (fun i => (gauss (Matrix N N ℂ) c).map fun n => near ((s i : Matrix N N ℂ) + (2:ℝ) • n))
     (f := fun i n => near ((s i : Matrix N N ℂ) + (2:ℝ) • n)) fun i => ⟨shift_meas _,rfl⟩

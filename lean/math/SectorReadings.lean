@@ -46,7 +46,7 @@ theorem uniform (inside : (interior S).Nonempty) {ε : ℝ} (pos : 0 < ε) :
     rw [abs_le]
     exact ⟨by linarith [hv'.1,hc'.2],by linarith [hv'.2,hc'.1]⟩
   have eq : f y - f x = t * (f (c + v) - f c) := by
-    have step (a b : V) : f.linear (a - b) = f a - f b := f.linearMap_vsub a b
+    have step (a b : V) : f.linear (a - b) = f a - f b := f.linear_apply_vsub a b
     rw [← step,← step,add_sub_cancel_left]
     change _ = t • f.linear v
     rw [← map_smul,smul_inv_smul₀ ht.ne']
@@ -121,7 +121,7 @@ theorem line [FiniteDimensional ℝ V] (shape : FiniteShape S) (mix : Convex ℝ
       (disjoint_interior_extremePoints S).symm hx⟩
   have na : h a ≠ 0 := norm_ne_zero_iff.mp (by rw [norm a ha]; exact one_ne_zero)
   have signs (x) (hx : x ∈ S.extremePoints ℝ) : x = a ∨ h x = -h a := by
-    obtain ⟨t,ht⟩ := (finrank_eq_one_iff_of_nonzero' (h a) na).mp one (h x)
+    obtain ⟨t,ht⟩ := (finrank_eq_one_iff_of_ne_zero' (h a) na).mp one (h x)
     have he := norm x hx
     rw [← ht,norm_smul,norm a ha,mul_one,Real.norm_eq_abs] at he
     rcases (abs_eq zero_le_one).mp he with rfl|rfl

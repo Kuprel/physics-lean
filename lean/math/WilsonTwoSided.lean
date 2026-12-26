@@ -44,7 +44,7 @@ theorem loss_low {W y Q : ℝ} (hQ : 0 < Q) (hy : 0 ≤ y) (h : y * W^2 ≤ Q * 
 theorem clog_log {T : ℕ} (h : 1 ≤ T) : 1 + (Nat.clog 2 T : ℝ) ≤ 2 * (1 + Real.log T) := by
   rcases h.eq_or_lt with rfl | h
   · simp
-  have a := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) h
+  have a := Nat.pow_pred_clog_lt_self 2 h
   have c1 : 1 ≤ Nat.clog 2 T := Nat.clog_pos (by norm_num) h
   have b : ((2:ℝ))^(Nat.clog 2 T - 1) ≤ T := by exact_mod_cast a.le
   have c := Real.log_le_log (by positivity) b

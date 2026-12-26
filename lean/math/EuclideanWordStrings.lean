@@ -115,7 +115,7 @@ def casimirN (N : ℕ) (v : ℕ → ℤ) : ℤ := ∑ i ∈ range N, v i * (v i 
 theorem casimir_entry (N : ℕ) (w : Fin N → ℤ) : casimir N w = casimirN N (entry w) := by
   rw [casimir, casimirN, ← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [entry, dif_pos i.isLt, Fin.eta]
+  simp only [entry, dite_eq_left i.isLt, Fin.eta]
 
 theorem casimirN_congr {N : ℕ} {u v : ℕ → ℤ} (h : ∀ i < N, u i = v i) :
     casimirN N u = casimirN N v :=
@@ -123,7 +123,7 @@ theorem casimirN_congr {N : ℕ} {u v : ℕ → ℤ} (h : ∀ i < N, u i = v i) 
 
 theorem entry_anti {N : ℕ} (w : Weight N) {a b : ℕ} (hab : a ≤ b) (hb : b < N) :
     entry w.1 b ≤ entry w.1 a := by
-  rw [entry, entry, dif_pos hb, dif_pos (lt_of_le_of_lt hab hb)]
+  rw [entry, entry, dite_eq_left hb, dite_eq_left (lt_of_le_of_lt hab hb)]
   exact w.2 (Fin.mk_le_mk.mpr hab)
 
 /-! ## Young diagrams -/
@@ -216,7 +216,7 @@ theorem assemble_mk (A B : ℕ) (m : ℤ) (δ δ' : Diagram) (i : ℕ) :
 
 theorem assemble_low {A B i : ℕ} (m : ℤ) (δ δ' : Diagram) (h : i ≤ A) :
     assemble A B (m, δ, δ') i = m + row A δ i := by
-  rw [assemble_mk, if_pos h]
+  rw [assemble_mk, ite_eq_left h]
 
 theorem assemble_high {A B j : ℕ} (m : ℤ) (δ δ' : Diagram) (h : j ≤ B) :
     assemble A B (m, δ, δ') (A + B - j) = m - row B δ' j := by
@@ -224,26 +224,26 @@ theorem assemble_high {A B j : ℕ} (m : ℤ) (δ δ' : Diagram) (h : j ≤ B) :
   by_cases h' : A + B - j ≤ A
   · have e1 : A + B - j = A := by omega
     have e2 : j = B := by omega
-    rw [if_pos h', e1, e2, row_of_le δ le_rfl, row_of_le δ' le_rfl, Nat.cast_zero, add_zero,
+    rw [ite_eq_left h', e1, e2, row_of_le δ le_rfl, row_of_le δ' le_rfl, Nat.cast_zero, add_zero,
       sub_zero]
-  · rw [if_neg h', show A + B - (A + B - j) = j by omega]
+  · rw [ite_eq_right h', show A + B - (A + B - j) = j by omega]
 
 theorem assemble_antitone (A B : ℕ) (g : Sector) : Antitone (assemble A B g) := by
   obtain ⟨m, δ, δ'⟩ := g
   refine antitone_nat_of_succ_le fun n => ?_
   rw [assemble_mk, assemble_mk]
   by_cases h1 : n + 1 ≤ A
-  · rw [if_pos h1, if_pos (by omega : n ≤ A)]
+  · rw [ite_eq_left h1, ite_eq_left (by omega : n ≤ A)]
     have h : (row A δ (n + 1) : ℤ) ≤ row A δ n := by
       exact_mod_cast row_anti A δ (Nat.le_succ n)
     linarith
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     by_cases h2 : n ≤ A
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       have a : (0 : ℤ) ≤ row B δ' (A + B - (n + 1)) := Nat.cast_nonneg _
       have b : (0 : ℤ) ≤ row A δ n := Nat.cast_nonneg _
       linarith
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       have h : (row B δ' (A + B - n) : ℤ) ≤ row B δ' (A + B - (n + 1)) := by
         exact_mod_cast row_anti B δ' (show A + B - (n + 1) ≤ A + B - n by omega)
       linarith
@@ -254,13 +254,13 @@ def diffs (K : ℕ) (x : ℕ → ℤ) : Diagram :=
     fun j hj => by
       rw [Finset.mem_range]
       by_contra h
-      exact hj (if_neg h)
+      exact hj (ite_eq_right h)
 
 theorem diffs_apply (K : ℕ) (x : ℕ → ℤ) (j : ℕ) :
     diffs K x j = if j < K then (x j - x (j + 1)).toNat else 0 := rfl
 
 theorem diffs_fits (K : ℕ) (x : ℕ → ℤ) : Fits K (diffs K x) := fun j hj => by
-  rw [diffs_apply, if_neg (by omega)]
+  rw [diffs_apply, ite_eq_right (by omega)]
 
 theorem tele (x : ℕ → ℤ) {i K : ℕ} (h : i ≤ K) :
     ∑ j ∈ Ico i K, (x j - x (j + 1)) = x i - x K := by
@@ -273,7 +273,7 @@ theorem row_diffs {K i : ℕ} (x : ℕ → ℤ) (hx : ∀ j, i ≤ j → j < K �
   rw [← tele x h, row, Nat.cast_sum]
   refine Finset.sum_congr rfl fun j hj => ?_
   rw [Finset.mem_Ico] at hj
-  rw [diffs_apply, if_pos hj.2, Int.toNat_of_nonneg (by linarith [hx j hj.1 hj.2])]
+  rw [diffs_apply, ite_eq_left hj.2, Int.toNat_of_nonneg (by linarith [hx j hj.1 hj.2])]
 
 /-- The sector of a sequence, split at row `A`. -/
 def sectorOf (A B : ℕ) (v : ℕ → ℤ) : Sector :=
@@ -284,14 +284,14 @@ theorem assemble_sectorOf (A B : ℕ) (v : ℕ → ℤ) (hv : ∀ a b, a ≤ b �
   show assemble A B (v A, diffs A v, diffs B fun j => -v (A + B - j)) i = v i
   rw [assemble_mk]
   by_cases h : i ≤ A
-  · rw [if_pos h, row_diffs v (fun j _ hj => hv j (j + 1) (Nat.le_succ j) (by omega)) h]
+  · rw [ite_eq_left h, row_diffs v (fun j _ hj => hv j (j + 1) (Nat.le_succ j) (by omega)) h]
     ring
   · have hx : ∀ j, A + B - i ≤ j → j < B →
         (fun j => -v (A + B - j)) (j + 1) ≤ (fun j => -v (A + B - j)) j := by
       intro j _ hj
       simp only [neg_le_neg_iff]
       exact hv (A + B - (j + 1)) (A + B - j) (by omega) (by omega)
-    rw [if_neg h, row_diffs (fun j => -v (A + B - j)) hx (by omega : A + B - i ≤ B)]
+    rw [ite_eq_right h, row_diffs (fun j => -v (A + B - j)) hx (by omega : A + B - i ≤ B)]
     rw [show A + B - (A + B - i) = i by omega, show A + B - B = A by omega]
     ring
 
@@ -307,25 +307,25 @@ theorem sectorOf_assemble (A B : ℕ) (g : Sector) (h1 : Fits A g.2.1) (h2 : Fit
     ext j
     rw [diffs_apply]
     by_cases hj : j < A
-    · rw [if_pos hj, assemble_low m δ δ' hj.le, assemble_low (i := j + 1) m δ δ' hj,
+    · rw [ite_eq_left hj, assemble_low m δ δ' hj.le, assemble_low (i := j + 1) m δ δ' hj,
         row_succ δ hj]
       have e : m + ((δ j + row A δ (j + 1) : ℕ) : ℤ) - (m + (row A δ (j + 1) : ℤ)) = δ j := by
         push_cast
         ring
       rw [e, Int.toNat_natCast]
-    · rw [if_neg hj, h1' j (not_lt.mp hj)]
+    · rw [ite_eq_right hj, h1' j (not_lt.mp hj)]
   · show diffs B (fun j => -assemble A B (m, δ, δ') (A + B - j)) = δ'
     ext j
     rw [diffs_apply]
     by_cases hj : j < B
-    · rw [if_pos hj, assemble_high m δ δ' hj.le, assemble_high (j := j + 1) m δ δ' hj,
+    · rw [ite_eq_left hj, assemble_high m δ δ' hj.le, assemble_high (j := j + 1) m δ δ' hj,
         row_succ δ' hj]
       have e : -(m - ((δ' j + row B δ' (j + 1) : ℕ) : ℤ)) - -(m - (row B δ' (j + 1) : ℤ)) =
           δ' j := by
         push_cast
         ring
       rw [e, Int.toNat_natCast]
-    · rw [if_neg hj, h2' j (not_lt.mp hj)]
+    · rw [ite_eq_right hj, h2' j (not_lt.mp hj)]
 
 theorem sectorOf_congr {A B : ℕ} {u v : ℕ → ℤ} (h : ∀ i ≤ A + B, u i = v i) :
     sectorOf A B u = sectorOf A B v := by
@@ -334,14 +334,14 @@ theorem sectorOf_congr {A B : ℕ} {u v : ℕ → ℤ} (h : ∀ i ≤ A + B, u i
     show diffs A u j = diffs A v j
     rw [diffs_apply, diffs_apply]
     by_cases hj : j < A
-    · rw [if_pos hj, if_pos hj, h j (by omega), h (j + 1) (by omega)]
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_left hj, ite_eq_left hj, h j (by omega), h (j + 1) (by omega)]
+    · rw [ite_eq_right hj, ite_eq_right hj]
   · ext j
     show diffs B (fun j => -u (A + B - j)) j = diffs B (fun j => -v (A + B - j)) j
     rw [diffs_apply, diffs_apply]
     by_cases hj : j < B
-    · rw [if_pos hj, if_pos hj, h (A + B - j) (by omega), h (A + B - (j + 1)) (by omega)]
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_left hj, ite_eq_left hj, h (A + B - j) (by omega), h (A + B - (j + 1)) (by omega)]
+    · rw [ite_eq_right hj, ite_eq_right hj]
 
 /-! ## The Casimir in terms of the sector -/
 
@@ -557,27 +557,27 @@ theorem sectorMap_injective {N : ℕ} (hN : 1 ≤ N) : Function.Injective (secto
   have h2 := assemble_sectorMap hN w₂ i.isLt
   rw [h] at h1
   have e := h1.symm.trans h2
-  simpa only [entry, dif_pos i.isLt, Fin.eta] using e
+  simpa only [entry, dite_eq_left i.isLt, Fin.eta] using e
 
 theorem summand_sectorMap {N : ℕ} (hN : 1 ≤ N) (t : ℝ) (w : Weight N) :
     summand N t (sectorMap N w) = Real.exp (-(t / (2 * N) * casimir N w.1)) := by
   have hc : Fits (up N) (sectorMap N w).2.1 ∧ Fits (down N) (sectorMap N w).2.2 :=
     ⟨diffs_fits _ _, diffs_fits _ _⟩
-  rw [summand, if_pos hc, casimir_entry, casimirN_congr fun i hi => assemble_sectorMap hN w hi]
+  rw [summand, ite_eq_left hc, casimir_entry, casimirN_congr fun i hi => assemble_sectorMap hN w hi]
 
 theorem summand_support {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
     Function.support (summand N t) ⊆ Set.range (sectorMap N) := by
   intro g hg
   have hfit : Fits (up N) g.2.1 ∧ Fits (down N) g.2.2 := by
     by_contra h
-    exact hg (by rw [summand, if_neg h])
+    exact hg (by rw [summand, ite_eq_right h])
   have h := up_down hN
   refine ⟨⟨fun i => assemble (up N) (down N) g i,
     (assemble_antitone _ _ g).comp_monotone fun _ _ hab => hab⟩, ?_⟩
   have e : ∀ i ≤ up N + down N,
       entry (fun i : Fin N => assemble (up N) (down N) g i) i = assemble (up N) (down N) g i := by
     intro i hi
-    rw [entry, dif_pos (show i < N by omega)]
+    rw [entry, dite_eq_left (show i < N by omega)]
   exact (sectorOf_congr e).trans (sectorOf_assemble _ _ g hfit.1 hfit.2)
 
 /-- Migdal's sum, reindexed by sectors. -/
@@ -653,7 +653,7 @@ theorem diagram_summable {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
         (Finset.prod_univ_sum (fun _ : Fin M => range V)
           fun j c => (x ^ ((j : ℕ) + 1)) ^ c).symm
     _ ≤ ∏ j : Fin M, (1 + x ^ ((j : ℕ) + 1) / (1 - x)) := by
-        refine Finset.prod_le_prod (fun j _ => Finset.sum_nonneg fun c _ => pow_nonneg (hy j) _)
+        refine Finset.prod_le_prod₀ (fun j _ => Finset.sum_nonneg fun c _ => pow_nonneg (hy j) _)
           fun j _ => geom_le (hy j) ?_ h1 V
         calc x ^ ((j : ℕ) + 1) = x ^ (j : ℕ) * x := pow_succ _ _
           _ ≤ 1 * x := mul_le_mul_of_nonneg_right (pow_le_one₀ h0 h1.le) h0
@@ -685,7 +685,7 @@ theorem majorant_eq (t : ℝ) (m : ℤ) (δ δ' : Diagram) :
     majorant t (m, δ, δ') = Real.exp (-(t / 4 * ((m : ℝ) ^ 2 + size δ + size δ'))) := by
   rw [majorant, Winding.fluxWeight]
   dsimp only
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
   congr 1
   ring
 
@@ -743,7 +743,7 @@ theorem limitTerm_eq (t : ℝ) (m : ℤ) (δ δ' : Diagram) :
     limitTerm t (m, δ, δ') = Real.exp (-(t / 2 * ((m : ℝ) ^ 2 + size δ + size δ'))) := by
   rw [limitTerm, Winding.fluxWeight]
   dsimp only
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
   congr 1
   ring
 
@@ -763,7 +763,7 @@ theorem summand_tendsto (t : ℝ) (g : Sector) :
     have hd : L1 + L2 ≤ down N := by unfold down; omega
     have hc : Fits (up N) (m, δ, δ').2.1 ∧ Fits (down N) (m, δ, δ').2.2 :=
       ⟨fits_mono hδ hu, fits_mono hδ' hd⟩
-    rw [summand, if_pos hc]
+    rw [summand, ite_eq_left hc]
     have hcas := casimir_assemble_norm (up N) (down N) m δ δ'
     rw [up_down hN1, rows_size_int (fits_mono hδ hu), rows_size_int (fits_mono hδ' hd),
       rem_stable hδ hu, rem_stable hδ' hd] at hcas

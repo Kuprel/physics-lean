@@ -26,7 +26,7 @@ theorem miss (x : Space I) {j : J} (h : j ∉ Set.range e) : fill e x j = 0 := b
 theorem mass (x : Space I) : HasSum (fun j => ‖fill e x j‖^2) (‖x‖^2) := by
   rw [← e.injective.hasSum_iff (fun j h => by rw [miss e x h,norm_zero,zero_pow (by decide)])]
   simp only [Function.comp_def,hit]
-  exact (FockSlices.mass x) ▸ ((FockSlices.square _).mp x.property).hasSum
+  exact (FockSlices.mass x) ▸ ((FockSlices.square _).mp (lp.memℓp x)).hasSum
 
 def embed : Space I →ₗᵢ[ℂ] Space J where
   toFun x := ⟨fill e x,(FockSlices.square _).mpr (mass e x).summable⟩
@@ -61,13 +61,14 @@ theorem range (y : Space J) : y ∈ Set.range (embed e) ↔ ∀ j, y j ≠ 0 →
     exact h (miss e x g)
   · intro h
     refine ⟨⟨fun i => y (e i),(FockSlices.square _).mpr
-      (((FockSlices.square _).mp y.property).comp_injective e.injective)⟩,?_⟩
+      (((FockSlices.square _).mp (lp.memℓp y)).comp_injective e.injective)⟩,?_⟩
     apply lp.ext
     funext j
     rw [embed_apply]
     by_cases g : j ∈ Set.range e
     · obtain ⟨i,rfl⟩ := g
       rw [hit]
+      rfl
     rw [miss e _ g,not_ne_iff.mp (mt (h j) g)]
 
 theorem on_basis [DecidableEq I] [DecidableEq J] (i : I) :

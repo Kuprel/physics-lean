@@ -86,8 +86,10 @@ def Loom.clean (h k : Λ) (ω : Ω) (h' k' : Λ) (ω' : Ω) : C(Cell → G,Frob 
 def Loom.fuzzy (hb : 0 < b) (h k : Λ) (ω : Ω) (h' k' : Λ) (ω' : Ω) :
     C(Cell → G,Frob N →L[ℝ] Frob N) :=
   ⟨fun z => smear b (word (T.letters h k ω)) (word (T.letters h' k' ω')) (look R T.spot (fold z))
-      (look R T.spot z),
-    smear_cont hb (word_wild _) (word_wild _) ((look_cont _).comp fold_cont) (look_cont _)⟩
+      (look R T.spot z),by
+    have : FirstCountableTopology (Cell → G) :=
+      TopologicalSpace.SecondCountableTopology.to_firstCountableTopology _
+    exact smear_cont hb (word_wild _) (word_wild _) ((look_cont _).comp fold_cont) (look_cont _)⟩
 
 /-- The transport by the matrix of the loom. -/
 def Loom.carry : C(Cell → G,Frob (Λ × N) →L[ℝ] Frob (Λ × N)) := plain R T.spot T.block_mild
@@ -122,7 +124,7 @@ theorem Loom.plain_woven : Woven r (share2 Λ Ω) (T.clean R) (trans (T.carry R)
   ext1 z
   rw [piece_apply,trans_apply]
   refine (T.part_block h k _ _ _).trans ?_
-  simp only [ContinuousMap.sum_apply,ContinuousMap.smul_apply]
+  simp only [sum_apply,smul_apply]
   rfl
 
 omit [T2Space G] [MeasurableSpace G] [BorelSpace G] [Nonempty N] in
@@ -153,7 +155,7 @@ theorem Loom.noisy_woven (hb : 0 < b) :
   have j2 (h' k' : Λ) := integrable_finsetSum Finset.univ fun ω (_ : ω ∈ Finset.univ) => j1 h' k' ω
   have j3 (h' : Λ) := integrable_finsetSum Finset.univ fun k' (_ : k' ∈ Finset.univ) => j2 h' k'
   rw [integral_finsetSum _ fun h' _ => j3 h']
-  simp only [ContinuousMap.sum_apply,ContinuousMap.smul_apply]
+  simp only [sum_apply,smul_apply]
   refine Finset.sum_congr rfl fun h' _ => ?_
   rw [integral_finsetSum _ fun k' _ => j2 h' k']
   refine Finset.sum_congr rfl fun k' _ => ?_

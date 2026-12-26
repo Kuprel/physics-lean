@@ -64,7 +64,7 @@ theorem measurable_coeff (m : ℝ) (b : Bool) (i : Index) (s : Fin 2) :
     Measurable (coeff m b i s) := by
   unfold coeff
   rcases i with i|i <;> cases b <;>
-    simp only [pol,dual,Matrix.smul_apply,Bool.false_eq_true,if_true,if_false,
+    simp only [pol,dual,Matrix.smul_apply,Bool.false_eq_true,ite_true,ite_false,
       fromRows_apply_inl,fromRows_apply_inr, Matrix.neg_apply,conjTranspose_apply,
       adjugate_fin_two] <;>
     fin_cases i <;> fin_cases s <;> simp [frame,momentum,energy,angle] <;> fun_prop

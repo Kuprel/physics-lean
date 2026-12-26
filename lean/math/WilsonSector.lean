@@ -154,11 +154,11 @@ theorem reflect_inside {V : Finset (Axis → ℤ)} (hV : ∀ v ∈ V, 1 ≤ v 0)
       have := hV _ m
       simp only [flip,Pi.add_apply,Function.update_self,unit,Pi.single_apply] at this
       by_cases z : e.2 = 0
-      · simp only [z,if_true] at this
+      · simp only [z,ite_true] at this
         omega
-      simp only [if_neg z,if_neg (Ne.symm z)] at this
+      simp only [ite_eq_right z,ite_eq_right (Ne.symm z)] at this
       omega
-    rw [regauge_apply,inside,inside,dif_neg a,dif_neg b,one_mul,inv_one,mul_one]
+    rw [regauge_apply,inside,inside,dite_eq_right a,dite_eq_right b,one_mul,inv_one,mul_one]
   simp only [reflect,k]
 
 variable [TopologicalSpace G]
@@ -205,7 +205,7 @@ theorem average_regauge [ν.IsHaarMeasure] (u : ∀ x y, (∀ e ∈ s, x e = y e
   refine Eq.trans ?_ a
   refine integral_congr_ae (Eventually.of_forall fun w => u _ _ fun e he => ?_)
   obtain ⟨p,q⟩ := hV e he
-  simp only [regauge_apply,inside,dif_pos p,dif_pos q,Pi.mul_apply]
+  simp only [regauge_apply,inside,dite_eq_left p,dite_eq_left q,Pi.mul_apply]
   group
 
 end

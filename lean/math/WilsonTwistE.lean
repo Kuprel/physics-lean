@@ -79,7 +79,7 @@ theorem turns_le (h : s ∈ stretch m (j+1)) : |turns m j s| ≤ m := by
 
 theorem slice_zero (hb : b ∈ brick (others a) m) : b a = 0 := by
   have k := mem_brick.mp hb a
-  rwa [if_neg (by simp [mem_others])] at k
+  rwa [ite_eq_right (by simp [mem_others])] at k
 
 theorem glue_mem (hs : s ∈ stretch m (j+1)) (hb : b ∈ brick (others a) m) :
     glue a m j s b ∈ brick univ m ×ˢ stretch m j := by

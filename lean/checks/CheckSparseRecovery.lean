@@ -33,7 +33,9 @@ theorem limit {q : Points n} (h : Monotone fun i => time (q i)) :
     Tendsto (fun t : ℝ => q + t • velocities (heights n)) (𝓝[>] 0)
       (𝓝[WilsonFamily.separated n] q) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-  · have c : Continuous fun t : ℝ => q + t • velocities (heights n) := by fun_prop
+  · have line {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (a b : E) :
+        Continuous fun t : ℝ => a + t • b := by fun_prop
+    have c : Continuous fun t : ℝ => q + t • velocities (heights n) := line q _
     simpa using c.continuousWithinAt (x := 0) (s := Ioi 0) |>.tendsto
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact strict_separated (displace h ht)

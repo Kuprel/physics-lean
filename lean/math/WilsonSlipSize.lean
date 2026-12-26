@@ -34,8 +34,8 @@ theorem mul_gap (hq : 1 ≤ q) {u v u' v' : (E → Uni N) × (Cell → G) → Un
     (k : Small (stage γ E P) q (fun ω => (v ω : Matrix N N ℂ) - (v' ω : Matrix N N ℂ)) b) :
     Small (stage γ E P) q (fun ω => ((u ω * v ω : Uni N) : Matrix N N ℂ) - (u' ω * v' ω : Uni N))
       (a+b) :=
-  (h.norm.add hq k.norm).of_le (cont_strong ((continuous_subtype_val.comp (cu.mul cv)).sub
-    (continuous_subtype_val.comp (cu'.mul cv')))) fun _ => norm_mul_sub_mul _ _ _ _
+  (h.norm.add hq k.norm).of_le (cont_strong ((continuous_subtypeVal.comp (cu.mul cv)).sub
+    (continuous_subtypeVal.comp (cu'.mul cv')))) fun _ => norm_mul_sub_mul _ _ _ _
 
 omit [Group G] [IsTopologicalGroup G] [T2Space G] in
 theorem leg_gap (hq : 1 ≤ q) (cx : Continuous x) (cx' : Continuous x') {c : Axis}
@@ -66,8 +66,8 @@ theorem leg_gap_int (hq : 1 ≤ q) (cx : Continuous x) (cx' : Continuous x') {c 
   · rw [abs_neg,Nat.abs_cast] at hn
     refine ((leg_gap hq cx cx' h (v - (k:ℤ) • unit c) k).mono
       (mul_le_mul_of_nonneg_right (by exact_mod_cast hn) δ0)).of_norm_le (cont_strong
-        ((continuous_subtype_val.comp ((leg_cont v c _).comp cx)).sub
-          (continuous_subtype_val.comp ((leg_cont v c _).comp cx')))) fun ω => ?_
+        ((continuous_subtypeVal.comp ((leg_cont v c _).comp cx)).sub
+          (continuous_subtypeVal.comp ((leg_cont v c _).comp cx')))) fun ω => ?_
     rw [leg_neg,leg_neg,norm_inv_sub_inv]
 
 omit [Group G] [IsTopologicalGroup G] [T2Space G] in
@@ -85,7 +85,7 @@ theorem trek_gap (hq : 1 ≤ q) (cx : Continuous x) (cx' : Continuous x')
       by_cases hc : c ∈ A
       · exact leg_gap_int hq cx cx' (fun v => h v c hc) v (WilsonBend.brick_abs hb c)
       · have z := mem_brick.mp hb c
-        rw [if_neg hc] at z
+        rw [ite_eq_right hc] at z
         refine (Small.zero.mono (by positivity)).of_eq fun ω => ?_
         rw [z,leg_zero,leg_zero,sub_self]
     have s := mul_gap hq ((leg_cont v c _).comp cx) ((trek_cont b l _).comp cx)

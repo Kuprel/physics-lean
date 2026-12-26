@@ -25,10 +25,10 @@ theorem backward_change (hJ : 2 ≤ J) (hu : EvenLine u) (hd : d ≤ 2) (hp : p 
       have e := congrArg ZMod.val q
       rw [span_val hp,a] at e
       omega
-    rw [if_neg ne,if_pos small,diff,at_span u hp,at_span u (by omega)]
-  rw [if_neg small]
+    rw [ite_eq_right ne,ite_eq_left small,diff,at_span u hp,at_span u (by omega)]
+  rw [ite_eq_right small]
   by_cases eq : p+1 = d
-  · rw [if_pos (by rw [spanGap,eq])]
+  · rw [ite_eq_left (by rw [spanGap,eq])]
   have e : p = 0 := by omega
   have f : d = 2 := by omega
   subst p d

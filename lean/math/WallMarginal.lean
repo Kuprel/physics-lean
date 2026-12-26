@@ -83,7 +83,7 @@ theorem bounds (hd : ∀ x, 0 < D x) (r : Ratio D A b) (x : I → G) :
     ((int_cont μ (prior μ Aᶜ D)).const_mul b) (fun y => prior_ratio μ r x y)
   rw [integral_const,probReal_univ,one_smul,prior_integral] at l
   rw [integral_const,probReal_univ,one_smul,integral_const_mul,prior_integral] at h
-  rw [marginal,ContinuousMap.smul_apply,smul_eq_mul,inv_mul_eq_div,← mul_div_assoc,
+  rw [marginal,smul_apply,smul_eq_mul,inv_mul_eq_div,← mul_div_assoc,
     le_div_iff₀ p,one_mul,div_le_iff₀ p]
   exact ⟨l,h⟩
 

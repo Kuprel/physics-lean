@@ -125,7 +125,7 @@ theorem align_basis (hΦ : ⇑Φ '' densities ι = densities ι) :
   let U : M := Matrix.of fun i j => w j i
   have hu : Uᴴ * U = 1 := by
     ext i j
-    simpa [U, mul_apply, one_apply, dotProduct] using hw i j
+    simpa [U, Matrix.mul_apply, Matrix.one_apply, dotProduct] using hw i j
   refine ⟨U, hu, fun i => ?_⟩
   have hi : Φ (basisP i) = conjN U (basisP i) := by
     rw [basisP, he, conjN_ketbra, mulVec_single_one]
@@ -148,7 +148,7 @@ theorem keep_modulus (hΦ : ⇑Φ '' densities ι = densities ι)
   have e (X : M) (hx : X.IsHermitian) :
       (X * basisP j * X) i i = X i j * star (X i j) := by
     rw [hx.apply, basisP_eq]
-    rw [mul_apply, Finset.sum_eq_single j]
+    rw [Matrix.mul_apply, Finset.sum_eq_single j]
     · rw [mul_single_apply_same, mul_one]
     · intro k _ hk
       rw [mul_single_apply_of_ne _ _ _ _ _ hk, zero_mul]

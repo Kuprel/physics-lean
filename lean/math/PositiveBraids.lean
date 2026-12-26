@@ -117,7 +117,7 @@ def simple (p : Rank n) : Braid (n+1) :=
 termination_by size p
 decreasing_by exact smaller (descent h).choose_spec
 
-@[simp] theorem simple_one : simple (1 : Rank n) = 1 := by rw [simple, dif_pos rfl]
+@[simp] theorem simple_one : simple (1 : Rank n) = 1 := by rw [simple, dite_eq_left rfl]
 
 private theorem diamond (p : Rank n)
     (ih : ∀ q : Rank n, size q < size p → ∀ i, Down q i → simple q = simple (q * step i) * crossing i)
@@ -149,7 +149,7 @@ theorem simple_step (p : Rank n) (i : Fin n) (hi : Down p i) :
     have hp : p ≠ 1 := by
       rintro rfl
       exact (Fin.castSucc_lt_succ (i := i)).not_gt hi
-    rw [simple, dif_neg hp]
+    rw [simple, dite_eq_right hp]
     exact diamond p ih (descent hp).choose_spec hi
 
 theorem simple_crossing (i : Fin n) : simple (step i) = crossing i := by

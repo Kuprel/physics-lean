@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Holographic entropy inequalities by cutting and reassembling surfaces
 

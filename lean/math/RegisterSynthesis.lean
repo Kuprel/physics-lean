@@ -146,7 +146,7 @@ theorem uniform_bound (m : ℕ) [NeZero m] {ε : ℝ} (hε : 0 < ε) :
 theorem state_error {V : Register m} {ε : ℝ} (he : ‖U - V‖ < ε)
     (x : EuclideanSpace ℂ (Bits m)) (hx : ‖x‖ ≤ 1) :
     ‖toEuclideanLin U x - toEuclideanLin V x‖ < ε := by
-  have h : ‖toEuclideanLin (U-V) x‖ ≤ ‖U - V‖ * ‖x‖ := Matrix.l2_opNorm_mulVec _ _
+  have h : ‖toEuclideanLin (U-V) x‖ ≤ ‖U - V‖ * ‖x‖ := Matrix.l2_opNorm_mulVec _ x.ofLp
   rw [map_sub,LinearMap.sub_apply] at h
   exact lt_of_le_of_lt (h.trans (mul_le_of_le_one_right (norm_nonneg _) hx)) he
 

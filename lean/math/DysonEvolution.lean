@@ -33,7 +33,7 @@ theorem trajectory_unique (h : Continuous L) {x y : ℝ → E}
     (hK s (Ioo_subset_Icc_self hs)).trans (Real.le_coe_toNNReal _)
   exact ODE_solution_unique_of_mem_Ioo (v := fun u => L u) (s := fun _ => Set.univ)
     (K := K.toNNReal) (fun s hs =>
-      ((L s).lipschitz.weaken (by exact_mod_cast hk s hs)).lipschitzOnWith)
+      ((L s).lipschitzWith.weaken (by exact_mod_cast hk s hs)).lipschitzOnWith)
     ha (fun s _ => ⟨dx s,mem_univ _⟩) (fun s _ => ⟨dy s,mem_univ _⟩) e ht
 
 variable [CompleteSpace E] [Nontrivial E]

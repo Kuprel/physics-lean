@@ -42,8 +42,8 @@ theorem diagonal (x : constrained N) : radial (identify N x).val = expand N x.va
 abbrev Waves (N : ℕ) := States (positiveCharge (N := N))
 
 def inside (N : ℕ) : constrained N →ₗ[ℂ] Waves N := (signal N).comp (constrained N).subtype
-abbrev Space (N : ℕ) := ↥(space (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N))
-def vector (N : ℕ) := put (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N)
+abbrev Space (N : ℕ) := ↥(space (V := ↥(constrained N)) (H := Waves N) (inside N))
+def vector (N : ℕ) := put (V := ↥(constrained N)) (H := Waves N) (inside N)
 
 theorem compare (x y : constrained N) : ⟪inside N x,inside N y⟫_ℂ =
     ⟪matrixIn N (identify N x),matrixIn N (identify N y)⟫_ℂ := by
@@ -55,11 +55,11 @@ theorem compare (x y : constrained N) : ⟪inside N x,inside N y⟫_ℂ =
   rfl
 
 def transform (N : ℕ) :=
-  (ClosedImage.lift (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N) (matrixIn N) (identify N) compare).exists.choose
+  (ClosedImage.lift (V := ↥(constrained N)) (H := Waves N) (inside N) (matrixIn N) (identify N) compare).exists.choose
 
 theorem unitary_image (x : constrained N) :
     transform N (vector N x) = matrixVector N (identify N x) := by
-  have e := (ClosedImage.lift (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N)
+  have e := (ClosedImage.lift (V := ↥(constrained N)) (H := Waves N) (inside N)
     (matrixIn N) (identify N) compare).exists.choose_spec x
   unfold transform vector matrixVector
   exact e

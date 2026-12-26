@@ -57,18 +57,18 @@ theorem rowOp_mul_apply {N n : ℕ} (p : Col N n → Prop) [DecidablePred p]
     (rowOp p φ * M) f h = if p f then M (φ f) h else 0 := by
   rw [Matrix.mul_apply]
   by_cases hp : p f
-  · rw [if_pos hp, Finset.sum_eq_single (φ f)]
+  · rw [ite_eq_left hp, Finset.sum_eq_single (φ f)]
     · have h1 : p f ∧ φ f = φ f := ⟨hp, rfl⟩
-      rw [rowOp_apply, if_pos h1, one_mul]
+      rw [rowOp_apply, ite_eq_left h1, one_mul]
     · intro g _ hg
       have h1 : ¬(p f ∧ g = φ f) := fun h' => hg h'.2
-      rw [rowOp_apply, if_neg h1, zero_mul]
+      rw [rowOp_apply, ite_eq_right h1, zero_mul]
     · intro h'
       exact absurd (Finset.mem_univ _) h'
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     refine Finset.sum_eq_zero fun g _ => ?_
     have h1 : ¬(p f ∧ g = φ f) := fun h' => hp h'.1
-    rw [rowOp_apply, if_neg h1, zero_mul]
+    rw [rowOp_apply, ite_eq_right h1, zero_mul]
 
 /-- The product of two such matrices is again one: compose the maps and combine the conditions. -/
 theorem rowOp_mul {N n : ℕ} (p q : Col N n → Prop) [DecidablePred p] [DecidablePred q]
@@ -77,14 +77,14 @@ theorem rowOp_mul {N n : ℕ} (p q : Col N n → Prop) [DecidablePred p] [Decida
   ext f h : 1
   rw [rowOp_mul_apply, rowOp_apply, rowOp_apply]
   by_cases hp : p f
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     by_cases hq : q (φ f) ∧ h = ψ (φ f)
     · have h1 : (p f ∧ q (φ f)) ∧ h = ψ (φ f) := ⟨⟨hp, hq.1⟩, hq.2⟩
-      rw [if_pos hq, if_pos h1]
+      rw [ite_eq_left hq, ite_eq_left h1]
     · have h1 : ¬((p f ∧ q (φ f)) ∧ h = ψ (φ f)) := fun h' => hq ⟨h'.1.2, h'.2⟩
-      rw [if_neg hq, if_neg h1]
+      rw [ite_eq_right hq, ite_eq_right h1]
   · have h1 : ¬((p f ∧ q (φ f)) ∧ h = ψ (φ f)) := fun h' => hp h'.1.1
-    rw [if_neg hp, if_neg h1]
+    rw [ite_eq_right hp, ite_eq_right h1]
 
 /-- Two such matrices are equal if the conditions agree and the maps agree where the condition
 holds. -/
@@ -99,13 +99,13 @@ theorem rowOp_congr {N n : ℕ} {p q : Col N n → Prop} [DecidablePred p] [Deci
     by_cases hg : g = ψ f
     · have h3 : p f ∧ g = ψ f := ⟨hp, hg⟩
       have h4 : q f ∧ g = ψ f := ⟨hq, hg⟩
-      rw [if_pos h3, if_pos h4]
+      rw [ite_eq_left h3, ite_eq_left h4]
     · have h3 : ¬(p f ∧ g = ψ f) := fun h' => hg h'.2
       have h4 : ¬(q f ∧ g = ψ f) := fun h' => hg h'.2
-      rw [if_neg h3, if_neg h4]
+      rw [ite_eq_right h3, ite_eq_right h4]
   · have h3 : ¬(p f ∧ g = φ f) := fun h' => hp h'.1
     have h4 : ¬(q f ∧ g = ψ f) := fun h' => hp ((h1 f).mpr h'.1)
-    rw [if_neg h3, if_neg h4]
+    rw [ite_eq_right h3, ite_eq_right h4]
 
 /-! ## The operators -/
 
@@ -192,14 +192,14 @@ theorem Ek_same {N n : ℕ} (k : Fin n) (a : Fin N) :
     rw [hu]
     by_cases hg : f = g
     · have h1 : f k = a ∧ g = f := ⟨h, hg.symm⟩
-      rw [if_pos h1, if_pos hg, if_pos h]
+      rw [ite_eq_left h1, ite_eq_left hg, ite_eq_left h]
     · have h1 : ¬(f k = a ∧ g = f) := fun h' => hg h'.2.symm
-      rw [if_neg h1, if_neg hg]
+      rw [ite_eq_right h1, ite_eq_right hg]
   · have h1 : ¬(f k = a ∧ g = Function.update f k a) := fun h' => h h'.1
-    rw [if_neg h1]
+    rw [ite_eq_right h1]
     by_cases hg : f = g
-    · rw [if_pos hg, if_neg h]
-    · rw [if_neg hg]
+    · rw [ite_eq_left hg, ite_eq_right h]
+    · rw [ite_eq_right hg]
 
 /-- The diagonal recolourings of one sheet add up to the identity. -/
 theorem sum_Ek_same {N n : ℕ} (k : Fin n) :
@@ -209,12 +209,12 @@ theorem sum_Ek_same {N n : ℕ} (k : Fin n) :
   · rw [Ek, rowOp_apply, Function.update_eq_self, Matrix.one_apply]
     by_cases h : f = g
     · have h1 : f k = f k ∧ g = f := ⟨rfl, h.symm⟩
-      rw [if_pos h1, if_pos h]
+      rw [ite_eq_left h1, ite_eq_left h]
     · have h1 : ¬(f k = f k ∧ g = f) := fun h' => h h'.2.symm
-      rw [if_neg h1, if_neg h]
+      rw [ite_eq_right h1, ite_eq_right h]
   · intro a _ ha
     have h1 : ¬(f k = a ∧ g = Function.update f k a) := fun h' => ha h'.1.symm
-    rw [Ek, rowOp_apply, if_neg h1]
+    rw [Ek, rowOp_apply, ite_eq_right h1]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
@@ -232,10 +232,10 @@ theorem sum_Ek_mul_Ek {N n : ℕ} {k l : Fin n} (hkl : k ≠ l) :
       by_cases hg : g = f ∘ Equiv.swap k l
       · have h1 : (f k = f k ∧ f l = f l) ∧ g = f ∘ Equiv.swap k l := ⟨⟨rfl, rfl⟩, hg⟩
         have h2 : True ∧ g = f ∘ Equiv.swap k l := ⟨trivial, hg⟩
-        rw [if_pos h1, if_pos h2]
+        rw [ite_eq_left h1, ite_eq_left h2]
       · have h1 : ¬((f k = f k ∧ f l = f l) ∧ g = f ∘ Equiv.swap k l) := fun h => hg h.2
         have h2 : ¬(True ∧ g = f ∘ Equiv.swap k l) := fun h => hg h.2
-        rw [if_neg h1, if_neg h2]
+        rw [ite_eq_right h1, ite_eq_right h2]
     · intro b _ hb
       have h1 : ¬((f k = f k ∧ Function.update f k b l = b) ∧
           g = Function.update (Function.update f k b) l (f k)) := by
@@ -243,7 +243,7 @@ theorem sum_Ek_mul_Ek {N n : ℕ} {k l : Fin n} (hkl : k ≠ l) :
         have h2 : Function.update f k b l = b := h.1.2
         rw [Function.update_of_ne hkl.symm] at h2
         exact hb h2.symm
-      rw [Ek, Ek, rowOp_mul, rowOp_apply, if_neg h1]
+      rw [Ek, Ek, rowOp_mul, rowOp_apply, ite_eq_right h1]
     · intro h
       exact absurd (Finset.mem_univ _) h
   · intro a _ ha
@@ -251,7 +251,7 @@ theorem sum_Ek_mul_Ek {N n : ℕ} {k l : Fin n} (hkl : k ≠ l) :
     refine Finset.sum_eq_zero fun b _ => ?_
     have h1 : ¬((f k = a ∧ Function.update f k b l = b) ∧
         g = Function.update (Function.update f k b) l a) := fun h => ha h.1.1.symm
-    rw [Ek, Ek, rowOp_mul, rowOp_apply, if_neg h1]
+    rw [Ek, Ek, rowOp_mul, rowOp_apply, ite_eq_right h1]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
@@ -263,12 +263,12 @@ theorem Ea_same {N n : ℕ} (a : Fin N) :
   ext f g : 1
   rw [Ea, Matrix.sum_apply, Matrix.diagonal_apply]
   by_cases hg : f = g
-  · rw [if_pos hg, cnt]
+  · rw [ite_eq_left hg, cnt]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Ek_same, Matrix.diagonal_apply, if_pos hg]
-  · rw [if_neg hg]
+    rw [Ek_same, Matrix.diagonal_apply, ite_eq_left hg]
+  · rw [ite_eq_right hg]
     refine Finset.sum_eq_zero fun k _ => ?_
-    rw [Ek_same, Matrix.diagonal_apply, if_neg hg]
+    rw [Ek_same, Matrix.diagonal_apply, ite_eq_right hg]
 
 /-- The commutator of `Ea a b` and `Ea b a`. -/
 theorem Ea_comm {N n : ℕ} (a b : Fin N) :
@@ -317,10 +317,10 @@ theorem Dg_mul_Ek {N n : ℕ} (k : Fin n) (a b : Fin N) :
   rw [Matrix.smul_apply, Matrix.smul_apply, Dg, Matrix.diagonal_mul, Matrix.mul_diagonal, Ek,
     rowOp_apply, smul_eq_mul, smul_eq_mul]
   by_cases h : f k = a ∧ g = Function.update f k b
-  · rw [if_pos h, mul_one, one_mul, h.2, ← h.1, mul_comm (X b) (mono f),
+  · rw [ite_eq_left h, mul_one, one_mul, h.2, ← h.1, mul_comm (X b) (mono f),
       mul_comm (X (f k)) (mono (Function.update f k b))]
     exact (mono_update f k b).symm
-  · rw [if_neg h, mul_zero, zero_mul, mul_zero, mul_zero]
+  · rw [ite_eq_right h, mul_zero, zero_mul, mul_zero, mul_zero]
 
 /-- Recolouring a sheet from `b` to `a` and the monomials:
 `x_b • (Dg * Ea a b) = x_a • (Ea a b * Dg)`. -/

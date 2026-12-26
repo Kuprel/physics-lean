@@ -56,11 +56,11 @@ theorem interval (h : LipschitzWith K F) (x : E) {L : ℝ} (l : 0 < L) :
   obtain ⟨a,ha,da⟩ := finite h x L
   obtain ⟨b,hb,db⟩ := finite h.neg x L
   let y (t : ℝ) := if 0 ≤ t then a t else b (-t)
-  have r (t) (ht : 0 ≤ t) : y t = a t := if_pos ht
+  have r (t) (ht : 0 ≤ t) : y t = a t := ite_eq_left ht
   have s (t) (ht : t ≤ 0) : y t = b (-t) := by
     rcases ht.eq_or_lt with rfl|ht
     · simp [y,ha,hb]
-    exact if_neg ht.not_ge
+    exact ite_eq_right ht.not_ge
   have d (t) (ht : t ∈ Icc (-L) 0) :
       HasDerivAt (fun u => b (-u)) (F (b (-t))) t := by
     simpa [Function.comp_def] using (db (-t) ⟨by linarith [ht.2],by linarith [ht.1]⟩).scomp t

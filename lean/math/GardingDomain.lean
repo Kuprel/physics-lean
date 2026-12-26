@@ -91,7 +91,7 @@ theorem total : CyclicIsometry.Total (fun y : domain U => y.val) := by
     have hh : Integrable (fun g => u (rev g) * r g) Measure.haar := by
       apply ((hf.continuous.comp rev_embedding.continuous).mul hr).integrable_of_hasCompactSupport
       exact (hc.comp_isClosedEmbedding rev_embedding).mul_right
-    apply integral_pos_of_integrable_nonneg_nonzero
+    apply integral_pos_of_integrable_nonneg_ne_zero
       ((hf.continuous.comp rev_embedding.continuous).mul hr) hh _ (x := 1)
     · exact (mul_pos (show 0 < u (rev 1) by rw [hu1]; exact zero_lt_one) hp).ne'
     · intro g

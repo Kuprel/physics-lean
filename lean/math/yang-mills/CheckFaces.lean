@@ -154,7 +154,7 @@ def totalAction (G : Gauge) (c : Side) : C(Config G c,ℝ) := ⟨_,energy_cont�
 
 theorem total_eq : totalAction G c = ∑ i, faceAction G c i := by
   ext U
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   exact Finset.sum_congr rfl fun i _ => (face_eq _ _).symm
 
 theorem total_lower :

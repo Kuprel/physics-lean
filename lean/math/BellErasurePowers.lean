@@ -104,9 +104,9 @@ theorem rep_flag (k : ℕ) (e : I) : rep k (flag e) = flag (fun _ => e) := by
   funext x
   by_cases h : x = fun _ => e
   · subst x; simp
-  rw [if_neg h]
+  rw [ite_eq_right h]
   obtain ⟨i,hi⟩ := Function.ne_iff.mp h
-  exact prod_eq_zero (mem_univ i) (if_neg hi)
+  exact prod_eq_zero (mem_univ i) (ite_eq_right hi)
 
 def residual (e : I) (k : ℕ) (r : ℝ) := rep k (attenuate e r) - flag (fun _ => e)
 

@@ -52,7 +52,7 @@ theorem escape_iff_count (hn : 0 < n) (hL : 0 < L) (hG : 0 < G) (hv : vacuumMatc
     exact t
   intro h
   exact mul_left_cancel₀ (by positivity : 2*π ≠ 0)
-    ((div_left_inj' (by positivity : 4*G ≠ 0)).mp (tendsto_nhds_unique h t))
+    ((div_left_inj₀ (by positivity : 4*G ≠ 0)).mp (tendsto_nhds_unique h t))
 
 /-- A complete family with no spectrum, modularity, state count,
 horizon, temperature or entropy assumptions. -/

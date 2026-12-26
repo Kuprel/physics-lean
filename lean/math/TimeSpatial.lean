@@ -37,7 +37,7 @@ theorem slide (F : Tests k) {s : Times k} {a : ℝ} (h : 0 < a) :
   funext i
   ext z
   change focus s F a i (z-(0,r)) = _
-  rw [focus,dif_pos h,SliceApprox.smooth_apply,focus,dif_pos h,SliceApprox.smooth_apply]
+  rw [focus,dite_eq_left h,SliceApprox.smooth_apply,focus,dite_eq_left h,SliceApprox.smooth_apply]
   simp only [Prod.fst_sub,sub_zero]
   rfl
 

@@ -246,8 +246,8 @@ theorem weights_injective {E : I → ℝ} (he : Function.Injective E)
     Function.Injective (fun i => (gibbs E k T i : ℂ)) := by
   intro i j e
   have h := Complex.ofReal_injective e
-  rw [gibbs,gibbs,div_left_inj' (partition_pos E k T).ne',Real.exp_injective.eq_iff,
-    div_left_inj' (mul_pos hk ht).ne',neg_inj] at h
+  rw [gibbs,gibbs,div_left_inj₀ (partition_pos E k T).ne',Real.exp_injective.eq_iff,
+    div_left_inj₀ (mul_pos hk ht).ne',neg_inj] at h
   exact he h
 
 open RelativeEntropy

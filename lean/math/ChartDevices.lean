@@ -30,7 +30,7 @@ def bit (K : Axes) : Space 2 ≃ₗ[ℝ] Space 2 :=
 theorem sites (K : Axes) : SiteAxes.sites (F := quantumSystem) C model.inside K standard =
     uniform (bit K) := by
   funext i
-  simp only [bit,uniform,SiteAxes.sites,SiteAxes.axis,standard,or_true,if_true]
+  simp only [bit,uniform,SiteAxes.sites,SiteAxes.axis,standard,or_true,ite_true]
 
 theorem on_bit (K : Axes) {x : Space 2} {a : E} (hx : blochChart.coords x = (1,a)) :
     blochChart.coords (bit K x) = (1,labels.symm (K a)) := by
@@ -202,8 +202,8 @@ theorem paths_standard : QuantumLinks.PairPaths qubitPairs pairChanges := by
     rw [start,map_one]
   · rintro _ ⟨X,⟨hX,htr⟩,rfl⟩
     have h : Continuous fun t : unitInterval => U t * X * (U t)ᴴ :=
-      ((cu.comp continuous_subtype_val).mul continuous_const).mul
-        (cu.comp continuous_subtype_val).matrix_conjTranspose
+      ((cu.comp continuous_subtypeVal).mul continuous_const).mul
+        (cu.comp continuous_subtypeVal).matrix_conjTranspose
     have c : Continuous (fun X : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ => blochPair X) := by
       unfold blochPair blochLeft blochRight blochCorr expect
       fun_prop

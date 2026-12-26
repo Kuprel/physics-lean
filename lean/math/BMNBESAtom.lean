@@ -59,6 +59,7 @@ theorem sample_sum (hb : 0 ≤ b) : Summable (sample b) :=
 theorem rate_sum (hb : 0 ≤ b) : Summable (sampleRate b) :=
   Summable.of_norm_bounded ((weights (by decide : 1 < 3)).mul_left (2*b^3)) (rate_bound hb)
 
+set_option maxHeartbeats 1000000 in
 theorem sample_deriv (hb : 0 < b) (m : ℕ) :
     HasDerivAt (fun y => sample y m/y) ((sampleRate b m - sample b m)/b^2) b := by
   have k := (atom_deriv (b/((m:ℝ)+1))).comp b ((hasDerivAt_id' b).div_const ((m:ℝ)+1))
@@ -66,6 +67,7 @@ theorem sample_deriv (hb : 0 < b) (m : ℕ) :
   simp only [sampleRate,sample,rate,Function.comp_apply]
   field_simp
 
+set_option maxHeartbeats 1000000 in
 theorem piece_deriv (hb : 0 < b) (m : ℕ) :
     HasDerivAt (fun y => piece y m/y) (-sample b m/b^2) b := by
   have k := (offset_deriv (b/((m:ℝ)+1))).comp b ((hasDerivAt_id' b).div_const ((m:ℝ)+1))

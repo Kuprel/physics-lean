@@ -41,7 +41,7 @@ theorem choose_eventual {P : ι → ℝ → Prop} (h : ∀ᶠ i in F, ∃ x, P i
   classical
   let f (i : ι) := if a : ∃ x, P i x then a.choose else 0
   refine ⟨f,h.mono fun i hi => ?_⟩
-  simp only [f,dif_pos hi]
+  simp only [f,dite_eq_left hi]
   exact hi.choose_spec
 
 theorem bracket {a b : ι → ℝ} (hg : 0 < g)

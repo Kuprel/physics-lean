@@ -95,7 +95,6 @@ theorem readings_trace (z : (P).Space) :
     ((kronEquiv 2 2).symm (kronEquiv 2 2 t)) = _
   rw [LinearEquiv.symm_apply_apply]
   induction t with
-  | zero => simp [unpack]
   | add u v hu hv =>
     rw [map_add, hu, hv, map_add]
     simp [unpack, Matrix.submatrix_add, Matrix.add_mul, Matrix.trace_add]

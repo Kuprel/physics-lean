@@ -29,7 +29,7 @@ theorem overlap_part (hu : u.IsHomogeneous k) (v : Poly ι) :
     rw [homogeneousComponent_of_mem (isHomogeneous_monomial _ rfl)]
     split
     · next e =>
-      rw [against_monomial, against_monomial, coeff_homogeneousComponent, if_pos e.symm]
+      rw [against_monomial, against_monomial, coeff_homogeneousComponent, ite_eq_left e.symm]
     · simp
 
 theorem overlap_product (hu : u.IsHomogeneous k) (v : Poly ι) :
@@ -44,8 +44,8 @@ theorem overlap_product (hu : u.IsHomogeneous k) (v : Poly ι) :
         rw [show monomial 0 a = C a by rfl, homogeneousComponent_C_mul,
           homogeneousComponent_eq_self hu, constantCoeff_C, MvPolynomial.smul_eq_C_mul]
       · rw [homogeneousComponent_of_mem ((isHomogeneous_monomial _ rfl).mul hu),
-          constantCoeff_monomial, if_neg z, zero_smul]
-        exact if_neg (by simpa [Finsupp.degree_eq_zero_iff] using z)
+          constantCoeff_monomial, ite_eq_right z, zero_smul]
+        exact ite_eq_right (by simpa [Finsupp.degree_eq_zero_iff] using z)
   rw [overlap_part hu, e, map_smul, inner_smul_right]
 
 theorem vacuum (v : Poly ι) : ⟪embed (1 : Poly ι), embed v⟫_ℂ = constantCoeff v := by

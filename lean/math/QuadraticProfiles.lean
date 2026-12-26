@@ -68,7 +68,7 @@ theorem Profile.moving_packets (i : Fin 2) :
     exact (dist_triangle _ ((flow h).U (-p.1) (w z.2)) _).trans_eq
       (by rw [((flow h).U (-p.1)).isometry.dist_eq])
   simp only [w,flow_state] at a
-  exact continuous_subtype_val.comp a
+  exact continuous_subtypeVal.comp a
 
 def Profile.interaction [CompactSpace Y] : Density x Y where
   legs s y := α.change (-s) ∘ J.legs y

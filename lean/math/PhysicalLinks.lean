@@ -66,7 +66,7 @@ theorem hawking_from_normalized_time (G hbar c kB M s co csc : ℝ)
     rw [Schwarzschild.lapse, mul_inv_cancel₀ (by positivity : 2*m ≠ 0), sub_self]
   have he : κ = Unruh.surfaceGravity c (2 * G * M / c ^ 2) := by
     unfold κ
-    rw [Schwarzschild.horizon_generator _ _ _ _ _ _ hf 0, if_pos rfl,
+    rw [Schwarzschild.horizon_generator _ _ _ _ _ _ hf 0, ite_eq_left rfl,
       Schwarzschild.surface_gravity hm.ne',
       show 2 * G * M / c ^ 2 = 2 * m by unfold m; ring,
       Unruh.surfaceGravity_eq _ _ (by positivity), Unruh.surfaceGravity_eq _ _ (by positivity)]

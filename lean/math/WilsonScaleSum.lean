@@ -306,7 +306,7 @@ theorem loss (h : Spread l f) {R T : ℕ} (hR : 1 ≤ R) (hT : T ≤ R) (sR : 16
     · have : K = 0 := Nat.clog_of_right_le_one (by omega) 4
       rw [this]
       omega
-    have d := Nat.pow_pred_clog_lt_self (b := 4) (by norm_num) (x := T) (by omega)
+    have d := Nat.pow_pred_clog_lt_self 4 (x := T) (by omega)
     have e : 0 < K := Nat.clog_pos (by norm_num) c
     have k : 4^K = 4 * 4^(K-1) := by rw [← pow_succ',Nat.sub_add_cancel e]
     have g : 4^(K-1) < T := d

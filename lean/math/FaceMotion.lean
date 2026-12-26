@@ -23,6 +23,6 @@ theorem continuous [FiniteDimensional ℝ V] {I W : Type*} [AddCommGroup W] [Mod
   intro i x hx
   simp_rw [fun u => read i u x hx]
   exact (q i).continuous_of_finiteDimensional.comp
-    (continuous_subtype_val.clm_apply continuous_const)
+    (continuous_subtypeVal.clm_apply continuous_const)
 end
 end Theory.FaceMotion

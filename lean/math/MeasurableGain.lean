@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 namespace Theory.MeasurableGain
 

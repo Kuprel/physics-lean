@@ -66,7 +66,7 @@ theorem high_modes (hg : 0 < g) (n : ℕ) {a : ℝ} (he : Tendsto e atTop (𝓝 
   obtain ⟨c,d⟩ := high_bound (show 16 ≤ kinetic J g m by linarith [abs_nonneg a])
     (show |e J| ≤ kinetic J g m by linarith) (angle J m)
   refine ⟨c,?_⟩
-  simp only [residue,channel,if_neg (Ne.symm v.ne),coupling,bare]
+  simp only [residue,channel,ite_eq_right (Ne.symm v.ne),coupling,bare]
   apply d.trans
   calc
     _ ≤ 64/(g/π^2*(m:ℝ)^2) := by gcongr

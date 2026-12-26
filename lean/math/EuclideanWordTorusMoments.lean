@@ -52,11 +52,11 @@ theorem moment_summable {b : ℝ} (hb : 0 < b) (k : ℕ) :
   have h1 : Real.exp (-(b / 4)) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have hsum : Summable fun δ : Diagram => Real.exp (-(2 * b / 8 * (size δ : ℝ))) := by
     refine (diagram_summable h0 h1).congr fun δ => ?_
-    rw [← Real.exp_nat_mul, show (size δ : ℝ) * -(b / 4) = -(2 * b / 8 * (size δ : ℝ)) by ring]
+    rw [← Real.exp_natCast_mul, show (size δ : ℝ) * -(b / 4) = -(2 * b / 8 * (size δ : ℝ)) by ring]
   have h := summable_pow_mul_exp (n := size) (by linarith : (0 : ℝ) < 2 * b) hsum k (a := b)
     (by linarith)
   refine h.congr fun δ => ?_
-  rw [← Real.exp_nat_mul, show (size δ : ℝ) * -b = -(b * (size δ : ℝ)) by ring]
+  rw [← Real.exp_natCast_mul, show (size δ : ℝ) * -b = -(b * (size δ : ℝ)) by ring]
 
 section Moments
 

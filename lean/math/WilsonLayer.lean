@@ -140,9 +140,9 @@ theorem glue_align [NeZero L] [Nonempty N] {H : ℕ} (hL : L = 2*H)
   refine congrArg (1 + ·) (Finset.sum_congr rfl fun p hp => ?_)
   obtain ⟨a,b⟩ := hD p hp
   have h := glue_face R hL x y p
-  rw [if_neg fun k : Above H p => by have := k.1; omega,
-    if_neg fun k : Below H p => by
-      simp only [Below,if_pos a] at k
+  rw [ite_eq_right fun k : Above H p => by have := k.1; omega,
+    ite_eq_right fun k : Below H p => by
+      simp only [Below,ite_eq_left a] at k
       omega,zero_add,zero_add] at h
   linarith only [h]
 
@@ -226,7 +226,7 @@ theorem layer {H : ℕ} (hL : L = 2*H) {β : ℝ} (hb : 0 ≤ β) {D : Finset (S
       (Real.exp (β * A x y) * Real.exp (K x y)) = A x y ^ n * Real.exp (K x y) := by
     rw [← mul_assoc,mul_assoc (A x y ^ n),cancel,mul_one]
   simp only [ContinuousMap.coe_mk,e] at power
-  simp only [ContinuousMap.one_apply,mul_one,one_mul] at full
+  simp only [one_apply,mul_one,one_mul] at full
   rw [power,full]
   refine ⟨mul_nonneg hc ((sA.power n).weighted μ sK cf),?_⟩
   have t := (sA.scale hb).term_le μ sK n cf

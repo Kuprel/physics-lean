@@ -32,7 +32,7 @@ theorem series_injective : Function.Injective series := by
   funext j
   have d := congrArg (coeff j) e
   rw [series_coeff,series_coeff] at d
-  exact (div_left_inj' (by positivity : (j.factorial:ℝ)^2 ≠ 0)).mp d
+  exact (div_left_inj₀ (by positivity : (j.factorial:ℝ)^2 ≠ 0)).mp d
 
 theorem series_shift (t : ℝ) (w : ℕ → ℝ) :
     series (shift t w) = rescale t (exp ℝ) * series w := by

@@ -75,7 +75,7 @@ def Read.view (r : Read K G Q s) (e : Wires Q s true ≃ D × A)
     ext a b
     have h := congrArg (fun M : Matrix (Wires Q s false) (Wires Q s false) ℂ =>
       M (f.symm a) (f.symm b)) r.iso
-    simpa [Matrix.mul_apply,one_apply] using h
+    simpa [Matrix.mul_apply,Matrix.one_apply] using h
   β := fun d a => r.β (d.1,e.symm (d.2,a))
   bound := by
     simp only [Fintype.sum_prod_type]

@@ -22,7 +22,7 @@ def Symbol.level (K : Symbol) (m : Occupation) :=
 theorem Acts.coordinates {K : Symbol} {x z : Waves} (h : Acts K x z) (m : Occupation) :
     z m = (K.level m:ℂ)*x m := by
   obtain ⟨a,b,c,r,s,t,rfl⟩ := h
-  simp only [lp.coeFn_add,lp.coeFn_smul,Pi.smul_apply,Pi.add_apply,smul_eq_mul,
+  simp only [FunLike.coe_add,FunLike.coe_smul,Pi.smul_apply,Pi.add_apply,smul_eq_mul,
     count r,count s,count t,Symbol.level]
   push_cast
   ring
@@ -56,7 +56,7 @@ theorem normal_extension {K : Symbol} {x y : Waves} (h : Acts K x y) :
     ∃ d : x ∈ (DiagonalEnergy.energy K.level).domain,
       DiagonalEnergy.energy K.level ⟨x,d⟩ = y := by
   have e : (fun m => (K.level m:ℂ)*x m) = ⇑y := funext fun m => (h.coordinates m).symm
-  have d : Memℓp (fun m => (K.level m:ℂ)*x m) 2 := by rw [e]; exact y.property
+  have d : Memℓp (fun m => (K.level m:ℂ)*x m) 2 := by rw [e]; exact (lp.memℓp y)
   exact ⟨d,lp.ext e⟩
 
 theorem single_pair (K : Symbol) : K.level (balanced 1) = K.mixed := by

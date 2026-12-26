@@ -29,9 +29,12 @@ def cost (d : ℕ) (f : Test) := SchwartzMoves.cost (d+2) 0 f
 theorem cost_nonneg (d : ℕ) (f : Test) : 0 ≤ cost d f := SchwartzMoves.pos _ _ _
 
 theorem continuous_cost (d : ℕ) : Continuous (cost d) := by
-  apply continuous_const.mul
-  exact Seminorm.continuous_finsetSup fun i _ =>
-    (schwartz_withSeminorms ℝ Plane ℝ).continuous_seminorm i
+  have h : Continuous fun f : Test =>
+      (Finset.Iic (d+2,0)).sup (schwartzSeminormFamily ℝ Plane ℝ) f :=
+    Seminorm.continuous_finsetSup fun i _ =>
+      (schwartz_withSeminorms ℝ Plane ℝ).continuous_seminorm i
+  unfold cost SchwartzMoves.cost
+  exact continuous_const.mul h
 
 theorem decay (d : ℕ) (s : ℝ) (f : Test) :
     (1+‖s‖)^d * ‖restrict s f‖ ≤ cost d f := by
@@ -58,20 +61,20 @@ theorem continuous_budget (d : ℕ) : Continuous (budget (k := k) d) :=
 theorem vector (t : Times k) : 1+‖t‖ ≤ ∏ i, (1+‖t i‖) := by
   let a (i : Fin k) := 1+‖t i‖
   have b (i : Fin k) : 1 ≤ a i := le_add_of_nonneg_right (norm_nonneg _)
-  have p : 1 ≤ ∏ i, a i := one_le_prod fun i _ => b i
+  have p : 1 ≤ ∏ i, a i := one_le_prod₀ fun i _ => b i
   rw [add_comm,← le_sub_iff_add_le]
   refine (pi_norm_le_iff_of_nonneg (sub_nonneg.mpr p)).mpr fun i => ?_
   rw [le_sub_iff_add_le,add_comm]
   change a i ≤ ∏ j, a j
   rw [← prod_erase_mul _ _ (mem_univ i)]
-  exact le_mul_of_one_le_left (zero_le_one.trans (b i)) (one_le_prod fun j _ => b j)
+  exact le_mul_of_one_le_left (zero_le_one.trans (b i)) (one_le_prod₀ fun j _ => b j)
 
 theorem product (d : ℕ) (t : Times k) (F : Tests k) :
     (1+‖t‖)^d * ∏ i, ‖q t F i‖ ≤ budget d F := by
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (vector t) d)
     (prod_nonneg fun i _ => norm_nonneg (q t F i))).trans ?_
   rw [← prod_pow,← prod_mul_distrib]
-  exact prod_le_prod (fun i _ => by positivity) (fun i _ => decay d (t i) (F i))
+  exact prod_le_prod₀ (fun i _ => by positivity) (fun i _ => decay d (t i) (F i))
 
 def tail (t : Times k) := ((1+‖t‖)^(k+1))⁻¹
 

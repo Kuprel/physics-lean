@@ -81,7 +81,7 @@ theorem hyperbolic (k t : ℝ) :
   · intro u
     by_cases h : k = 0
     · simpa [shear,h] using hasDerivAt_id' u
-    simp only [shear,if_neg h]
+    simp only [shear,ite_eq_right h]
     refine ((((hasDerivAt_id' u).const_mul k).sinh).div_const k).congr_deriv ?_
     field_simp
 

@@ -36,7 +36,7 @@ theorem density_low {y : ℝ × ℝ} (b : y.1 ∈ Icc (0:ℝ) 1) (c : y.2 ∈ Io
   have j : 1 ≤ √(y.2^2-y.1^2) := by
     rw [le_sqrt (by norm_num) (by nlinarith [b.1,b.2,c.1])]
     nlinarith [b.1,b.2,c.1]
-  rw [density,if_pos e,coefficient,Nat.mul_zero,pow_zero,one_mul,MassProfile.shell,neg_one_mul]
+  rw [density,ite_eq_left e,coefficient,Nat.mul_zero,pow_zero,one_mul,MassProfile.shell,neg_one_mul]
   exact (exp_le_exp.mpr (neg_le_neg c.2)).trans
     (le_mul_of_one_le_left (exp_pos _).le j)
 

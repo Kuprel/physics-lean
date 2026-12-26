@@ -28,15 +28,15 @@ theorem odd_combine (p : ∀ i, OddBlock L (A i)) (c : ι → ℝ) (k : ℝ) :
     OddBlock L (k • WallFamily.combine c A) := by
   constructor
   · intro U V h
-    simp only [WallFamily.combine,ContinuousMap.smul_apply,ContinuousMap.sum_apply,fun i => (p i).1 U V h]
+    simp only [WallFamily.combine,smul_apply,sum_apply,fun i => (p i).1 U V h]
   intro U
-  simp only [WallFamily.combine,ContinuousMap.smul_apply,ContinuousMap.sum_apply,fun i => (p i).2 U,
+  simp only [WallFamily.combine,smul_apply,sum_apply,fun i => (p i).2 U,
     smul_neg,Finset.sum_neg_distrib]
 
 theorem on_walls (q : ∀ i, OnWalls T (framed σ y A i)) (c : ι → ℝ) (k : ℝ) :
     OnWalls T (k • WallFamily.combine c (framed σ y A)) := by
   intro U V h
-  simp only [WallFamily.combine,ContinuousMap.smul_apply,ContinuousMap.sum_apply,fun i => q i U V h]
+  simp only [WallFamily.combine,smul_apply,sum_apply,fun i => q i U V h]
 
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] (β : ℝ)
   (f : C(Configuration g l,ℂ))
@@ -48,7 +48,7 @@ theorem family_score (p : ∀ i, OddBlock L (A i)) (q : ∀ i, OnWalls T (framed
   have eq : (k • WallFamily.combine c A).comp (frame σ g y) = k • WallFamily.combine c (framed σ y A) := by
     apply ContinuousMap.ext
     intro U
-    simp only [framed,WallFamily.combine,ContinuousMap.smul_apply,ContinuousMap.sum_apply,ContinuousMap.comp_apply]
+    simp only [framed,WallFamily.combine,smul_apply,sum_apply,ContinuousMap.comp_apply]
   apply (block_best ν β L σ y T f).2
   exact ⟨_,odd_combine p c k,by rw [eq]; exact on_walls q c k,by rw [eq]⟩
 

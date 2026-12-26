@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A one-sided entropy slope estimate

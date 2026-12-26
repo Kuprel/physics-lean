@@ -175,53 +175,53 @@ theorem card_orbit_of_apply_eq {α : Type*} [Fintype α] [DecidableEq α] {σ : 
 
 /-- The labels that are fixed by `σ` are all the fixed points of `σ`. -/
 theorem filter_notMem_support_orbitLabels {α : Type*} [Fintype α] [DecidableEq α]
-    (σ : Perm α) : (orbitLabels σ).filter (fun r => r ∉ σ.support) = σ.supportᶜ := by
+    (σ : Perm α) : (orbitLabels σ).filter (fun r => r ∉ σ.supportFinset) = σ.supportFinsetᶜ := by
   ext r
   rw [Finset.mem_filter, Finset.mem_compl]
   exact ⟨fun hr => hr.2, fun hr =>
-    ⟨mem_orbitLabels.mpr (orbitLabel_of_apply_eq (Equiv.Perm.notMem_support.mp hr)), hr⟩⟩
+    ⟨mem_orbitLabels.mpr (orbitLabel_of_apply_eq (Perm.notMem_supportFinset_iff.mp hr)), hr⟩⟩
 
 /-- The orbit of a label that is moved by `σ` is the support of the cycle through it. -/
 theorem filter_orbitLabel_eq_support_cycleOf {α : Type*} [Fintype α] [DecidableEq α]
-    {σ : Perm α} {r : α} (hr : r ∈ orbitLabels σ) (hs : r ∈ σ.support) :
-    (univ.filter fun k => orbitLabel σ k = r) = (σ.cycleOf r).support := by
+    {σ : Perm α} {r : α} (hr : r ∈ orbitLabels σ) (hs : r ∈ σ.supportFinset) :
+    (univ.filter fun k => orbitLabel σ k = r) = (σ.cycleOf r).supportFinset := by
   ext k
-  rw [Finset.mem_filter, Equiv.Perm.mem_support_cycleOf_iff, orbitLabel_eq_iff_sameCycle hr]
+  rw [Finset.mem_filter, Perm.mem_supportFinset_cycleOf_iff, orbitLabel_eq_iff_sameCycle hr]
   exact ⟨fun hk => ⟨hk.2.symm, hs⟩, fun hk => ⟨Finset.mem_univ k, hk.1.symm⟩⟩
 
 /-- A product over the cycle type is a product over the cycles. -/
 theorem prod_map_cycleType {α M : Type*} [Fintype α] [DecidableEq α] [CommMonoid M]
     (σ : Perm α) (F : ℕ → M) :
-    (σ.cycleType.map F).prod = ∏ c ∈ σ.cycleFactorsFinset, F c.support.card :=
+    (σ.cycleType.map F).prod = ∏ c ∈ σ.cycleFactorsFinset, F c.supportFinset.card :=
   congrArg Multiset.prod
-    (Multiset.map_map F (Finset.card ∘ Equiv.Perm.support) σ.cycleFactorsFinset.1)
+    (Multiset.map_map F (Finset.card ∘ Perm.supportFinset) σ.cycleFactorsFinset.1)
 
 /-- The orbits with more than one point are the supports of the cycles: a product over the
 labels that are moved by `σ` is a product over the cycles of `σ`. -/
 theorem prod_moved_orbitLabels {α M : Type*} [Fintype α] [DecidableEq α] [CommMonoid M]
     (σ : Perm α) (F : ℕ → M) :
-    ∏ r ∈ (orbitLabels σ).filter (fun r => r ∈ σ.support),
+    ∏ r ∈ (orbitLabels σ).filter (fun r => r ∈ σ.supportFinset),
         F (univ.filter fun k => orbitLabel σ k = r).card =
-      ∏ c ∈ σ.cycleFactorsFinset, F c.support.card := by
+      ∏ c ∈ σ.cycleFactorsFinset, F c.supportFinset.card := by
   refine Finset.prod_nbij σ.cycleOf ?_ ?_ ?_ ?_
   · intro r hr
     exact Equiv.Perm.cycleOf_mem_cycleFactorsFinset_iff.mpr (Finset.mem_filter.mp hr).2
   · intro r hr r' hr' h
     have hr1 := Finset.mem_filter.mp (Finset.mem_coe.mp hr)
     have hr2 := Finset.mem_filter.mp (Finset.mem_coe.mp hr')
-    have h1 : r ∈ (σ.cycleOf r').support := by
+    have h1 : r ∈ (σ.cycleOf r').supportFinset := by
       rw [← h]
-      exact Equiv.Perm.mem_support_cycleOf_iff.mpr ⟨Equiv.Perm.SameCycle.refl σ r, hr1.2⟩
-    have h2 : σ.SameCycle r' r := (Equiv.Perm.mem_support_cycleOf_iff.mp h1).1
+      exact Perm.mem_supportFinset_cycleOf_iff.mpr ⟨Equiv.Perm.SameCycle.refl σ r, hr1.2⟩
+    have h2 : σ.SameCycle r' r := (Perm.mem_supportFinset_cycleOf_iff.mp h1).1
     exact ((mem_orbitLabels.mp hr1.1).symm.trans ((orbitLabel_eq_iff σ).mpr h2).symm).trans
       (mem_orbitLabels.mp hr2.1)
   · intro c hc
     have hc' : c ∈ σ.cycleFactorsFinset := Finset.mem_coe.mp hc
-    obtain ⟨a, ha⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc').1.nonempty_support
-    have haσ : a ∈ σ.support := Equiv.Perm.mem_cycleFactorsFinset_support_le hc' ha
+    obtain ⟨a, ha⟩ := (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc').1.nonempty_supportFinset
+    have haσ : a ∈ σ.supportFinset := Perm.mem_cycleFactorsFinset_supportFinset_le hc' ha
     have hsame : σ.SameCycle (orbitLabel σ a) a := sameCycle_orbitLabel σ a
     refine ⟨orbitLabel σ a, Finset.mem_coe.mpr (Finset.mem_filter.mpr
-      ⟨mem_orbitLabels.mpr (orbitLabel_orbitLabel σ a), hsame.mem_support_iff.mpr haσ⟩), ?_⟩
+      ⟨mem_orbitLabels.mpr (orbitLabel_orbitLabel σ a), hsame.mem_supportFinset_iff.mpr haσ⟩), ?_⟩
     rw [Equiv.Perm.cycle_is_cycleOf ha hc']
     exact hsame.cycleOf_eq
   · intro r hr
@@ -232,20 +232,20 @@ theorem prod_moved_orbitLabels {α M : Type*} [Fintype α] [DecidableEq α] [Com
 `σ` is a power, with the number of fixed points as the exponent. -/
 theorem prod_fixed_orbitLabels {α M : Type*} [Fintype α] [DecidableEq α] [CommMonoid M]
     (σ : Perm α) (F : ℕ → M) :
-    ∏ r ∈ (orbitLabels σ).filter (fun r => r ∉ σ.support),
+    ∏ r ∈ (orbitLabels σ).filter (fun r => r ∉ σ.supportFinset),
         F (univ.filter fun k => orbitLabel σ k = r).card =
-      F 1 ^ (Fintype.card α - σ.support.card) := by
+      F 1 ^ (Fintype.card α - σ.supportFinset.card) := by
   rw [filter_notMem_support_orbitLabels, ← Finset.card_compl, ← Finset.prod_const]
   refine Finset.prod_congr rfl fun r hr => ?_
-  rw [card_orbit_of_apply_eq (Equiv.Perm.notMem_support.mp (Finset.mem_compl.mp hr))]
+  rw [card_orbit_of_apply_eq (Perm.notMem_supportFinset_iff.mp (Finset.mem_compl.mp hr))]
 
 /-- A product over the orbits splits into the cycles and the fixed points. -/
 theorem prod_orbitLabels {α M : Type*} [Fintype α] [DecidableEq α] [CommMonoid M]
     (σ : Perm α) (F : ℕ → M) :
     ∏ r ∈ orbitLabels σ, F (univ.filter fun k => orbitLabel σ k = r).card =
-      (∏ c ∈ σ.cycleFactorsFinset, F c.support.card) *
-        F 1 ^ (Fintype.card α - σ.support.card) :=
-  (Finset.prod_filter_mul_prod_filter_not (orbitLabels σ) (fun r => r ∈ σ.support)
+      (∏ c ∈ σ.cycleFactorsFinset, F c.supportFinset.card) *
+        F 1 ^ (Fintype.card α - σ.supportFinset.card) :=
+  (Finset.prod_filter_mul_prod_filter_not (orbitLabels σ) (fun r => r ∈ σ.supportFinset)
     fun r => F (univ.filter fun k => orbitLabel σ k = r).card).symm.trans
     (congrArg₂ (fun a b : M => a * b) (prod_moved_orbitLabels σ F) (prod_fixed_orbitLabels σ F))
 
@@ -256,7 +256,7 @@ factor for every fixed point. -/
 theorem prod_map_parts_partition_cycleType {α M : Type*} [Fintype α] [DecidableEq α]
     [CommMonoid M] (σ : Perm α) (F : ℕ → M) :
     (σ.partition.parts.map F).prod =
-      (σ.cycleType.map F).prod * F 1 ^ (Fintype.card α - σ.support.card) := by
+      (σ.cycleType.map F).prod * F 1 ^ (Fintype.card α - σ.supportFinset.card) := by
   rw [Equiv.Perm.parts_partition, Multiset.map_add, Multiset.prod_add, Multiset.map_replicate,
     Multiset.prod_replicate]
 
@@ -279,9 +279,9 @@ theorem cycleSum_eq_psumPart {n : ℕ} (N : ℕ) (σ : Perm (Fin n)) :
 times one factor `p₁` for every fixed point. -/
 theorem cycleSum_eq_prod_cycleType {n : ℕ} (N : ℕ) (σ : Perm (Fin n)) :
     cycleSum N σ = (σ.cycleType.map (MvPolynomial.psum (Fin N) ℚ)).prod *
-      MvPolynomial.psum (Fin N) ℚ 1 ^ (n - σ.support.card) := by
+      MvPolynomial.psum (Fin N) ℚ 1 ^ (n - σ.supportFinset.card) := by
   have h := prod_map_parts_partition_cycleType σ (MvPolynomial.psum (Fin N) ℚ)
-  have hn : Fintype.card (Fin n) - σ.support.card = n - σ.support.card := by
+  have hn : Fintype.card (Fin n) - σ.supportFinset.card = n - σ.supportFinset.card := by
     rw [Fintype.card_fin]
   rw [hn] at h
   exact (cycleSum_eq_psumPart N σ).trans h
@@ -335,7 +335,7 @@ theorem exists_cyclePartition_eq {n : ℕ} (μ : n.Partition) :
   obtain ⟨g, hg⟩ := (Equiv.Perm.exists_with_cycleType_iff (Fin n)
     (m := μ.parts.filter fun a => 2 ≤ a)).mpr
     ⟨hle, fun a ha => (Multiset.mem_filter.mp ha).2⟩
-  have hcard : Fintype.card (Fin n) - g.support.card =
+  have hcard : Fintype.card (Fin n) - g.supportFinset.card =
       Multiset.card (μ.parts.filter fun a => ¬2 ≤ a) := by
     rw [← Equiv.Perm.sum_cycleType g, hg, Fintype.card_fin]
     omega

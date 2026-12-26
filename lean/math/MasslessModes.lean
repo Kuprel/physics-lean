@@ -21,7 +21,7 @@ theorem fixed_rest (g : Grid) (f : Test) :
     (endpoint.const_mul _) (Eventually.of_forall fun k => ?_)
   by_cases hk : g.snap k = 0
   · simp [omitZero,hk]
-  · simp only [omitZero,if_neg hk]
+  · simp only [omitZero,ite_eq_right hk]
     exact value_limit tendsto_id f tendsto_const_nhds
       ((norm_pos_iff.mpr hk).trans_le (lower 0 _))
 

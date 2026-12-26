@@ -126,13 +126,13 @@ theorem hermite_moments {a : ℝ} (ha : 0 < a) :
     exact ⟨_,_,unit,CanonicalDomains.position_test _ _,CanonicalDomains.momentum_test _ _ _⟩
   · rw [basis_apply,unit_j]
     apply gaussian_smul (inv_ne_zero (ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (nonzero ha 0))))
-    exact ⟨-(a:ℂ),0,1,by simp [ha],one_ne_zero,(hermite ha 0).coeFn_toLp 2 volume⟩
+    exact ⟨-(a:ℂ),0,1,by simp [ha],one_ne_zero,(hermite ha 0).coeFn_toLp two_ne_zero volume⟩
   · intro h
     have g := gaussian_smul (ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (nonzero ha 1))) h
     rw [← vector_eq] at g
     obtain ⟨A,B,C,_,hC,e⟩ := g
     have same : ⇑(hermite ha 1) = packet A B C :=
-      Measure.eq_of_ae_eq (((hermite ha 1).coeFn_toLp 2 volume).symm.trans e)
+      Measure.eq_of_ae_eq (((hermite ha 1).coeFn_toLp two_ne_zero volume).symm.trans e)
         (hermite ha 1).continuous (packet_smooth A B C).continuous
     have node : hermite ha 1 0 = 0 := by
       change raise a (hermite ha 0) 0 = 0
@@ -148,7 +148,7 @@ its mean position, mean momentum and chirp. -/
 theorem gaussian_packet {A : ℂ} (hA : A.re < 0) (B : ℂ) :
     ∃ f : Line.H, ‖f‖ = 1 ∧ Gaussian f ∧ ∃ C, ⇑f =ᵐ[volume] packet A B C := by
   let u := j (schwartz A B 1 hA)
-  have hu : ⇑u =ᵐ[volume] packet A B 1 := (schwartz A B 1 hA).coeFn_toLp 2 volume
+  have hu : ⇑u =ᵐ[volume] packet A B 1 := (schwartz A B 1 hA).coeFn_toLp two_ne_zero volume
   have hn := norm_ne_zero_iff.mpr (gaussian_ne ⟨A,B,1,hA,one_ne_zero,hu⟩)
   have hc : (↑‖u‖ : ℂ)⁻¹ ≠ 0 := inv_ne_zero (ofReal_ne_zero.mpr hn)
   have e : ⇑((↑‖u‖ : ℂ)⁻¹ • u) =ᵐ[volume] packet A B (↑‖u‖ : ℂ)⁻¹ := by

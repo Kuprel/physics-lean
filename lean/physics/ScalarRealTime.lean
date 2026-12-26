@@ -44,8 +44,8 @@ theorem real (n : ℕ) (p : Test) :
   have j (x : Times) : clipped A u m v b h n (embed x) = matrix A u m v b h n x := by
     unfold clipped SlabMoments.approx
     rw [show embed x = ((x.1:ℂ),(x.2:ℂ)) from rfl,HeatInsertions.real_time]
-    simp only [matrix,insertion,smul_apply,map_smul]
-    exact (inner_smul_right (FieldProducts.ket A u) _ (height n : ℂ)).symm
+    exact ((congrArg (fun z => ⟪FieldProducts.ket A u,z⟫_ℂ)
+      (map_smul ((realTime A).U x.1) (height n : ℂ) _)).trans (inner_smul_right _ _ _)).symm
   simp only [e,add_zero,j]
 
 def Reconstructs (L : Test →L[ℂ] ℂ) : Prop :=

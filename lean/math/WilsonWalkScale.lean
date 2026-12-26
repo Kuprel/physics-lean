@@ -63,7 +63,7 @@ theorem LogSlope.walk_scale (u : LogSlope d β b) (hd : StrictMono d)
     rw [div_le_iff₀ (zero_lt_one.trans_le v)]
     linarith only [y,j,mul_le_mul_of_nonneg_left e g.le]
   apply (mul_le_mul_of_nonneg_left (exp_le_exp.mpr c) (by positivity)).trans
-  rw [exp_neg,exp_nat_mul,exp_log r,pow_succ]
+  rw [exp_neg,exp_natCast_mul,exp_log r,pow_succ]
   exact le_of_eq (by field_simp)
 
 theorem LogSlope.walk_eventually (u : LogSlope d β b) (hd : StrictMono d)

@@ -67,7 +67,7 @@ theorem poisson :
     -(coupled a b p q κ).laplacian = κ • intensity a b := by
   simp only [laplacian, coupled, map_sub, Derivation.map_smul, second_x, second_y,
     radial_hessian a b 2 2 (.inl rfl) (.inl rfl), radial_hessian a b 3 3 (.inr rfl) (.inr rfl),
-    if_true]
+    ite_true]
   rw [two_mul (intensity a b)]
   module
 

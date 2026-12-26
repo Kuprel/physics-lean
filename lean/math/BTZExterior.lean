@@ -16,7 +16,7 @@ def beam (k l : ℝ) (X : Mat) : ℝ :=
 theorem boost (k t : ℝ) : cosh (k*t) + k * shear k t = exp (k*t) := by
   by_cases h : k = 0
   · simp [h]
-  rw [shear,if_neg h,mul_div_cancel₀ _ h,cosh_add_sinh]
+  rw [shear,ite_eq_right h,mul_div_cancel₀ _ h,cosh_add_sinh]
 
 theorem beam_left (k l t : ℝ) (X : Mat) :
     beam k l ((step (k^2) t).val * X) = exp (k*t) * beam k l X := by

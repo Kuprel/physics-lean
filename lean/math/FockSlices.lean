@@ -34,14 +34,14 @@ theorem missed {E : Type*} [Zero E] {f : List M → E} (h : f [] = 0) :
   exact (hw ⟨(i,w),rfl⟩).elim
 
 def slice (x : Full M) (i : M) : Full M :=
-  ⟨fun w => x (i::w), (square _).mpr (((square _).mp x.property).comp_injective
+  ⟨fun w => x (i::w), (square _).mpr (((square _).mp (lp.memℓp x)).comp_injective
     (i := List.cons i) (by intros a b h; simpa using h))⟩
 
 theorem slice_eval (x : Full M) (i : M) (w : List M) : slice x i w = x (i::w) := rfl
 
 theorem slice_sum (x : Full M) : Summable (fun i => ‖slice x i‖^2) ∧
     (∑' i, ‖slice x i‖^2) ≤ ‖x‖^2 := by
-  have hs := (square _).mp x.property
+  have hs := (square _).mp (lp.memℓp x)
   have h := hs.comp_injective inj
   have ht : (fun i => ‖slice x i‖^2) = fun i => ∑' w, ‖x (i::w)‖^2 :=
     funext fun i => (mass (slice x i)).symm
@@ -62,7 +62,7 @@ def front (v : Space M) (f : Full M) : List M → ℂ
 
 theorem front_mem (v : Space M) (f : Full M) : Memℓp (front v f) 2 := by
   rw [square, ← inj.summable_iff (missed (by simp [front]))]
-  have h := ((square _).mp v.property).mul_of_nonneg ((square _).mp f.property)
+  have h := ((square _).mp (lp.memℓp v)).mul_of_nonneg ((square _).mp (lp.memℓp f))
     (fun _ => sq_nonneg _) (fun _ => sq_nonneg _)
   simpa only [Function.comp_def, join, front, norm_mul, mul_pow] using h
 
@@ -86,9 +86,9 @@ theorem front_slice (v : Space M) (f : Full M) (i : M) :
 theorem slices_eq (x : Full M) (hx : x [] = 0) : (∑' i, ‖slice x i‖^2) = ‖x‖^2 := by
   have hs := (inj.hasSum_iff (f := fun w => ‖x w‖^2) (missed (by simp [hx]))).mpr
     (show HasSum (fun w => ‖x w‖^2) (‖x‖^2) by
-      rw [← mass x]; exact ((square _).mp x.property).hasSum)
+      rw [← mass x]; exact ((square _).mp (lp.memℓp x)).hasSum)
   exact (hs.prod_fiberwise (g := fun i => ‖slice x i‖^2)
-    (fun i => by rw [← mass (slice x i)]; exact ((square _).mp (slice x i).property).hasSum)).tsum_eq
+    (fun i => by rw [← mass (slice x i)]; exact ((square _).mp (lp.memℓp (slice x i))).hasSum)).tsum_eq
 
 theorem norm_front (v : Space M) (f : Full M) : ‖extend v f‖ = ‖v‖ * ‖f‖ := by
   have h := slices_eq (extend v f) rfl

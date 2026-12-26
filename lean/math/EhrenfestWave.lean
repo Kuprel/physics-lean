@@ -44,8 +44,8 @@ theorem derivative_ae {ψ : ℝ → Packet} {t : ℝ} {d : H}
   have he (s) : ∀ᵐ x, q s x = slope (fun r => ψ r x) t s := by
     simp only [q, slope_def_module]
     filter_upwards [Lp.coeFn_smul (s-t)⁻¹ (state (ψ s) - state (ψ t)),
-      Lp.coeFn_sub (state (ψ s)) (state (ψ t)), (ψ s).coeFn_toLp 2 volume,
-      (ψ t).coeFn_toLp 2 volume] with x ha hb hs ht
+      Lp.coeFn_sub (state (ψ s)) (state (ψ t)), (ψ s).coeFn_toLp two_ne_zero volume,
+      (ψ t).coeFn_toLp two_ne_zero volume] with x ha hb hs ht
     change state (ψ s) x = _ at hs
     change state (ψ t) x = _ at ht
     rw [ha, Pi.smul_apply, hb, Pi.sub_apply, hs, ht]

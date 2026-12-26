@@ -44,15 +44,15 @@ theorem cross (f : C(I → G,ℝ)) {a : C(I → G,ℝ)} (j : Uses Aᶜᶜ a) :
     mean μ D (f*a) = ∫ x, (weighted μ D A f * a) x ∂μ := by
   change (∫ x, (D * (f*a)) x ∂μ) / (∫ x, D x ∂μ) = _
   rw [← prior_integral μ Aᶜ,← mul_assoc,prior_product _ _ j,weighted,smul_mul_assoc]
-  simp only [ContinuousMap.smul_apply,smul_eq_mul,integral_const_mul]
+  simp only [smul_apply,smul_eq_mul,integral_const_mul]
   rw [inv_mul_eq_div]
 
 theorem square (a : C(I → G,ℝ)) (j : Uses Aᶜᶜ a) :
     mean μ D (a*a) = ∫ x, (marginal μ D A * (a*a)) x ∂μ := by
-  have u : Uses Aᶜᶜ (a*a) := fun x y h => by simp only [ContinuousMap.mul_apply,j x y h]
+  have u : Uses Aᶜᶜ (a*a) := fun x y h => by simp only [mul_apply,j x y h]
   change (∫ x, (D * (a*a)) x ∂μ) / (∫ x, D x ∂μ) = _
   rw [← prior_integral μ Aᶜ,prior_product _ _ u,marginal,smul_mul_assoc]
-  simp only [ContinuousMap.smul_apply,smul_eq_mul,integral_const_mul]
+  simp only [smul_apply,smul_eq_mul,integral_const_mul]
   rw [inv_mul_eq_div]
 
 variable [μ.IsMulRightInvariant]
@@ -69,7 +69,7 @@ theorem component (b : ℝ) (n : ℕ) (f : C(I → G,ℝ)) :
   refine Filter.Eventually.of_forall fun x => ?_
   have j (z : ℝ) : (2 : ℝ[X]).eval z = 2 := by simp
   simp only [kernel,eval_sub,eval_mul,eval_X,j,
-    ContinuousMap.mul_apply,a,part,ContinuousMap.coe_mk]
+    mul_apply,a,part,ContinuousMap.coe_mk]
   ring
 
 theorem equals (hd : ∀ x, 0 < D x) (b : ℝ) (n : ℕ) (f : C(I → G,ℂ)) :

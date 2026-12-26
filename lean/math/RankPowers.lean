@@ -27,7 +27,7 @@ theorem pascal (r : ℕ) : shift 1 (coeff (r+1)) = coeff (r+1) + coeff r := by
     | zero => simp [shift,coeff]
     | succ r =>
       rw [shift, Nat.add_comm 1]
-      simp only [Pi.add_apply, coeff, Nat.succ_ne_zero, if_false, Nat.add_sub_cancel,
+      simp only [Pi.add_apply, coeff, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel,
         Nat.choose_succ_succ, Nat.cast_add]
       ring
 
@@ -37,7 +37,7 @@ theorem step (r : ℕ) :
   have h : 1 < N^2 := by nlinarith
   have u : 0 < (↑(N^2-1:ℕ):ℝ) := by exact_mod_cast Nat.sub_pos_of_lt h
   have v : (N:ℝ)^2 = (↑(N^2-1:ℕ):ℝ)+1 := by exact_mod_cast (Nat.sub_add_cancel h.le).symm
-  simp only [next,power,coeff,if_true,sub_zero,Pi.add_apply]
+  simp only [next,power,coeff,ite_true,sub_zero,Pi.add_apply]
   rw [v,pow_succ _ r]
   field_simp
   ring

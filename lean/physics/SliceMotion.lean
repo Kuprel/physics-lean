@@ -62,7 +62,7 @@ theorem local_zero (g : Profile) : Local ht (field ht 0 g) := by
   have e (p : Site n) (hp : f p ≠ 0) : 2*p.1.val < (n+1)*(n+1) := by
     have i : p.1 = (v n : Axis n) := by
       by_contra q
-      exact hp (if_neg q)
+      exact hp (ite_eq_right q)
     rw [i, Fin.val_natCast, Nat.mod_eq_of_lt (by omega)]
     exact a
   refine ⟨PositiveTime.read f, by unfold PositiveTime.read; fun_prop, fun x => ?_⟩

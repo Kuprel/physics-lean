@@ -41,11 +41,11 @@ theorem realized (u v : Words T) :
 theorem exchange (f g : T) (l r : List T) :
     moment A (l ++ f :: g :: r) - moment A (l ++ g :: f :: r) =
       (cov (A f) (A g) - cov (A g) (A f)) * moment A (l ++ r) := by
-  simp only [moment,prod_append,prod_cons,Module.End.mul_apply]
+  simp only [moment,prod_append,prod_cons,mul_apply_eq_comp]
   rw [← inner_sub_right,← map_sub,← map_sub]
   have h := LinearMap.congr_fun (commutator (A f) (A g)) (product A r 1)
-  simp only [LinearMap.sub_apply,Module.End.mul_apply,LinearMap.smul_apply,
-    Module.End.one_apply] at h
+  simp only [LinearMap.sub_apply,mul_apply_eq_comp,LinearMap.smul_apply,
+    one_apply_eq_self] at h
   rw [h,map_smul,map_smul,inner_smul_right]
 end finite
 

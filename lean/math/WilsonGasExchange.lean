@@ -43,7 +43,7 @@ theorem ordinary_weight (d : ∀ i, A i ⊆ S i) (p : ∀ i, (A i).Nonempty)
       simp [F,bill,ordinary,m] at h
     refine ⟨⟨fun i y j z t => (r.1 y z t).mono (d i) (d j),r.2⟩,?_⟩
     rw [Real.norm_of_nonneg (show 0 ≤ F b from bill_pos b)]
-    simp only [F,bill,ordinary,if_pos r,total_exp,norm_prod,prod_mul_distrib,le_refl]
+    simp only [F,bill,ordinary,ite_eq_left r,total_exp,norm_prod,prod_mul_distrib,le_refl]
   have r := exact_series p bill_pos q e
   have z (b) : ‖F b‖ = F b := Real.norm_of_nonneg (bill_pos _)
   simp only [z] at r
@@ -60,7 +60,7 @@ theorem inserted_weight (d : ∀ i, A i ⊆ S i) (p : ∀ i, (A i).Nonempty)
       simp [F,bill,inserted,m] at h
     refine ⟨⟨fun i y j z t => (r.1 y z t).mono (d i) (d j),r.2⟩,?_⟩
     rw [Real.norm_of_nonneg (show 0 ≤ F b from bill_pos b)]
-    simp only [F,bill,inserted,if_pos r,marked]
+    simp only [F,bill,inserted,ite_eq_left r,marked]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (exp_pos _).le).trans
     rw [mul_sum]
     apply sum_le_sum

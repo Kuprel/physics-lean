@@ -24,7 +24,7 @@ def distribution (w t : ℝ) : Measure ℝ :=
 theorem distribution_prob (p : 0 ≤ w) (q : w ≤ 1) (t : ℝ) :
     IsProbabilityMeasure (distribution w t) := by
   constructor
-  simp only [distribution,Measure.add_apply,Measure.smul_apply,Measure.dirac_apply_of_mem
+  simp only [distribution,add_apply,smul_apply,Measure.dirac_apply_of_mem
     (mem_univ _),smul_eq_mul,mul_one]
   rw [← ENNReal.ofReal_add p (sub_nonneg.mpr q),show w + (1-w) = 1 by ring,ENNReal.ofReal_one]
 

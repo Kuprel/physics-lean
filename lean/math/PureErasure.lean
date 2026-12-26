@@ -25,7 +25,7 @@ theorem swap_unitary : swapᴴ * swap = 1 := by
   ext i j
   simp only [Matrix.mul_apply,conjTranspose_apply,swap,Matrix.of_apply,
     ← Prod.swap_eq_iff_eq_swap,apply_ite star,star_zero,star_one,ite_mul,zero_mul,
-    Finset.sum_ite_eq,mem_univ,if_true,one_mul,one_apply]
+    Finset.sum_ite_eq,mem_univ,ite_true,one_mul,Matrix.one_apply]
   simp [eq_comm]
 
 theorem exchange (R S : Matrix Bit Bit ℂ) :

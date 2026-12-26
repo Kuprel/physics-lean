@@ -48,8 +48,8 @@ theorem factor (k : ℕ) (x : I → G) :
   unfold momentAt
   dsimp only
   rw [independent]
-  simp only [weighted,marginal,ContinuousMap.smul_apply,smul_eq_mul,prior_apply,
-    ContinuousMap.mul_apply,mul_assoc,integral_const_mul]
+  simp only [weighted,marginal,smul_apply,smul_eq_mul,prior_apply,
+    mul_apply,mul_assoc,integral_const_mul]
 
 theorem compute (P : ℝ[X]) :
     sum μ D A f P = ∫ x, (weighted μ D A f x)^2 * P.eval (marginal μ D A x) ∂μ := by

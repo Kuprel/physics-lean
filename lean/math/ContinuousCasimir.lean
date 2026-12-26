@@ -32,9 +32,9 @@ theorem quadratic (r : ℝ) (s : Bool) (x : core) :
     square (reference ray (differential r s)) x = (-(r^2):ℝ) • x := by
   rw [null_square, (directions r s).1,(directions r s).2.1]
   apply Subtype.ext
-  simp only [LinearMap.neg_apply,LinearMap.add_apply,Module.End.mul_apply,
-    Submodule.coe_neg,Submodule.coe_add,restrict_translation,orbit_radius,neg_smul]
-  rfl
+  simp only [LinearMap.neg_apply,LinearMap.add_apply,mul_apply_eq_comp,
+    Submodule.coe_neg,Submodule.coe_add,restrict_translation,orbit_radius]
+  exact (neg_smul (r^2) x.val).symm
 
 theorem casimir (r : ℝ) (s : Bool) {L : Mat} (hL : Frame L) :
     square (response (L *ᵥ ray) L (differential r s)) = (-(r^2):ℝ) • 1 := by

@@ -56,7 +56,7 @@ variable {a : Axis} {m j : ℕ} {y y' : Cell → Uni N} {X b : Axis → ℤ}
 /-- The displacements of a brick have no component along the axis. -/
 theorem brick_flat (hb : b ∈ brick (others a) m) : b a = 0 := by
   have h := mem_brick.mp hb a
-  rwa [if_neg (by simp [others])] at h
+  rwa [ite_eq_right (by simp [others])] at h
 
 theorem negate_flat (h : b a = 0) : negate a b = b := by
   funext i
@@ -251,7 +251,7 @@ theorem flat_cont (hf : Flat a f) (X : Axis → ℤ) : Continuous fun y => f y X
 
 theorem gap_cont (hf : Flat a f) (X : Axis → ℤ) (s : ℤ) :
     Continuous fun y => gap a m i j Z f y X s :=
-  (continuous_subtype_val.comp (flat_cont hf X)).sub (continuous_subtype_val.comp
+  (continuous_subtypeVal.comp (flat_cont hf X)).sub (continuous_subtypeVal.comp
     (((poles_cont a m i X s).mul (flat_cont hf (X + s • unit a))).mul
       (poles_cont a m j (X + Z) s).inv))
 
@@ -281,10 +281,10 @@ theorem post_slab [IsTopologicalGroup G] (hX : X a = 0) :
   refine needs_box R (fun e he => ?_) fun y y' => pole_same (m := m) (j := j) (a := a) (X := X)
   have h1 := he.1 a
   have h2 := he.2 a
-  simp only [Pi.add_apply,Pi.sub_apply,rad_axis,unit_axis,hX,if_true] at h1 h2
+  simp only [Pi.add_apply,Pi.sub_apply,rad_axis,unit_axis,hX,ite_true] at h1 h2
   refine ⟨by omega,?_,fun k => ?_⟩
   · split_ifs at h2 <;> push_cast <;> omega
-  · rw [if_pos k] at h2
+  · rw [ite_eq_left k] at h2
     push_cast
     omega
 

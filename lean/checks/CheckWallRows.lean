@@ -34,7 +34,7 @@ theorem bundle_chain (e : z.val = sites σ l (jump l R)) (n w : ℕ) (a : C(Conf
     rw [moved_copies σ y z e,show i.val*(2*w)*R = 2*i.val*(w*R) by ring]
   apply ContinuousMap.ext
   intro U
-  simp only [bundle,ContinuousMap.sum_apply,s,chain,ContinuousMap.comp_apply]
+  simp only [bundle,sum_apply,s,chain,ContinuousMap.comp_apply]
 
 theorem chain_patch (e : z.val = sites σ l (jump l R))
     (u : Reads (patch σ y (w*R) T) a) (h : 2*(k*(w*R)) < l.val) :
@@ -46,7 +46,7 @@ theorem chain_patch (e : z.val = sites σ l (jump l R))
       rw [← Nat.add_mul,← Nat.mul_assoc 2 k]
       exact Nat.mul_le_mul_right (w*R) (by omega : 2+2*i.val ≤ 2*k)
     intro U V t
-    simp only [chain,ContinuousMap.sum_apply,fun i => m i U V t]
+    simp only [chain,sum_apply,fun i => m i U V t]
   rw [← bundle_chain σ y z e]
   exact bundle_wall z v _ _
 
@@ -141,7 +141,7 @@ theorem odd_row_score (h : l.val = 2*T) (p : OddBlock L a) (v : OnWalls T (a.com
   have y0 : chain N L ((1/2:ℝ) • a) = (1/2:ℝ) • chain N L a := by
     apply ContinuousMap.ext
     intro U
-    simp only [chain,later,ContinuousMap.sum_apply,ContinuousMap.smul_apply,
+    simp only [chain,later,sum_apply,smul_apply,
       ContinuousMap.comp_apply,Finset.smul_sum]
   rw [rowScore,chainMoment,y0]
   change _ ≤ (N:ℝ)*score _ f ((1/2:ℝ) • a.comp (frame σ g y)) - _

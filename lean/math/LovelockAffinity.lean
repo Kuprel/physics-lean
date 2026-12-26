@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Second metric derivatives at a point
@@ -330,6 +331,8 @@ theorem Law.alongF (A : Law) (q h : Jet) :
     HasDerivAt (fun t : ℝ => A.F (q + t • h)) (fderiv ℝ A.F q h) 0 :=
   along_zero (E := Tensor) (f := A.F) A.diff q h
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 theorem Law.alongD (A : Law) (q h : Jet) :
     HasDerivAt (fun t : ℝ => fderiv ℝ A.F (q + t • h)) (fderiv ℝ (fderiv ℝ A.F) q h) 0 :=
   along_zero (E := Response) (f := fderiv ℝ A.F) A.diff₂ q h
@@ -346,6 +349,7 @@ theorem Law.rules (A : Law) (q : Jet) : Rules (fderiv ℝ A.F q) where
 abbrev Hessian := Jet →L[ℝ] Response
 def Law.H (A : Law) (q : Jet) : Hessian := fderiv ℝ (fderiv ℝ A.F) q
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Law.hessian_rules (A : Law) (q k : Jet) : Rules (A.H q k) where
   symm h u v := by
     have e := fixedArg (E := Jet) (G := Tensor) (A.alongD q k) h
@@ -484,18 +488,23 @@ theorem integrate_constant {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (fun s => (hz s).deriv) t 0
   exact sub_eq_iff_eq_add.mp (by simpa using e)
 
+/-- If the derivative of D along q vanishes at q, then D(tq) q does not depend on t. -/
+theorem slope_constant {J G : Type} [NormedAddCommGroup J] [NormedSpace ℝ J] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {D : J → J →L[ℝ] G} (hD : Differentiable ℝ D) (q : J) (h : ∀ p, fderiv ℝ D p q q = 0) (t : ℝ) :
+    D (t • q) q = D 0 q := by
+  have hz (s : ℝ) : HasDerivAt (fun s : ℝ => D (s • q) q) 0 s := by
+    have H : HasDerivAt (fun s : ℝ => s • q) q s := by simpa using (hasDerivAt_id' s).smul_const q
+    have e := ((hD (s • q)).hasFDerivAt.comp_hasDerivAt s H).clm_apply (hasDerivAt_const s q)
+    simpa [h] using e
+  have he := is_const_of_deriv_eq_zero (fun s => (hz s).differentiableAt) (fun s => (hz s).deriv) t 0
+  simpa only [zero_smul] using he
+
+theorem jet_slope {D : Jet → Jet →L[ℝ] Tensor} (hD : Differentiable ℝ D) (q : Jet) (h : ∀ p, fderiv ℝ D p q q = 0) (t : ℝ) :
+    D (t • q) q = D 0 q := slope_constant (J := Jet) (G := Tensor) (D := D) hD q h t
+
 theorem Law.slope (A : Law) (q : Jet) (t : ℝ) :
-    fderiv ℝ A.F (t • q) q = fderiv ℝ A.F 0 q := by
-  let f := fun s : ℝ => fderiv ℝ A.F (s • q) q
-  have hz (s : ℝ) : HasDerivAt f 0 s := by
-    have e := along (E := Response) (f := fderiv ℝ A.F) A.diff₂ 0 q s
-    have h := fixedArg (E := Jet) (G := Tensor) e q
-    change HasDerivAt _ (A.H (0 + s • q) q q) s at h
-    rw [A.hessian_zero] at h
-    simpa only [zero_add] using h
-  have he := is_const_of_deriv_eq_zero (G := Tensor) (f := f)
-    (fun s => (hz s).differentiableAt) (fun s => (hz s).deriv) t 0
-  simpa only [f, zero_smul] using he
+    fderiv ℝ A.F (t • q) q = fderiv ℝ A.F 0 q :=
+  jet_slope A.diff₂ q (fun p => A.hessian_zero p q q) t
 
 /-- The affine formula holds on every second jet with both pair symmetries. -/
 theorem Law.affine (A : Law) (q : Jet) : A.F q = A.F 0 + fderiv ℝ A.F 0 q := by

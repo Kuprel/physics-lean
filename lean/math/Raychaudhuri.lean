@@ -328,7 +328,6 @@ theorem raychaudhuri_two (J J' K : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (t : ℝ)
         - (twist (deformation J J' t) * twist (deformation J J' t)).trace - (K t).trace) t := by
   have h1 := raychaudhuri_usual_form J J' K t h hdet (by norm_num)
   convert h1 using 3
-  norm_num
 
 /-! ## Area -/
 
@@ -948,19 +947,18 @@ theorem ScreenFrame.metric_eq {k l : Fin 4 → ℝ} {e : Fin 2 → Fin 4 → ℝ
     have l0 := h.le 0
     have l1 := h.le 1
     have hlk : mdot l k = -1 := by rw [hsym]; exact h.kl
-    simp only [if_true, Fin.zero_eq_one_iff, Fin.one_eq_zero_iff] at e00 e01 e10 e11
+    simp only [ite_true, Fin.zero_eq_one_iff, Fin.one_eq_zero_iff] at e00 e01 e10 e11
     ext i j
     have hentry : (Mᵀ * eta * M) i j = mdot (![k, l, e 0, e 1] i) (![k, l, e 0, e 1] j) := by
       simp [M, mdot, Matrix.mul_apply, dotProduct, Matrix.mulVec, Fin.sum_univ_four]
       ring
     rw [hentry]
-    fin_cases i <;> fin_cases j <;> simp [G] <;>
-      first
-      | exact h.kk
-      | exact h.kl
-      | exact h.ll
-      | assumption
-      | (rw [hsym]; assumption)
+    have k0' : mdot (e 0) k = 0 := by rw [hsym]; exact k0
+    have k1' : mdot (e 1) k = 0 := by rw [hsym]; exact k1
+    have l0' : mdot (e 0) l = 0 := by rw [hsym]; exact l0
+    have l1' : mdot (e 1) l = 0 := by rw [hsym]; exact l1
+    fin_cases i <;> fin_cases j <;>
+      simp [G, h.kk, h.kl, h.ll, hlk, k0, k1, l0, l1, k0', k1', l0', l1', e00, e01, e10, e11]
   have hG : G * G = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [G, Matrix.mul_apply, Fin.sum_univ_four]
@@ -972,7 +970,7 @@ theorem ScreenFrame.metric_eq {k l : Fin 4 → ℝ} {e : Fin 2 → Fin 4 → ℝ
       _ = (M * (G * Mᵀ * eta)) * eta := by simp only [Matrix.mul_assoc]
       _ = eta := by rw [hright, Matrix.one_mul]
   rw [← hfinal]
-  simp [M, G, Matrix.mul_apply, Fin.sum_univ_four]
+  simp [M, G, Function.swap, Matrix.mul_apply, Fin.sum_univ_four]
 
 /-- A form with two slots, from the tidal form: `x, z ↦ R(x, k, z, k)`. -/
 def tidalPair (Rm : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (k x z : Fin 4 → ℝ) : ℝ :=

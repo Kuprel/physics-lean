@@ -170,7 +170,7 @@ private theorem expansion (X : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :
     rw [hc, Finset.sum_mul, Matrix.trace_sum]
     simp_rw [Matrix.smul_mul, Matrix.trace_smul, P_mul_trace, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
     ring
   calc X = ∑ j, c j • Universal.P j := hc
     _ = ∑ j, ((X * Universal.P j).trace / 4) • Universal.P j := by
@@ -221,7 +221,7 @@ private theorem lin_mul_P_trace (ω : Pair 2) (k : Fin 4 × Fin 4) :
   rw [lin_mul_trace]
   simp_rw [P_mul_trace, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq']
-  simp only [Finset.mem_univ, if_true]
+  simp only [Finset.mem_univ, ite_true]
   ring
 
 private theorem trace_lin (ω : Pair 2) : (lin ω).trace = 0 := by
@@ -276,7 +276,7 @@ private theorem blochPair_smul_one (c : ℂ) :
   rw [pauliCoef_blochPair, h0]
   split_ifs with hj
   · rfl
-  · rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Universal.P_trace, if_neg hj,
+  · rw [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Universal.P_trace, ite_eq_right hj,
       smul_zero, Complex.zero_re]
 
 theorem blochPair_pairMatrix (ω : Pair 2) : blochPair (pairMatrix ω) = ω := by
@@ -308,7 +308,7 @@ private theorem expand_hermitian {X : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) �
         rw [Finset.sum_add_distrib, lin]
         simp_rw [ite_smul, zero_smul]
         rw [Finset.sum_ite_eq']
-        simp only [Finset.mem_univ, if_true, P_zero_zero]
+        simp only [Finset.mem_univ, ite_true, P_zero_zero]
 
 /-- The trace of a product of two Hermitian matrices, from their traces and readings. -/
 private theorem trace_mul_eq {X Y : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ}

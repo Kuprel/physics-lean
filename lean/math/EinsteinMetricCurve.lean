@@ -80,7 +80,7 @@ theorem divergence_center (S : FirstOrderAction.Mat 4 F) (hs : Sᵀ = S) (j : Id
   simp only [Patch.div,divergence,nablaLow,Matrix.sub_apply,Matrix.mul_apply,
     Matrix.transpose_apply,dMat_apply,map_sum,map_mul,map_sub,h.connection_zero,h.inverse,
     mul_zero,zero_mul,Finset.sum_const_zero,sub_zero,eta,ite_mul,Finset.sum_ite_eq,
-    Finset.mem_univ,if_true,e]
+    Finset.mem_univ,ite_true,e]
   rw [M.standard]
 
 end

@@ -29,7 +29,7 @@ theorem spatial (x : Site l) {i : Axis} (b : i ≠ timeAxis) (p : height x ≤ s
     height (origin i x + jump l s) = s - height x := by
   have eq : (origin i x + jump l s) timeAxis = ((s - height x : ℕ) : ZMod l.val) := by
     rw [Nat.cast_sub p]
-    simp only [origin,if_neg b,timeMirror,Pi.add_apply,if_true,jump,Pi.single_eq_same,
+    simp only [origin,ite_eq_right b,timeMirror,Pi.add_apply,ite_true,jump,Pi.single_eq_same,
       height,ZMod.natCast_zmod_val]
     abel
   change ((origin i x + jump l s) timeAxis).val = _
@@ -40,7 +40,7 @@ theorem normal (x : Site l) (p : height x < s) (h : s < l.val) :
   have eq : (origin timeAxis x + jump l s) timeAxis =
       ((s - (height x + 1) : ℕ) : ZMod l.val) := by
     rw [Nat.cast_sub p]
-    simp only [origin,if_true,timeMirror,Pi.add_apply,Pi.sub_apply,jump,Pi.single_eq_same,
+    simp only [origin,ite_true,timeMirror,Pi.add_apply,Pi.sub_apply,jump,Pi.single_eq_same,
       unitStep,height,Nat.cast_succ,ZMod.natCast_zmod_val]
     abel
   change ((origin timeAxis x + jump l s) timeAxis).val = _

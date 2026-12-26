@@ -454,19 +454,19 @@ lemma tri_apply_diag {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N �
     (i : Fin N) :
     tri d u dn i i = d i := by
   unfold tri
-  rw [dif_neg (lt_irrefl i), dif_neg (lt_irrefl i)]
+  rw [dite_eq_right (lt_irrefl i), dite_eq_right (lt_irrefl i)]
 
 lemma tri_apply_upper {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α)
     (p : Upper N) :
     tri d u dn p.1.1 p.1.2 = u p := by
   unfold tri
-  rw [dif_pos p.2]
+  rw [dite_eq_left p.2]
 
 lemma tri_apply_lower {N : ℕ} {α : Type*} (d : Fin N → α) (u dn : Upper N → α)
     (p : Upper N) :
     tri d u dn p.1.2 p.1.1 = dn p := by
   unfold tri
-  rw [dif_neg (not_lt_of_gt p.2), dif_pos p.2]
+  rw [dite_eq_right (not_lt_of_gt p.2), dite_eq_left p.2]
 
 lemma tri_add {N : ℕ} {α : Type*} [Add α] (d₁ d₂ : Fin N → α)
     (u₁ u₂ dn₁ dn₂ : Upper N → α) :
@@ -517,13 +517,13 @@ lemma real_matrix_eq_tri {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (hA : A.IsHe
   ext i j
   unfold tri
   by_cases hij : i < j
-  · rw [dif_pos hij]
+  · rw [dite_eq_left hij]
   · by_cases hji : j < i
-    · rw [dif_neg hij, dif_pos hji]
+    · rw [dite_eq_right hij, dite_eq_left hji]
       simpa using Matrix.IsHermitian.apply hA j i
     · have heq : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij)
       subst heq
-      rw [dif_neg (lt_irrefl i), dif_neg (lt_irrefl i)]
+      rw [dite_eq_right (lt_irrefl i), dite_eq_right (lt_irrefl i)]
 
 lemma realChart_left {N : ℕ} (p : (Fin N → ℝ) × (Upper N → ℝ)) :
     realCoords (realChart p) = p := by
@@ -598,10 +598,10 @@ lemma qtri_smul {N : ℕ} (r : ℝ) (d : Fin N → ℝ) (u : Upper N → ℍ[ℝ
   rw [Matrix.smul_apply]
   unfold tri
   by_cases hij : i < j
-  · simp [dif_pos hij, Pi.smul_apply]
+  · simp [dite_eq_left hij, Pi.smul_apply]
   · by_cases hji : j < i
-    · simp [dif_neg hij, dif_pos hji, Pi.smul_apply]
-    · simp [dif_neg hij, dif_neg hji, Quaternion.coe_mul_eq_smul]
+    · simp [dite_eq_right hij, dite_eq_left hji, Pi.smul_apply]
+    · simp [dite_eq_right hij, dite_eq_right hji, Quaternion.coe_mul_eq_smul]
 
 /-- A quaternionic Hermitian matrix: real diagonal, free upper triangle, conjugate below. -/
 def quaternionChart {N : ℕ} : (Fin N → ℝ) × (Upper N → ℍ[ℝ]) →ₗ[ℝ]

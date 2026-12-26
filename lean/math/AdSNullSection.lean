@@ -131,9 +131,9 @@ def patchChart (n : ℕ) (h : 0 < L) : Ioi (0:ℝ) × Boundary n ≃ₜ patch n 
   continuous_toFun := by
     have hn (p : Ioi (0:ℝ) × Boundary n) : p.1.val ≠ 0 := ne_of_gt p.1.2
     have c : Continuous (fun p : Ioi (0:ℝ) × Boundary n => sectionPoint L p.1.val p.2) :=
-      (section_continuous L).comp (continuous_fst.subtype_val.prodMk continuous_snd)
+      (section_continuous L).comp (continuous_fst.subtypeVal.prodMk continuous_snd)
     unfold embed
-    exact Continuous.subtype_mk ((continuous_const.div continuous_fst.subtype_val hn).smul c) _
+    exact Continuous.subtype_mk ((continuous_const.div continuous_fst.subtypeVal hn).smul c) _
   continuous_invFun := by
     have hn (x : patch n L) : plus x.val ≠ 0 := x.2.2.ne'
     unfold depth chart

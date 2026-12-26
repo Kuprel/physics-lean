@@ -78,7 +78,7 @@ theorem total (n : ℕ) : ∑ i : Axis n, spacing n * weight (coord i) ≤ 4 := 
       apply le_add_of_nonneg_of_le (p _)
       have u : i ≠ 0 := by intro e; subst i; simp at h
       unfold g
-      rw [Fin.val_neg,if_neg u,neg_mul,weight,abs_neg]
+      rw [Fin.val_neg,ite_eq_right u,neg_mul,weight,abs_neg]
       exact le_rfl
   refine (sum_le_sum (fun i _ => q i)).trans ?_
   have e : ∑ i, g (-i) = ∑ i, g i := Equiv.sum_comp (Equiv.neg (Axis n)) g
@@ -124,9 +124,11 @@ open PowerClustering (gauss)
 open StableTilt QuarticGibbs
 
 theorem continuous_size : Continuous size := by
-  apply continuous_const.mul
-  exact Seminorm.continuous_finsetSup fun i _ =>
-    (schwartz_withSeminorms ℝ Plane ℝ).continuous_seminorm i
+  have h : Continuous fun f : Test => sizes.sup (schwartzSeminormFamily ℝ Plane ℝ) f :=
+    Seminorm.continuous_finsetSup fun i _ =>
+      (schwartz_withSeminorms ℝ Plane ℝ).continuous_seminorm i
+  unfold size
+  exact continuous_const.mul h
 
 def envelope (k : ℕ) (f : Test) : ℝ :=
   let M := 16*size f
@@ -166,7 +168,7 @@ theorem bump_eq (hn : 3 ≤ n) (i : Axis n) :
   have h : 4*(n+1) ≤ (n+1)*(n+1) := Nat.mul_le_mul_right _ (by omega)
   unfold coord SmoothProbe.coord
   split
-  next a => rw [if_pos (by omega)]
+  next a => rw [ite_eq_left (by omega)]
   next a =>
     split
     next b =>

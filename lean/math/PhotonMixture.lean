@@ -35,8 +35,8 @@ theorem mass_atom (f : realTests) (s : ℝ) : (massLaw (pulseState f)).real {s} 
     if s = 0 then ‖single f‖^2 else 0 := by
   have m : (law evolution (single f)).real Set.univ = ‖single f‖^2 :=
     (data evolution).mass _
-  rw [Measure.real,pulse_mass,Measure.add_apply,pair_atomless,add_zero,single_mass,
-    Measure.smul_apply,Measure.dirac_apply' _ (measurableSet_singleton _)]
+  rw [Measure.real,pulse_mass,add_apply,pair_atomless,add_zero,single_mass,
+    smul_apply,Measure.dirac_apply' _ (measurableSet_singleton _)]
   by_cases h : s = 0
   · simpa [h,Measure.real] using m
   · simp [h,Ne.symm h]

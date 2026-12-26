@@ -25,10 +25,10 @@ theorem mixed (u : Paired T A A') (v : Paired T B B') (j : Commute (A*A') B) :
   have e : ⟪create T (A'*B),create T (A'*B)⟫_ℂ =
       ⟪create T (B'*B),create T (A*A')⟫_ℂ := by
     unfold create
-    simp only [Module.End.mul_apply]
+    simp only [mul_apply_eq_comp]
     rw [u.symm,v.symm]
     have c := DFunLike.congr_fun j.eq T.theory.fields.vacuum
-    simp only [Module.End.mul_apply] at c
+    simp only [mul_apply_eq_comp] at c
     rw [c]
   apply Real.le_sqrt_of_sq_le
   refine le_trans ?_ (norm_inner_le_norm (𝕜 := ℂ) _ _)
@@ -50,8 +50,8 @@ theorem matrix (p : Paired T A A') (q : Paired T B B') (r : Paired T Q Q)
     ⟪create T B,create T (delta Q A)⟫_ℂ =
       Complex.I * (⟪create T Q,create T (B'*A)⟫_ℂ - ⟪create T (A'*B),create T Q⟫_ℂ) := by
   have e := DFunLike.congr_fun c.eq T.theory.fields.vacuum
-  simp only [Module.End.mul_apply] at e
-  simp only [create,delta,LinearMap.smul_apply,LinearMap.sub_apply,Module.End.mul_apply,
+  simp only [mul_apply_eq_comp] at e
+  simp only [create,delta,LinearMap.smul_apply,LinearMap.sub_apply,mul_apply_eq_comp,
     Submodule.coe_smul,Submodule.coe_sub,inner_smul_right,inner_sub_right]
   rw [← r,e,q,p.symm]
 

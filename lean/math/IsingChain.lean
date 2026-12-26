@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Zero-field Ising chain with free ends
@@ -108,7 +109,7 @@ theorem correlation (β J : ℝ) (a b : Fin (n+1)) (hab : a ≤ b) :
       (if i ∈ S then tanh (β*J) else 1) * (2*cosh (β*J)) := by
     rw [tanh_eq_sinh_div_cosh]
     by_cases h : i ∈ S
-    · simp only [Fintype.sum_bool,f,if_pos h,spin,ite_true,Bool.false_eq_true,ite_false,
+    · simp only [Fintype.sum_bool,f,ite_eq_left h,spin,ite_true,Bool.false_eq_true,ite_false,
         mul_one,mul_neg,neg_mul,one_mul]
       have hc := (cosh_pos (β*J)).ne'
       field_simp
@@ -153,7 +154,7 @@ theorem decay {J β : ℝ} (hj : 0 < J) (hb : 0 < β) (a b : Fin (n+1)) (hab : a
   refine ⟨div_pos_of_neg_of_neg (by norm_num) h, ?_⟩
   rw [correlation β J a b hab,length,div_div_eq_mul_div]
   rw [show -(↑(b.val-a.val) : ℝ) * log (tanh (β*J)) / -1 =
-    ↑(b.val-a.val) * log (tanh (β*J)) by ring, exp_nat_mul, exp_log ht]
+    ↑(b.val-a.val) * log (tanh (β*J)) by ring, exp_natCast_mul, exp_log ht]
 
 theorem analytic {J β : ℝ} (hj : 0 < J) (hb : 0 < β) :
     AnalyticAt ℝ (density J) β ∧ AnalyticAt ℝ (length J) β := by

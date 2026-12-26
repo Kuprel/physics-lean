@@ -292,7 +292,7 @@ theorem loss (h : Planar l f) {R T : ℕ} (hR : 1 ≤ R) (hT : T ≤ R) (sR : 8 
     · have : J = 0 := Nat.clog_of_right_le_one (by omega) 2
       rw [this]
       omega
-    have d := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) (x := T) (by omega)
+    have d := Nat.pow_pred_clog_lt_self 2 (x := T) (by omega)
     have e : 0 < J := Nat.clog_pos (by norm_num) c
     have k : 2^J = 2 * 2^(J-1) := by rw [← pow_succ',Nat.sub_add_cancel e]
     have g : 2^(J-1) < T := d

@@ -84,11 +84,11 @@ theorem inverse (hs : 0 < s) (b d : Bool) (τ x : ℝ) :
   by_cases h : b = d
   · subst d
     have e : side s (!b) b = (β s:ℂ) • mode (-s) := by simpa using far s (!b)
-    rw [near,e,if_pos rfl]
+    rw [near,e,ite_eq_left rfl]
     simp only [Pi.smul_apply,smul_eq_mul,negative,map_mul,Complex.conj_ofReal,starRingEnd_self_apply]
     linear_combination mode s τ x * hn
   · have e : d = !b := by cases b <;> cases d <;> simp_all
-    rw [if_neg h,e,near,far]
+    rw [ite_eq_right h,e,near,far]
     simp only [Pi.smul_apply,smul_eq_mul,negative,map_mul,Complex.conj_ofReal]
     ring
 

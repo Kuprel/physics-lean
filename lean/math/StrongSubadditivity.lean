@@ -46,9 +46,9 @@ theorem kernel_integral {w p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     rw [uIcc_of_le zero_le_one]
     exact fun t ht => denom_pos (lt_of_le_of_ne hp (h hw).1.symm)
       (lt_of_le_of_ne hq (h hw).2.symm) ht
+  have hc : Continuous (denom p q) := by unfold denom; fun_prop
   have hi : IntervalIntegrable (kernel w p q) volume 0 1 :=
-    ContinuousOn.intervalIntegrable (continuousOn_const.div
-      (by unfold denom; fun_prop) (fun t ht => (hpos t ht).ne'))
+    ContinuousOn.intervalIntegrable (continuousOn_const.div hc.continuousOn (fun t ht => (hpos t ht).ne'))
   refine ⟨hi, ?_⟩
   have hd : ∀ t ∈ uIcc (0 : ℝ) 1,
       HasDerivAt (fun s => -w * log (denom p q s)) (kernel w p q t) t := by

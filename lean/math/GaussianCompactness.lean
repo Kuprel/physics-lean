@@ -68,7 +68,7 @@ theorem after : balance 3 < 0 := by
   have he : 81 < exp 8 := by
     have h : 2 ≤ exp 1 := by linarith [Real.add_one_le_exp 1]
     have h' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) h 8
-    rw [← Real.exp_nat_mul] at h'
+    rw [← Real.exp_natCast_mul] at h'
     norm_num at h'
     linarith
   have h₁ : exp (-1) = exp 8 * exp (-(3:ℝ)^2) := by rw [← exp_add]; norm_num

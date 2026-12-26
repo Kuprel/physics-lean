@@ -37,7 +37,7 @@ theorem combine {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     unfold mix
     ring
   have hc : ContinuousOn (fun u => 2*u/(mix a b u)^3) (uIcc (0:ℝ) 1) :=
-    ContinuousOn.div (by fun_prop) (by unfold mix; fun_prop) (fun u hu => pow_ne_zero _ (hn u hu))
+    ContinuousOn.div₀ (by fun_prop) (by unfold mix; fun_prop) (fun u hu => pow_ne_zero _ (hn u hu))
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hc.intervalIntegrable]
   simp [mix]
 

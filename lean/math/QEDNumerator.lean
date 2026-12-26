@@ -42,7 +42,7 @@ theorem self_energy (p : Four) (m : ℝ) :
       (4*(m:ℂ)) • (1 : SpinMatrix) + (2*I) • sl p := by
   have hi (i : Fin 4) : γ i * γ i = 1 := by
     apply QED.eq_of_add_self_eq
-    rw [clifford,if_pos rfl,two_smul]
+    rw [clifford,ite_eq_left rfl,two_smul]
   simp only [numerator,mul_sub,sub_mul,Matrix.mul_smul,Matrix.smul_mul,mul_one,hi,
     sandwich,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
     ← Finset.smul_sum]

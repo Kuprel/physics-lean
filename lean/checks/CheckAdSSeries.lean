@@ -140,7 +140,7 @@ example (Ψ χ : Formal) :
 example (c : ℝ) :
     coeff₂ (psi c) 0 0 = c ∧ PowerSeries.coeff 1 (psi c) = 0 ∧ coeff₂ (chi c) 1 0 = -16 * c ∧
     coeff₂ (psi c) 2 0 = -8 * c :=
-  ⟨by rw [coeff₂_psi_zero, if_pos rfl], coeff_psi_one c, coeff₂_chi_one_zero c,
+  ⟨by rw [coeff₂_psi_zero, ite_eq_left rfl], coeff_psi_one c, coeff₂_chi_one_zero c,
     coeff₂_psi_two_zero c⟩
 
 /-- With `c = 1`: the coefficient of `t²` of `Ψ` at the centre is `-8`. -/

@@ -99,8 +99,8 @@ theorem limit_aux [CompleteSpace E] (h : Equation J D) (v : System J D)
   refine ⟨fun p => 2*A p,continuous_const.mul e,fun p => ⟨mul_nonneg zero_le_two (u p).1,?_⟩⟩
   let K : NNReal := ⟨2*A p,mul_nonneg zero_le_two (u p).1⟩
   have i : LipschitzOnWith K (J p) (Ioc 0 1) := by
-    apply (convex_Ioc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
-      (fun x hx => (h p x hx.1 hx.2).hasDerivWithinAt)
+    apply (convex_Ioc _ _).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
+      (fun x (hx : x ∈ Ioc (0:ℝ) 1) => (h p x hx.1 hx.2).hasDerivWithinAt)
     intro x hx
     change ‖(2*x:ℝ) • D p x‖ ≤ 2*A p
     have j := (u p).2 x hx.1 hx.2

@@ -51,7 +51,7 @@ theorem image_subset [T2Space Z] [μ.IsOpenPosMeasure]
     (isCompact_range w.continuous).isClosed (isClosed_singleton (x := v x))
     (disjoint_singleton_right.mpr n)
   have p : 0 < ∫ t, f (v t) ∂μ :=
-    (f.continuous.comp v.continuous).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    (f.continuous.comp v.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (x := x) (HasCompactSupport.of_compactSpace _) (fun _ => (b _).1)
       (by exact (show f (v x) = 1 from r (mem_singleton _)).trans_ne one_ne_zero)
   have z (y : Y) : f (w y) = 0 := l (mem_range_self y)

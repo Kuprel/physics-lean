@@ -78,12 +78,12 @@ def mean (μ : Measure Ω) [IsProbabilityMeasure μ] : State C(Ω,Matrix N N ℂ
         rw [← integral_add (cont_int μ (trace_cont F)) (cont_int μ (trace_cont H))]
         refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
         dsimp only
-        rw [ContinuousMap.add_apply,Matrix.trace_add,add_div]
+        rw [add_apply,Matrix.trace_add,add_div]
       map_smul' := fun r F => by
         rw [RingHom.id_apply,smul_eq_mul,← integral_const_mul]
         refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
         dsimp only
-        rw [ContinuousMap.smul_apply,Matrix.trace_smul,smul_eq_mul,mul_div_assoc] } (by
+        rw [smul_apply,Matrix.trace_smul,smul_eq_mul,mul_div_assoc] } (by
       obtain ⟨K,hK⟩ := trace_bound N
       have K0 : 0 ≤ |K| := abs_nonneg K
       refine ⟨|K|,fun F => ?_⟩
@@ -94,7 +94,7 @@ def mean (μ : Measure Ω) [IsProbabilityMeasure μ] : State C(Ω,Matrix N N ℂ
       rwa [probReal_univ,mul_one] at c)
   comm F H := by
     change ∫ x, ((F * H) x).trace / (Fintype.card N : ℂ) ∂μ = ∫ x, ((H * F) x).trace / (Fintype.card N : ℂ) ∂μ
-    simp only [ContinuousMap.mul_apply,Matrix.trace_mul_comm (F _)]
+    simp only [mul_apply,Matrix.trace_mul_comm (F _)]
   map_star F := by
     change ∫ x, ((star F) x).trace / (Fintype.card N : ℂ) ∂μ = conj (∫ x, (F x).trace / (Fintype.card N : ℂ) ∂μ)
     rw [← integral_conj]
@@ -113,7 +113,7 @@ def mean (μ : Measure Ω) [IsProbabilityMeasure μ] : State C(Ω,Matrix N N ℂ
   one := by
     change ∫ x, ((1 : C(Ω,Matrix N N ℂ)) x).trace / (Fintype.card N : ℂ) ∂μ = 1
     have c : (Fintype.card N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-    simp only [ContinuousMap.one_apply,Matrix.trace_one,div_self c,integral_const,probReal_univ,one_smul]
+    simp only [one_apply,Matrix.trace_one,div_self c,integral_const,probReal_univ,one_smul]
 
 variable {μ : Measure Ω} [IsProbabilityMeasure μ]
 

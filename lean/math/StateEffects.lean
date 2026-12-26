@@ -28,8 +28,8 @@ def pairing (ι : Type*) [Fintype ι] :
     (by intros; simp [Matrix.mul_smul, Complex.real_smul])
 
 theorem pairing_onto (ι : Type*) [Fintype ι] : Function.Surjective (pairing ι) := by
-  apply (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    Subspace.dual_finrank_eq.symm).mp
+  have hd : Module.finrank ℝ (Herm ι) = Module.finrank ℝ (Module.Dual ℝ (Herm ι)) := Subspace.dual_finrank_eq.symm
+  refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := pairing ι) hd).mp ?_
   apply (injective_iff_map_eq_zero _).mpr
   intro A h
   have ha : A.val.IsHermitian := A.property
@@ -92,9 +92,9 @@ theorem effect_spectral {E : M} (he : Effect E) :
   let V : M := Matrix.of fun i j => v j i
   have hu : Vᴴ * V = 1 := by
     ext i j
-    simpa [V, mul_apply, one_apply, dotProduct] using hv i j
+    simpa [V, Matrix.mul_apply, Matrix.one_apply, dotProduct] using hv i j
   refine ⟨Vᴴ,p,adj_unitary hu,fun i => ?_, fun A => ?_⟩
-  · have hi := ketbra_mem (show star (v i) ⬝ᵥ v i = 1 by rw [hv, if_pos rfl])
+  · have hi := ketbra_mem (show star (v i) ⬝ᵥ v i = 1 by rw [hv, ite_eq_left rfl])
     have h := valid he hi
     change (E * ketbra (v i) (v i)).trace.re ∈ _ at h
     simpa only [hh, spectral_mul v p hv i, trace_smul, hi.2, Complex.real_smul,

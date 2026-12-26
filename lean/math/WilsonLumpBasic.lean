@@ -138,7 +138,7 @@ theorem regauge (h : Lump A p u v w K r n ρ s) {k : (Axis → ℤ) → Uni N} {
         rw [z]
         by_cases j : c = e.2
         · subst j
-          rw [if_pos b] at t ⊢
+          rw [ite_eq_left b] at t ⊢
           simp only [unit,Pi.single_eq_same]
           push_cast at t ⊢
           omega

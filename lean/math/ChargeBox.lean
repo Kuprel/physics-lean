@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A smooth spatial cutoff as a sum of unit translates

@@ -117,19 +117,19 @@ theorem certificate (g : I → ℝ) (b : ∀ i j, g i - g j ≤ (E i - E j) * p 
   let W := fun i j => ‖U i j‖ ^ 2
   have col (j : I) : ∑ i, W i j = 1 := by
     have e := congrArg (fun X : Matrix I I ℂ => X j j) hu
-    simp only [mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
+    simp only [Matrix.mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
       ← Complex.ofReal_pow,← Complex.ofReal_sum,one_apply_eq] at e
     unfold W
     exact_mod_cast e
   have row (i : I) : ∑ j, W i j = 1 := by
     have hv : U * Uᴴ = 1 := mul_eq_one_comm.mp hu
     have e := congrArg (fun X : Matrix I I ℂ => X i i) hv
-    simp only [mul_apply,conjTranspose_apply,Complex.star_def,Complex.mul_conj',
+    simp only [Matrix.mul_apply,conjTranspose_apply,Complex.star_def,Complex.mul_conj',
       ← Complex.ofReal_pow,← Complex.ofReal_sum,one_apply_eq] at e
     unfold W
     exact_mod_cast e
   have out (i : I) : ((U * diagR p * Uᴴ) i i).re = ∑ j, W i j * p j := by
-    rw [mul_apply,Complex.re_sum]
+    rw [Matrix.mul_apply,Complex.re_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [diagR,mul_diagonal,conjTranspose_apply,mul_right_comm,Complex.star_def,
       Complex.mul_conj',← Complex.ofReal_pow,← Complex.ofReal_mul,Complex.ofReal_re]
@@ -215,7 +215,7 @@ omit [Fintype I] [DecidableEq I] [DecidableEq L] in
 theorem tensor_mul {M : Type} (X : J → Matrix I L ℂ) (Y : J → Matrix L M ℂ) :
     tensor X * tensor Y = tensor (fun i => X i * Y i) := by
   ext x y
-  simp only [tensor,mul_apply,of_apply,← Finset.prod_mul_distrib]
+  simp only [tensor,Matrix.mul_apply,of_apply,← Finset.prod_mul_distrib]
   exact (Fintype.prod_sum (fun i j => X i (x i) j * Y i j (y i))).symm
 
 omit [DecidableEq J] [Fintype I] [DecidableEq I] [Fintype L] [DecidableEq L] in

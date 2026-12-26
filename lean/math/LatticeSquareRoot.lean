@@ -17,7 +17,7 @@ def spectral (w : M → ℝ) := O * diagonal w * Oᵀ
 
 theorem spectral_entry (x y : M) :
     spectral O ω x y = ∑ k, O x k * ω k * O y k := by
-  rw [spectral,mul_apply]
+  rw [spectral,Matrix.mul_apply]
   simp only [mul_diagonal,transpose_apply]
 
 theorem spectral_mul (hO : Oᵀ * O = 1) (u v : M → ℝ) :

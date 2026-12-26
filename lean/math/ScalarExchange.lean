@@ -175,7 +175,7 @@ theorem attachments : D.radiation F =
     Fin.sum_univ_four]
   simp only [numerator, internal, side, base, external, show (0 : Leg) ≠ 2 by decide,
     show (1 : Leg) ≠ 2 by decide, show (3 : Leg) ≠ 2 by decide, one_ne_zero,
-    show (3 : Leg) ≠ 0 by decide, if_true, if_false, or_true, or_false, D.denom_fixed]
+    show (3 : Leg) ≠ 0 by decide, ite_true, ite_false, or_true, or_false, D.denom_fixed]
   ring
 
 

@@ -69,7 +69,7 @@ theorem close_gap (h : 2*t ≤ UniformClustering.radius) (F : Tests c.size)
   let R := current A (c.ordered p a) (F ∘ c.flip)
   have s (r : Times c.size) :
       (c.difference A p F δ).total r = L.total r - (R.relabel c.flip).total r := by
-    simp only [difference,pos,if_pos a,TimeFlux.Current.total_sub,L,R]
+    simp only [difference,pos,ite_eq_left a,TimeFlux.Current.total_sub,L,R]
   simp_rw [s]
   rw [integral_sub L.integrable.integrableOn (R.relabel c.flip).integrable.integrableOn]
   simp_rw [TimeFlux.Current.total_relabel]

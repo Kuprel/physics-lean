@@ -52,7 +52,7 @@ theorem all_pairs {ψ : Waves} {w a : ℝ} {n : ℕ} (hn : 0 < n) (hw : 0 < w)
   refine ⟨m false,key m hm,?_⟩
   apply lp.ext
   funext i
-  rw [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul]
+  rw [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul]
   by_cases hi : i = balanced (m false)
   · simp [hi,state,ket]
   have z : ψ i = 0 := by

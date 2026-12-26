@@ -37,7 +37,7 @@ theorem sign (s : Bool) (k : ℤ) (A : Light) :
     (if s then entry A else 1) * mode k (spin A) = mode (index s k) (root A) := by
   rw [middle,index,mode_apply,mode_apply,zpow_add₀ (Circle.coe_ne_zero _)]
   cases s <;> simp
-  exact .inl rfl
+  rfl
 
 theorem mem (k : ℤ) : MemLp (⇑(mode k)) 2 σ :=
   MemLp.of_bound (mode k).continuous.aestronglyMeasurable 1

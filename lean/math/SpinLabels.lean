@@ -146,7 +146,7 @@ theorem light_iff (a b : ℤ) :
   · intro e
     obtain ⟨v,w,x,y,hv,hw,h⟩ := common_coeff (lightModel a) (lightModel b) light_packet e
     have i := h 1
-    rw [map_one,map_one,Module.End.one_apply,Module.End.one_apply] at i
+    rw [map_one,map_one,one_apply_eq_self,one_apply_eq_self] at i
     have ne : inner ℂ v w ≠ 0 := by
       rw [RCLike.inner_apply']
       exact mul_ne_zero ((map_ne_zero _).mpr hv) hw

@@ -63,7 +63,7 @@ theorem plane_rotation (h : i ≠ j) (he : m i = m j) (u : a*star a + b*star b =
   have ne := ne_of_apply_ne m hkl
   have h₁ : ¬(i = k ∧ j = l) := by rintro ⟨rfl,rfl⟩; contradiction
   have h₂ : ¬(j = k ∧ i = l) := by rintro ⟨rfl,rfl⟩; exact hkl he.symm
-  simp only [plane,Matrix.add_apply,one_apply_ne ne,Matrix.single_apply,if_neg h₁,if_neg h₂]
+  simp only [plane,Matrix.add_apply,one_apply_ne ne,Matrix.single_apply,ite_eq_right h₁,ite_eq_right h₂]
   split_ifs <;> grind
 
 def radius (x y : ℂ) := Real.sqrt (‖x‖^2 + ‖y‖^2)

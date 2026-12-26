@@ -56,7 +56,7 @@ theorem evaluation (z : ι → C(Z,ℂ)) (p : List (ι × Bool)) (u : Z) :
     rw [← List.prod_ofFn]
     change _ = (List.ofFn (letter z ∘ p.get)).prod
     rw [← List.map_ofFn,List.ofFn_get]
-  rw [product,h,ContinuousMap.prod_apply]
+  rw [product,h,_root_.prod_apply]
   refine Finset.prod_congr rfl fun i _ => ?_
   unfold letter
   split <;> rfl
@@ -70,7 +70,7 @@ theorem identify (cf : Continuous f) (cg : Continuous g) (fi : Injective f) (gi 
   let P : C(X,K) := ⟨fun x => ⟨f x,Or.inl (mem_range_self x)⟩,cf.subtype_mk _⟩
   let Q : C(Y,K) := ⟨fun y => ⟨g y,Or.inr (mem_range_self y)⟩,cg.subtype_mk _⟩
   let z : ι → C(K,ℂ) := fun i =>
-    ⟨fun u => u.val i,(continuous_apply i).comp continuous_subtype_val⟩
+    ⟨fun u => u.val i,(continuous_apply i).comp continuous_subtypeVal⟩
   have d : expect μ P = expect ν Q := by
     refine expectations z (fun x y k => Subtype.ext (funext k)) ?_
     intro p

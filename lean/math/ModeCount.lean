@@ -37,7 +37,7 @@ theorem canonical (i j : M) (α β : ℝ) (h : α ^ 2 - β ^ 2 = 1) :
     (fockRaise i) α β β α).trans ?_
   rw [fockLower_comm i j, fockRaise_comm j i,
     sub_self, sub_self, fock_commutator i i, fock_commutator j j,
-    if_pos rfl, if_pos rfl, smul_zero, smul_zero, zero_add, add_zero, ← sub_smul, hc, one_smul]
+    ite_eq_left rfl, ite_eq_left rfl, smul_zero, smul_zero, zero_add, add_zero, ← sub_smul, hc, one_smul]
 
 /-- The algebraic vacuum expectation of the number operator. -/
 def occupation (i j : M) (α β : ℝ) : ℂ :=
@@ -45,7 +45,7 @@ def occupation (i j : M) (α β : ℝ) : ℂ :=
 
 /-- Only lowering the quantum just created in mode j contributes a constant. -/
 theorem vacuum_count (i j : M) (α β : ℝ) : occupation i j α β = (β : ℂ) ^ 2 := by
-  rw [occupation, Module.End.mul_apply, lower, LinearMap.add_apply, LinearMap.smul_apply,
+  rw [occupation, mul_apply_eq_comp, lower, LinearMap.add_apply, LinearMap.smul_apply,
     fockLower_one, smul_zero, zero_add, LinearMap.smul_apply, map_smul,
     fockRaise_apply, mul_one, raise, LinearMap.add_apply, LinearMap.smul_apply,
     LinearMap.smul_apply, fockLower_apply, pderiv_X_self, fockRaise_apply]

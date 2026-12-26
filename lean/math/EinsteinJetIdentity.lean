@@ -45,7 +45,7 @@ theorem jet_bianchi {r : Idx → Jet} (hr : Third r) (j : Idx) :
 theorem jet_conservation {r : Idx → Jet} (hr : Third r) (j : Idx) :
     ∑ i, sign i * einstein (r i) j i = 0 := by
   simp only [einstein,mul_sub,Finset.sum_sub_distrib,jet_bianchi hr,eta,mul_ite,mul_zero,
-    ite_div,zero_div,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    ite_div,zero_div,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   rw [← mul_div_assoc,mul_left_comm,sign_sq,mul_one,sub_self]
 
 theorem cubic_cancellation (q p : Jet) (C : Array4) (hc : Cubic C)

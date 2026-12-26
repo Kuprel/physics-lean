@@ -64,7 +64,7 @@ theorem radial_integrable (h : Continuous u) {f : ℂ → E} (c : Continuous f) 
     by_cases b : Complex.polarCoord.symm p ∈ region u
     · rw [indicator_of_mem b,indicator_of_mem (show p ∈ A from b)]
     rw [indicator_of_notMem b,indicator_of_notMem (show p ∉ A from b),smul_zero]
-  rw [e,integrableOn_indicator_iff a]
+  rw [e,integrableOn_indicator_iff a.nullMeasurableSet]
   obtain ⟨R,b⟩ := bounded_radius h
   refine ((radial_continuous c).continuousOn.integrableOn_compact
     ((isCompact_Icc (a := (0:ℝ)) (b := R)).prod (isCompact_Icc (a := -π) (b := π)))).mono_set ?_

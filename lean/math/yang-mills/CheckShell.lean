@@ -46,7 +46,7 @@ theorem Below.append {e : Spacetime} (a : Below e h u) (f : Below e h w) : Below
 theorem move_move (x y : Spacetime) (w : Raw C) :
     move x (move y w) = move (y+x) w := by simp only [move,List.map_map,comp_def,add_assoc]
 
-theorem move_time (t : ℝ) (w : Raw C) : move (t • up) w = shift t w := by
+theorem move_time (t : ℝ) (w : Raw C) : move (t • WilsonShell.up) w = shift t w := by
   rw [shift,EuclideanData.along_eq]
   rfl
 

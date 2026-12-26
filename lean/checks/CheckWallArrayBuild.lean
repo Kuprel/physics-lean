@@ -48,9 +48,9 @@ theorem transverse_seed (h : l.val = 2*T) (σ : Equiv.Perm Axis) (y : Site l)
       (c.comp (frame σ g y)) := by
   refine ⟨∑ i, D i,?_,?_⟩
   · intro U V j
-    simp only [ContinuousMap.sum_apply,fun i => u i U V j]
+    simp only [sum_apply,fun i => u i U V j]
   rw [show (∑ i, D i).comp (frame σ g y) = ∑ i, (D i).comp (frame σ g y) from
-    ContinuousMap.ext (fun U => by simp only [ContinuousMap.comp_apply,ContinuousMap.sum_apply])]
+    ContinuousMap.ext (fun U => by simp only [ContinuousMap.comp_apply,sum_apply])]
   apply array_seed ν β z h _ (fun i => ((patch_mem _ _).mp (u i)).2) b
     (by positivity) q (by positivity) a
   rw [mul_pow,Real.sq_sqrt (by positivity),Nat.cast_pow]

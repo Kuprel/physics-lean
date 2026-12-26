@@ -47,7 +47,7 @@ theorem fitError_integral (S : Set I) (f a : C(I → G,ℂ)) :
   apply integral_congr_ae
   refine ae_of_all _ fun x => ?_
   simp only [← Complex.normSq_eq_norm_sq,Complex.normSq_apply,Complex.sub_re,Complex.sub_im,
-    ContinuousMap.add_apply,ContinuousMap.mul_apply,ContinuousMap.sub_apply]
+    add_apply,mul_apply,sub_apply]
   rfl
 
 theorem fitError_uniform {S : Set I} {f a : C(I → G,ℂ)} {r : ℝ}
@@ -76,7 +76,7 @@ theorem fit_from_sections {n : ℕ} (b : Fin n → C(X,ℂ)) {r : ℝ}
   obtain ⟨a,u,v⟩ := SectionApproximation.interpolate F b cover
   refine ⟨a,u,fitError_uniform μ p fun x => ?_⟩
   rw [← h]
-  simpa only [predict,ContinuousMap.sum_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,
+  simpa only [predict,sum_apply,mul_apply,ContinuousMap.star_apply,
     ContinuousMap.comp_apply] using v (P x) (P (T x))
 
 include h in

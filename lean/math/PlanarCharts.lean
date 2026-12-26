@@ -39,7 +39,7 @@ theorem zone_inj {v : Rank n} {x : Positions n} (h : x ∈ zone v) :
 
 private theorem coord (i : Fin (n+1)) (k : Fin 2) :
     Continuous (fun x : Config n => x.val i k) :=
-  (PiLp.continuous_apply _ _ k).comp ((continuous_apply i).comp continuous_subtype_val)
+  (PiLp.continuous_apply _ _ k).comp ((continuous_apply i).comp continuous_subtypeVal)
 
 theorem open_patch (v : Rank n) : IsOpen {x : Config n | x.val ∈ zone v} := by
   apply isOpen_iff_mem_nhds.mpr

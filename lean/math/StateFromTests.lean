@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # State representation from a reference bit

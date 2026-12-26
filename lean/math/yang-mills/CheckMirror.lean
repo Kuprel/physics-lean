@@ -78,8 +78,8 @@ theorem twice_origin (j : Axis) (x : Site l) :
     origin j (origin j x) = x := by
   by_cases h : j = timeAxis
   · subst j
-    simp only [origin,if_true,backward,twice,add_sub_cancel_right]
-  · simp only [origin,if_neg h,twice]
+    simp only [origin,ite_true,backward,twice,add_sub_cancel_right]
+  · simp only [origin,ite_eq_right h,twice]
 
 def bonds (l : ℕ+) : Link l ≃ Link l where
   toFun e := (origin e.2 e.1,e.2)
@@ -112,8 +112,8 @@ def reversal (g : GaugeGroup) (l : ℕ+) : C(Configuration g l,Configuration g l
     refine continuous_pi fun e => ?_
     simp only [mirror_link]
     by_cases h : e.2 = timeAxis
-    · simp only [if_pos h]; exact (continuous_apply _).inv
-    · simp only [if_neg h]; exact continuous_apply _⟩
+    · simp only [ite_eq_left h]; exact (continuous_apply _).inv
+    · simp only [ite_eq_right h]; exact continuous_apply _⟩
 
 theorem trace_rotate (a b c d : g.image) :
     (colour g).trace (d * (b⁻¹ * (c⁻¹ * (a⁻¹)⁻¹))) =
@@ -135,10 +135,10 @@ theorem reflected_trace (U : Configuration g l) (x : Site l) {i j : Axis} (h : i
     have r := trace_rotate (g := g) (U (y,timeAxis)) (U (y + unitStep l i,timeAxis))
       (U (y,i)) (U (y + unitStep l timeAxis,i))
     rw [k] at r
-    simp only [plaquette,timeMirrorLinks,if_neg hi,if_true,origin,single_site,spatial x hi,
+    simp only [plaquette,timeMirrorLinks,ite_eq_right hi,ite_true,origin,single_site,spatial x hi,
       forward,e,sub_add_cancel]
     exact r
-  · simp only [plaquette,timeMirrorLinks,if_neg hi,if_neg hj,origin,single_site,spatial x hi,
+  · simp only [plaquette,timeMirrorLinks,ite_eq_right hi,ite_eq_right hj,origin,single_site,spatial x hi,
       spatial x hj]
 
 /-- The real action, before multiplication by the bare parameter. -/
@@ -197,7 +197,7 @@ theorem interior (T : ℕ) (x : Site l) (i : Axis) (h₀ : 0 < height x) (ht : h
 
 theorem spatial_closed (T : ℕ) (x : Site l) {i : Axis} (h : i ≠ timeAxis) :
     (x,i) ∈ front l T ∪ walls l T ↔ height x ≤ T := by
-  simp only [mem_union,front,walls,mem_setOf_eq,h,or_false,ne_eq,not_false_eq_true,true_and]
+  simp only [mem_union,front,walls,mem_ofPred_eq,h,or_false,ne_eq,not_false_eq_true,true_and]
   omega
 
 theorem temporal_closed (T : ℕ) (x : Site l) :
@@ -230,7 +230,7 @@ theorem height_step (h : l.val = 2*T) (x : Site l) :
 
 theorem mirror_height (x : Site l) :
     height (timeMirror x) = if height x = 0 then 0 else l.val - height x := by
-  simp only [height,timeMirror,if_true,ZMod.neg_val,ZMod.val_eq_zero]
+  simp only [height,timeMirror,ite_true,ZMod.neg_val,ZMod.val_eq_zero]
 
 theorem fixed_site (h : l.val = 2*T) (x : Site l) (e : height x = 0 ∨ height x = T) :
     timeMirror x = x := by
@@ -247,7 +247,7 @@ theorem fixed_walls (h : l.val = 2*T) (U : Configuration g l) :
     EqOn (timeMirrorLinks U) U (walls l T) := by
   rintro ⟨x,i⟩ ⟨a,b⟩
   change i ≠ timeAxis at a
-  simp only [timeMirrorLinks,if_neg a,fixed_site h x b]
+  simp only [timeMirrorLinks,ite_eq_right a,fixed_site h x b]
 
 end
 
@@ -260,7 +260,7 @@ theorem back_time (h : l.val = 2*T) (x : Site l) (hx : height x < T) :
   have p := half_positive h
   have a := height_step h y
   rw [show y + unitStep l timeAxis = timeMirror x from sub_add_cancel _ _,mirror_height] at a
-  simp only [origin,if_true]
+  simp only [origin,ite_true]
   change T ≤ height y
   split at a <;> omega
 
@@ -276,7 +276,7 @@ theorem back (h : l.val = 2*T) (e : Link l) (f : e ∈ front l T ∪ walls l T) 
     change height (origin i x) < T ∧ (0 < height (origin i x) ∨ i = timeAxis) at j
     have e := j.2.resolve_right z
     have t' := j.1
-    rw [show origin i x = timeMirror x from if_neg z,mirror_height] at e t'
+    rw [show origin i x = timeMirror x from ite_eq_right z,mirror_height] at e t'
     split at e <;> split at t' <;> omega
 
 theorem reversed_uses (h : l.val = 2*T) {U V : Configuration g l}
@@ -321,7 +321,7 @@ theorem no_cross (h : l.val = 2*T) (p : Face l) (e : (boundary p ∩ front l T).
   change i < j at hij
   have hi := lower_spatial hij
   obtain ⟨a,ha,ea⟩ := e
-  simp only [boundary,mem_setOf_eq] at ha
+  simp only [boundary,mem_ofPred_eq] at ha
   by_cases z : j = timeAxis
   · subst j
     have p := half_positive h
@@ -330,7 +330,7 @@ theorem no_cross (h : l.val = 2*T) (p : Face l) (e : (boundary p ∩ front l T).
       rcases ha with rfl|rfl|rfl|rfl <;>
         simp only [front_spatial _ hi,front_temporal,time_spatial x hi] at ea <;> omega
     intro t ht
-    simp only [boundary,mem_setOf_eq] at ht
+    simp only [boundary,mem_ofPred_eq] at ht
     rcases ht with rfl|rfl|rfl|rfl <;>
       simp only [spatial_closed _ _ hi,temporal_closed,time_spatial x hi] <;> omega
   · have hx : height x < T := by
@@ -338,7 +338,7 @@ theorem no_cross (h : l.val = 2*T) (p : Face l) (e : (boundary p ∩ front l T).
         simp only [front_spatial _ hi,front_spatial _ z,time_spatial x hi,time_spatial x z] at ea <;>
         exact ea.1
     intro t ht
-    simp only [boundary,mem_setOf_eq] at ht
+    simp only [boundary,mem_ofPred_eq] at ht
     rcases ht with rfl|rfl|rfl|rfl <;>
       simp only [spatial_closed _ _ hi,spatial_closed _ _ z,time_spatial x hi,time_spatial x z] <;>
       exact hx.le
@@ -474,7 +474,7 @@ theorem in_face (p : Face l) (e : Link l) (i : e ∈ boundary p) :
     by_cases b : k = timeAxis
     · rw [b]; exact Or.inr rfl
     exact Or.inl (time_spatial _ b)
-  simp only [boundary,mem_setOf_eq] at i
+  simp only [boundary,mem_ofPred_eq] at i
   rcases i with rfl|rfl|rfl|rfl
   · exact Or.inl rfl
   · exact a _
@@ -566,7 +566,7 @@ theorem on_seam (h : l.val = 2*K) {p : Face l} (a : p ∈ seam l K) :
   rcases p with ⟨x,⟨⟨i,k⟩,hik⟩⟩
   change i < k at hik
   change height u.1 < K at eu
-  simp only [boundary,mem_setOf_eq] at hu
+  simp only [boundary,mem_ofPred_eq] at hu
   have hi := lower_spatial hik
   by_cases t : k = timeAxis
   · subst k
@@ -585,7 +585,7 @@ theorem on_seam (h : l.val = 2*K) {p : Face l} (a : p ∈ seam l K) :
     intro v hv
     left
     change height v.1 < K
-    simp only [boundary,mem_setOf_eq] at hv
+    simp only [boundary,mem_ofPred_eq] at hv
     rcases hv with rfl|rfl|rfl|rfl <;>
       simpa only [time_spatial x hi,time_spatial x t] using e
 

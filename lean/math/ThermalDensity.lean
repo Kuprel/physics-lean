@@ -57,7 +57,7 @@ theorem geometric (hb : 0 < β) (ε : ℝ) {v : Mode} (hv : 0 < energy v) :
   refine ((hasSum_geometric_of_lt_one (exp_pos _).le (boltz_lt hb hv)).mul_left
     (boltz ε v)).congr_fun fun n => ?_
   unfold boltz
-  rw [← exp_nat_mul, ← exp_add]
+  rw [← exp_natCast_mul, ← exp_add]
   congr 1
   ring
 

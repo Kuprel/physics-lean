@@ -85,7 +85,7 @@ theorem spatialRatio_limit (a : i ∈ side timeAxis)
         (𝓝 (M.offAxis i n (s n) / M.level n)) := by
     have m : Tendsto (fun b => M.lateral b n i (s n)) latticeLimit
         (𝓝 (M.offAxis i n (s n))) := by
-      simp only [lateral,dif_pos a]
+      simp only [lateral,dite_eq_left a]
       exact M.response_limit n _
     exact m.div (M.reading_limit n) (M.level_pos n).ne'
   have j := M.offAxis_limit a h

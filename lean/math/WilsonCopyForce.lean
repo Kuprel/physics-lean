@@ -141,7 +141,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.cable_part (l : Limit R ν β P)
       push_cast
       ring) (Real.exp_pos _).le zero_le_one (Eventually.of_forall fun i => by
         refine (l.colour_area hb inj S (2*n+1) (2*i)).trans_eq ?_
-        rw [one_mul,← pow_mul,← Real.exp_nat_mul,hn]
+        rw [one_mul,← pow_mul,← Real.exp_natCast_mul,hn]
         congr 1
         push_cast
         ring)
@@ -240,7 +240,7 @@ theorem Loom.cable_improve (l : Limit R ν β P) (inj : Function.Injective R.ρ)
     refine t.trans_eq ?_
     have w : Real.exp (-(tension S P * ((M*r : ℕ) - 1/2))) =
         Real.exp (tension S P / 2) * Real.exp (-(tension S P * r))^M := by
-      rw [← Real.exp_nat_mul,← Real.exp_add]
+      rw [← Real.exp_natCast_mul,← Real.exp_add]
       congr 1
       push_cast
       ring

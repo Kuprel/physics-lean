@@ -37,11 +37,11 @@ theorem copies_sum (j : ℕ) :
     rw [copiesAt,ih]
     apply ContinuousMap.ext
     intro U
-    simp only [copiesAt,moved,ContinuousMap.comp_apply,ContinuousMap.sum_apply]
+    simp only [copiesAt,moved,ContinuousMap.comp_apply,sum_apply]
 
 theorem array_wall (v : ∀ u, OnWalls T (D u)) : OnWalls T (∑ u, D u) := by
   intro U V h
-  simp only [ContinuousMap.sum_apply,fun i => v i U V h]
+  simp only [sum_apply,fun i => v i U V h]
 
 theorem array_cost (h : l.val = 2*T) (v : ∀ u, OnWalls T (D u))
     (b : arrayBound ν β z D L B) :

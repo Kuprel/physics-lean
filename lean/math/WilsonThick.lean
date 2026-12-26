@@ -55,12 +55,12 @@ theorem thru_needs {A : Type} [TopologicalSpace A] {f : (Cell → G) → A} {o :
   obtain ⟨s,hs,k⟩ := hn
   refine ⟨s,hs,hc,fun x y l => ?_⟩
   let w : Cell → G := fun e => if e ∈ s then x e else y e
-  refine (k x w fun e he => (if_pos he).symm).trans (hf _ _ (funext fun e => Subtype.ext ?_))
+  refine (k x w fun e he => (ite_eq_left he).symm).trans (hf _ _ (funext fun e => Subtype.ext ?_))
   change R.ρ (w e) = R.ρ (y e)
   by_cases he : e ∈ s
-  · rw [show w e = x e from if_pos he]
+  · rw [show w e = x e from ite_eq_left he]
     exact l e he
-  rw [show w e = y e from if_neg he]
+  rw [show w e = y e from ite_eq_right he]
 
 /-- A rail in the slices T+1, T+2, … is a track. -/
 theorem Rail.track {T r : ℕ} {q : Axis → ℤ} {V : (Cell → G) → Uni N}
@@ -129,8 +129,8 @@ variable [Extra] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup
 def band {U V : (Cell → G) → Uni N} (hU : Continuous U) (hV : Continuous V) :
     C(Cell → G,Frob N →L[ℝ] Frob N) :=
   ⟨fun z => sand (U (quiet z) : Matrix N N ℂ) (V (quiet z)),
-    sand_cont (continuous_subtype_val.comp (hU.comp quiet_cont))
-      (continuous_subtype_val.comp (hV.comp quiet_cont))⟩
+    sand_cont (continuous_subtypeVal.comp (hU.comp quiet_cont))
+      (continuous_subtypeVal.comp (hV.comp quiet_cont))⟩
 
 /-- A string in the axial gauge. -/
 def strand {F : (Cell → G) → Matrix N N ℂ} (hF : Continuous F) : C(Cell → G,Frob N) :=
@@ -247,8 +247,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.thick_slow [IsProbabilityMeasure P] (h 
   simp only [quiet_fold] at a
   refine h.rails_slow hb hr (A := fun z => (U (quiet z) : Matrix N N ℂ))
     (B := fun z => (V (quiet z) : Matrix N N ℂ))
-    (continuous_subtype_val.comp (hU.cont.comp quiet_cont))
-    (continuous_subtype_val.comp (hV.cont.comp quiet_cont)) (late_left hU) (late_right hV)
+    (continuous_subtypeVal.comp (hU.cont.comp quiet_cont))
+    (continuous_subtypeVal.comp (hV.cont.comp quiet_cont)) (late_left hU) (late_right hV)
     (fun z => rfl) (band_ahead hU hV) (band_faces hU hV) (fun t => band_calm hU hV) n0 a b ?_ hS tW
   rw [← Real.exp_add,sq,← Real.exp_add]
   congr 1
@@ -286,9 +286,9 @@ theorem strand_fixed (z : Cell → G) : strand hF.cont (reflectAlong 1 z) = stra
   obtain ⟨S,hS,tS⟩ := strand_thru hF
   refine tS.sees _ _ fun e he => ?_
   obtain ⟨_,a,b,_⟩ := hS e he
-  rw [mirror_apply,if_neg a]
+  rw [mirror_apply,ite_eq_right a]
   refine congrArg z (Prod.ext ?_ rfl)
-  exact Function.update_eq_self_iff.mpr (by rw [if_neg a,b,neg_zero])
+  exact Function.update_eq_self_iff.mpr (by rw [ite_eq_right a,b,neg_zero])
 
 omit [Nonempty N] in
 /-- The mean of ‖F‖² in the axial gauge. -/
@@ -349,8 +349,8 @@ omit [Nonempty N] in
 theorem meet_mean : ∫ x, meet F U V r x ∂P = ∫ z, ⟪strand hF.cont (reflectAlong 1 z),
     trans (band hU.cont hV.cont) r (strand hF.cont) z⟫_ℝ ∂P.map axial := by
   have cf : Continuous (meet F U V r) :=
-    hF.cont.inner (((continuous_subtype_val.comp hU.cont).mul (hF.cont.comp (shift_cont _))).mul
-      (continuous_subtype_val.comp hV.cont).matrix_conjTranspose)
+    hF.cont.inner (((continuous_subtypeVal.comp hU.cont).mul (hF.cont.comp (shift_cont _))).mul
+      (continuous_subtypeVal.comp hV.cont).matrix_conjTranspose)
   have inv (x : Cell → G) : meet F U V r x = meet F U V r (axial x) :=
     (meet_regauge hU hV hF _ x).symm
   refine (integral_congr_ae (Eventually.of_forall inv)).trans ?_

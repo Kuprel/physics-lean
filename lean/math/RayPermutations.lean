@@ -102,7 +102,7 @@ theorem Moves.cycle (hn : 1 ≤ n) (a : Moves A (finRotate n)) :
   ext i j
   by_cases h : i = j
   · simp [h,rotation_constant d move j]
-  · simp [one_apply,h]
+  · simp [Matrix.one_apply,h]
 
 theorem permutation (π : P) : Moves (π⁻¹.permMatrix ℂ) π := by
   refine ⟨by rw [conjTranspose_permMatrix,← permMatrix_mul,mul_inv_cancel,permMatrix_one],?_⟩

@@ -65,7 +65,7 @@ theorem Agrees.closed (h : L.Agrees T) (o : E) : L.Closed o := by
 
 theorem integrate_eq (d : L.Route o a t) (z : L.Closed o) : L.integrate o a = t := by
   have ex : ∃ s, L.Route o a s := ⟨t,d⟩
-  rw [integrate,dif_pos ex]
+  rw [integrate,dite_eq_left ex]
   have h := z _ (ex.choose_spec.join d.reverse)
   linarith
 

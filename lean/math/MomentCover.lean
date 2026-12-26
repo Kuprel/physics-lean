@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A finite family of intervals covering the line admits a subcover of multiplicity at most two

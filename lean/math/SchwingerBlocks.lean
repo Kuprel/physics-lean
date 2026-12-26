@@ -34,7 +34,7 @@ theorem radial (x : Points k) : 1 ≤ (1+‖x‖)^(4*k) * W x := by
     gcongr
     exact norm_le_pi_norm x i
   simpa only [W,prod_mul_distrib,prod_const,card_univ,Fintype.card_fin,← pow_mul]
-    using Finset.one_le_prod (s := univ) (fun i _ => h i)
+    using Finset.one_le_prod₀ (s := univ) (fun i _ => h i)
 
 theorem size (F : Joint k) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x, |F x| ≤ C * W x := by
   have p : 0 ≤ SchwingerGrowth.seminorm F := apply_nonneg _ _
@@ -121,7 +121,7 @@ theorem Reads.scale (h : Reads t F c) (r : ℝ) : Reads t (fun x => r * F x) (r*
   (Tendsto.const_mul r h).congr fun n => (SchwingerFunctions.scale n _ _).symm
 
 theorem w_le (x : Points k) : W x ≤ SchwingerGrowth.majorant x := by
-  apply prod_le_prod (fun i _ => (pos _).le)
+  apply prod_le_prod₀ (fun i _ => (pos _).le)
   intro i _
   have b : ‖(x i).1‖ ≤ ‖x i‖ ∧ ‖(x i).2‖ ≤ ‖x i‖ := by
     rw [Prod.norm_def]; exact ⟨le_max_left _ _,le_max_right _ _⟩

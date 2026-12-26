@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Extending a quadratic change of variables to a global diffeomorphism
@@ -35,7 +36,7 @@ theorem small_inverse (f : E → E) (hf : ContDiff ℝ ∞ f)
     {c : ℝ≥0} (hl : LipschitzWith c f) (hc : c < 1) :
     ∃ g : E → E, ContDiff ℝ ∞ g ∧ Function.LeftInverse g (fun x => x + f x) ∧
       Function.RightInverse g (fun x => x + f x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L := ContinuousLinearEquiv.refl ℝ E
   let F : E → E := fun x => x + f x
   have a : ApproximatesLinearOn F (L : E →L[ℝ] E) Set.univ c := by

@@ -88,7 +88,7 @@ theorem Split.cross (h : Split R ψ q) (hu : g.u ∈ R) (hv : g.v ∉ R) :
     omega
   simp only [Gate.act, put_left hu, put_right hv, hf, Fintype.sum_prod_type, ite_mul,
     zero_mul, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, Finset.mul_sum]
+    Finset.mem_univ, ite_true, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro a _
   rw [Finset.sum_comm]
@@ -191,9 +191,9 @@ theorem Layer.crossings_le (l : Layer G) (S : Finset V) :
     have hadj := l.adjacent g hmem
     apply Finset.mem_filter.mpr
     rcases of_decide_eq_true hcross with ⟨hu, hv⟩ | ⟨hu, hv⟩
-    · rw [Gate.innerSite, if_pos hu]
+    · rw [Gate.innerSite, ite_eq_left hu]
       exact ⟨hu, g.v, hv, hadj⟩
-    · rw [Gate.innerSite, if_neg hu]
+    · rw [Gate.innerSite, ite_eq_right hu]
       refine ⟨hv, g.u, hu, ?_⟩
       exact flip_link hadj
   simpa [List.toFinset_card_of_nodup hn, hits] using Finset.card_le_card hsub

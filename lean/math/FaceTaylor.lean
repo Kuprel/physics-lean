@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Taylor subtraction on Hepp sector faces
@@ -87,9 +88,9 @@ theorem factor [DecidableEq ι] (i : ι) (hf : Regular f) :
   | coord j =>
     by_cases h : j = i
     · subst j
-      simp only [face,if_true]
+      simp only [face,ite_true]
       exact ⟨const 0,_,const 1,by simp⟩
-    · simp only [face,if_neg h]
+    · simp only [face,ite_eq_right h]
       exact ⟨coord j,_,const 0,by simp⟩
   | add _ _ u v =>
     obtain ⟨a,p,hp,ep⟩ := u
@@ -130,11 +131,11 @@ theorem subtract (i : ι) (n : ℕ) {f : Fn ι} (h : Regular f) :
     obtain ⟨_,q,hq,eq⟩ := hg.factor i
     refine ⟨q,hq,fun k => if k = n then g else c k,fun x hx => ?_⟩
     dsimp only
-    rw [Finset.sum_range_succ,if_pos rfl,hc x hx,eq x hx]
+    rw [Finset.sum_range_succ,ite_eq_left rfl,hc x hx,eq x hx]
     have e : (∑ k ∈ Finset.range n, x i ^ k *
         (if k = n then g else c k) (face i x)) =
         ∑ k ∈ Finset.range n, x i ^ k * c k (face i x) := by
-      exact Finset.sum_congr rfl fun k hk => by rw [if_neg (Finset.mem_range.mp hk).ne]
+      exact Finset.sum_congr rfl fun k hk => by rw [ite_eq_right (Finset.mem_range.mp hk).ne]
     rw [e]
     ring
 

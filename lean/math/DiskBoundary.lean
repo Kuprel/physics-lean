@@ -32,11 +32,11 @@ theorem boundary_off {x : ℂ} (h : ‖x‖ ≠ 1) :
     simp only [F, hg, black, Set.indicator, mem_ball, dist_zero_right, Pi.one_apply]
     rcases h.lt_or_gt with lt | gt
     · have a : delta x 0 < 0 := by unfold delta; nlinarith [norm_nonneg x]
-      rw [abs_of_neg a, if_pos lt]
+      rw [abs_of_neg a, ite_eq_left lt]
       field_simp
       ring
     · have a : 0 < delta x 0 := by unfold delta; nlinarith
-      rw [abs_of_pos a, if_neg gt.not_gt]
+      rw [abs_of_pos a, ite_eq_right gt.not_gt]
       field_simp
       ring
   rw [← e]

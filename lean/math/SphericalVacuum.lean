@@ -53,7 +53,7 @@ theorem inverse (hr : r*u = 1) (hs : s*v = 1) :
     metricF f r s * inverseF f u v = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [metricF,inverseF,mul_apply,Fin.sum_univ_four] <;> grind
+    simp [metricF,inverseF,Matrix.mul_apply,Fin.sum_univ_four] <;> grind
 
 omit [Algebra ℝ A] in
 theorem torsion : TorsionFree (symbols f q r u s co v) := by
@@ -74,7 +74,7 @@ theorem connection :
   intro c
   ext i j
   fin_cases c <;> fin_cases i <;> fin_cases j <;>
-    simp [symbols,metricF,mul_apply,Fin.sum_univ_four,Derivation.leibniz,
+    simp [symbols,metricF,Matrix.mul_apply,Fin.sum_univ_four,Derivation.leibniz,
       Derivation.leibniz_pow,H.radius,H.sine,hf] <;> grind
 
 theorem angular :
@@ -135,7 +135,7 @@ theorem vacuum_iff (F Q : Field) (radial : ∀ i, frame i F = if i = 1 then 2*Q 
     have hd := constant_mass frame F Q R U sine cosine coshFn chart radial h
     have hz (i) : smoothD 4 i (massAspect F R) = 0 := by
       have hv := frame_chartCoord 0 i i
-      rw [if_pos rfl,frame_apply] at hv
+      rw [ite_eq_left rfl,frame_apply] at hv
       have hui := IsUnit.of_mul_eq_one _ hv
       exact hui.mul_left_cancel ((hd i).trans (mul_zero _).symm)
     obtain ⟨m,hm⟩ := smooth_constant _ hz

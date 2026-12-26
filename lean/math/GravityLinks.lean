@@ -221,7 +221,7 @@ theorem screen_frames_exist (R : Tensor) :
         tidal (frameChange (Classical.choose (adapted_frame k h)) R) else 0,
     fun k hk => ?_⟩
   have spec := Classical.choose_spec (Classical.choose_spec (adapted_frame k hk))
-  exact ⟨_, _, spec.1, spec.2, by simp only [dif_pos hk]⟩
+  exact ⟨_, _, spec.1, spec.2, by simp only [dite_eq_left hk]⟩
 
 /-- **The screen gives the tidal hypothesis of Jacobson's argument.** Fix a point of spacetime
 with Riemann tensor `R`, written in an orthonormal frame, and energy and momentum `T` there.
@@ -405,7 +405,7 @@ theorem hawking_temperature_from_horizon (G hbar kB M r s co csc : ℝ) (hG : 0 
     rintro rfl
     simp [Schwarzschild.lapse] at hf
   have hgen := Schwarzschild.horizon_generator (G * M) r r⁻¹ s co csc hf 0
-  rw [if_pos rfl] at hgen
+  rw [ite_eq_left rfl] at hgen
   have hrad := (Schwarzschild.lapse_eq_zero_iff G M r hr).1 hf
   have hm : G * M ≠ 0 := by positivity
   rw [hgen, hrad, show 2 * G * M = 2 * (G * M) by ring, Schwarzschild.surface_gravity hm]
@@ -426,7 +426,7 @@ theorem horizon_rate_is_unruh_temperature (G hbar kB M r s co csc : ℝ) (hG : 0
     rintro rfl
     simp [Schwarzschild.lapse] at hf
   have hgen := Schwarzschild.horizon_generator (G * M) r r⁻¹ s co csc hf 0
-  rw [if_pos rfl] at hgen
+  rw [ite_eq_left rfl] at hgen
   have hrad := (Schwarzschild.lapse_eq_zero_iff G M r hr).1 hf
   have hκ : G * M * r⁻¹ ^ 2 = 1 / (4 * G * M) := by
     rw [hrad]

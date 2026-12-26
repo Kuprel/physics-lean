@@ -92,7 +92,7 @@ theorem zero_iff (hρ : ρ.PosSemidef) (hσ : σ.PosSemidef)
   · rintro ⟨E,he,hz⟩
     have a := trace_mul_posSemidef_nonneg _ _ hρ he.2
     have b := trace_mul_posSemidef_nonneg _ _ hσ he.1
-    obtain ⟨h₁,h₂⟩ := (add_eq_zero_iff_of_nonneg (mul_nonneg hp.le a.1)
+    obtain ⟨h₁,h₂⟩ := (add_eq_zero_iff_of_nonneg_left (mul_nonneg hp.le a.1)
       (mul_nonneg hq.le b.1)).mp hz
     have e₁ : (ρ * (1-E)).trace = 0 :=
       Complex.ext ((mul_eq_zero.mp h₁).resolve_left hp.ne') a.2

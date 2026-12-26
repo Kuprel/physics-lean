@@ -26,7 +26,7 @@ theorem oscillation_measurable (r : ℝ) (z : Spacetime) :
 theorem oscillation_bound {r : ℝ} (a : 0 ≤ r) (z p : Spacetime) :
     |oscillation r z p| ≤ 1 := by
   rw [oscillation,abs_mul,abs_of_nonneg (att_positive _ _)]
-  exact mul_le_one₀ (Real.abs_cos_le_one _) (att_positive _ _) (att_bound a _)
+  exact (mul_le_of_le_one_left (att_positive _ _) (Real.abs_cos_le_one _)).trans (att_bound a _)
 
 def sampleState (T : Hierarchy C) (v : T.H.carrier) (r : ℝ) (z : Spacetime) :=
   ∫ p, oscillation r z p ∂T.theory.energyMomentum.diagonal v

@@ -93,7 +93,7 @@ theorem combine (ε : ℂ) (v : Space M) (x : Full M) (C : ℝ) (hc : 0 ≤ C)
   have hm : Memℓp G 2 := by
     rw [square, ← inj.summable_iff (missed (by simp [G]))]
     apply (summable_prod_of_nonneg (fun _ => sq_nonneg _)).mpr
-    exact ⟨fun i => (square _).mp (g i).property, by
+    exact ⟨fun i => (square _).mp (lp.memℓp (g i)), by
       simpa only [← mass] using! hs⟩
   let y : Full M := ⟨G,hm⟩
   have hy : ‖y‖ ≤ C * ‖x‖ := by

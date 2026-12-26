@@ -73,9 +73,9 @@ theorem continuous_product {Y : Type*} [TopologicalSpace Y] {a b : Y → G}
   unfold product
   refine continuous_finsetProd _ (fun i _ => ?_)
   by_cases h : p i
-  · simpa only [if_pos h] using (continuous_face R x y w i :
+  · simpa only [ite_eq_left h] using (continuous_face R x y w i :
       Continuous (fun z => faces R k (a z) (b z) (u z) i))
-  simp only [if_neg h]
+  simp only [ite_eq_right h]
   exact continuous_const
 
 omit [MeasurableSpace G] [BorelSpace G] [CompactSpace G] [SecondCountableTopology G] [Nonempty n]
@@ -127,8 +127,8 @@ theorem chain (k : ℕ) (p : Fin (k+1) → Prop) (x c : G) :
     · have w : ¬∀ i, ¬p (Fin.succ i) := fun f => f 0 (d 0)
       by_cases a : p 0
       · simp [a,d,mul_left_comm (R.χ _) (R.coeff ν ^ k),integral_const_mul,peel,pow_succ,mul_assoc]
-      simp only [if_neg a,one_mul,if_pos d,if_neg (show ¬(p 0 ∧ ∀ i, p (Fin.succ i)) from
-        fun e => a e.1),if_neg (show ¬(¬p 0 ∧ ∀ i, ¬p (Fin.succ i)) from fun e => w e.2),integral_const_mul]
+      simp only [ite_eq_right a,one_mul,ite_eq_left d,ite_eq_right (show ¬(p 0 ∧ ∀ i, p (Fin.succ i)) from
+        fun e => a e.1),ite_eq_right (show ¬(¬p 0 ∧ ∀ i, ¬p (Fin.succ i)) from fun e => w e.2),integral_const_mul]
       rw [integral_inv_eq_self (fun g => R.χ (g*c)),integral_mul_right_eq_self,mean_zero,mul_zero]
     by_cases e : ∀ i, ¬p (Fin.succ i)
     · by_cases a : p 0

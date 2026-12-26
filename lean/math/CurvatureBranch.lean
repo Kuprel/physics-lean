@@ -29,7 +29,7 @@ theorem first (k : Vec) (x y : ℝ) (j : Fin 4) :
   have h : ∑ i, sgn i * k i * (x * eta i j) = x * k j := by
     rw [Finset.sum_eq_single j]
     · have s : sgn j * sgn j = 1 := by fin_cases j <;> simp [sgn]
-      rw [eta,if_pos rfl]
+      rw [eta,ite_eq_left rfl]
       linear_combination x * k j * s
     · intro i _ hi
       simp [eta_of_ne hi]

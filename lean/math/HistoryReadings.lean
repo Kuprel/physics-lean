@@ -366,7 +366,7 @@ theorem generated : LaboratoryCluster.generated D := by
   intro x
   have hx : x ∈ Submodule.span ℂ (unitary D : Set D) := by
     rw [CStarAlgebra.span_unitary]; trivial
-  exact Submodule.span_mono (fun u hu => hu.1) hx
+  exact Submodule.span_mono (s := (unitary D : Set D)) (fun u hu => hu.1) hx
 end Bounded
 end HistoryReadings
 end

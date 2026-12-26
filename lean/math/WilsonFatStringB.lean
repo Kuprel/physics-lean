@@ -80,7 +80,7 @@ theorem cable_string {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGro
     (R : Colour G N) {T : ℕ} (hT : (T:ℤ) + 1 = 2 * wide m ^ j) :
     WilsonThick.String R T 0 ((2 * wide m ^ j) • unit 0)
       fun x => (cable m j (field R x) 0 : Matrix N N ℂ) where
-  cont := continuous_subtype_val.comp ((cable_cont m j 0).comp (field_cont R))
+  cont := continuous_subtypeVal.comp ((cable_cont m j 0).comp (field_cont R))
   seen _ _ k := congrArg (fun y => (cable m j y 0 : Matrix N N ℂ)) k
   slice := by
     have ap : (1 : Axis) ≠ 0 := axis10
@@ -116,9 +116,9 @@ theorem cable_string {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGro
         rw [e0,e1,e2]
         by_cases k : e.2 = 0
         · have := w e k
-          rw [if_pos k]
+          rw [ite_eq_left k]
           exact ⟨by omega,by omega,fun _ => by omega,c,d⟩
-        · rw [if_neg k]
+        · rw [ite_eq_right k]
           exact ⟨by omega,by omega,fun l => absurd l k,c,d⟩
     have d : Needs (fun e => e.2 ≠ 1 ∧ e.1 1 = 0 ∧ InSlab 0 (T+1) e) fun x : Cell → G =>
         beak (others 1) m 0 j (field R (reflectAlong 0 (shift ((2 * wide m ^ j) • unit 0) x))) 0 :=

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Smoothly switched two-level detector in a stationary state
 
@@ -22,8 +23,8 @@ theorem positive {χ : Test} (h : χ ≠ 0) : 0 < mass χ := by
   obtain ⟨x,hx⟩ : ∃ x, χ x ≠ 0 := by
     by_contra! he
     exact h (by ext x; exact he x)
-  exact integral_pos_of_integrable_nonneg_nonzero (χ.continuous.norm.pow 2)
-    (χ.memLp 2 volume |>.integrable_norm_pow (by norm_num))
+  exact integral_pos_of_integrable_nonneg_ne_zero (χ.continuous.norm.pow 2)
+    (χ.memLp 2 (by norm_num) volume |>.integrable_norm_pow (by norm_num))
     (fun _ => sq_nonneg _) (pow_ne_zero 2 (norm_ne_zero_iff.mpr hx))
 
 theorem stretch (χ : Test) {T : ℝ} (ht : 0 < T) (v : ℝ) :
@@ -55,7 +56,7 @@ theorem majorant (ψ : Test) (A B : ℝ) :
   have h : Integrable (fun x => ‖x‖*‖ψ x‖) := by
     simpa using ψ.integrable_pow_mul volume 1
   have hs : Integrable (fun x => ‖ψ x‖^2) :=
-    (ψ.memLp 2 volume).integrable_norm_pow (by norm_num)
+    (ψ.memLp 2 (by norm_num) volume).integrable_norm_pow (by norm_num)
   have hw : Integrable (fun x => ‖x‖*‖ψ x‖^2) := by
     refine (h.mul_const (SchwartzMap.seminorm ℝ 0 0 ψ)).mono'
       (by fun_prop) (ae_of_all _ fun x => ?_)

@@ -1,6 +1,7 @@
 import math.EventShadowFreedom
 import math.EventShadowAxis
 import math.EventPairTolerance
+import math.AxiomScan
 
 /-!
 # Verify the axioms used by clocks and light and its mathematical dependencies
@@ -50,6 +51,7 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut modules : Nat := 0
   let mut declarations : Nat := 0
   let mut proofs : Nat := 0
@@ -64,7 +66,7 @@ run_cmd do
       if seen.contains ci.name then continue
       seen := seen.insert ci.name
       if ci.isAxiom then throwError "Project axiom {ci.name}"
-      for a in ← collectAxioms ci.name do
+      for a in ← axiomsOf ci.name do
         unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
           throwError "Unexpected axiom {a} used by {ci.name}"
       declarations := declarations + 1

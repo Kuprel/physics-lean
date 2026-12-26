@@ -250,7 +250,6 @@ theorem Lnorm {r : ℕ} (hr : 1 ≤ r) (x : A) :
     · apply Finset.sum_congr rfl
       intro j _
       rw [map_sub,T.add, show (j:ℤ)-4*r+1=↑(j+1:ℕ)-4*r by omega]
-    · simp
   rw [L, norm_smul, Real.norm_of_nonneg (by positivity), inv_mul_le_iff₀ e]
   simp only [rawL,map_add,Finset.sum_add_distrib,sw]
   apply (norm_add_le ..).trans

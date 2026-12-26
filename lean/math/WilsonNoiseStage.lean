@@ -42,18 +42,18 @@ omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Spac
 theorem part_out {e : Cell} (h : ∀ l ∈ S, l.1 ≠ e) : part R S ω e = field R ω.2 e := by
   unfold part dress
   by_cases k : e ∈ E
-  · rw [dif_pos k]
+  · rw [dite_eq_left k]
     dsimp only
-    rw [if_neg fun l => h _ l rfl,mul_one]
-  · rw [dif_neg k]
+    rw [ite_eq_right fun l => h _ l rfl,mul_one]
+  · rw [dite_eq_right k]
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] in
 theorem part_in {l : E} (h : l ∈ S) : part R S ω l.1 = field R ω.2 l.1 * ω.1 l := by
   unfold part dress
-  rw [dif_pos l.2]
+  rw [dite_eq_left l.2]
   dsimp only
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] in
@@ -64,7 +64,7 @@ omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Spac
   [MeasurableSpace G] [BorelSpace G] in
 theorem part_all : part R (univ : Finset E) ω = dress ω.1 (field R ω.2) := by
   unfold part
-  simp only [mem_univ,if_true]
+  simp only [mem_univ,ite_true]
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] in
@@ -118,8 +118,8 @@ theorem mirror_law (hγ : MeasurePreserving (fun g => g⁻¹) γ γ) (l : E) :
       (Measure.pi fun _ => γ) (Measure.pi fun _ => γ) :=
     measurePreserving_pi _ _ (f := fun i g => if i = l then g⁻¹ else g) fun i => by
       by_cases h : i = l
-      · simpa only [if_pos h] using hγ
-      · simp only [if_neg h]
+      · simpa only [ite_eq_left h] using hγ
+      · simp only [ite_eq_right h]
         exact MeasurePreserving.id γ
   have b := a.prod (MeasurePreserving.id P)
   have e : mirror l = Prod.map (fun g : E → Uni N => fun i => if i = l then (g i)⁻¹ else g i)
@@ -129,8 +129,8 @@ theorem mirror_law (hγ : MeasurePreserving (fun g => g⁻¹) γ γ) (l : E) :
     change Function.update ω.1 l (ω.1 l)⁻¹ i = if i = l then (ω.1 i)⁻¹ else ω.1 i
     by_cases h : i = l
     · subst h
-      rw [Function.update_self,if_pos rfl]
-    · rw [Function.update_of_ne h,if_neg h]
+      rw [Function.update_self,ite_eq_left rfl]
+    · rw [Function.update_of_ne h,ite_eq_right h]
   rw [e]
   exact b
 

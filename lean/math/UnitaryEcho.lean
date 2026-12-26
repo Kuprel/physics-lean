@@ -234,7 +234,7 @@ variable [DecidableEq ι]
 
 private theorem diag_le (A : Op ι) (i : ι) : ‖A i i‖ ≤ ‖A‖ := by
   let v : EuclideanSpace ℂ ι := PiLp.single 2 i 1
-  have h := (PiLp.norm_apply_le _ i).trans (A.l2_opNorm_mulVec v)
+  have h := (PiLp.norm_apply_le _ i).trans (A.l2_opNorm_mulVec v.ofLp)
   change ‖(A *ᵥ v.ofLp) i‖ ≤ ‖A‖ * ‖v‖ at h
   simpa [v, PiLp.ofLp_single, Matrix.mulVec_single_one, Matrix.col] using h
 

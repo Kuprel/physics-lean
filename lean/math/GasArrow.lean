@@ -19,7 +19,7 @@ abbrev ambient : Measure Sample := iid liouville
 def advance (t : ℝ) (x : Sample) : Sample := fun i => flow t (x i)
 
 theorem microscopic_invariance (t : ℝ) : MeasurePreserving (advance t) ambient ambient := by
-  refine ⟨measurable_pi_lambda _ (fun i => (measurable_flow t).comp (measurable_pi_apply i)), ?_⟩
+  refine ⟨Measurable.of_eval (fun i => (measurable_flow t).comp (measurable_pi_apply i)), ?_⟩
   exact (Measure.infinitePi_map_pi (fun _ : ℕ => liouville)
     (f := fun _ => flow t) (fun _ => measurable_flow t)).trans (by simp only [(invariant t).map_eq])
 

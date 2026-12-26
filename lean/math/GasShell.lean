@@ -114,7 +114,7 @@ def momentLaw : Measure Momentum := (volume shell)⁻¹ • volume.restrict shel
 
 instance moment_probability : IsProbabilityMeasure momentLaw := by
   constructor
-  rw [momentLaw, Measure.smul_apply, Measure.restrict_apply_univ, smul_eq_mul,
+  rw [momentLaw, smul_apply, Measure.restrict_apply_univ, smul_eq_mul,
     shell_volume, ENNReal.inv_mul_cancel (by positivity) ENNReal.ofReal_ne_top]
 
 theorem in_shell : ∀ᵐ p ∂momentLaw, p ∈ shell :=

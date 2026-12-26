@@ -16,7 +16,7 @@ open scoped InnerProductSpace Classical
 variable {N : ℕ}
 
 abbrev sector (N : ℕ) :=
-  ClosedImage.space (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N)
+  ClosedImage.space (V := ↥(constrained N)) (H := Waves N) (inside N)
 
 theorem continuous_test {y : Waves N} (h : y ∈ sector N) (x : Table N) :
     ⟪signal N (rise N 1 x),y⟫_ℂ = 0 := by

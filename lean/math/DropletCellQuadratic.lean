@@ -24,7 +24,7 @@ theorem second_diagonal (j : ℕ) : diagonal 2 j = 4 * energy j := by
     ring
 
 theorem second_total (N : ℕ) : total (filled N) 2 = 2 * (N:ℝ)^2 := by
-  rw [total,if_neg (by decide),(filling N).moment_eq]
+  rw [total,ite_eq_right (by decide),(filling N).moment_eq]
   simp_rw [second_diagonal]
   rw [← mul_sum,energy_total,Affine.disk_value]
   ring

@@ -251,7 +251,7 @@ theorem rail_mirror [Extra] {G N : Type} [Group G] [TopologicalSpace G] [IsTopol
     rw [e0,e1,e2]
     refine ⟨⟨?_,fun n => ?_⟩,b⟩
     · split_ifs <;> omega
-    · rw [if_pos n]; omega
+    · rw [ite_eq_left n]; omega
   gauge g x := by
     have ap : (1 : Axis) ≠ 0 := axis10
     have e : negate 0 (0 + r • unit 1 : Axis → ℤ) = 0 + r • unit 1 := by

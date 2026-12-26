@@ -2,6 +2,7 @@ import math.PolarizationRates
 import math.ObserverSpectrum
 import math.ActionSeries
 import physics.LeadingOperators
+import math.AxiomScan
 
 /-!
 # Checks for the three former citations in Status order
@@ -184,9 +185,10 @@ run_cmd do
     ("leading-gravity-matter-action", ``EinsteinFrame.parameters, #[``CurvedDoublet.classify]),
     ("leading-gravity-matter-action", ``EinsteinFrame.leading, #[``EinsteinFrame.transform])]
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let audit := fun (n : Name) => do
     unless (env.find? n).any (·.isTheorem) do throwError "Expected a theorem at {n}"
-    for a in ← collectAxioms n do
+    for a in ← axiomsOf n do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "Unexpected axiom {a} in {n}"
   let mut total := 0

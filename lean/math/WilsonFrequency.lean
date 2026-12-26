@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Exponential decay and the absence of low frequencies
@@ -209,16 +210,16 @@ theorem analytic_integral {X : Type*} [MeasurableSpace X] {μ : Measure X}
     refine aestronglyMeasurable_of_tendsto_ae (𝓝[≠] 0) (f := q)
       (fun t => ?_) (Eventually.of_forall fun x => ?_)
     · by_cases a : z+t ∈ S
-      · simp only [q,if_pos a]
+      · simp only [q,ite_eq_left a]
         exact ((hm _ a).sub (hm z hz)).const_smul (t⁻¹ : ℂ)
-      · simp only [q,if_neg a]
+      · simp only [q,ite_eq_right a]
         exact aestronglyMeasurable_const
     · apply (hd x z hz).hasDerivAt.tendsto_slope_zero.congr'
       have h : Tendsto (fun t => z+t) (𝓝[≠] (0:ℂ)) (𝓝 z) := by
         simpa using (tendsto_const_nhds (x := z)).add
           (tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto id (𝓝[≠] (0:ℂ)) (𝓝 0))
       filter_upwards [h hs] with t ht
-      exact (if_pos ht).symm
+      exact (ite_eq_left ht).symm
   have hr := half_pos hR
   have cover (w : ℂ) (hw : w ∈ ball z (R/2)) : closedBall w (R/2) ⊆ S := by
     intro u hu
@@ -273,7 +274,7 @@ theorem probe_analytic {m : ℝ} {ψ : 𝓢(ℝ,ℂ)} (h : InWindow m ψ) :
   refine analytic_integral (F := integrand ψ) (μ := volume)
     (continuous_im.continuousAt.preimage_mem_nhds (gt_mem_nhds a))
     (fun w _ => ?_) (fun k w _ => ?_) (ψ.integrable.norm.mul_const (Real.exp (m*r)))
-    (fun k w hw => integrand_bound h (by unfold r; positivity) (le_of_lt hw) k)
+    (fun k w hw => integrand_bound (r := r) h (show 0 ≤ |z.im|+1 by positivity) (le_of_lt hw) k)
   · exact (show Continuous (integrand ψ w) by unfold integrand; fun_prop).aestronglyMeasurable
   · unfold integrand
     fun_prop
@@ -339,9 +340,9 @@ theorem annihilates {m A C : ℝ} {c : ℂ} {ψ : 𝓢(ℝ,ℂ)} {f : ℂ → �
       (by exact (norm_nonneg _).trans (probe_bound h z hz))).trans ?_
     rw [mul_mul_mul_comm,← Real.exp_add,neg_mul,add_neg_cancel,Real.exp_zero,mul_one]
   have a := upper_cancel (f := fun z => probe ψ z * (f z - c))
-    (fun z hz => (probe_analytic h z).mul (d z hz)) top (by
+    (fun z hz => (probe_analytic h z).fun_mul (d z hz)) top (by
       simp_rw [probe_eq]
-      exact test_integrable ψ d b)
+      exact test_integrable (f := fun w => f w - c) ψ d b)
   simp_rw [probe_eq,mul_sub] at a
   rw [integral_sub (test_integrable ψ hd hb) ((𝓕 ψ).integrable.mul_const c),
     integral_mul_const,mean_zero h,zero_mul,sub_zero] at a

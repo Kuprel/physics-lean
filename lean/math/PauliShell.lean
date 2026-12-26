@@ -87,7 +87,7 @@ theorem helicity_orbit (h : Represents ray D) {j : ℝ} (he : D Jz = (j:ℂ) •
   funext p
   have eq := helicity h he (σ.proper p) i
   rw [σ.carries p] at eq
-  rw [W,eq,Pi.smul_apply,P,LinearMap.smul_apply,LinearMap.smul_apply,Module.End.one_apply,
+  rw [W,eq,Pi.smul_apply,P,LinearMap.smul_apply,LinearMap.smul_apply,one_apply_eq_self,
     smul_comm]
 
 end

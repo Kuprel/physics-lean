@@ -143,8 +143,8 @@ theorem Core.probe_total (h : Core v j) : Total (word (probe v) (v [])) := by
     induction hy using Submodule.span_induction with
     | mem y hy => obtain ⟨w,rfl⟩ := hy; exact hx w
     | zero => simp
-    | add x y _ _ h k => simp [h,k]
-    | smul a x _ h => simp [h]
+    | add x y _ _ h k => simp [inner_add_left, h,k]
+    | smul a x _ h => simp [inner_smul_left, h]
   exact inner_self_eq_zero.mp ((M.mem_orthogonal x).mp e x (cover.symm ▸ mem_top))
 
 

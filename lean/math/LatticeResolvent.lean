@@ -42,7 +42,7 @@ theorem image (x : Hilbert M) : resolvent ω hw x ∈ (H ω).domain := by
   have he : (fun s => (level ω s : ℂ) * resolvent ω hw x s) = ⇑(x - resolvent ω hw x) :=
     funext fun s => eq_sub_of_add_eq (coeff_eq ω hw x s)
   rw [he]
-  exact (x - resolvent ω hw x).property
+  exact lp.memℓp (x - resolvent ω hw x)
 
 theorem inverse_right (x : Hilbert M) :
     H ω ⟨resolvent ω hw x,image ω hw x⟩ + resolvent ω hw x = x :=

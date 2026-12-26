@@ -105,7 +105,7 @@ theorem sign {z : ℂ} (hl : localAt φ.X φ.sep z) (i : ι) (v : F)
       inner ℂ (φ.X (φ.adj j) f φ.Ω) (φ.X k g φ.Ω) =
         z * inner ℂ (φ.X (φ.adj k) g φ.Ω) (φ.X j f φ.Ω) := by
     have hx := congrArg (fun A : Module.End ℂ H => inner ℂ φ.Ω (A φ.Ω)) (hl j k f g h)
-    simpa only [Module.End.mul_apply,LinearMap.smul_apply,inner_smul_right,
+    simpa only [mul_apply_eq_comp,LinearMap.smul_apply,inner_smul_right,
       φ.adjoint,hf,hg] using hx
   have h := he (φ.adj i) i P.f P.g P.spacelike P.real_f P.real_g
   have k := he i (φ.adj i) P.g P.f (φ.symm _ _ P.spacelike) P.real_g P.real_f

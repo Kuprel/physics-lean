@@ -41,13 +41,13 @@ theorem supported (i : Fin 4) (z : Plane) (e : recenter b i z ≠ 0) :
     z.1 ∈ Set.Icc 0 (b.width i) := by
   by_cases h : i = 0
   · subst i
-    rw [recenter,if_pos rfl] at e
+    rw [recenter,ite_eq_left rfl] at e
     obtain ⟨l,u⟩ := b.located 0 (θ z - (-finish b,0)) e
     change b.start 0 ≤ -z.1 - -finish b at l
     change -z.1 - -finish b ≤ b.start 0 + b.width 0 at u
     unfold finish at l u
     constructor <;> linarith
-  rw [recenter,if_neg h] at e
+  rw [recenter,ite_eq_right h] at e
   obtain ⟨l,u⟩ := b.located i (z - (-b.start i,0)) e
   change b.start i ≤ z.1 - -b.start i at l
   change z.1 - -b.start i ≤ b.start i + b.width i at u

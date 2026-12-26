@@ -70,7 +70,7 @@ def translations : Stone.Flow H :=
 theorem affine_pos (b : ℝ≥0) (s : ℝ) (x : H) :
     translateBy V b ((U V).U s x) = (U V).U s (translateBy V (CutEntropy.scale s*b) x) := by
   let c : ℝ≥0 := ⟨CutEntropy.scale s*b,
-    mul_nonneg (Real.exp_pos _).le b.property⟩
+    mul_nonneg (Real.exp_pos _).le b.val_nonneg⟩
   refine determine (a:=vector V) V.cyclic
     (A:=(((U V).U s).trans (translateBy V b)).toLinearIsometry)
     (B:=((translateBy V c).trans ((U V).U s)).toLinearIsometry) (fun f => ?_) x

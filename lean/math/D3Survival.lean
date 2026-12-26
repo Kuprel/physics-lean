@@ -37,8 +37,8 @@ theorem reverse_rises (r : ℕ) (x y : Table N) :
   induction r generalizing x with
   | zero => simp
   | succ r ih =>
-    rw [pow_succ',Module.End.mul_apply,← inner_conj_symm,Sea.adjoint,inner_conj_symm,ih,
-      pow_succ,Module.End.mul_apply]
+    rw [pow_succ',mul_apply_eq_comp,← inner_conj_symm,Sea.adjoint,inner_conj_symm,ih,
+      pow_succ,mul_apply_eq_comp]
 
 theorem after_falls (h : k ≤ N) (d : r ≤ k) :
     let x := signal N ((fall N 1 ^ r) (columnTable N k h))
@@ -53,7 +53,7 @@ theorem total_overlap (h : k ≤ N) :
   rw [eliminate,LinearMap.sum_apply,map_sum,inner_sum,retained,Complex.ofReal_sum,sum_mul]
   apply sum_congr rfl
   intro r hr
-  rw [LinearMap.smul_apply,Module.End.mul_apply,map_smul,inner_smul_right,reverse_rises,
+  rw [LinearMap.smul_apply,mul_apply_eq_comp,map_smul,inner_smul_right,reverse_rises,
     after_falls h (Nat.le_of_lt_succ (mem_range.mp hr)),coefficient,term]
   push_cast
   ring
@@ -77,7 +77,7 @@ theorem basis_norm (h : k ≤ N) :
 theorem survival (j : Slot N) (d : positiveCharge j) :
     ‖remove N (single j d)‖^2 = retained N j.val := by
   have e := basis_norm (Nat.le_of_lt_succ j.isLt)
-  rw [singleColumn,dif_pos (show 0 < j.val from d)] at e
+  rw [singleColumn,dite_eq_left (show 0 < j.val from d)] at e
   exact e
 
 end

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Counting a window by canonical weights
@@ -40,7 +41,7 @@ theorem bounds (h : Summable w) (hn : ∀ i, 0 ≤ w i) (U : Set ι)
   classical
   have hu := finite h U a hp (fun i hi => (hU i hi).1)
   have h0 : ∀ i ∉ hu.toFinset, (if i ∈ U then b else 0) = 0 := fun i hi =>
-    if_neg (fun e => hi (hu.mem_toFinset.mpr e))
+    ite_eq_right (fun e => hi (hu.mem_toFinset.mpr e))
   have hs : Summable (fun i => if i ∈ U then b else 0) :=
     summable_of_ne_finset_zero (f := fun i => if i ∈ U then b else 0) h0
   obtain ⟨g,hg,ng,bg,eg⟩ := tail
@@ -55,7 +56,7 @@ theorem bounds (h : Summable w) (hn : ∀ i, 0 ≤ w i) (U : Set ι)
     · rw [hs.tsum_add hg]
       refine add_le_add ?_ bg
       rw [tsum_eq_sum h0,ncard_eq_toFinset_card U hu,← nsmul_eq_mul,← Finset.sum_const]
-      exact Finset.sum_le_sum fun i hi => le_of_eq (if_pos (hu.mem_toFinset.mp hi))
+      exact Finset.sum_le_sum fun i hi => le_of_eq (ite_eq_left (hu.mem_toFinset.mp hi))
 
 end
 end Theory.WindowCount

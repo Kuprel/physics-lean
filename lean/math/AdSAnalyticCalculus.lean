@@ -89,8 +89,8 @@ theorem neg_eq_const_mul (U : Formal) : -U = const (-1) * U := by
 /-- The single series `c + 0·t + 0·t² + ⋯` has the sum `c`. -/
 theorem tsum_ite_mul (c t : ℝ) : ∑' m : ℕ, (if m = 0 then c else 0) * t ^ m = c := by
   have h : ∀ m : ℕ, m ≠ 0 → (if m = 0 then c else 0) * t ^ m = 0 := fun m hm => by
-    rw [if_neg hm, zero_mul]
-  rw [tsum_eq_single 0 h, if_pos rfl, pow_zero, mul_one]
+    rw [ite_eq_right hm, zero_mul]
+  rw [tsum_eq_single 0 h, ite_eq_left rfl, pow_zero, mul_one]
 
 namespace EvalCalculus
 variable {τ r t y : ℝ} {U V : Formal}

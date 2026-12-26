@@ -60,11 +60,11 @@ theorem short_section {x : ι → Letter} (hx : weight x = 4 ∨ weight x = 6) (
       simp [ne.symm,phase]
     by_cases full : T = supp x
     · subst T
-      rw [if_neg he,if_neg (by omega : (supp x).card ≠ 3),if_pos rfl,zero_add,zero_add]
+      rw [ite_eq_right he,ite_eq_right (by omega : (supp x).card ≠ 3),ite_eq_left rfl,zero_add,zero_add]
       rfl
     by_cases ht : T.card = 3
     · simp [he,ht,full]
-    simp only [if_neg he,if_neg full,if_neg ht,add_zero]
+    simp only [ite_eq_right he,ite_eq_right full,ite_eq_right ht,add_zero]
     by_cases sub : T ⊆ supp x
     · have lt := card_lt_card (show T ⊂ supp x from ⟨sub,fun rev => full (Subset.antisymm sub rev)⟩)
       have hp := mt card_eq_zero.mp he

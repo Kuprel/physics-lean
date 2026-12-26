@@ -78,7 +78,7 @@ theorem order_le (hn : 0 < N) (ok : testOrder N = true) (hk : k ≤ N)
     (hq : 2 ≤ q) (hl : q ≤ l) (hlk : l ≤ k) (el : l-q ≠ 1) (ek : k-q ≠ 1) :
     target N k q ≤ target N l q := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     rcases hlk.eq_or_lt with e|e
     · rw [e]
     have hp : l ≤ prev k q ∧ prev k q < k ∧ prev k q-q ≠ 1 := by

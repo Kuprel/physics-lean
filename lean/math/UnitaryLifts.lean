@@ -51,7 +51,7 @@ theorem lift {g : Module.End ℝ (Space k)} (hg : g ∈ (family k).changes) :
   rintro R large ⟨f,hf,h⟩
   obtain ⟨U,hu,e⟩ := square large hf
   refine ⟨U,hu,e ▸ R.changes.mul_mem hf hf,fun x hx => ?_⟩
-  rw [← e,Module.End.mul_apply,h x hx,h _ (moves _ gate hx),turn_mul,Module.End.mul_apply]
+  rw [← e,mul_apply_eq_comp,h x hx,h _ (moves _ gate hx),turn_mul,mul_apply_eq_comp]
 
 /-- A target unitary preserving the image determines one gate to
 request, without any restriction law on the actual devices. -/

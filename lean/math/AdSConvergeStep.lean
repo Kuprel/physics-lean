@@ -28,7 +28,7 @@ theorem hyp_zero {K : ℝ} (hK : 0 < K) (c : ℝ) :
     Hyp K |c| 0 (AdSSeries.psi c) (AdSSeries.chi c) where
   psi := (tame_const hK (by norm_num) c 0).congr_coeff fun m hm => by
     obtain rfl : m = 0 := Nat.le_zero.mp hm
-    rw [AdSSeries.coeff_psi_zero, DoubleSeries.coeff_const, if_pos rfl]
+    rw [AdSSeries.coeff_psi_zero, DoubleSeries.coeff_const, ite_eq_left rfl]
   dpsi := ((tame_zero hK (by norm_num) 0).mono (abs_nonneg c)).congr_coeff fun m hm => by
     obtain rfl : m = 0 := Nat.le_zero.mp hm
     rw [DoubleSeries.coeff_dy, AdSSeries.coeff_psi_zero, PowerSeries.derivative_C, map_zero]

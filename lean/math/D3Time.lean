@@ -64,8 +64,8 @@ theorem action_inside (t : ℝ) (x : constrained N) :
 
 theorem invariant (N : ℕ) :
     Stable (Giant.evolution positiveCharge)
-      (ClosedImage.space (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N)) := by
-  have h := stable_image (V := ↥(constrained N)) (E := ↥(Waves N))
+      (ClosedImage.space (V := ↥(constrained N)) (H := Waves N) (inside N)) := by
+  have h := stable_image (V := ↥(constrained N)) (E := Waves N)
     (Giant.evolution positiveCharge) (inside N) (fun t x => ⟨moved t x,action_inside t x⟩)
   exact h
 
@@ -77,7 +77,7 @@ theorem vector_time (t : ℝ) (x : constrained N) :
 
 theorem time (t : ℝ) (v : Space N) :
     transform N ((flow N).U t v) = (matrixFlow N).U t (transform N v) := by
-  have total := ClosedImage.total (V := ↥(constrained N)) (H := ↥(Waves N)) (inside N)
+  have total := ClosedImage.total (V := ↥(constrained N)) (H := Waves N) (inside N)
   refine CyclicIsometry.determine total
     (A := (transform N).toLinearIsometry.comp ((flow N).U t).toLinearIsometry)
     (B := ((matrixFlow N).U t).toLinearIsometry.comp (transform N).toLinearIsometry)

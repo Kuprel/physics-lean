@@ -328,7 +328,7 @@ def special (n : ℕ) : GaugeGroup where
       inv_mem' := fun {a} ha => by
         change (a.valᴴ).det = 1
         rw [det_conjTranspose,show a.val.det = 1 from ha,star_one] }
-  imageClosed := isClosed_eq continuous_subtype_val.matrix_det continuous_const
+  imageClosed := isClosed_eq continuous_subtypeVal.matrix_det continuous_const
   lieAlgebra :=
     { carrier := {X | Xᴴ = -X ∧ X.trace = 0}
       add_mem' := fun {a b} ha hb => ⟨by rw [conjTranspose_add,ha.1,hb.1,neg_add],

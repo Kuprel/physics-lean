@@ -68,7 +68,7 @@ theorem tunes_fiber {n : ℕ} {b : C(G,ℝ)} (hb : b ∈ tunes R n) {x y : G} (h
         · rfl
         change tone R k x = tone R k y
         rw [tone,tone,h]
-      rw [ContinuousMap.mul_apply,ContinuousMap.mul_apply,ih p hp,k]
+      rw [mul_apply,mul_apply,ih p hp,k]
   rw [tunes_span] at hb
   induction hb using Submodule.span_induction with
   | mem v hv => exact a n v hv
@@ -90,7 +90,7 @@ theorem notes_under [Nonempty N] (n : ℕ) : ∀ v ∈ notes R ^ n,
     intro v hv
     rw [pow_zero,Set.mem_one] at hv
     subst hv
-    simp only [pow_zero,ContinuousMap.one_apply,mul_one,sub_self]
+    simp only [pow_zero,one_apply,mul_one,sub_self]
     exact Squares.constant le_rfl
   | succ n ih =>
     intro v hv
@@ -107,7 +107,7 @@ theorem notes_under [Nonempty N] (n : ℕ) : ∀ v ∈ notes R ^ n,
       change 1 + (tone R k x * tone R k y + _) - tone R k x * tone R k y = _
       ring
     convert ((A.power n).mul one).add ((Squares.basic q q.continuous).mul (ih p hp)) using 3
-    simp only [ContinuousMap.mul_apply]
+    simp only [mul_apply]
     ring
 
 /-! ## The heat kernel -/
@@ -134,11 +134,11 @@ theorem slide_tunes (u : G) {n : ℕ} {b : C(G,ℝ)} (hb : b ∈ tunes R n) :
     · have e : slide u (toneMap R (i,j,false)) = ∑ l, ((R.ρ u i l).re • toneMap R (l,j,false) +
           (R.ρ u i l).im • toneMap R (l,j,true)) := by
         ext y
-        simp only [ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.add_apply,
-          ContinuousMap.smul_apply,smul_eq_mul]
+        simp only [FunLike.coe_sum,Finset.sum_apply,add_apply,
+          smul_apply,smul_eq_mul]
         change tone R _ (u * y) = ∑ l, (_ * tone R _ y + _ * tone R _ y)
         simp only [tone,part,map_mul,Matrix.mul_apply,Complex.im_sum,Complex.mul_im,
-          Finset.mul_sum,Bool.false_eq_true,if_false,if_true]
+          Finset.mul_sum,Bool.false_eq_true,ite_false,ite_true]
         exact Finset.sum_congr rfl fun l _ => by ring
       change slide u (toneMap R (i,j,false)) ∈ _
       rw [e]
@@ -147,11 +147,11 @@ theorem slide_tunes (u : G) {n : ℕ} {b : C(G,ℝ)} (hb : b ∈ tunes R n) :
     have e : slide u (toneMap R (i,j,true)) = ∑ l, ((R.ρ u i l).re • toneMap R (l,j,true) -
         (R.ρ u i l).im • toneMap R (l,j,false)) := by
       ext y
-      simp only [ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.sub_apply,
-        ContinuousMap.smul_apply,smul_eq_mul]
+      simp only [FunLike.coe_sum,Finset.sum_apply,sub_apply,
+        smul_apply,smul_eq_mul]
       change tone R _ (u * y) = ∑ l, (_ * tone R _ y - _ * tone R _ y)
       simp only [tone,part,map_mul,Matrix.mul_apply,Complex.re_sum,Complex.mul_re,
-        Finset.mul_sum,Bool.false_eq_true,if_false,if_true]
+        Finset.mul_sum,Bool.false_eq_true,ite_false,ite_true]
       exact Finset.sum_congr rfl fun l _ => by ring
     change slide u (toneMap R (i,j,true)) ∈ _
     rw [e]
@@ -207,7 +207,7 @@ theorem warm_tunes (β : ℝ) {n : ℕ} {b : C(G,ℝ)} (hb : b ∈ tunes R n) :
   have i : Integrable f ν :=
     cf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have m : ∫ u, f u ∂ν ∈ (tunes R n : Set C(G,ℝ)) :=
-    (tunes R n).convex.integral_mem (tunes R n).closed_of_finiteDimensional
+    (tunes R n).convex.integral_mem (tunes R n).isClosed_of_finiteDimensional
       (Eventually.of_forall fun u => Submodule.smul_mem _ _ (slide_tunes R u hb)) i
   have e : warm R ν β b = ∫ u, f u ∂ν := by
     ext y
@@ -283,10 +283,10 @@ theorem warm_injective {β : ℝ} (hβ : 0 < β) {n : ℕ} {b : C(G,ℝ)} (hb : 
     | mem v hv => exact null v hv
     | zero => simp
     | add p q _ _ a c =>
-      simp only [ContinuousMap.add_apply,mul_add]
+      simp only [add_apply,mul_add]
       rw [integral_add (i p) (i q),a,c,add_zero]
     | smul c p _ a =>
-      simp only [ContinuousMap.smul_apply,smul_eq_mul,mul_left_comm _ c]
+      simp only [smul_apply,smul_eq_mul,mul_left_comm _ c]
       rw [integral_const_mul,a,mul_zero]
   have sq := all b hb
   have ae := (integral_eq_zero_iff_of_nonneg (fun x => mul_self_nonneg (b x))

@@ -116,7 +116,7 @@ theorem product_add (f : Fin 4 → Test) (i : Fin 4) (g h : Test)
 theorem mass_pos {g : Test} (k : HasCompactSupport ⇑g) (p : ∀ z, 0 ≤ g z)
     (w : ∃ z, g z ≠ 0) : 0 < mass g := by
   obtain ⟨z,h⟩ := w
-  exact g.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero k p (x := z) h
+  exact g.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero k p (x := z) h
 
 def normalize (f : Fin 4 → Test) (i : Fin 4) : Test := (mass (f i))⁻¹ • f i
 

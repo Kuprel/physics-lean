@@ -81,7 +81,7 @@ theorem projection_law {s : Set Four} (hs : MeasurableSet s) (x : H) :
 theorem wave_action (A : Spinor) (x : space O) (p : Shell O.mass) :
     wave L (act O A x) p = rep L (residual L p A) (wave L x (A⁻¹ • p)) := by
   simp only [wave,ev,LinearMap.comp_apply,LittleFiber.action,residual_value,
-    ← Module.End.mul_apply,← map_mul,mul_inv_cancel_right]
+    ← mul_apply_eq_comp,← map_mul,mul_inv_cancel_right]
 
 theorem frame (A : Spinor) (x : H) :
     ∀ᵐ p ∂O.measure, transform L (R U A x) p =

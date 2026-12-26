@@ -49,7 +49,7 @@ theorem capacity_le {N k : ℕ} (ψ : Fin k → (Fin N → ℂ)) (E : Fin k → 
     (hno : ∀ i j, i ≠ j → star (ψ i) ⬝ᵥ (E j *ᵥ ψ i) = 0) : k ≤ N := by
   -- an impossible outcome sends the state to zero
   have hzero : ∀ i j, i ≠ j → E j *ᵥ ψ i = 0 := fun i j hij =>
-    ((hE j).dotProduct_mulVec_zero_iff (ψ i)).mp (hno i j hij)
+    (hE j).dotProduct_mulVec_zero_iff.mp (hno i j hij)
   -- a certain outcome does not
   have hne : ∀ j, E j *ᵥ ψ j ≠ 0 := by
     intro j h0
@@ -103,9 +103,9 @@ theorem capacity_attained (N : ℕ) :
       simp
     · simp [Pi.single_eq_of_ne h]
   · intro i
-    exact (key i i).trans (if_pos rfl)
+    exact (key i i).trans (ite_eq_left rfl)
   · intro i j hij
-    exact (key i j).trans (if_neg hij)
+    exact (key i j).trans (ite_eq_right hij)
 
 /-- The counting step behind both capacity bounds. If `k` vectors `ψ i` and `k` matrices `E j`
 satisfy `E j ψ i = 0` for `i ≠ j` and `E i ψ i ≠ 0`, the vectors are linearly independent,

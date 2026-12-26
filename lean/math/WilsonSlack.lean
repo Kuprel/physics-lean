@@ -69,7 +69,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.slack_climb (N : Type) [Fintype N] [Dec
   have t := trail_step h (by omega) (fun c hc => (small c hc).of_eq fun x => gap_one _ _) hb
   have k := key h (trail_flat hb) (i := j+1) (j := j) (Z := wide m ^ j • b)
     (by simp [brick_flat hb]) hq t s X
-  refine (k.mono ?_).of_norm_le ((WilsonField.cont_int P ((continuous_subtype_val.comp
+  refine (k.mono ?_).of_norm_le ((WilsonField.cont_int P ((continuous_subtypeVal.comp
     ((slack_cont a m j X b s).comp (field_cont R))).sub continuous_const)).aestronglyMeasurable)
       fun x => ?_
   · have r : 0 ≤ C * q * √|(s:ℝ)| := by positivity

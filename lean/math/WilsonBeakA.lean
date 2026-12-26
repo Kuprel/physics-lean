@@ -49,7 +49,7 @@ theorem brick_sub (A : Finset Axis) (r : ℕ) : brick A r ⊆ brick univ r := fu
   rw [mem_brick] at hb ⊢
   intro c
   have a := hb c
-  rw [if_pos (mem_univ c)]
+  rw [ite_eq_left (mem_univ c)]
   split_ifs at a <;> omega
 
 /-- The number of terms of the sum `crimp`, for the largest set of axes. -/

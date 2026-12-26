@@ -30,7 +30,7 @@ theorem overlap (u : Evolves h m ψ) (w : Evolves h m χ) (s t : ℝ) :
 
 theorem unique (u : Evolves h m ψ) (w : Evolves h m χ) {s : ℝ} (hs : ψ s = χ s) : ψ = χ := by
   funext t
-  apply SchwartzMap.injective_toLp (E := Space) (F := ℂ) 2 volume
+  apply SchwartzMap.injective_toLp (E := Space) (F := ℂ) two_ne_zero volume
   change state (ψ t) = state (χ t)
   apply sub_eq_zero.mp
   apply (inner_self_eq_zero (𝕜 := ℂ)).mp
@@ -89,7 +89,8 @@ theorem scale (u : Evolves h m ψ) (c : ℂ) : Evolves h m (c • ψ) := by
   · intro j
     simp only [Pi.smul_apply, P, lineDerivOp_smul, map_smul]
     simp_rw [smul_comm (-Complex.I) c]
-    exact (u.impulse j).const_smul c
+    refine ((u.impulse j).const_smul c).congr fun s => ?_
+    simp only [Pi.smul_apply, P, map_smul]
 
 theorem stationary (h : Regular V B L) (m : ℝ) : Evolves h m (fun _ => 0) := by
   have hz : hamiltonian h m 0 = 0 := by simpa using (h_smul h m 0 0)

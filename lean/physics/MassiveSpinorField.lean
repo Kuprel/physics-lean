@@ -64,7 +64,7 @@ theorem given_field (hm : 0 < m) (κ lam : ℂ) (hw : κ ≠ 0 ∨ lam ≠ 0) (�
     GivenField (C hm κ lam ζ i) (D m) κ lam (-1) ζ := by
   refine ⟨hw, fun x => ?_, ?_⟩
   · by_cases hx : 0 < interval x
-    · rw [C, if_pos hx, (limit hm κ lam ζ i hx).limUnder_eq]
+    · rw [C, ite_eq_left hx, (limit hm κ lam ζ i hx).limUnder_eq]
     · simp [C,D,MassiveScalar.D,interval_neg,hx]
   · have h : 0 < interval ![0,1,0,0] := by simp [interval]
     exact ⟨_,h,nonzero hm h⟩

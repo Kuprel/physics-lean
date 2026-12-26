@@ -74,10 +74,10 @@ theorem trace_orthonormal (l : J → ℝ) (Δ : ℝ) {Y : J → A} (hY : Orthono
         (harmonic_mem l Δ Y (i,m)).coeFn_toLp] with s hn hm
       unfold traceMode
       rw [hn,hm,harmonic,harmonic,inner_smul_left,inner_smul_right,
-        orthonormal_iff_ite.mp hY,if_pos rfl,mul_one,phase_pair]
+        orthonormal_iff_ite.mp hY,ite_eq_left rfl,mul_one,phase_pair]
     · rw [PhotonMoments.angular]
       simp [sub_eq_zero]
-  · rw [if_neg (by simp [e])]
+  · rw [ite_eq_right (by simp [e])]
     refine integral_eq_zero_of_ae ?_
     filter_upwards [(harmonic_mem l Δ Y (i,n)).coeFn_toLp,
       (harmonic_mem l Δ Y (j,m)).coeFn_toLp] with s hn hm

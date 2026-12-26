@@ -178,7 +178,7 @@ variable (N) in
 theorem near_exists : ∃ near : Matrix N N ℂ → Uni N, Measurable near ∧
     (∀ M, near M = 1 ∨ Best M (near M)) ∧ ∀ s : Matrix N N ℂ,
       ∀ᵐ n : Matrix N N ℂ, Best (s + (2:ℝ) • n) (near (s + (2:ℝ) • n)) :=
-  exists_near (ι := fun u : Uni N => (u : Matrix N N ℂ)) (by exact continuous_subtype_val)
+  exists_near (ι := fun u : Uni N => (u : Matrix N N ℂ)) (by exact continuous_subtypeVal)
     Subtype.val_injective uni_ne_zero 1
 
 /-- The nearest unitary matrix. If it is not unique, this is the matrix 1. -/

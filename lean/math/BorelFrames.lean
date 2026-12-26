@@ -97,7 +97,7 @@ theorem frames (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (hk : Axia
     Measurable (representatives k h) := by
   have e : Measurable (lift k h) := by
     apply (measurable_comap_iff (g := entries)).mpr
-    refine measurable_pi_lambda _ (fun i => measurable_pi_lambda _ fun j => ?_)
+    refine Measurable.of_eval (fun i => Measurable.of_eval fun j => ?_)
     simp only [Function.comp_apply,entries,lift_mat k h hk]
     exact measurable_chart k i j
   exact e.mul measurable_const

@@ -68,7 +68,7 @@ theorem elementary_mem (k : ℕ) (h : k ≤ n) :
     esymm (Fin n) ℂ k ∈ (traces n).map restrict := by
   let S := (traces n).map restrict
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     by_cases z : k = 0
     · rw [z, esymm_zero]
       exact S.one_mem

@@ -38,7 +38,7 @@ theorem site_many (h : l.val = 2*T) (s : i ≠ timeAxis) (b : ∀ j, u j ≤ T)
     change (∑ j, z j * F (A j U)) = ∑ j, z j * F (A j V)
     exact Finset.sum_congr (rfl : (Finset.univ : Finset (Fin k)) = _) fun j _ =>
       congrArg (fun x => z j * F x) (arch_reads (r:=r) s q (b j) e)
-  simp only [ContinuousMap.one_apply,one_mul]
+  simp only [one_apply,one_mul]
   exact site_positive ν β h f v
 
 theorem link_many (h : l.val = 2*T) (t : 2 ≤ T) (q : 0 ≤ β)

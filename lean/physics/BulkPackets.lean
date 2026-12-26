@@ -43,7 +43,7 @@ variable {ht} (A : Model ht)
 theorem correlation {f g : Test} (a : Slab f) (b : Slab g) (hs : 0 < s) :
     ⟪A.j (word ht a), P A s (A.j (word ht b))⟫_ℝ =
     state ht (Φ ht (translate (s,0) g)*Φ ht (reflect f)) := by
-  rw [P,dif_pos hs,transfer,A.action,A.gram]
+  rw [P,dite_eq_left hs,transfer,A.action,A.gram]
   change pairing ht (Φ ht f) (T ht (clock s) (Φ ht g)) = _
   rw [PositiveTime.symm,pairing,moved ht hs,mul_comm,PlaneReflection.action ht,mul_comm]
 
@@ -130,7 +130,7 @@ theorem regularity {f : Test} (h : Slab f) : A.j (word ht h) ∈ regular A := by
   rcases le_or_gt s 0 with p|p
   · rw [initial A p,dist_self]; exact e
   rw [dist_zero_right,Real.norm_eq_abs,abs_of_pos p] at hs
-  rw [dist_eq_norm,P,dif_pos p,transfer,A.action,← map_sub]
+  rw [dist_eq_norm,P,dite_eq_left p,transfer,A.action,← map_sub]
   apply lt_of_pow_lt_pow_left₀ 2 e.le
   rw [← real_inner_self_eq_norm_sq,A.gram]
   exact (reflected_le (ht := ht) _).trans_lt (k s p hs)

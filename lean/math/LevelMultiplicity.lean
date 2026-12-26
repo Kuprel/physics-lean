@@ -55,7 +55,7 @@ theorem eigen_iff (E : ℝ) (x : Hilbert M) :
     refine ⟨?_,lp.ext he⟩
     change Memℓp (fun s => (level ω s : ℂ) * x s) 2
     rw [he]
-    exact ((E : ℂ) • x).property
+    exact (lp.memℓp ((E : ℂ) • x))
   · rintro ⟨h,he⟩ s hn
     have hh : (level ω s : ℂ) * x s = (E : ℂ) * x s :=
       congrArg (fun y : Hilbert M => y s) he
@@ -93,8 +93,8 @@ theorem coordinates (hw : ∀ i, 0 < ω i) (E : ℝ) :
       apply (finitely_many_levels_below ω hw E).subset
       intro s hs
       by_contra hh
-      exact hs (dif_neg (show level ω s ≠ E from fun he => hh he.le))
-    have he : (⟨v,hm⟩ : Hilbert M) ∈ eigenspace ω E := fun _ h => dif_neg h
+      exact hs (dite_eq_right (show level ω s ≠ E from fun he => hh he.le))
+    have he : (⟨v,hm⟩ : Hilbert M) ∈ eigenspace ω E := fun _ h => dite_eq_right h
     refine ⟨⟨⟨v,hm⟩,he⟩,funext fun s => ?_⟩
     change v s.val = f s
     simp [v,s.property]

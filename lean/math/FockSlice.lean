@@ -27,7 +27,7 @@ theorem slice_C (i : ι) (z c : ℂ) : slice i z (C c) = C c := by simp [slice]
 
 theorem front (i : ι) (d : ι →₀ ℕ) (c : ℂ) :
     monomial d c = X i ^ d i * monomial (d.erase i) c := by
-  rw [X_pow_eq_monomial, monomial_mul, one_mul]
+  rw [X_pow_eq_monomial, monomial_mul_monomial, one_mul]
   congr 2
   ext j
   by_cases h : j = i
@@ -41,11 +41,11 @@ theorem fixed {i : ι} {d : ι →₀ ℕ} (h : d i = 0) (z c : ℂ) :
   apply Finset.prod_congr rfl
   intro j hj
   have e : j ≠ i := by rintro rfl; exact (Finsupp.mem_support_iff.mp hj) h
-  rw [map_pow, slice_X, if_neg e]
+  rw [map_pow, slice_X, ite_eq_right e]
 
 theorem slice_monomial (i : ι) (z : ℂ) (d : ι →₀ ℕ) (c : ℂ) :
     slice i z (monomial d c) = z ^ d i • monomial (d.erase i) c := by
-  rw [front i d c, map_mul, map_pow, fixed Finsupp.erase_same, slice_X, if_pos rfl,
+  rw [front i d c, map_mul, map_pow, fixed Finsupp.erase_same, slice_X, ite_eq_left rfl,
     MvPolynomial.smul_eq_C_mul, map_pow]
 
 variable [Fintype ι]
@@ -112,7 +112,7 @@ theorem coordinate (i : ι) (p q : Fock ι) :
           coeff_monomial, coeff_monomial]
         by_cases h : s = t
         · subst t
-          simp only [if_true, weight_split i s, Complex.ofReal_mul, Complex.ofReal_natCast]
+          simp only [ite_true, weight_split i s, Complex.ofReal_mul, Complex.ofReal_natCast]
           ring
         · by_cases e : s i = t i
           · have g : s.erase i ≠ t.erase i := by
@@ -122,8 +122,8 @@ theorem coordinate (i : ι) (p q : Fock ι) :
               by_cases d : j = i
               · subst j; exact e
               · rw [← Finsupp.erase_ne d, w, Finsupp.erase_ne d]
-            simp only [if_neg (Ne.symm g), if_neg (Ne.symm h), mul_zero, zero_mul]
-          · simp only [if_neg e, if_neg (Ne.symm h), mul_zero]
+            simp only [ite_eq_right g, ite_eq_right h, mul_zero, zero_mul]
+          · simp only [ite_eq_right e, ite_eq_right h, mul_zero]
 
 end
 end Theory.FockSlice

@@ -82,7 +82,7 @@ def pinned : LocalTomography (Bit) (Bit) (Bit) where
       readAt 0 (slice t (readAt i))) h
     change readAt 0 (slice (x ⊗ₜ[ℝ] outcome 0) (readAt i)) =
       readAt 0 (slice (y ⊗ₜ[ℝ] outcome 0) (readAt i)) at he
-    simp only [slice_product, map_smul, read_outcome, if_true, smul_eq_mul, mul_one] at he
+    simp only [slice_product, map_smul, read_outcome, ite_true, smul_eq_mul, mul_one] at he
     exact he
 
 theorem tomography_without_products : ¬ ProductPreparations pinned := by

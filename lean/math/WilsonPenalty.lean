@@ -25,7 +25,7 @@ def remaining (A : G → E →ₗᵢ[ℝ] E) (c : Continuous (fun p : G × E => 
   let f (i : I) (w : (I → G) × sphere (0 : E) 1) :=
     ‖w.2.val + A (w.1 i) w.2.val‖
   have d (i : I) : Continuous (f i) := by
-    have v := continuous_subtype_val.comp (continuous_snd (X := I → G)
+    have v := continuous_subtypeVal.comp (continuous_snd (X := I → G)
       (Y := sphere (0 : E) 1))
     exact (v.add (c.comp (((continuous_apply i).comp continuous_fst).prodMk v))).norm
   exact ContinuousMap.curry

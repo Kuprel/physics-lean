@@ -96,7 +96,7 @@ theorem formula {m n : ℕ} (hm : 0 < m) (hn : m ≤ n) :
     | j+2 => simpa [w] using remaining (j := j+1) (higher m n j (by omega))
   have u := Recovers.sum (range m) r
   have e : ∑ j ∈ range m, w j = H - c := by
-    simp only [w,sum_add_distrib,sum_ite_eq',mem_range,if_pos hm]
+    simp only [w,sum_add_distrib,sum_ite_eq',mem_range,ite_eq_left hm]
     by_cases t : 1 < m
     · simp [t,sub_eq_add_neg]
     have h : m = 1 := by omega

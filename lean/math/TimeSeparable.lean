@@ -25,7 +25,7 @@ def supported (n : ℕ) : Set Spatial := {g | ∀ x : ℝ, n < |x| → g.val x =
 abbrev segment (n : ℕ) := Set.Icc (-(n:ℝ)) (n:ℝ)
 
 def read (n : ℕ) (g : supported n) : C(segment n,ℝ) :=
-  ⟨fun x => g.val.val x.val,g.val.val.continuous.comp continuous_subtype_val⟩
+  ⟨fun x => g.val.val x.val,g.val.val.continuous.comp continuous_subtypeVal⟩
 
 theorem small (n : ℕ) : IsSeparable (supported n) := by
   have e : Isometry (read n) := by

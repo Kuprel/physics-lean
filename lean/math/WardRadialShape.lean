@@ -74,7 +74,7 @@ theorem Covariant.shape (h : Covariant G) (p : z ≠ 0) (i j : Index) :
 
 theorem Covariant.temporal (h : Covariant G) (p : z ≠ 0) :
     G z last last = primary G (‖z‖^2) + (‖z‖^2-z last ^ 2)*correction G (‖z‖^2) := by
-  rw [h.shape p,if_pos rfl,primary,correction,sqrt_sq (norm_nonneg _)]
+  rw [h.shape p,ite_eq_left rfl,primary,correction,sqrt_sq (norm_nonneg _)]
   have v := norm_pos_iff.mpr p
   field_simp
   ring

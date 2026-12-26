@@ -154,7 +154,7 @@ theorem wallGain_bound (h : LocalRatio D A S) (H : Set I) (f : C(I → G,ℂ))
         (R (g.comp (u 1).T - g)).comp (u i).T := by
       rw [map_sub,r]
       ext x
-      simp only [ContinuousMap.comp_apply,ContinuousMap.sub_apply,b i]
+      simp only [ContinuousMap.comp_apply,sub_apply,b i]
     dsimp only
     rw [e]
     exact ((u i).pair p _ _).le

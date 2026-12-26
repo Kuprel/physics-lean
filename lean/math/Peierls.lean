@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Low-temperature order on the square lattice
@@ -331,7 +332,7 @@ theorem dilute (n a b : ℕ) {q : ℝ} (hq : 0 < q) (small : (2:ℝ)^19*q ≤ 1/
     refine sum_le_sum fun S hs => ?_
     split_ifs with hit
     · obtain ⟨R,hr,sub⟩ := peel (mem_filter.mpr ⟨hs,hit⟩)
-      exact le_trans (by rw [if_pos sub]) (single_le_sum
+      exact le_trans (by rw [ite_eq_left sub]) (single_le_sum
         (f := fun r => if r ⊆ S then q^S.card else 0)
         (fun r _ => by split <;> positivity) hr)
     · exact sum_nonneg fun r _ => by split <;> positivity

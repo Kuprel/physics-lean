@@ -130,7 +130,7 @@ def spin (n : ℤ) : cover →* ℂˣ := (zpowGroupHom (-n)).comp root
 theorem spin_turn (n : ℤ) (t : ℝ) :
     (spin n (turn t) : ℂ) = Complex.exp (-((n:ℂ)/2*t)*I) := by
   rw [spin, MonoidHom.comp_apply, zpowGroupHom_apply, Units.val_zpow_eq_zpow_val,
-    root_turn, ← Complex.exp_int_mul]
+    root_turn, ← Complex.exp_intCast_mul]
   push_cast
   ring_nf
 

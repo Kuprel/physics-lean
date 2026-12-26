@@ -27,7 +27,6 @@ theorem wave_norm (h : 1 < p) (hp : p ≤ n) :
     inner_self_eq_norm_sq_to_K,unitFactor,Complex.conj_ofReal,Complex.ofReal_inv,
     Complex.ofReal_div,Complex.ofReal_pow,Complex.ofReal_natCast]
   field_simp
-  rw [mul_comm]
   rfl
 
 variable [NeZero n]
@@ -36,7 +35,7 @@ theorem single_norm (n : ℕ) [NeZero n] (h : 1 < p) :
     ‖single n p‖ ^ 2 = twoPoint n p := by
   by_cases hp : p ≤ n
   · rw [← (unitary n).norm_map, single_image h hp,wave_norm h hp,twoPoint_eq hp h]
-  · rw [single_above (lt_of_not_ge hp),norm_zero,zero_pow (by decide),twoPoint,if_neg hp]
+  · rw [single_above (lt_of_not_ge hp),norm_zero,zero_pow (by decide),twoPoint,ite_eq_right hp]
 
 theorem exclusion (h : 1 < p) : single n p = 0 ↔ n < p := by
   refine ⟨fun e => ?_,single_above⟩

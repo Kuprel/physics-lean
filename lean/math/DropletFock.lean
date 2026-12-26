@@ -62,7 +62,7 @@ theorem realization (hn : 0 < N) (hq : 0 < q) (i : M) :
   · intro u v
     rw [raise_coord,lower_coord,LinearMap.smul_apply,LinearMap.smul_apply,map_smul,
       map_smul,inner_smul_left,inner_smul_right,ladder_adjoint,conj_ofReal]
-  rw [coord_commute,if_pos rfl,bracket hn hq,planck]
+  rw [coord_commute,ite_eq_left rfl,bracket hn hq,planck]
   congr 1
   have sq : (Real.sqrt q:ℂ)^2 = q := by
     exact_mod_cast Real.sq_sqrt (Nat.cast_nonneg q : (0:ℝ) ≤ q)

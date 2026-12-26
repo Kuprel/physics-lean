@@ -129,7 +129,7 @@ private theorem blochRot_eq_of {U : Matrix (Fin 2) (Fin 2) ℂ} {A : Matrix (Coo
       simp only [Matrix.mul_assoc], h j, Finset.mul_sum, Matrix.trace_sum]
     simp_rw [Matrix.mul_smul, Matrix.trace_smul, pauli_mul_trace, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq]
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
     ring
   rw [blochRot, htr]
   simp
@@ -157,12 +157,13 @@ private theorem blochRot_conjTranspose (U : Matrix (Fin 2) (Fin 2) ℂ) :
     blochRot Uᴴ = (blochRot U)ᵀ := by
   ext i j
   simp only [blochRot, Matrix.transpose_apply, Matrix.conjTranspose_conjTranspose]
-  congr 2
-  calc (pauli i * Uᴴ * pauli j * U).trace = (U * (pauli i * Uᴴ * pauli j)).trace :=
-        Matrix.trace_mul_comm _ _
-    _ = (U * pauli i * Uᴴ * pauli j).trace := by simp only [Matrix.mul_assoc]
-    _ = (pauli j * (U * pauli i * Uᴴ)).trace := Matrix.trace_mul_comm _ _
-    _ = (pauli j * U * pauli i * Uᴴ).trace := by simp only [Matrix.mul_assoc]
+  have h : (pauli i * Uᴴ * pauli j * U).trace = (pauli j * U * pauli i * Uᴴ).trace :=
+    calc (pauli i * Uᴴ * pauli j * U).trace = (U * (pauli i * Uᴴ * pauli j)).trace :=
+          Matrix.trace_mul_comm _ _
+      _ = (U * pauli i * Uᴴ * pauli j).trace := by simp only [Matrix.mul_assoc]
+      _ = (pauli j * (U * pauli i * Uᴴ)).trace := Matrix.trace_mul_comm _ _
+      _ = (pauli j * U * pauli i * Uᴴ).trace := by simp only [Matrix.mul_assoc]
+  rw [h]
 
 private theorem blochRot_orthogonal {U : Matrix (Fin 2) (Fin 2) ℂ} (hU : Uᴴ * U = 1) :
     (blochRot U)ᵀ * blochRot U = 1 := by
@@ -871,7 +872,7 @@ private theorem eq_ketbra_of_corner {ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 
     intro j hj0 i
     have hz : star (Pi.single j (1 : ℂ)) ⬝ᵥ ρ *ᵥ Pi.single j 1 = 0 := by
       simp [Matrix.mulVec, dotProduct, Pi.single_apply, hd j hj0]
-    have := congrFun ((hρ.dotProduct_mulVec_zero_iff _).mp hz) i
+    have := congrFun (hρ.dotProduct_mulVec_zero_iff.mp hz) i
     simpa [Matrix.mulVec, dotProduct, Pi.single_apply] using this
   have hrow : ∀ j, j ≠ ((0 : Fin 2), (0 : Fin 2)) → ∀ i, ρ j i = 0 := by
     intro j hj0 i

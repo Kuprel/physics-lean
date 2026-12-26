@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # An essential self-adjointness criterion for dense graphs

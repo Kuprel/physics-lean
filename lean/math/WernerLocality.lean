@@ -79,7 +79,7 @@ theorem spin_projective (u : Dir) : Measurement.Projective (spin u) := by
     funext b
     cases b
     · ext i j
-      fin_cases i <;> fin_cases j <;> simp [spin,bit,Measurement.binary,ρ_eq,one_apply] <;> ring
+      fin_cases i <;> fin_cases j <;> simp [spin,bit,Measurement.binary,ρ_eq,Matrix.one_apply] <;> ring
     · rfl
   rw [e]
   apply Measurement.binary_projective _ (ρ_isHermitian _ _ _)

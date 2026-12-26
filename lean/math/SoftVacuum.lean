@@ -34,7 +34,7 @@ theorem contraction (f : Modes) :
 
 theorem virtual_value (f : Modes) (phase : ℝ) :
     virtual f phase = -(1/2:ℂ)*⟪f,f⟫_ℂ + Complex.I * phase := by
-  rw [virtual,coefficient,inner_smul_right,Complex.I_sq,sq,Module.End.mul_apply,
+  rw [virtual,coefficient,inner_smul_right,Complex.I_sq,sq,mul_apply_eq_comp,
     contraction]
   norm_num [Nat.factorial]
 
@@ -93,7 +93,7 @@ theorem remove_regulator (hm : 0 < m) (hd : 0 < d) (hdb : d ≤ b)
   apply tendsto_const_nhds.congr'
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hd)]
     with a ha had
-  rw [dif_pos (show 0 < a from ha),cancellation hm ha (le_of_lt had) hdb]
+  rw [dite_eq_left (show 0 < a from ha),cancellation hm ha (le_of_lt had) hdb]
 
 theorem resolution (hm : 0 < m) (ha : 0 < a) {d' : ℝ} (had : a ≤ d)
     (h : d < d') (hdb : d' ≤ b) (hp : p ≠ 0) (he : e ≠ 0)

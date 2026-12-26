@@ -70,7 +70,7 @@ theorem positive_slice (hc : Continuous f) (hf : StrictAntiOn (fun z => f z / z)
   have r : Continuous (fun x => harmonicS 1 x * f (a*sin x)) := by unfold harmonicS; fun_prop
   rw [funext e,mean_sub π r (g := fun x => f (a*pivot)/pivot*sinPair 1 x)
     (continuous_const.mul (sinPair_cont 1)),mean_mul,sinPair_mean,
-    if_neg (one_ne_zero : (1:ℕ) ≠ 0),mul_zero,sub_zero] at b
+    ite_eq_right (one_ne_zero : (1:ℕ) ≠ 0),mul_zero,sub_zero] at b
   exact b
 
 end

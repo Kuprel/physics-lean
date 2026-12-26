@@ -53,7 +53,7 @@ theorem commute (j : Fin n) (x : X n) :
     rw [fderiv_clm_apply hd (differentiableAt_const _), fderiv_const_apply]
     simp
   rw [h,h]
-  exact (hu.contDiffAt.isSymmSndFDerivAt (by simp; exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))) _ _
+  exact (hu.contDiffAt.isSymmSndFDerivAt (by simp)) _ _
 
 include hL hu in
 theorem translation (j : Fin n) (x : X n) :
@@ -79,14 +79,14 @@ theorem stress_identity (j : Fin n) (x : X n) :
     unfold stress
     by_cases hi : i = j
     · subst i
-      rw [if_pos rfl, if_pos rfl, fderiv_sub
+      rw [ite_eq_left rfl, ite_eq_left rfl, fderiv_sub
         ((boundary_smooth hL hu (shift_smooth hu j) j).differentiable (by simp) x)
         ((hL.comp (smooth_jet hu)).differentiable (by simp) x)]
       rfl
-    · rw [if_neg hi, if_neg hi, sub_zero, sub_zero]
+    · rw [ite_eq_right hi, ite_eq_right hi, sub_zero, sub_zero]
   unfold div
   simp_rw [h]
-  rw [Finset.sum_sub_distrib, Finset.sum_ite_eq', if_pos (Finset.mem_univ _),
+  rw [Finset.sum_sub_distrib, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _),
     ← translation hL hu j x, local_identity hL hu (shift_smooth hu j) x, div]
   abel
 

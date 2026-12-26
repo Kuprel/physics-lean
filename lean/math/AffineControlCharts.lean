@@ -54,7 +54,7 @@ theorem decoder [FiniteDimensional ℝ V] {S : Set V} (mix : Convex ℝ S)
   intro x hx
   let d : D := ⟨x -ᵥ o.val,AffineSubspace.vsub_mem_direction
     (subset_affineSpan ℝ S hx) o.property⟩
-  have hd : a x - a o = L d := (a.linearMap_vsub x o).symm
+  have hd : a x - a o = L d := (a.linear_apply_vsub x o).symm
   change (L.leftInverse (a x - a o)).val + o.val = x
   rw [hd,LinearMap.leftInverse_apply_of_inj ker]
   exact sub_add_cancel x o.val

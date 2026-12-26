@@ -62,7 +62,7 @@ private theorem joint_of_bound {Y H : Type} [NormedAddCommGroup Y] [NormedSpace 
     [NormedAddCommGroup H] [NormedSpace ℝ H] (f : Points k → (Fin k → Y) → H)
     (z : Points k) (g : Fin k → Y) (a : ContinuousAt (fun x => f x g) z)
     {C : Points k → ℝ} (c : Continuous C)
-    (l : ∀ᶠ x in 𝓝 z, ∃ M : MultilinearMap ℝ (fun _ : Fin k => Y) H,
+    (l : ∀ᶠ x in 𝓝 z, ∃ M : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => Y) H,
       0 ≤ C x ∧ (∀ u, ‖M u‖ ≤ C x * ∏ i, ‖u i‖) ∧ ∀ u, f x u = M u) :
     ContinuousAt (Function.uncurry f) (z,g) := by
   have j : Tendsto (fun x : Points k × (Fin k → Y) => f x.1 x.2 - f x.1 g)

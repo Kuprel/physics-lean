@@ -62,8 +62,8 @@ theorem off {i j : Fin n} (h : i ≠ j) : M i j = 0 := by
   have a := congrArg (fun A : Mat n => A i j) (c (phaseTest i j))
   change ((axis i Complex.I * axis j (-Complex.I))*M) i j =
     (M*(axis i Complex.I * axis j (-Complex.I))) i j at a
-  simp only [axis,diagonal_mul_diagonal,diagonal_mul,mul_diagonal,if_true,
-    if_neg h,if_neg h.symm,one_mul,mul_one] at a
+  simp only [axis,diagonal_mul_diagonal,diagonal_mul,mul_diagonal,ite_true,
+    ite_eq_right h,ite_eq_right h.symm,one_mul,mul_one] at a
   apply mul_left_cancel₀ (show 2*Complex.I ≠ 0 by exact mul_ne_zero two_ne_zero Complex.I_ne_zero)
   linear_combination a
 

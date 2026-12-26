@@ -25,7 +25,7 @@ def plane (τ q : ℝ) (N : ℕ) :=
 theorem finite (τ q : ℝ) (N : ℕ) :
     plane τ q N = q * (1 - exp (-2*τ*|q|)^N) := by
   let h : ℕ → ℝ := fun k => exp (-2*τ*|q|)^k
-  have hh (k : ℕ) : h k = exp (k * (-2*τ*|q|)) := (exp_nat_mul _ k).symm
+  have hh (k : ℕ) : h k = exp (k * (-2*τ*|q|)) := (exp_natCast_mul k _).symm
   have hs : 1 - exp (-2*τ*|q|)^N = ∑ k ∈ range N, (h k - h (k+1)) := by
     rw [sum_range_sub']
     simp [h]

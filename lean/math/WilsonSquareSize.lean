@@ -66,8 +66,8 @@ theorem Close.smear (hq : 1 ≤ q) {a c : Axis} (hc : c ≠ a) (X : Axis → ℤ
     rw [abs_le]
     omega) X
   refine s.of_le (cont_int P ?_).aestronglyMeasurable fun x => ?_
-  · exact ((continuous_subtype_val.comp ((WilsonTwistStep.frame_cont a m j X c).comp
-      (field_cont R))).sub (continuous_subtype_val.comp ((cord_cont _ c m j X).comp
+  · exact ((continuous_subtypeVal.comp ((WilsonTwistStep.frame_cont a m j X c).comp
+      (field_cont R))).sub (continuous_subtypeVal.comp ((cord_cont _ c m j X).comp
         (field_cont R)))).norm
   · rw [Real.norm_of_nonneg smear_nonneg]
     exact frame_cord hc
@@ -78,8 +78,8 @@ theorem square_cont (g : (Cell → Uni N) → Axis → (Axis → ℤ) → Uni N)
     AEStronglyMeasurable (fun x => square ℓ (g (field R x)) X c c') P := by
   have := h.prob
   have l (c : Axis) (X : Axis → ℤ) := (hg c X).comp (field_cont R)
-  exact (cont_int P ((continuous_subtype_val.comp ((l c X).mul (l c' _))).sub
-    (continuous_subtype_val.comp ((l c' X).mul (l c _)))).norm).aestronglyMeasurable
+  exact (cont_int P ((continuous_subtypeVal.comp ((l c X).mul (l c' _))).sub
+    (continuous_subtypeVal.comp ((l c' X).mul (l c _)))).norm).aestronglyMeasurable
 
 /-- **The plaquettes of the symmetric lines.** -/
 theorem Close.hubs (hq : 1 ≤ q) {c c' : Axis} (hc : c ≠ c') (X : Axis → ℤ) :

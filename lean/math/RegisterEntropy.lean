@@ -34,7 +34,7 @@ def select (D : ι → Type) [∀ i, Nonempty (D i)] (s : Finset ι) :
   onto a := by
     classical
     exact ⟨fun i => if h : i ∈ s then a ⟨i,h⟩ else Classical.arbitrary (D i),
-      funext fun i => dif_pos i.property⟩
+      funext fun i => dite_eq_left i.property⟩
   agree x y := ⟨fun h i hi => congrFun h ⟨i,hi⟩, fun h => funext fun i => h i i.property⟩
 
 /-- Disjoint blocks admit independent assignments. -/
@@ -46,8 +46,8 @@ def pair [DecidableEq ι] (a : Block D s A) (b : Block D t B)
     obtain ⟨x,rfl⟩ := a.onto i
     obtain ⟨y,rfl⟩ := b.onto j
     refine ⟨fun k => if k ∈ s then x k else y k, Prod.ext ?_ ?_⟩
-    · exact (a.agree _ _).mpr fun k hk => if_pos hk
-    · exact (b.agree _ _).mpr fun k hk => if_neg (Finset.disjoint_left.mp sep.symm hk)
+    · exact (a.agree _ _).mpr fun k hk => ite_eq_left hk
+    · exact (b.agree _ _).mpr fun k hk => ite_eq_right (Finset.disjoint_left.mp sep.symm hk)
   agree x y := by
     rw [Prod.mk.injEq, a.agree, b.agree, ← cover]
     simp only [Finset.mem_union, or_imp, forall_and]

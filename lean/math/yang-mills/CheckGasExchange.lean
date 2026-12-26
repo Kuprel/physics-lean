@@ -46,9 +46,9 @@ theorem ordinary_id (H : Activities G c) (p : BudgetPoint) (U : Config G c) :
   have e : H.admissible p U b ↔ Covers (footprint H) (inventory H) (flags p.threshold U) b :=
     Iff.rfl
   by_cases y : H.admissible p U b
-  · rw [if_pos y,if_pos (e.mp y),Complex.ofReal_prod]
+  · rw [ite_eq_left y,ite_eq_left (e.mp y),Complex.ofReal_prod]
     rfl
-  rw [if_neg y,if_neg (mt e.mpr y),Complex.ofReal_zero]
+  rw [ite_eq_right y,ite_eq_right (mt e.mpr y),Complex.ofReal_zero]
 
 theorem charge_paid (h : H.KBound p w) (a : w ≤ 1) (U : Config G c) :
     Paid (inventory H) (bill (work H p) p.supportExponent (charge H U)) := by

@@ -127,6 +127,7 @@ theorem norm_exp_aux (a b : ℝ) :
   rw [Complex.norm_exp]
   simp
 
+set_option maxHeartbeats 1000000 in
 /-- **Gaussian Poisson summation with a shift**: for `y > 0`,
 `∑_m exp(-π (m + c)² / y) = √y ∑_k exp(-π y k²) cos(2π k c)`. -/
 theorem poisson_shift (c : ℝ) {y : ℝ} (hy : 0 < y) :
@@ -177,6 +178,8 @@ theorem quad_split (x : ℝ) {y : ℝ} (hy : 0 < y) (p : ℤ × ℤ) :
   congr 1
   linear_combination (-π * (p.2 : ℝ) ^ 2 * y) * h
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1000000 in
 /-- One row of the theta series, summed over `m` by Poisson summation. -/
 theorem row_eq (x : ℝ) {y : ℝ} (hy : 0 < y) (n : ℤ) :
     ∑' m : ℤ, Real.exp (-π * ((m : ℝ) + n * x) ^ 2 / y) * Real.exp (-π * y * (n : ℝ) ^ 2) =
@@ -224,6 +227,8 @@ theorem quad_row (x y : ℝ) (m : ℤ) : -π * quad x y (m, 0) = -π * ((m : ℝ
   simp only [quad, Int.cast_zero, zero_mul, add_zero]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1000000 in
 /-- `√y ≤ Θ(x + iy)`: the terms with `n = 0` alone sum to `√y ∑_k exp(-π y k²) ≥ √y`. -/
 theorem sqrt_le_thetaXY (x : ℝ) {y : ℝ} (hy : 0 < y) : √y ≤ thetaXY x y := by
   have hrow : ∑' m : ℤ, Real.exp (-π * ((m : ℝ) + 0) ^ 2 / y) ≤ thetaXY x y := by

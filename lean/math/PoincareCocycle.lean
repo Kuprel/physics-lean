@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Central terms in the Poincaré Lie algebra in 3+1 dimensions

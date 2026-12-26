@@ -49,7 +49,7 @@ private theorem last_growth {n : ℕ} {v : ℕ → ℤ} (hn : 3 ≤ n)
     simpa using last_ge hle
   have hsub (s : Finset ℕ) (hs : s ⊆ range n) :
       ∏ i ∈ s, weylFactor v i n ≤ ∏ i ∈ range n, weylFactor v i n :=
-    Finset.prod_le_prod_of_subset_of_one_le hs
+    Finset.prod_le_prod_of_subset_of_one_le₀ hs
       (fun i hi => zero_le_one.trans (h1 _ (hs hi))) (fun i hi _ => h1 i hi)
   rcases hl with h|h
   · refine le_trans ?_ (hsub {0} (singleton_subset_iff.mpr (mem_range.mpr (by omega))))
@@ -116,7 +116,7 @@ theorem weylDim_quadratic {N : ℕ} {v : ℕ → ℤ} (hN : 3 ≤ N)
         nlinarith [sq_nonneg (n : ℝ)]
       refine he.trans ?_
       rw [← last_factors_two n]
-      refine prod_le_prod (fun _ _ => by positivity) fun k hk => ?_
+      refine prod_le_prod₀ (fun _ _ => by positivity) fun k hk => ?_
       have hk' := mem_range.mp hk
       have ha : v n + (↑(2 : ℕ) : ℤ) ≤ v (n - 1 - k) := by
         rw [hc (n - 1 - k) (by omega)]
@@ -141,11 +141,11 @@ theorem weylDim_quadratic {N : ℕ} {v : ℕ → ℤ} (hN : 3 ≤ N)
       have htel := weyl_telescopes n
       obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
       rw [Finset.prod_range_succ'] at htel ⊢
-      simp only [Nat.succ_ne_zero, if_false, if_true, mul_one]
+      simp only [Nat.succ_ne_zero, ite_false, ite_true, mul_one]
       norm_num at htel ⊢
       linarith
     rw [← hprod, ← Finset.prod_range_reflect (fun i => weylFactor v i n)]
-    refine prod_le_prod (fun i _ => by split <;> positivity) fun k hk => ?_
+    refine prod_le_prod₀ (fun i _ => by split <;> positivity) fun k hk => ?_
     have hk' := mem_range.mp hk
     split
     · have ha : v n + (↑(0 : ℕ) : ℤ) ≤ v (n - 1 - k) := by
@@ -166,7 +166,7 @@ def singlet (N : ℕ) : SUWeight N :=
 
 /-- The defining representation in the chosen SU(N) representatives. -/
 def defining (hN : 3 ≤ N) : SUWeight N :=
-  ⟨fundamental N, by rw [entry_fundamental (by omega), if_neg (by omega)]⟩
+  ⟨fundamental N, by rw [entry_fundamental (by omega), ite_eq_right (by omega)]⟩
 
 /-- The dual of the defining representation, shifted to have final entry zero. -/
 def dualDefining (N : ℕ) : SUWeight N where
@@ -188,7 +188,7 @@ theorem dimension_dual (hN : 3 ≤ N) : dimension (dualDefining N).val = N := by
   let v := entry (dualDefining (n+1)).val.val
   have ho (i : ℕ) (hi : i < n) : v i = 1 := by
     dsimp only [v]
-    rw [entry_dual (by omega), if_pos (by omega)]
+    rw [entry_dual (by omega), ite_eq_left (by omega)]
   have hz : v n = 0 := (dualDefining (n+1)).property
   have hf : Flat n v := fun i hi => (ho i hi).trans (ho 0 (by omega)).symm
   change weylDim (n+1) v = _
@@ -205,7 +205,7 @@ theorem casimirSU_dual (hN : 3 ≤ N) :
   let v := entry (dualDefining (n+1)).val.val
   have ho (i : ℕ) (hi : i < n) : v i = 1 := by
     dsimp only [v]
-    rw [entry_dual (by omega), if_pos (by omega)]
+    rw [entry_dual (by omega), ite_eq_left (by omega)]
   have hz : v n = 0 := (dualDefining (n+1)).property
   have hsum : ∑ i ∈ range (n+1), v i = (n : ℤ) := by
     rw [sum_range_succ, hz, add_zero, sum_congr rfl (fun i hi => ho i (mem_range.mp hi))]
@@ -230,9 +230,9 @@ private theorem defining_distinct (hN : 3 ≤ N) :
     singlet N ≠ defining hN ∧ singlet N ≠ dualDefining N ∧ defining hN ≠ dualDefining N := by
   have ha : (singlet N).val.val ⟨0, by omega⟩ = 0 := rfl
   have hb : (defining hN).val.val ⟨0, by omega⟩ = 1 := rfl
-  have hc : (dualDefining N).val.val ⟨0, by omega⟩ = 1 := if_pos (by dsimp; omega)
+  have hc : (dualDefining N).val.val ⟨0, by omega⟩ = 1 := ite_eq_left (by dsimp; omega)
   have hd : (defining hN).val.val ⟨1, by omega⟩ = 0 := rfl
-  have he : (dualDefining N).val.val ⟨1, by omega⟩ = 1 := if_pos (by dsimp; omega)
+  have he : (dualDefining N).val.val ⟨1, by omega⟩ = 1 := ite_eq_left (by dsimp; omega)
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
   · rw [h, hb] at ha
     contradiction

@@ -55,7 +55,7 @@ theorem generator_bracket (r : ℝ) (s : Bool) (a b c d e f : ℝ) :
       I • generator r s (b*f-c*e) (c*d-a*f) 0 := by
   apply on_basis
   intro k
-  simp only [LinearMap.sub_apply,Module.End.mul_apply,LinearMap.smul_apply,generator_mode,
+  simp only [LinearMap.sub_apply,mul_apply_eq_comp,LinearMap.smul_apply,generator_mode,
     responseMode,map_add,map_smul,add_sub_cancel_right,sub_add_cancel]
   unfold up downCoeff weight
   push_cast

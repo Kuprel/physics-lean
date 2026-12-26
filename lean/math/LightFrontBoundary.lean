@@ -43,7 +43,7 @@ theorem weak {u v : ℝ → One} {b c : ℝ}
     (fun n => ?_) (edge_limit hu k) (edge_limit hv k)
   obtain ⟨g,hg⟩ := ha n
   have gi : Integrable (fun p => ‖g p‖ * B) :=
-    (memLp_one_iff_integrable.mp (g.memLp 1 volume)).norm.mul_const B
+    (memLp_one_iff_integrable.mp (g.memLp 1 one_ne_zero volume)).norm.mul_const B
   let G := fun p z => conj (g p) * F p z
   have reg : Regular (fun z => ∫ p, G p z) := by
     refine StripIntegral.regular (F:=G) ?_ (ae_of_all _ fun p =>
@@ -56,7 +56,7 @@ theorem weak {u v : ℝ → One} {b c : ℝ}
       (∫ p, G p z) = ⟪a n,w⟫_ℂ := by
     rw [← hg,SchwartzMap.toLpCLM_apply,L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [g.coeFn_toLp 2 volume,e] with p h i
+    filter_upwards [g.coeFn_toLp two_ne_zero volume,e] with p h i
     simp only [G,RCLike.inner_apply,h,i,mul_comm]
   exact ⟨_,reg,fun t => eq _ _ (l t),fun t => eq _ _ (r t)⟩
 

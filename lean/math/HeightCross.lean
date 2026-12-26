@@ -23,7 +23,7 @@ theorem residual (p q : relative N) (a b : ℕ) :
   rw [norm_mul,norm_pow,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hy]
   have s := estimate p b true hy
   have t := estimate q a false hy
-  simp only [Droplet.Multipole.move,Bool.false_eq_true,if_false,if_true] at s t
+  simp only [Droplet.Multipole.move,Bool.false_eq_true,ite_false,ite_true] at s t
   refine le_trans (mul_le_mul_of_nonneg_left
     ((norm_inner_le_norm _ _).trans
       (mul_le_mul s t (norm_nonneg _) (le_trans (norm_nonneg _) s))) (sq_nonneg _)) ?_

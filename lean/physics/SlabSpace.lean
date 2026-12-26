@@ -156,7 +156,7 @@ theorem vector_time (u : Packet) {s : ℝ} (hs : 0 ≤ s) :
     apply Subtype.ext
     change center ht (obs ht u) = T ht (clock 0) _
     rw [show clock 0 = 0 by ext; simp [clock,ForwardShift.rounded],ForwardShift.zero]
-  rw [P,dif_pos p,transfer,A.action]
+  rw [P,dite_eq_left p,transfer,A.action]
   rfl
 
 theorem lifted (u : Packet) {s : ℝ} (hs : 0 ≤ s) :
@@ -186,7 +186,7 @@ def operator : ScalarHamiltonian.K A →L[ℂ] ScalarHamiltonian.K A :=
 theorem op_bound (x : ScalarHamiltonian.K A) : ‖operator C A B x‖ ≤ 4*‖x‖ := by
   have d : ‖lift C A (skip ht)‖ ≤ 2 :=
     ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (lift_le C A (skip ht))
-  rw [operator,ContinuousLinearMap.comp_apply]
+  change ‖ContinuousLinearMap.adjoint (lift C A (skip ht)) (lift C A B x)‖ ≤ _
   apply le_trans (ContinuousLinearMap.le_opNorm _ _)
   rw [LinearIsometryEquiv.norm_map]
   exact (mul_le_mul d (lift_le C A B x) (norm_nonneg _) (by norm_num)).trans_eq (by ring)
@@ -195,7 +195,9 @@ theorem matrix (u w : Packet) {s r : ℝ} (hs : 0 ≤ s) (hr : 0 ≤ r) :
     ⟪(ScalarHamiltonian.flow A).T s (ket A u),
       operator C A B ((ScalarHamiltonian.flow A).T r (ket A w))⟫_ℂ =
     (pairing ht (B.op (translated w r).val) (translated u s).val : ℂ) := by
-  rw [operator,ContinuousLinearMap.comp_apply,ContinuousLinearMap.adjoint_inner_right,
+  change ⟪(ScalarHamiltonian.flow A).T s (ket A u),ContinuousLinearMap.adjoint (lift C A (skip ht))
+    (lift C A B ((ScalarHamiltonian.flow A).T r (ket A w)))⟫_ℂ = _
+  rw [ContinuousLinearMap.adjoint_inner_right,
     lifted C A (skip ht) u hs,lifted C A B w hr,PositiveTime.symm]
   change ComplexOrbit.form (pack 0 (onLocal C (skip ht) (translated u s)) 0)
     (pack 0 (onLocal C B (translated w r)) 0) = _

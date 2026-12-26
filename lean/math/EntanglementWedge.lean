@@ -48,11 +48,11 @@ theorem lift_iff {P : Matrix B B ℂ} {L : Matrix Y Y ℂ} :
   have e (x : X) (a : A) (b : B) (y : Y) :
       (((1 : Matrix A A ℂ) ⊗ₖ P) * V) (a,b) (x,y) =
       (P * block (slice V x) a) b y := by
-    simp [Matrix.mul_apply,Fintype.sum_prod_type,one_apply,slice,block,ite_mul]
+    simp [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,slice,block,ite_mul]
   have f (x : X) (a : A) (b : B) (y : Y) :
       (V * ((1 : Matrix X X ℂ) ⊗ₖ L)) (a,b) (x,y) =
       (block (slice V x) a * L) b y := by
-    simp [Matrix.mul_apply,Fintype.sum_prod_type,one_apply,slice,block,ite_mul]
+    simp [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,slice,block,ite_mul]
   constructor
   · intro h x a
     ext b y
@@ -116,7 +116,7 @@ theorem attach_output (V : Matrix (A × B) (X × Y) ℂ) (c : X → ℂ) (ρ : M
   ext b d
   simp only [kept,ptraceA_apply,Fintype.sum_prod_type,Matrix.mul_apply,attach,of_apply,
     conjTranspose_apply,star_mul,kronecker_apply,diagonal_apply,ite_mul,mul_ite,zero_mul,mul_zero,
-    ← Finset.ite_sum_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    ← Finset.ite_sum_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun x _ =>
     Finset.sum_congr rfl fun j _ => ?_

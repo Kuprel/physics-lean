@@ -84,7 +84,7 @@ theorem empty_norm : ⟪empty,empty⟫_ℂ = 1 :=
 private theorem empty_power (d : ℕ) (v : Space M) :
     ⟪tensor [], power (d+2) v⟫_ℂ = 0 := by
   classical
-  rw [tensor, ket, lp.inner_single_left, power_at, if_neg (by simp), inner_zero_right]
+  rw [tensor, ket, lp.inner_single_left, power_at, ite_eq_right (by simp), inner_zero_right]
 
 theorem empty_orthogonal (p : ℕ) (s : Site) : ⟪empty,composite (p+2) s⟫_ℂ = 0 :=
   empty_power p (coordinates.repr (free s))

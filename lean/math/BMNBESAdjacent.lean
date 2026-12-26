@@ -42,7 +42,7 @@ theorem logarithmic (hj : 0 < j) (l : ℕ) :
     continuous_const.mul (c.mul b)
   simp only [moment,separated_log]
   erw [square_add π (f.add g) u,square_add π f g]
-  simp only [square_mul,square_product,sinPair_mean,if_neg (by omega : j+l ≠ 0),
+  simp only [square_mul,square_product,sinPair_mean,ite_eq_right (by omega : j+l ≠ 0),
     zero_mul,mul_zero,add_zero,log_mean (by omega : 0 < j+l),adjacent]
   by_cases e : l = 0
   · subst l

@@ -43,7 +43,7 @@ theorem lift_route (a : Axis) (p : Axis → ℤ) (n : ℕ) : Route p (lift a p n
   | succ n ih =>
     refine ih.append ?_
     have r := Route.cons (a := ((p + n • unit a,a),true)) (Route.nil _)
-    simp only [source,target,if_true] at r
+    simp only [source,target,ite_true] at r
     rwa [add_assoc,← succ_nsmul] at r
 
 theorem drop_route (a : Axis) (p : Axis → ℤ) (n : ℕ) : Route (p + n • unit a) (drop a p n) p := by
@@ -53,8 +53,8 @@ theorem drop_route (a : Axis) (p : Axis → ℤ) (n : ℕ) : Route (p + n • un
     exact Route.nil p
   | succ n ih =>
     have r := Route.cons (a := ((p + n • unit a,a),false)) (l := drop a p n) (q := p)
-      (by simpa only [target,Bool.false_eq_true,if_false] using ih)
-    simp only [source,Bool.false_eq_true,if_false] at r
+      (by simpa only [target,Bool.false_eq_true,ite_false] using ih)
+    simp only [source,Bool.false_eq_true,ite_false] at r
     rwa [add_assoc,← succ_nsmul] at r
 
 theorem mem_lift {a : Axis} {p : Axis → ℤ} {n : ℕ} {e : Cell} (h : e ∈ (lift a p n).map Prod.fst) :

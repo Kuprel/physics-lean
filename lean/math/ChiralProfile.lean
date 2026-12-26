@@ -52,7 +52,7 @@ theorem light_profile (j : ℕ) {p : Point} (hp : Inside p) :
 
 theorem combine_phases (k : ℕ) (t φ : ℝ) :
     phase k t * turn k φ = angle (φ-t)^k := by
-  simp only [turn,phase,angle,← Complex.exp_add,← Complex.exp_nat_mul,
+  simp only [turn,phase,angle,← Complex.exp_add,← Complex.exp_natCast_mul,
     Complex.ofReal_sub,Complex.ofReal_neg,Int.cast_natCast,Complex.ofReal_natCast]
   congr 1
   ring

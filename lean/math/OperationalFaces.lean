@@ -36,7 +36,7 @@ theorem shared {x : Joint T U} (hx : x ∈ cone (range (data E))) (e : T) (f : U
     mismatch e f x = 0 ↔ x (some e) none = x (some e) (some f) ∧
       x none (some f) = x (some e) (some f) := by
   change cell e f (true,false) x + cell e f (false,true) x = 0 ↔ _
-  rw [add_eq_zero_iff_of_nonneg (nonnegative E hx e f _) (nonnegative E hx e f _)]
+  rw [add_eq_zero_iff_of_nonneg_left (nonnegative E hx e f _) (nonnegative E hx e f _)]
   exact and_congr sub_eq_zero sub_eq_zero
 end Mismatch
 end

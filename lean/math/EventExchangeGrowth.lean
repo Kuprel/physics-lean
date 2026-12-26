@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From increments to leading growth

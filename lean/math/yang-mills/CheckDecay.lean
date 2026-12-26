@@ -150,9 +150,9 @@ def endNodes (C : WilsonFamily g) (A : ℕ) : Nodes :=
 theorem end_approx (C : WilsonFamily g) (A : ℕ) : Approx C (endNodes C A) := by
   intro x i
   by_cases e : time x < -(A:ℝ)
-  · simp only [endNodes,if_pos e]
+  · simp only [endNodes,ite_eq_left e]
     exact Approx.moved (symmetric_approx C) _ _ _
-  · simp only [endNodes,if_neg e]
+  · simp only [endNodes,ite_eq_right e]
     exact symmetric_approx C _ _
 
 theorem inverse_step (C : WilsonFamily g) (N m k : ℕ) :
@@ -179,7 +179,7 @@ theorem delta_wrap (C : WilsonFamily g) (N m : ℕ) {a b : ℕ}
     have q : (C.denominator N).val*a + (C.denominator N).val*b =
         (C.period m * C.denominator N).val := by
       rw [← Nat.mul_add,e,PNat.mul_coe,mul_comm]
-    simp only [delta,Pi.add_apply,if_true,Pi.zero_apply,← Nat.cast_add,q,ZMod.natCast_self]
+    simp only [delta,Pi.add_apply,ite_true,Pi.zero_apply,← Nat.cast_add,q,ZMod.natCast_self]
   · simp [delta,t,-PNat.mul_coe]
 
 theorem end_values (D : WilsonData B C) (c : WilsonTrajectory B C) {w : Raw C}
@@ -202,7 +202,7 @@ theorem end_values (D : WilsonData B C) (c : WilsonTrajectory B C) {w : Raw C}
     have r : node C (endNodes C A) N m (v.1 + b) =
         node C (moved b (symmetric C)) N m (v.1 + b) := by
       funext i
-      simp only [node,endNodes,if_pos e]
+      simp only [node,endNodes,ite_eq_left e]
       rfl
     exact congrArg (fun p => C.insertion N m v.2 p U) r
   rw [show shift (-((2*A:ℕ):ℝ)) w = move b w from rfl,t,value_move D]
@@ -225,7 +225,7 @@ theorem end_reflected (D : WilsonData B C) {w : Raw C} {A : ℕ} (u : Fits w A)
     exact not_lt.mpr (neg_le_neg (u x (List.mem_reverse.mp hx)).le)
   have r : node C (endNodes C A) N m z.1 = node C (symmetric C) N m z.1 := by
     funext i
-    simp only [node,endNodes,if_neg h]
+    simp only [node,endNodes,ite_eq_right h]
   exact congrArg (fun p => C.insertion N m z.2 p U) r
 
 theorem orbit_transfer (D : WilsonData B C) (p : ℕ → ℕ) {w : Raw C} (a : w ∈ Future C)

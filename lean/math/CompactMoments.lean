@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Detecting a nonzero continuous coefficient by a moment
@@ -91,7 +92,7 @@ theorem detect [μ.IsOpenPosMeasure] (p : I → C(X,ℂ)) (one : ∃ i, p i = 1)
     exact sub (show f ∈ S from (mul_one f) ▸ hf.1 1 hs)
   have c : Continuous (fun t => ‖v t‖^2) := by fun_prop
   have pos : 0 < ∫ t, ‖v t‖^2 ∂μ :=
-    c.integral_pos_of_hasCompactSupport_nonneg_nonzero (.of_compactSpace _)
+    c.integral_pos_of_hasCompactSupport_nonneg_ne_zero (.of_compactSpace _)
       (fun _ => sq_nonneg _) (x := x) (pow_ne_zero _ (norm_ne_zero_iff.mpr ne))
   apply pos.ne'
   apply Complex.ofReal_injective

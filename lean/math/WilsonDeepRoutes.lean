@@ -40,7 +40,7 @@ theorem site_inj {c y z c' y' z' : ℕ} (h : site c y z = site c' y' z') :
   have a := congrFun h 1
   have b := congrFun h 2
   have d := congrFun h 3
-  simp only [site,if_true,if_neg axis21,if_neg axis31,if_neg axis32] at a b d
+  simp only [site,ite_true,ite_eq_right axis21,ite_eq_right axis31,ite_eq_right axis32] at a b d
   exact ⟨by exact_mod_cast a,by exact_mod_cast b,by exact_mod_cast d⟩
 
 /-! ## The routes -/
@@ -99,8 +99,8 @@ theorem walk_route (y z : ℕ → ℕ) (n : ℕ) :
       simpa using site_right n (y n) (z n) 1
     have a := Route.cons (a := ((site n (y n) (z n),1),true))
       (l := jog (n+1) (y n) (z n) (y (n+1)) (z (n+1))) (q := site (n+1) (y (n+1)) (z (n+1))) (by
-        simpa only [target,if_true,o] using jog_route (n+1) (y n) (z n) (y (n+1)) (z (n+1)))
-    simpa only [source,if_true] using a
+        simpa only [target,ite_true,o] using jog_route (n+1) (y n) (z n) (y (n+1)) (z (n+1)))
+    simpa only [source,ite_true] using a
 
 theorem mem_climb {c z y y' : ℕ} {e : Cell} (h : e ∈ (climb c z y y').map Prod.fst) :
     ∃ i ∈ span y y', e = (site c i z,2) := by
@@ -267,7 +267,7 @@ theorem common_walk (y z y' z' : ℕ → ℕ) (n : ℕ) :
         (q : e ∈ B c ∪ C c) : e ∈ A ∪ W := by
       subst x
       exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨c,Finset.mem_range.mpr l,by
-        rw [if_pos ⟨m,m'⟩]; exact q⟩)
+        rw [ite_eq_left ⟨m,m'⟩]; exact q⟩)
     rcases mem_walk a with ⟨c,l,r⟩ | ⟨c,l,m,u⟩ <;> rcases mem_walk b with ⟨d,l',r'⟩ | ⟨d,l',m',v⟩
     · obtain ⟨x,p,q⟩ := site_inj (congrArg Prod.fst (r.symm.trans r'))
       subst x
@@ -291,7 +291,7 @@ theorem common_walk (y z y' z' : ℕ → ℕ) (n : ℕ) :
     have inB (h : Meets z z' c) (q : (∃ i < y c, e = (site (c+1) i (z c),2)) ∨
         ∃ i < y (c+1), e = (site (c+1) i (z (c+1)),2)) : e ∈ B c ∪ C c := by
       refine Finset.mem_union_left _ ?_
-      simp only [B,if_pos h]
+      simp only [B,ite_eq_left h]
       rcases q with ⟨i,hi,r⟩ | ⟨i,hi,r⟩
       · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,r.symm⟩)
       exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,r.symm⟩)
@@ -327,9 +327,9 @@ theorem common_walk (y z y' z' : ℕ → ℕ) (n : ℕ) :
       exact Finset.card_image_le.trans_eq (Finset.card_range _)
     simp
   by_cases h : Moves y z c ∧ Moves y' z' c
-  · rw [if_pos h,if_pos h]
+  · rw [ite_eq_left h,ite_eq_left h]
     exact (Finset.card_union_le _ _).trans (Nat.add_le_add b Finset.card_image_le)
-  rw [if_neg h,if_neg h]
+  rw [ite_eq_right h,ite_eq_right h]
   exact Finset.card_empty.le
 
 /-! ## The holonomy -/
@@ -378,7 +378,7 @@ theorem hol_walk (y z : ℕ → ℕ) (n : ℕ) (x : Cell → G) :
   induction n with
   | zero => simp [walk,hol,track]
   | succ n ih =>
-    rw [walk,hol_append,ih,hol,hol_jog,track,rung,if_pos rfl]
+    rw [walk,hol_append,ih,hol,hol_jog,track,rung,ite_eq_left rfl]
     group
 
 /-- The rectangle between two depths at height 0. -/

@@ -48,7 +48,7 @@ theorem slope_cost (A : I → ℝ) {r : I → ℝ} (hr : 0 ≤ r) (i : I) :
         ∑ j ∈ univ.erase i, (r j + A j / (1 + r j)) :=
       sum_congr rfl fun j hj => by simp [inc,(mem_erase.mp hj).1]
     rw [e]
-    simp only [inc,if_true]
+    simp only [inc,ite_true]
     ring
   unfold Step
   simp_rw [eq]

@@ -55,9 +55,9 @@ theorem stemValue_cont (k j : ℕ) : Continuous (fun V : Strip k → L => stemVa
   | zero => exact continuous_const
   | succ j h =>
     by_cases q : j < k
-    · simp only [stemValue,dif_pos q]
+    · simp only [stemValue,dite_eq_left q]
       exact h.mul (continuous_apply _)
-    · simpa only [stemValue,dif_neg q,mul_one] using h
+    · simpa only [stemValue,dite_eq_right q,mul_one] using h
 
 def loopMap (k : ℕ) (L : Type) [Group L] [TopologicalSpace L] [IsTopologicalGroup L] :
     C(Strip k → L,Fin k → L) :=
@@ -74,7 +74,7 @@ theorem stem_value (a : k < c.val) (x : Site c) (U : Config G c)
   induction j with
   | zero => rfl
   | succ j h =>
-    rw [stem,travel_append,stem_stop,h (by omega),stemValue,dif_pos (by omega)]
+    rw [stem,travel_append,stem_stop,h (by omega),stemValue,dite_eq_left (by omega)]
     simp only [travel,Step.pos_read,mul_one]
     rfl
 

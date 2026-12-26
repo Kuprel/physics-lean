@@ -24,9 +24,9 @@ theorem motion (v : States P) (t : ℝ) (m : ℕ) (x : Config m) :
   apply congrArg (fun b => symmetrize b x)
   funext p
   by_cases h : Meets P p
-  · rw [row,row,dif_pos h,dif_pos h]
+  · rw [row,row,dite_eq_left h,dite_eq_left h]
     rfl
-  rw [row,row,dif_neg h,dif_neg h,mul_zero]
+  rw [row,row,dite_eq_right h,dite_eq_right h,mul_zero]
 
 theorem index_ext (a b : Index P) (h : ∀ j, a.2.val j = b.2.val j) : a = b := by
   rcases a with ⟨m,p,hp⟩

@@ -79,7 +79,7 @@ theorem crossing_of_floor (a : i ∈ side timeAxis) (h : M.TailFloor i D) :
     exact (u s r b) (k.mono fun _ j => j.not_ge)
   have p := (M.reading_limit n).eventually (lt_mem_nhds (M.level_pos n))
   obtain ⟨b,c,d,f⟩ := (k.and (v.and p)).exists
-  rw [lateral,dif_pos a] at c
+  rw [lateral,dite_eq_left a] at c
   apply d
   refine ⟨_,_,?_,c.le.trans (neg_nonpos.mpr (div_nonneg (le_of_lt f) (by norm_num)))⟩
   rwa [norm_smul,axis_norm,mul_one,Real.norm_eq_abs,sq_abs]

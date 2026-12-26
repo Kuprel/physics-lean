@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # An approximate quantum Singleton bound for two erasure patterns
@@ -99,7 +100,7 @@ private theorem fiber [DecidableEq B] [DecidableEq C]
   intro M
   ext b b'
   have h := congrArg (fun X : Matrix (B × C) (B × C) ℂ => X (b,c) (b',c)) hu
-  simpa [M,Matrix.mul_apply,one_apply] using h
+  simpa [M,Matrix.mul_apply,Matrix.one_apply] using h
 
 /-- The decoder sees BC. The pure ancillary vector may depend on the
 lost wires, and also on a register D that neither party receives. -/

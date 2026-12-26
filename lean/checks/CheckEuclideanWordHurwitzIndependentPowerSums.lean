@@ -34,13 +34,13 @@ example {n : ℕ} (N : ℕ) (σ : Equiv.Perm (Fin n)) :
 /-- Written out: cycle lengths, and a factor `p₁` for every fixed point. -/
 example {n : ℕ} (N : ℕ) (σ : Equiv.Perm (Fin n)) :
     cycleSum N σ = (σ.cycleType.map (MvPolynomial.psum (Fin N) ℚ)).prod *
-      MvPolynomial.psum (Fin N) ℚ 1 ^ (n - σ.support.card) :=
+      MvPolynomial.psum (Fin N) ℚ 1 ^ (n - σ.supportFinset.card) :=
   cycleSum_eq_prod_cycleType N σ
 
 /-- The identity permutation gives `p₁ ^ n`. -/
 example {n : ℕ} (N : ℕ) :
     cycleSum N (1 : Equiv.Perm (Fin n)) = MvPolynomial.psum (Fin N) ℚ 1 ^ n := by
-  rw [cycleSum_eq_prod_cycleType, Equiv.Perm.cycleType_one, Equiv.Perm.support_one]
+  rw [cycleSum_eq_prod_cycleType, Equiv.Perm.cycleType_one, Equiv.Perm.supportFinset_one]
   simp
 
 /-- The product over the orbits, indexed by the orbit labels. -/

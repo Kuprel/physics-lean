@@ -227,8 +227,10 @@ def Loom.copy_fuzzy (hb : 0 < b) (h k : Λ) (ω : Ω) (h' k' : Λ) (ω' : Ω) :
     C(Cell → G,Frob I →L[ℝ] Frob I) :=
   ⟨fun z => smear b (fun x => word (T.letters h k ω) (fuse J x))
       (fun x => word (T.letters h' k' ω') (fuse J x)) (look R (Loom.spot_copy T m) (fold z))
-      (look R (Loom.spot_copy T m) z),
-    smear_cont hb (fuse_wild J _) (fuse_wild J _) ((look_cont _).comp fold_cont) (look_cont _)⟩
+      (look R (Loom.spot_copy T m) z),by
+    have : FirstCountableTopology (Cell → G) :=
+      TopologicalSpace.SecondCountableTopology.to_firstCountableTopology _
+    exact smear_cont hb (fuse_wild J _) (fuse_wild J _) ((look_cont _).comp fold_cont) (look_cont _)⟩
 
 /-- The transport by the matrix of the loom with noise in the copies. -/
 def Loom.copy_blur (hb : 0 < b) : C(Cell → G,Frob (Λ × I) →L[ℝ] Frob (Λ × I)) :=
@@ -267,7 +269,7 @@ theorem Loom.copy_woven (hb : 0 < b) :
   have j2 (h' k' : Λ) := integrable_finsetSum Finset.univ fun ω (_ : ω ∈ Finset.univ) => j1 h' k' ω
   have j3 (h' : Λ) := integrable_finsetSum Finset.univ fun k' (_ : k' ∈ Finset.univ) => j2 h' k'
   rw [integral_finsetSum _ fun h' _ => j3 h']
-  simp only [ContinuousMap.sum_apply,ContinuousMap.smul_apply]
+  simp only [sum_apply,smul_apply]
   refine Finset.sum_congr rfl fun h' _ => ?_
   rw [integral_finsetSum _ fun k' _ => j2 h' k']
   refine Finset.sum_congr rfl fun k' _ => ?_

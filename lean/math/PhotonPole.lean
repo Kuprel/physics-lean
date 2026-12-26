@@ -58,12 +58,12 @@ theorem threshold :
   have pos : 0 < law evolution (single f) univ :=
     a.1.trans_le (measure_mono (subset_univ _))
   refine ⟨f,pulse_orthogonal f,?_,?_,by simpa using vertical_weight f 0⟩
-  · rw [mass_atom,if_pos rfl,← show (law evolution (single f)).real univ = ‖single f‖^2
+  · rw [mass_atom,ite_eq_left rfl,← show (law evolution (single f)).real univ = ‖single f‖^2
       from (data evolution).mass _]
     exact ENNReal.toReal_pos pos.ne' (measure_ne_top _ _)
   · intro δ hd g
     have u : 0 < massLaw (pulseState f) (Ioo 0 δ) := by
-      rw [pulse_mass,Measure.add_apply]
+      rw [pulse_mass,add_apply]
       exact (h δ hd).1.trans_le le_add_self
     unfold Gap at g
     rw [ae_restrict_iff' (measurableSet_singleton _).compl] at g

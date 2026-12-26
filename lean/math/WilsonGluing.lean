@@ -127,7 +127,7 @@ theorem square_bound_sub (a b : Sheet X) :
   rw [← integral_add (j a) (j b),← integral_const_mul]
   apply integral_mono (j _) (((j a).add (j b)).const_mul _)
   intro p
-  simp only [ContinuousMap.sub_apply,Pi.add_apply]
+  simp only [sub_apply,Pi.add_apply]
   exact (pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le (a p) (b p)) 2).trans
     (by nlinarith [sq_nonneg (‖a p‖ - ‖b p‖)])
 
@@ -149,7 +149,7 @@ theorem sheet_sub (J : C((X × X) × X,X)) (a b : C(X,ℂ)) :
     sheet μ J (a-b) = sheet μ J a - sheet μ J b := by
   apply ContinuousMap.ext
   intro p
-  simp only [sheet_apply,ContinuousMap.sub_apply]
+  simp only [sheet_apply,sub_apply]
   exact integral_sub (compact_int (by fun_prop)) (compact_int (by fun_prop))
 
 end

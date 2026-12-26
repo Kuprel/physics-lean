@@ -78,9 +78,9 @@ theorem Separates.origin (s : Separates S (b ∪ c) P Z)
   have m : i ∈ b ∪ c := (swap_union P b c) ▸ mem_union_left _ h
   rw [mem_swapIn,if_congr (s _ m _ a) rfl rfl] at h
   by_cases q : x ∈ Z
-  · rw [if_pos q] at h
+  · rw [ite_eq_left q] at h
     exact ⟨fun _ => h,fun r => False.elim (r q)⟩
-  rw [if_neg q] at h
+  rw [ite_eq_right q] at h
   exact ⟨fun r => False.elim (q r),fun _ => h⟩
 
 theorem Covers.exchange (u : Covers S A D b) (v : Covers S A E c)
@@ -110,11 +110,11 @@ theorem Covers.exchange (u : Covers S A D b) (v : Covers S A E c)
   by_cases g : x ∈ Z
   · rw [e x g,← v.2] at h
     obtain ⟨i,r,t⟩ := mem_biUnion.mp h
-    exact ⟨i,mem_swapIn.mpr (by rw [if_pos ((s i (mem_union_right _ r) x (a i t)).mpr g)]; exact r),t⟩
+    exact ⟨i,mem_swapIn.mpr (by rw [ite_eq_left ((s i (mem_union_right _ r) x (a i t)).mpr g)]; exact r),t⟩
   rw [← u.2] at h
   obtain ⟨i,r,t⟩ := mem_biUnion.mp h
   have z := mt (s i (mem_union_left _ r) x (a i t)).mp g
-  exact ⟨i,mem_swapIn.mpr (by rwa [if_neg z]),t⟩
+  exact ⟨i,mem_swapIn.mpr (by rwa [ite_eq_right z]),t⟩
 
 
 theorem exchange_iff (a : ∀ i, A i ⊆ S i) (s : Separates S (b ∪ c) P Z)

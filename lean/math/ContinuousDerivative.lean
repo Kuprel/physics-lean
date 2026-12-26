@@ -25,7 +25,7 @@ theorem along_mode (r : ℝ) (s : Bool) (a b c t : ℝ) (k : ℤ) :
     D r s (path a b c t) (LightModes.wave k) =
       Multiplier.phase (c*weight s k) t •
         D r s (move (a*t) (b*t) 0) (LightModes.wave k) := by
-  rw [path_product,map_mul,Module.End.mul_apply,rotation,map_smul]
+  rw [path_product,map_mul,mul_apply_eq_comp,rotation,map_smul]
   congr 1
   unfold Multiplier.phase
   rw [show c*t*weight s k = t*(c*weight s k) by ring]
@@ -43,7 +43,7 @@ theorem mode_rate (r : ℝ) (s : Bool) (a b c : ℝ) (k : ℤ) :
   refine ((Multiplier.phase_rate (c*weight s k) 0).fun_smul
     (strong_translation r s a b (LightModes.wave k))).congr_deriv ?_
   have z : move (a*0) (b*0) 0 = 1 := by simpa [path] using path_zero a b 0
-  rw [z,map_one,Module.End.one_apply,translate_wave]
+  rw [z,map_one,one_apply_eq_self,translate_wave]
   simp only [Multiplier.phase,zero_mul,neg_zero,Complex.ofReal_zero,Complex.exp_zero,
     one_smul,mul_one,responseMode,Submodule.coe_add,Submodule.coe_smul_of_tower]
   change _ = -I • (up r a b • LightModes.wave (k+1) + downCoeff r a b • LightModes.wave (k-1)

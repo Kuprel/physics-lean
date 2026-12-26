@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # How many solid harmonics are there at degree ℓ?
@@ -50,7 +51,7 @@ theorem build_mem (s : Seed l) : build l s ∈ space l := by
   constructor
   · intro i j k
     induction k using Nat.twoStepInduction generalizing i j with
-    | zero => intro h; rw [build,dif_neg (by omega)]
+    | zero => intro h; rw [build,dite_eq_right (by omega)]
     | one => intro h; simp [build,h]
     | more k ih _ =>
       intro h
@@ -91,10 +92,10 @@ def equiv (l : ℕ) : space l ≃ₗ[ℝ] Seed l := LinearEquiv.ofBijective (dat
     refine ⟨⟨_,build_mem s⟩,Prod.ext ?_ ?_⟩
     · funext i
       change build l s i (l-i) 0 = s.1 i
-      rw [build,dif_pos (by omega)]
+      rw [build,dite_eq_left (by omega)]
     · funext i
       change build l s i (l-1-i) 1 = s.2 i
-      rw [build,dif_pos (by omega)])
+      rw [build,dite_eq_left (by omega)])
 
 instance finite (l : ℕ) : FiniteDimensional ℝ (space l) :=
   (equiv l).symm.finiteDimensional

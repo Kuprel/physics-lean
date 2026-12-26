@@ -30,8 +30,8 @@ theorem even_fixed (L : ℕ) (a : C(Configuration g l,ℂ)) :
     (evenPiece L a).comp (middle L g l) = evenPiece L a := by
   apply ContinuousMap.ext
   intro U
-  simp only [evenPiece,ContinuousMap.comp_apply,ContinuousMap.sub_apply,odd_value]
-  simp only [oddPart,ContinuousMap.smul_apply,ContinuousMap.sub_apply,ContinuousMap.comp_apply]
+  simp only [evenPiece,ContinuousMap.comp_apply,sub_apply,odd_value]
+  simp only [oddPart,smul_apply,sub_apply,ContinuousMap.comp_apply]
   module
 
 theorem chain_odd_part (n L : ℕ) (a : C(Configuration g l,ℂ)) :
@@ -52,11 +52,11 @@ theorem chain_odd_part (n L : ℕ) (a : C(Configuration g l,ℂ)) :
   apply ContinuousMap.ext
   intro U
   have h : chain n L a (middle (n*L) g l U) = chain n L (a.comp (middle L g l)) U := by
-    simp only [chain,ContinuousMap.sum_apply,step]
+    simp only [chain,sum_apply,step]
     exact Equiv.sum_comp Fin.revPerm fun i : Fin n => later (2*i.val*L) (a.comp (middle L g l)) U
-  rw [ContinuousMap.smul_apply,ContinuousMap.sub_apply,ContinuousMap.comp_apply,h]
-  simp only [chain,later,ContinuousMap.sum_apply,ContinuousMap.comp_apply,oddPart,
-    ContinuousMap.smul_apply,ContinuousMap.sub_apply]
+  rw [smul_apply,sub_apply,ContinuousMap.comp_apply,h]
+  simp only [chain,later,sum_apply,ContinuousMap.comp_apply,oddPart,
+    smul_apply,sub_apply]
   rw [← Finset.smul_sum,Finset.sum_sub_distrib]
 
 theorem chain_even_part (n L : ℕ) (a : C(Configuration g l,ℂ)) :
@@ -64,8 +64,8 @@ theorem chain_even_part (n L : ℕ) (a : C(Configuration g l,ℂ)) :
   rw [← chain_odd_part]
   apply ContinuousMap.ext
   intro U
-  simp only [chain,later,ContinuousMap.sum_apply,ContinuousMap.comp_apply,evenPiece,
-    ContinuousMap.sub_apply,Finset.sum_sub_distrib]
+  simp only [chain,later,sum_apply,ContinuousMap.comp_apply,evenPiece,
+    sub_apply,Finset.sum_sub_distrib]
 
 def chainMoment (a : C(Configuration g l,ℂ)) (L n : ℕ) :=
   moment (wilsonLaw g l β ν) (chain n L a) (chain n L a)
@@ -154,7 +154,7 @@ theorem row_odd (h : l.val = 2*T) (p : InSlab (2*L) a) (e : 2*L < l.val)
   have neg : (oddPart L a).comp (middle L g l) = (-1:ℝ) • oddPart L a := by
     apply ContinuousMap.ext
     intro U
-    simp only [ContinuousMap.comp_apply,odd_value,neg_one_smul,ContinuousMap.neg_apply]
+    simp only [ContinuousMap.comp_apply,odd_value,neg_one_smul,neg_apply]
   change 0 ≤ moment _ (later _ (oddPart L a)) ((oddPart L a).comp (middle L g l)) at v
   rw [neg,moment_id,scale_left] at v
   rw [row_symmetric,rowEntry,moment_id]

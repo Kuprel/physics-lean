@@ -32,13 +32,13 @@ theorem contribution_eq (hq : 2 ≤ q) (h : q ≤ N) (v : r ≤ q) :
   rw [contribution,prefactor,pairs,residual]
   by_cases e : r = q
   · subst r
-    rw [if_pos rfl,if_pos rfl,Nat.sub_self,bare,if_pos rfl,inv_pow,
+    rw [ite_eq_left rfl,ite_eq_left rfl,Nat.sub_self,bare,ite_eq_left rfl,inv_pow,
       show 2*(q-1) = (q-1)+(q-1) by omega,pow_add]
     have a : (N:ℝ)^q = (N:ℝ)^(q-1)*N := by
       rw [← pow_succ,Nat.sub_add_cancel (by omega : 1 ≤ q)]
     rw [a]
     field_simp
-  rw [if_neg e,if_neg e,← bare_eq (by omega : 0 < q-r) (by omega),inv_pow,
+  rw [ite_eq_right e,ite_eq_right e,← bare_eq (by omega : 0 < q-r) (by omega),inv_pow,
     two_mul,pow_add,show (N:ℝ)^q = (N:ℝ)^(q-r)*N^r by
       rw [← pow_add,Nat.sub_add_cancel v]]
   field_simp

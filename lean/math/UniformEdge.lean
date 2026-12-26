@@ -107,8 +107,8 @@ theorem uniform (d : ℕ) (p : Test) :
   refine ⟨C+2*D,by positivity,fun W B h b g y hy q => ?_⟩
   let K : NNReal := ⟨2*(D*B),by positivity⟩
   have i : LipschitzOnWith K (J W p) (Ioc 0 1) := by
-    apply (convex_Ioc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
-      (fun x hx => (equation h b g p x hx.1 hx.2).hasDerivWithinAt)
+    apply (convex_Ioc _ _).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
+      (fun x (hx : x ∈ Ioc (0:ℝ) 1) => (equation h b g p x hx.1 hx.2).hasDerivWithinAt)
     intro x hx
     change ‖(2*x:ℝ) • (Complex.I * J W (testDerivative dir p) x)‖ ≤ 2*(D*B)
     have j := w W B h b g x hx.1 hx.2

@@ -46,14 +46,14 @@ theorem affine :
 theorem dφ (u : √G.p < r) :
     HasDerivAt (azimuth G E L) (L/r^2/speed G E L r) r := by
   apply primitive_rate _ u
-  apply ContinuousOn.div _ h.clear.good.regular (fun _ p => (h.clear.positive p).ne')
+  apply ContinuousOn.div₀ _ h.clear.good.regular (fun _ p => (h.clear.positive p).ne')
   exact continuousOn_const.div (continuousOn_id.pow 2) fun _ p =>
     pow_ne_zero 2 (radial_pos ((peak G).trans p)).ne'
 
 theorem dt (u : √G.p < r) :
     HasDerivAt (time G E L) (E/G.F (r^2)/speed G E L r) r := by
   apply primitive_rate _ u
-  apply ContinuousOn.div _ h.clear.good.regular (fun _ p => (h.clear.positive p).ne')
+  apply ContinuousOn.div₀ _ h.clear.good.regular (fun _ p => (h.clear.positive p).ne')
   intro x p
   have z := (peak G).trans p
   exact (continuousAt_const.div (G.radial_derivatives (inside z).le).1.continuousAt

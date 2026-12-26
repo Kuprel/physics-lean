@@ -89,7 +89,7 @@ theorem detects_le (G : Gauge) (t a : ℝ) : detects G t a ≤ 1 := by
 theorem detects_pos {t : ℝ} (x : 0 ≤ t) (a' : 0 < a) {u : G.El}
     (r : t < G.chord u) : 0 < detects G t a := by
   have e : Continuous (fun u => 1-trigger G t a u) := by fun_prop
-  apply integral_pos_of_integrable_nonneg_nonzero (x := u) e
+  apply integral_pos_of_integrable_nonneg_ne_zero (x := u) e
     (e.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
     (fun y => sub_nonneg.mpr (trigger_range _ x a'.le y).2)
   apply ne_of_gt
@@ -125,10 +125,10 @@ theorem detector_one {t : ℝ} {x : Site c} (h : x ∉ flags t U) (a : ℝ) :
 
 theorem detector_product (t : ℝ) (p : 0 ≤ t) (h : 0 ≤ a) (U : Config G c) :
     exp (-a * (flags t U).card) ≤ ∏ x, detector G c t a x U := by
-  rw [mul_comm,exp_nat_mul,← Finset.prod_const]
+  rw [mul_comm,exp_natCast_mul,← Finset.prod_const]
   rw [← Finset.prod_subset (Finset.subset_univ (flags t U))
     (fun x _ y => detector_one y a)]
-  exact Finset.prod_le_prod (fun _ _ => (exp_pos _).le) fun x _ =>
+  exact Finset.prod_le_prod₀ (fun _ _ => (exp_pos _).le) fun x _ =>
     (trigger_range t p h ((squareLinks c).face (x,flagPlane) U)).1
 
 end Blocking

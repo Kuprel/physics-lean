@@ -110,11 +110,11 @@ theorem expand {w : ℕ → ℝ} {R : ℕ → A₀} {n : ℕ}
     | zero => simp
     | succ n =>
       rw [Finset.sum_eq_single_of_mem (f:=fun i => if i+1=n+1 then
-          w i • (R i*R (n+1)+R (n+1)*R i) else (0:A₀)) n (Finset.mem_range.mpr (by omega)),if_pos rfl,
+          w i • (R i*R (n+1)+R (n+1)*R i) else (0:A₀)) n (Finset.mem_range.mpr (by omega)),ite_eq_left rfl,
         smul_smul,mul_comm (w (n+1)),show n+1+1-1=n+1 from rfl,Finset.sum_range_succ (pair w R)]
       · simp only [pair,Nat.add_sub_cancel]; abel
       · intro i _ hi
-        rw [if_neg (by omega)]
+        rw [ite_eq_right (by omega)]
 
 variable {L : ℕ}
 
@@ -332,7 +332,7 @@ theorem short_wave (k : ℕ) {t : ℝ} (ht : 25/4*t ≤ k) :
   have m : Real.exp (41/10*t)*Real.exp a ≤ 2^k := by
     rw [← Real.exp_add]
     apply (Real.exp_le_exp.mpr (show 41/10*t+a ≤ (k:ℝ)*(69/100) by dsimp [a]; linarith [Nat.cast_nonneg (α:=ℝ) k])).trans
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     gcongr
   calc
     _ = Real.exp (41/10*t) * (32^16*a^16) := by unfold a;ring
@@ -373,7 +373,7 @@ theorem early (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hm : 3200 ≤ m)
     have c : Real.exp (69/100) ≤ 2 :=
       (Real.le_log_iff_exp_le (by norm_num)).mp (by linarith [Real.log_two_gt_d9])
     apply (Real.exp_le_exp.mpr (show 41/10*|t| ≤ (n:ℝ)*(69/100) by linarith)).trans
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     gcongr
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (2:ℝ)^(m+1))
   apply v.trans

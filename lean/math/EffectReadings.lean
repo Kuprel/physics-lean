@@ -51,6 +51,6 @@ theorem settings (spans : Submodule.span ℝ O.states = ⊤)
     have read : (fun i => d i x) = (fun i => i.val (⟨x,hx⟩ : O.states)) :=
       funext fun i => congrFun (eq i) ⟨x,hx⟩
     rw [read]
-    exact (continuous_apply _).comp continuous_subtype_val
+    exact (continuous_apply _).comp continuous_subtypeVal
 end
 end Theory.EffectReadings

@@ -61,9 +61,9 @@ def symmetric (C : WilsonFamily g) : Nodes :=
 theorem symmetric_approx (C : WilsonFamily g) : Approx C (symmetric C) := by
   intro x i
   by_cases h : x i < 0
-  · simp only [symmetric,if_pos h,Int.cast_neg,mul_neg]
+  · simp only [symmetric,ite_eq_left h,Int.cast_neg,mul_neg]
     simpa only [neg_neg,snapped,mul_neg] using (snapped_limit C (-x i)).neg
-  · simp only [symmetric,if_neg h]
+  · simp only [symmetric,ite_eq_right h]
     exact snapped_limit C (x i)
 
 theorem symmetric_flip (C : WilsonFamily g) (N m : ℕ) (x : Spacetime) :
@@ -77,9 +77,9 @@ theorem symmetric_flip (C : WilsonFamily g) (N m : ℕ) (x : Spacetime) :
       · simp [symmetric,k,a,not_lt.mpr (neg_nonneg.mpr a.le)]
       · simp [symmetric,k,a]
       · simp [symmetric,k,not_lt.mpr a.le,a]
-    simp only [node,timeMirror,if_true,eq,Int.cast_neg]
-  · have k : flip x i = x i := if_neg e
-    simp only [node,symmetric,timeMirror,k,if_neg e]
+    simp only [node,timeMirror,ite_true,eq,Int.cast_neg]
+  · have k : flip x i = x i := ite_eq_right e
+    simp only [node,symmetric,timeMirror,k,ite_eq_right e]
 
 def moved (b : Spacetime) (f : Nodes) : Nodes :=
   fun N x i => f N (x-b) i + f N b i
@@ -340,7 +340,7 @@ theorem stencil_inside (c : WilsonTrajectory B C) (a : Approx C f) (x : Spacetim
     refine ⟨?_,by constructor <;> omega⟩
     simp only [i,b,Pi.add_apply,node,Int.cast_add]
   have k := (ZMod.valMinAbs_nonneg_iff i).mp (by omega)
-  rw [ZMod.valMinAbs_def_pos,if_pos k] at w
+  rw [ZMod.valMinAbs_def_pos,ite_eq_left k] at w
   have ev := even_period c N m
   unfold half at ev
   change R*d < i.val ∧ i.val + R*d < _
@@ -478,7 +478,7 @@ theorem kernelAt_test (D : WilsonData B C) (c : WilsonTrajectory B C) (p : ℕ �
   apply reflection_positive C.haar _ (even_period c _ _)
   intro U V h
   have j := h.mono subset_union_left
-  simp only [R,N,m,observable,ContinuousMap.sub_apply,ContinuousMap.smul_apply,ContinuousMap.coe_mk,
+  simp only [R,N,m,observable,sub_apply,smul_apply,ContinuousMap.coe_mk,
     bx U V j,by' U V j,bz U V j,bw U V j]
 
 end
@@ -601,7 +601,7 @@ def pushPositive (t : ℝ) (x : Spacetime) :=
 
 theorem push_continuous (x : Spacetime) : Continuous (fun t => pushPositive t x) := by
   by_cases a : 0 < time x
-  · simp only [pushPositive,if_pos a]
+  · simp only [pushPositive,ite_eq_left a]
     have c : Continuous WilsonTime.along := by
       apply (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp
         (f := fun t : ℝ => (WilsonTime.along t).ofLp)
@@ -610,12 +610,12 @@ theorem push_continuous (x : Spacetime) : Continuous (fun t => pushPositive t x)
       change Continuous fun t : ℝ => (PiLp.single 2 (Fin.last 3) t : Spacetime) i
       simp only [PiLp.single_apply]
       by_cases hi : i = Fin.last 3
-      · simp only [if_pos hi]
+      · simp only [ite_eq_left hi]
         exact continuous_id
-      · simp only [if_neg hi]
+      · simp only [ite_eq_right hi]
         exact continuous_const
     exact continuous_const.add c
-  · simp only [pushPositive,if_neg a]; exact continuous_const
+  · simp only [pushPositive,ite_eq_right a]; exact continuous_const
 
 def pushed (t : ℝ) (w : Raw C) : Raw C :=
   w.map fun z => (pushPositive t z.1,z.2)
@@ -631,9 +631,9 @@ theorem pushed_word (D : WilsonData B C) {w : Raw C} (h : w ∈ Future C) (t : �
       rw [← e,flip_time]
       exact not_lt_of_ge (neg_nonpos.mpr (h.2 y (List.mem_reverse.mp hy)).le)
     conv_rhs => rw [← List.map_id (reflected D w)]
-    exact List.map_congr_left fun z hz => Prod.ext (if_neg (a z hz)) rfl
+    exact List.map_congr_left fun z hz => Prod.ext (ite_eq_right (a z hz)) rfl
   · exact List.map_congr_left fun z hz =>
-      Prod.ext (if_pos (h.2 z.1 (List.mem_map_of_mem hz))) rfl
+      Prod.ext (ite_eq_left (h.2 z.1 (List.mem_map_of_mem hz))) rfl
 
 def pathPoints (w : Raw C) (t : ℝ) : Points w.length :=
   WithLp.toLp 2 fun i => pushPositive t (w.get i).1

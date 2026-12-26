@@ -18,8 +18,8 @@ theorem two_pairs (u v : V) :
       (2:ℝ) • (lin u^4 + lin v^4) + (12:ℝ) • (lin u^2 * lin v^2) := by
     rw [map_add,map_sub]
     ext x
-    simp only [ContinuousMap.add_apply,ContinuousMap.sub_apply,ContinuousMap.pow_apply,
-      ContinuousMap.smul_apply,ContinuousMap.mul_apply, smul_eq_mul]
+    simp only [add_apply,sub_apply,pow_apply,
+      smul_apply,mul_apply, smul_eq_mul]
     ring
   have h := congrArg average e
   simp only [map_add average,map_smul average, fourth,smul_eq_mul,inner_add_left,inner_add_right,

@@ -29,21 +29,21 @@ theorem lap_coordinate_power (i : ι) (a : ℕ) (p : Poly ι) :
       rw [← map_natCast (C : ℂ →+* Poly ι), pderiv_C]
     by_cases h : j = i
     · subst j
-      simp only [if_true, pderiv_mul, pderiv_pow, pderiv_X_self, mul_one, Nat.add_sub_cancel,
+      simp only [ite_true, pderiv_mul, pderiv_pow, pderiv_X_self, mul_one, Nat.add_sub_cancel,
         map_add, z, pderiv_one, MvPolynomial.smul_eq_C_mul, map_mul, map_natCast, map_one,
         map_ofNat, Nat.cast_succ]
       ring
-    · simp only [if_neg h, pderiv_mul, pderiv_pow, pderiv_X_of_ne (Ne.symm h), mul_zero, zero_mul,
+    · simp only [ite_eq_right h, pderiv_mul, pderiv_pow, pderiv_X_of_ne (Ne.symm h), mul_zero, zero_mul,
         zero_add, add_zero]
   simp only [lap_apply, id_eq, e, Finset.sum_add_distrib, ← Finset.mul_sum,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, add_assoc]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, add_assoc]
 
 def jets (i : ι) (b : ℕ) : Module.End ℂ (Poly ι) := fockLower i ^ b
 
 omit [Fintype ι] in
 theorem jets_step (i : ι) (b : ℕ) (p : Poly ι) :
     jets i (b+1) p = pderiv i (jets i b p) := by
-  rw [jets, pow_succ', Module.End.mul_apply, fockLower_apply]
+  rw [jets, pow_succ', mul_apply_eq_comp, fockLower_apply]
   rfl
 
 theorem jets_lap (i : ι) (b : ℕ) (p : Poly ι) :

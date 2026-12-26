@@ -61,7 +61,7 @@ def jacobian (I : Type) [Fintype I] [DecidableEq I] (q θ : ℝ) :=
 theorem volume (I : Type) [Fintype I] [DecidableEq I] (q θ : ℝ) :
     jacobian I q θ = rotation (Fintype.card I * q) θ := by
   simp only [jacobian,det_diagonal,Finset.prod_const,Finset.card_univ,rotation,
-    ← Complex.exp_nat_mul,Complex.ofReal_mul,Complex.ofReal_natCast]
+    ← Complex.exp_natCast_mul,Complex.ofReal_mul,Complex.ofReal_natCast]
   congr 1
   ring
 

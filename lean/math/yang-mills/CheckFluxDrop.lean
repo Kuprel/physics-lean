@@ -23,7 +23,7 @@ variable {i : Axis} {n : ℕ} {s K D : ℝ}
 
 theorem lateral_limit (a : i ∈ side timeAxis) (n : ℕ) (s : ℝ) :
     Tendsto (fun b => M.lateral b n i s) latticeLimit (𝓝 (M.offAxis i n s)) := by
-  simp only [lateral,dif_pos a]
+  simp only [lateral,dite_eq_left a]
   exact M.response_limit n _
 
 def coneRadius (n : ℕ) := sqrt (9/10*(stamp n+2)^2)

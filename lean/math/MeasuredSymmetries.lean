@@ -90,7 +90,7 @@ theorem no_transpose [Nontrivial ι] (model : Identifies P L)
   obtain ⟨v,p,hv,rfl⟩ := spectral ha
   simp only [map_sum,map_smul,transpose_sum,transpose_smul]
   exact Finset.sum_congr rfl fun i _ => congrArg (p i • ·) (agree _ (ketbra_mem
-    (show star (v i) ⬝ᵥ v i = 1 by rw [hv,if_pos rfl])))
+    (show star (v i) ⬝ᵥ v i = 1 by rw [hv,ite_eq_left rfl])))
 
 open ThreeDimensions TwoBits PairPauli
 

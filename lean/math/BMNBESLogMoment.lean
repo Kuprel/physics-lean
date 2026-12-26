@@ -50,7 +50,7 @@ theorem corner_mean (hk : 0 < k) : mean π (corner k) = 1 := by
   | base =>
     rw [step 0,cosPair_mean]
     norm_num [corner,quotient,mean]
-  | succ k hk ih => rw [step k,ih,cosPair_mean,if_neg (by omega)]; ring
+  | succ k hk ih => rw [step k,ih,cosPair_mean,ite_eq_right (by omega)]; ring
 
 def boundaryTerm (k : ℕ) (x : ℝ) := sin (2*(k:ℝ)*x)/(4*k)
 def primitiveS (k : ℕ) (x : ℝ) := boundaryTerm k x - boundaryTerm (k+1) x

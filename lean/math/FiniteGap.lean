@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From a finite stable quadratic sector to its elimination scale

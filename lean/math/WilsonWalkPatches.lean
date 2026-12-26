@@ -48,7 +48,7 @@ def patchRate (K : ℝ) (F : C(J → G,ℝ)) := exp (-K) * ∫ v, F v ∂ν
 theorem patchRate_range {K : ℝ} {F : C(J → G,ℝ)} {v : J → G} (k : 0 ≤ K)
     (p : 0 < F v) (b : ∀ z, F z ∈ Icc 0 1) :
     patchRate ν K F ∈ Ioc 0 1 := by
-  have h := F.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  have h := F.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (HasCompactSupport.of_compactSpace _) (fun z => (b z).1) p.ne' (μ := ν)
   have y : (∫ z, F z ∂ν) ≤ 1 := by
     simpa using integral_mono (int_cont ν F) (integrable_const (1 : ℝ))

@@ -82,7 +82,7 @@ theorem bounded_limit (y : States H) {h : ℝ} (hh : 0 ≤ h)
       Tendsto (fun n => G.entropy spectralMeasure (z n) t) atTop
         (𝓝 (G.entropy spectralMeasure y t)) := by
     let B' : ℕ → (N t).toStarSubalgebra := fun n => ⟨(B n).val,inc ht (B n).property⟩
-    exact recover inc a ha cyc continuous_subtype_val (fun z : States H => z.property) lim
+    exact recover inc a ha cyc continuous_subtypeVal (fun z : States H => z.property) lim
       (le_max_left 1 (C^2)) B' rep
       (fun n => (pow_le_pow_left₀ (norm_nonneg _) (norm n) 2).trans (le_max_right _ _))
   exact Approximable.limit (R:=fun n => G.entropy spectralMeasure (z n))

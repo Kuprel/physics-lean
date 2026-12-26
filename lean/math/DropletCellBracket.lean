@@ -58,13 +58,13 @@ theorem lower_sum (N q : ℕ) :
 
 theorem Disk.occupied_trace (h : Disk N w) (hq : 0 < q) :
     total w q = ∑ j ∈ Ico (N-q) N, ((j+1).ascFactorial q:ℝ) := by
-  rw [total,if_neg hq.ne',h.moment_eq]
+  rw [total,ite_eq_right hq.ne',h.moment_eq]
   simp_rw [diagonal_eq]
   rw [sum_sub_distrib,lower_sum,← sum_range_add_sum_Ico
     (fun j => ((j+1).ascFactorial q:ℝ)) (Nat.sub_le N q),add_sub_cancel_left]
 
 theorem Disk.count (h : Disk N w) : total w 0 = (N:ℝ)^2 := by
-  rw [total,if_pos rfl,h.flux.tsum_eq]
+  rw [total,ite_eq_left rfl,h.flux.tsum_eq]
 
 theorem Disk.positive (h : Disk N w) (hn : 0 < N) (q : ℕ) : 0 < total w q := by
   rcases q.eq_zero_or_pos with e|d

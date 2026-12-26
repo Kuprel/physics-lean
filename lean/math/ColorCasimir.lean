@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Fundamental and adjoint Casimirs of SU(N)
@@ -52,7 +53,7 @@ theorem completeness (h : Normalized T) (i j k l : Fin n) :
         h.norm,h.traceless,nz,eq_comm]
   have right := (Matrix.mul_eq_one_comm_of_card_eq _ _ _ card).mp left
   have e := congrArg (fun M => M (i,j) (l,k)) right
-  simp only [A,B,mul_apply,of_apply,Fintype.sum_option,column,dual,Matrix.smul_apply,
+  simp only [A,B,Matrix.mul_apply,of_apply,Fintype.sum_option,column,dual,Matrix.smul_apply,
     smul_eq_mul,Matrix.one_apply,Prod.mk.injEq] at e
   have t : (∑ a, T a i j * (2 * T a k l)) = 2 * ∑ a, T a i j * T a k l := by
     rw [Finset.mul_sum]

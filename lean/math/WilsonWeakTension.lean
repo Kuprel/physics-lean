@@ -64,7 +64,7 @@ theorem scale {l : ℝ} (hl : 0 < l) (small : 4*l ≤ 1) :
     have a : (16:ℝ) ≤ Real.exp 4 := by simpa using (show (16:ℝ) = 2^4 by norm_num) ▸ p 4
     have b : 16 * l ≤ Real.exp 4 * l := mul_le_mul_of_nonneg_right a hl.le
     refine b.trans ?_
-    rw [ex,← Real.exp_nat_mul,← Real.exp_add,← Real.exp_add,← Real.exp_add]
+    rw [ex,← Real.exp_natCast_mul,← Real.exp_add,← Real.exp_add,← Real.exp_add]
     refine Real.exp_le_exp.mpr ?_
     push_cast
     linarith only [c,t0]
@@ -81,7 +81,7 @@ theorem scale {l : ℝ} (hl : 0 < l) (small : 4*l ≤ 1) :
     rw [← div_lt_iff₀ g0]
     exact Nat.lt_floor_add_one _
   have pw : ((2^J : ℕ) : ℝ) = Real.exp (J * Real.log 2) := by
-    rw [Real.exp_nat_mul,Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul,Real.exp_log (by norm_num)]
     norm_num
   have root : 9 * √J ≤ 11 * t := by
     have a : (0:ℝ) ≤ J := Nat.cast_nonneg J
@@ -123,7 +123,7 @@ theorem scale {l : ℝ} (hl : 0 < l) (small : 4*l ≤ 1) :
         Real.exp 2 * (Real.exp 20 * Real.exp (9*√J)) * l :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right four (by positivity)) hl.le
     refine a.trans ?_
-    rw [ex,← Real.exp_nat_mul]
+    rw [ex,← Real.exp_natCast_mul]
     simp only [← Real.exp_add]
     refine Real.exp_le_exp.mpr ?_
     push_cast
@@ -311,7 +311,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.loops (h : Limit R ν β P) (hb : 0 < �
     · have : J = 0 := Nat.clog_of_right_le_one (by omega) 2
       rw [this]
       omega
-    have d := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) (x := T) (by omega)
+    have d := Nat.pow_pred_clog_lt_self 2 (x := T) (by omega)
     have e : 0 < J := Nat.clog_pos (by norm_num) c
     have f : 2^J = 2 * 2^(J-1) := by
       rw [← pow_succ',Nat.sub_add_cancel e]

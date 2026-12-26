@@ -198,8 +198,12 @@ theorem unique : Function.Injective (fun p : Move A × Block A => move A p.1 * l
     rw [← gaps_move,← gaps_move, ← (same_gaps A _ _).mpr ⟨t,rfl⟩,h]
     exact (same_gaps A _ _).mpr ⟨t',rfl⟩
   have he : m = m' := by
-    rcases m with _|⟨a,b⟩ <;> rcases m' with _|⟨c,d⟩ <;> simp [ends] at eq ⊢
-    exact ⟨eq.1,Subtype.ext eq.2⟩
+    rcases m with _|⟨a,b⟩ <;> rcases m' with _|⟨c,d⟩
+    · rfl
+    · exact absurd (congrArg Prod.fst eq).symm (Finset.singleton_ne_empty c.val)
+    · exact absurd (congrArg Prod.fst eq) (Finset.singleton_ne_empty a.val)
+    · simp [ends] at eq ⊢
+      exact ⟨eq.1,Subtype.ext eq.2⟩
   subst m'
   exact Prod.ext rfl (subtypeCongrHom_injective (· ∈ A) (mul_left_cancel h))
 

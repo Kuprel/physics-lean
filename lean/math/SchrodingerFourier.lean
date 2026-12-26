@@ -65,7 +65,7 @@ theorem on_schwartz (hw : ω.HasTemperateGrowth) (f g : 𝓢(X, ℂ))
   apply (Multiplier.graph (Lp.fourierTransformₗᵢ X ℂ) hw.1.continuous.measurable _ _).mpr
   change ⇑(𝓕 (g.toLp 2 volume) : Space X) =ᵐ[volume] fun ξ => (ω ξ : ℂ) * 𝓕 (f.toLp 2 volume) ξ
   rw [toLp_fourier_eq,toLp_fourier_eq]
-  filter_upwards [(𝓕 g).coeFn_toLp 2 volume,(𝓕 f).coeFn_toLp 2 volume] with ξ a b
+  filter_upwards [(𝓕 g).coeFn_toLp two_ne_zero volume,(𝓕 f).coeFn_toLp two_ne_zero volume] with ξ a b
   rw [a,b,symbol]
 
 /-- The evolved Schwartz function. -/
@@ -85,8 +85,8 @@ theorem invariant (hw : ω.HasTemperateGrowth) (f : 𝓢(X, ℂ)) (t : ℝ) :
   change ⇑(𝓕 ((packet ω f t).toLp 2 volume) : Space X) =ᵐ[volume]
     fun ξ => phase (ω ξ) t * 𝓕 (f.toLp 2 volume) ξ
   rw [toLp_fourier_eq,toLp_fourier_eq]
-  filter_upwards [(𝓕 (packet ω f t)).coeFn_toLp 2 volume,
-    (𝓕 f).coeFn_toLp 2 volume] with ξ a b
+  filter_upwards [(𝓕 (packet ω f t)).coeFn_toLp two_ne_zero volume,
+    (𝓕 f).coeFn_toLp two_ne_zero volume] with ξ a b
   rw [a,b,packet_spectrum hw]
 
 /-- The test equation makes no mention of a unitary group, its

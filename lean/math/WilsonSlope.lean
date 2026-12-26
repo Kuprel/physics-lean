@@ -38,7 +38,7 @@ theorem Slope.steps (h : Slope Q γ) (p : 0 < γ) (t : 0 < τ) :
   have d (x : ℝ) (hx : a ≤ x) := k x ((hi.trans b).trans hx)
   have u : ∀ x ∈ Ico a (a+τ), ‖deriv Q x‖ ≤ exp (-γ*τ)^i := by
     intro x hx
-    rw [Real.norm_eq_abs,← exp_nat_mul]
+    rw [Real.norm_eq_abs,← exp_natCast_mul]
     apply (d x hx.1).2.trans
     rw [exp_le_exp]
     nlinarith only [mul_le_mul_of_nonneg_left (b.trans hx.1) p.le]

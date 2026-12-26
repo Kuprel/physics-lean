@@ -34,9 +34,9 @@ theorem side_eq (hJ : 3 ≤ J) (hu : EvenLine u) (hp : p ≤ J) (β δ : ℝ) :
   · norm_num; ring
   · norm_num; ring
   · norm_num; ring
-  simp only [if_pos h,if_pos (by omega : 3 ≤ p),if_pos (by omega : 2 ≤ p),
-    if_pos (by omega : 1 ≤ p),if_neg (by omega : 0 ≠ p),if_neg (by omega : 1 ≠ p),
-    if_neg (by omega : 2 ≠ p),if_neg (by omega : 3 ≠ p)]
+  simp only [ite_eq_left h,ite_eq_left (by omega : 3 ≤ p),ite_eq_left (by omega : 2 ≤ p),
+    ite_eq_left (by omega : 1 ≤ p),ite_eq_right (by omega : 0 ≠ p),ite_eq_right (by omega : 1 ≠ p),
+    ite_eq_right (by omega : 2 ≠ p),ite_eq_right (by omega : 3 ≠ p)]
   ring
 
 def pair (J p k : ℕ) := vecMulVec (wall J p) (wall J k)

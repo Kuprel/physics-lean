@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Joint readout at one observer in a finite event graph
@@ -182,7 +183,7 @@ theorem decode (hi : Function.Injective p)
       have hl : G.rank (G.place z) < G.rank (G.dst (p d)) := hd ▸ G.later (p d)
       have hu : G.rank (G.dst (p d)) ≤ m := le_sup (mem_univ _)
       have hh := ih (Sum.inr (p d)) (Nat.sub_lt_sub_left (hl.trans_le hu) hl)
-      rw [value,value,dif_pos he,dif_pos he,hi he.choose_spec.1] at hh
+      rw [value,value,dite_eq_left he,dite_eq_left he,hi he.choose_spec.1] at hh
       exact hh
     · have he : ¬ ∃ a, p a = p d ∧ G.src (p d) = G.place a.val := by
         rintro ⟨a,ha,hg⟩
@@ -191,7 +192,7 @@ theorem decode (hi : Function.Injective p)
         rw [hg] at hl
         exact (lt_irrefl _) hl
       change G.value p x d.val = G.value p y d.val
-      rw [hd,value,value,dif_neg he,dif_neg he]
+      rw [hd,value,value,dite_eq_right he,dite_eq_right he]
 
 theorem sufficient (h : G.Cuts) : G.Readable := by
   obtain ⟨q,hi,hq⟩ := G.match_slots h

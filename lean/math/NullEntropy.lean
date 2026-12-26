@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The sign and small-area limit of the free-field null entropy variation
@@ -25,10 +26,10 @@ theorem removable : Tendsto (fun x => x / sinh (π*x)) (𝓝[≠] 0) (𝓝 (1/π
 theorem thermal_pos (x : ℝ) : 0 < thermal x := by
   unfold thermal
   rcases lt_trichotomy x 0 with h|h|h
-  · rw [if_neg h.ne]
+  · rw [ite_eq_right h.ne]
     exact div_pos_of_neg_of_neg h (sinh_neg_iff.mpr (mul_neg_of_pos_of_neg pi_pos h))
   · simp [h,pi_pos]
-  · rw [if_neg h.ne']
+  · rw [ite_eq_right h.ne']
     exact div_pos h (sinh_pos_iff.mpr (mul_pos pi_pos h))
 
 def phase (x : ℝ) := Complex.exp ((x : ℂ) * Complex.I)

@@ -78,12 +78,12 @@ theorem factor (a : A → C) (b : B → C) (g : A → B → ℂ) :
   · intro e he
     have bad : ¬ ∀ i, a i = b (e i) := fun h => he (glue_range e h)
     obtain ⟨i,hi⟩ := not_forall.mp bad
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
   intro p
   rw [← Fintype.prod_fiberwise a]
   refine Finset.prod_congr rfl (fun c _ => Finset.prod_congr rfl fun i _ => ?_)
   dsimp only
-  rw [if_pos (Equiv.ofFiberEquiv_map p i.val).symm,glue_at]
+  rw [ite_eq_left (Equiv.ofFiberEquiv_map p i.val).symm,glue_at]
 
 theorem species (a : A → C) (b : B → C) (x : A → H) (y : B → H) :
     contractions (fun i j => if a i = b j then ⟪x i,y j⟫_ℂ else 0) =

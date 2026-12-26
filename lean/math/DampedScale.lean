@@ -55,7 +55,7 @@ theorem measurable_family : Measurable family := by
       (e.preimage (show Measurable (fun z : ℝ × ℝ => z.1*z.2) by fun_prop))
     have j (x : ℝ) : unitLaw.map (fun y => x*y) s = unitLaw ((fun y => x*y) ⁻¹' s) :=
       Measure.map_apply (by fun_prop) e
-    simp only [scaleLaw,Measure.smul_apply,smul_eq_mul,j]
+    simp only [scaleLaw,smul_apply,smul_eq_mul,j]
     exact Measurable.mul (by fun_prop) b
   exact Measurable.ite measurableSet_Ioi w measurable_const
 
@@ -77,7 +77,7 @@ theorem scale_law (h : 0 < m) : Represents (wave m) (scaleLaw m) := by
 theorem family_law (h : 0 ≤ m) : Represents (wave m) (family m) := by
   rcases h.eq_or_lt with rfl|p
   · simpa [family] using zero_law
-  rw [family,if_pos p]
+  rw [family,ite_eq_left p]
   exact scale_law p
 
 end

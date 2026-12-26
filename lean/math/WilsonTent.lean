@@ -227,7 +227,7 @@ variable {q : ℤ → ℝ} {K : ℤ} (hK : 0 ≤ K) (hq : ∀ n, q n ≠ 0 → 0
 
 theorem now_ne {t : ℤ} (h : now t ≠ 0) : t = 0 := by
   by_contra k
-  exact h (if_neg k)
+  exact h (ite_eq_right k)
 
 include hq in
 theorem bump_in {v : Axis → ℤ} (h : bump q v ≠ 0) : v 0 = 0 ∧ (0 < v 1 ∧ v 1 < K) ∧
@@ -288,7 +288,7 @@ include hK in
 theorem mass_now : mass K now = 1 := by
   have m : (0:ℤ) ∈ seg K := Finset.mem_Icc.mpr ⟨by omega,hK⟩
   rw [mass,Finset.sum_eq_single_of_mem 0 m fun n _ h => by
-    rw [now,if_neg h,zero_pow two_ne_zero],now,if_pos rfl,one_pow]
+    rw [now,ite_eq_right h,zero_pow two_ne_zero],now,ite_eq_left rfl,one_pow]
 
 include hK in
 /-- The sum of the squares of the curl. -/
@@ -303,9 +303,9 @@ theorem form_square : ∑ e ∈ slice K ×ˢ ({1,2} : Finset Axis), form now q e
     refine Finset.sum_congr rfl fun v _ => ?_
     split_ifs with h
     · rw [Finset.sum_pair two]
-      simp only [form,if_pos,if_neg two.symm]
+      simp only [form,ite_eq_left,ite_eq_right two.symm]
       ring
-    simp only [now,if_neg h]
+    simp only [now,ite_eq_right h]
     ring
   rw [e,Finset.sum_add_distrib,
     cube_sum K (fun t => now t^2) (fun n => q n^2) (fun n => (q n - q (n-1))^2) (fun n => q n^2),
@@ -323,7 +323,7 @@ theorem form_pair (h : ℤ → ℝ) : ∑ v ∈ slice K, bump q v * curl (form h
   rw [p,Finset.mul_sum]
   refine Finset.sum_congr rfl fun e he => ?_
   have z : e.1 0 = 0 := (Finset.mem_filter.mp (Finset.mem_product.mp he).1).2
-  have o : now 0 = 1 := if_pos rfl
+  have o : now 0 = 1 := ite_eq_left rfl
   simp only [form,z,o]
   split_ifs <;> ring
 

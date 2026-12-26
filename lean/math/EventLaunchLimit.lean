@@ -64,7 +64,7 @@ theorem row_norm (t : ℝ) :
     ‖pulled (A F t) (B F t) i‖^2 = F.width 0 t i i := by
   rw [pulled,prod_norm_sq_eq_of_L2]
   simp [point,unitAxis,EuclideanSpace.norm_sq_eq,Matrix.toLpLin_apply,
-    Real.norm_eq_abs,sq_abs,Tidal.width,A,B,mul_apply,add_comm]
+    Real.norm_eq_abs,sq_abs,Tidal.width,A,B,Matrix.mul_apply,add_comm]
   simp only [sq]
 
 end

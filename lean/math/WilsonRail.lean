@@ -37,24 +37,24 @@ def duo (Q : Measure X) [IsFiniteMeasure Q] (w : C(X,ℝ)) (g : C(X,X)) :
     (fun φ φ' ψ => by
       rw [← integral_add (whole_int Q (by fun_prop)) (whole_int Q (by fun_prop))]
       refine integral_congr_ae (Eventually.of_forall fun z => ?_)
-      dsimp only [ContinuousMap.add_apply]
-      rw [inner_add_left,mul_add])
+      dsimp only
+      rw [add_apply,inner_add_left,mul_add])
     (fun c φ ψ => by
       rw [smul_eq_mul,← integral_const_mul]
       refine integral_congr_ae (Eventually.of_forall fun z => ?_)
-      dsimp only [ContinuousMap.smul_apply]
-      rw [real_inner_smul_left]
+      dsimp only
+      rw [smul_apply,real_inner_smul_left]
       ring)
     (fun φ ψ ψ' => by
       rw [← integral_add (whole_int Q (by fun_prop)) (whole_int Q (by fun_prop))]
       refine integral_congr_ae (Eventually.of_forall fun z => ?_)
-      dsimp only [ContinuousMap.add_apply]
-      rw [inner_add_right,mul_add])
+      dsimp only
+      rw [add_apply,inner_add_right,mul_add])
     (fun c φ ψ => by
       rw [smul_eq_mul,← integral_const_mul]
       refine integral_congr_ae (Eventually.of_forall fun z => ?_)
-      dsimp only [ContinuousMap.smul_apply]
-      rw [real_inner_smul_right]
+      dsimp only
+      rw [smul_apply,real_inner_smul_right]
       ring)
 
 variable (Q : Measure X) [IsFiniteMeasure Q]
@@ -66,7 +66,7 @@ theorem duo_apply (w : C(X,ℝ)) (g : C(X,X)) (φ ψ : C(X,E)) :
 omit [SecondCountableTopology X] in
 theorem duo_one (g : C(X,X)) (φ ψ : C(X,E)) : duo Q 1 g φ ψ = ∫ z, ⟪φ (g z),ψ z⟫_ℝ ∂Q := by
   rw [duo_apply]
-  simp only [ContinuousMap.one_apply,one_mul]
+  simp only [one_apply,one_mul]
 
 omit [SecondCountableTopology X] in
 theorem mean_cont : Continuous fun f : C(X,ℝ) => ∫ z, f z ∂Q := by
@@ -183,7 +183,7 @@ theorem trans_pow (n : ℕ) (ψ : C(Cell → G,E)) (z : Cell → G) :
     rw [pow_zero,Nat.zero_mul,shift_zero]
     rfl
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,trans_apply,ih,shift_shift,← ahead_add,
+    rw [pow_succ',mul_apply_eq_comp,trans_apply,ih,shift_shift,← ahead_add,
       show n*r + r = (n+1)*r by ring]
     rfl
 
@@ -208,7 +208,7 @@ theorem trans_pow_cont [CompactSpace G] (n : ℕ) :
   induction n with
   | zero => exact continuous_id
   | succ n ih =>
-    simp only [pow_succ',Module.End.mul_apply]
+    simp only [pow_succ',mul_apply_eq_comp]
     exact trans_cont.comp ih
 
 /-- Λ is a function of finitely many links with nonnegative coordinate along the axis 1. -/
@@ -248,7 +248,7 @@ variable [Extra] {G N : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup
   [IsProbabilityMeasure ν] [ν.IsHaarMeasure] {β : ℝ} {P : Measure (Cell → G)}
 
 instance axial_probability [IsProbabilityMeasure P] : IsProbabilityMeasure (P.map axial) :=
-  Measure.isProbabilityMeasure_map (axial_cont (G := G)).measurable.aemeasurable
+  inferInstance
 
 /-- The reflection of the axis 1. -/
 def facingMap : C(Cell → G,Cell → G) := ⟨reflectAlong 1,along_cont 1⟩

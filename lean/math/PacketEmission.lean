@@ -91,7 +91,7 @@ private theorem forward (hG : 0 < G) (hh : 0 < ℏ) (hq : 1 < Fintype.card B)
     exact (step_laws hG hh hq _).2.1
   · intro x a
     have he : e (x 0, Fin.tail x) = x := e.apply_symm_apply x
-    simp [one_apply, he]
+    simp [Matrix.one_apply, he]
 
 /-- Split off the first letter, then forward the remaining letters in order. -/
 theorem sequential (hG : 0 < G) (hh : 0 < ℏ) (hq : 1 < Fintype.card B)

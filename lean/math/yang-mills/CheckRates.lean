@@ -60,7 +60,7 @@ theorem rate_scale (C : WilsonFamily g) {k t : ℕ} (hk : 0 < k) (ht : 0 < t)
     linarith
   have d := pow_le_pow_left₀ (by positivity)
     (scale_exp C k m (mul_pos (by norm_num) (rate_pos a)) y) t
-  rw [← Real.exp_nat_mul] at d
+  rw [← Real.exp_natCast_mul] at d
   rw [mul_comm t _,pow_mul,← pow_mul, mul_comm t 4,pow_mul]
   apply d.trans_eq
   congr 1

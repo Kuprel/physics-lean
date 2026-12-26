@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Replacing a loop in an open set by straight segments
@@ -23,7 +24,7 @@ theorem inside (hs : T ⊆ S) (h : IsSimplyConnected T) {x y : S} (p q : Path x 
   have hy : y.val ∈ T := by simpa using hp 1
   let lift (u : Path x y) (hu : ∀ t, (u t).val ∈ T) : Path (⟨x.val, hx⟩ : T) ⟨y.val, hy⟩ :=
     { toFun := fun t => ⟨(u t).val, hu t⟩
-      continuous_toFun := (continuous_subtype_val.comp u.continuous).subtype_mk _
+      continuous_toFun := (continuous_subtypeVal.comp u.continuous).subtype_mk _
       source' := Subtype.ext (by simp)
       target' := Subtype.ext (by simp) }
   let _ : SimplyConnectedSpace T := h
@@ -57,7 +58,7 @@ private theorem subdivision (hs : IsOpen S) {x : S} (p : Path x x) :
   choose ε hε he using fun r : I => Metric.isOpen_iff.mp hs (p r).val (p r).property
   let c := fun r : I => (fun s => (p s).val) ⁻¹' Metric.ball (p r).val (ε r)
   have ho (r) : IsOpen (c r) :=
-    Metric.isOpen_ball.preimage (continuous_subtype_val.comp p.continuous)
+    Metric.isOpen_ball.preimage (continuous_subtypeVal.comp p.continuous)
   have hc : univ ⊆ ⋃ r, c r :=
     fun r _ => mem_iUnion_of_mem r (Metric.mem_ball_self (hε r))
   obtain ⟨t, ht, hm, ⟨N, hn⟩, hsub⟩ := exists_monotone_Icc_subset_open_cover_unitInterval ho hc

@@ -27,7 +27,7 @@ theorem modes_span : Dense (Submodule.span ℂ (Set.range mode) : Set C(Circle,�
     refine ⟨k+j,1,?_⟩
     rw [one_smul]
     ext1 z
-    simp only [ContinuousMap.mul_apply,mode_apply,zpow_add₀ (Circle.coe_ne_zero z)]
+    simp only [_root_.mul_apply,mode_apply,zpow_add₀ (Circle.coe_ne_zero z)]
   have down : star (mode 1) = mode (-1) := by
     ext1 z
     simp [mode_apply,← Circle.coe_inv_eq_conj]

@@ -378,13 +378,13 @@ theorem split_sites (k : ℕ) (v : Fin n → C.Token) (x : Points n)
     rw [along_scale]
   by_cases e : j < k
   · rw [List.getElem_append_left (by rw [m]; omega),List.getElem_take]
-    simp only [atShift,w,pack,List.getElem_ofFn,b,stepTime,if_pos e,mul_zero]
+    simp only [atShift,w,pack,List.getElem_ofFn,b,stepTime,ite_eq_left e,mul_zero]
     simp [WilsonTime.along]
   · rw [List.getElem_append_right (by rw [m]; omega)]
     have q : k + (j - (w.take k).length) = j := by omega
     simp only [shift,move,List.getElem_map,List.getElem_drop]
     simp only [w,pack] at q ⊢
-    simp only [atShift,pack,List.getElem_ofFn,b,stepTime,if_neg e,mul_one]
+    simp only [atShift,pack,List.getElem_ofFn,b,stepTime,ite_eq_right e,mul_one]
     have t' (h : k + (j - ((List.ofFn fun i => (x i,v i)).take k).length) < n) :
         (⟨_,h⟩ : Fin n) = ⟨j,a⟩ := Fin.ext q
     simp only [t']

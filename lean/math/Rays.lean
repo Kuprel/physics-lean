@@ -158,7 +158,7 @@ theorem heat_witness (hg : gᵀ = g) (hi : g * q = 1) (hp : atPoint g p = eta)
     abel
   have hz : θ 0 = 0 := by simp [θ, expansion, deformation, hw]
   let F (t : ℝ) := if t = 0 then quad T k else -(θ t / t) / C
-  have hf : F 0 = quad T k := if_pos rfl
+  have hf : F 0 = quad T k := ite_eq_left rfl
   have hF : ContinuousAt F 0 := by
     rw [continuousAt_iff_punctured_nhds, hf]
     have hd' : HasDerivAt θ (-(C * quad T k)) 0 := by rwa [← he]
@@ -166,7 +166,7 @@ theorem heat_witness (hg : gᵀ = g) (hi : g * q = 1) (hp : atPoint g p = eta)
     rw [neg_neg, mul_comm C, mul_div_cancel_right₀ _ hc] at ht
     refine ht.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with t ht
-    simp only [F, if_neg (show t ≠ 0 from ht), slope_def_field, hz, sub_zero, sub_zero]
+    simp only [F, ite_eq_right (show t ≠ 0 from ht), slope_def_field, hz, sub_zero, sub_zero]
   refine ⟨s, F, h, hf, ?_, Eventually.of_forall fun ε => ?_⟩
   · have hn' : (J g s 0).det ≠ 0 := by simp [hj]
     filter_upwards [expansion_continuous_near _ _ _ (h.deviation hg hi hp) hn'] with t ht
@@ -175,12 +175,12 @@ theorem heat_witness (hg : gᵀ = g) (hi : g * q = 1) (hp : atPoint g p = eta)
     · have hc' : ContinuousAt θ t := ht
       refine ((hc'.div continuousAt_id h₀).neg.div_const C).congr ?_
       filter_upwards [eventually_ne_nhds h₀] with r hr
-      exact (if_neg hr).symm
+      exact (ite_eq_right hr).symm
   · have hm : (fun t => t * F t) = fun t => (-1 / C) * θ t := by
       funext t
       by_cases h₀ : t = 0
       · simp [h₀, hz]
-      · simp only [F, if_neg h₀]
+      · simp only [F, ite_eq_right h₀]
         field_simp
     change heat κ F ε = _ * (_ * areaChange θ ε)
     rw [heat, hm, intervalIntegral.integral_const_mul, areaChange]

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Character coefficients of the Wilson weight on a circle
@@ -389,7 +390,7 @@ theorem pow_limit {ι : Type*} {l : Filter ι} {β ρ : ι → ℝ} {n : ι → 
   refine ((continuous_exp.tendsto _).comp hprod).congr' ?_
   filter_upwards [hpos] with k hk
   simp only [Function.comp]
-  rw [exp_nat_mul, exp_log hk]
+  rw [exp_natCast_mul, exp_log hk]
 
 /-! ## Positivity -/
 

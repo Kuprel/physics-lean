@@ -51,7 +51,7 @@ instance compactSU : CompactSpace (SU n) := isCompact_iff_compactSpace.mp (compa
 
 instance topologicalSU : IsTopologicalGroup (SU n) where
   continuous_mul := continuous_mul
-  continuous_inv := continuous_induced_rng.mpr continuous_subtype_val.star
+  continuous_inv := continuous_induced_rng.mpr continuous_subtypeVal.star
 
 instance secondSU : SecondCountableTopology (SU n) :=
   inferInstanceAs (SecondCountableTopology
@@ -74,12 +74,12 @@ instance haar_right : (haar n).IsMulRightInvariant := by
   constructor
   intro g
   have : IsProbabilityMeasure ((haar n).map (· * g)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    inferInstance
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 instance haar_inv : (haar n).IsInvInvariant := by
   have : IsProbabilityMeasure (haar n).inv :=
-    Measure.isProbabilityMeasure_map (f := Inv.inv) (by fun_prop)
+    by unfold Measure.inv; infer_instance
   have : Measure.IsHaarMeasure (haar n).inv := {}
   exact ⟨Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _⟩
 

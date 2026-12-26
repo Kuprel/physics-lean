@@ -95,7 +95,7 @@ theorem project_degree : Nat.card (project H).ker = H.index := by
 theorem project_cover (hp : 0 < H.index) : IsCoveringMap (project H) := by
   have : DiscreteTopology (H.map grid) :=
     isDiscrete_iff_discreteTopology.mp (grid_discrete.mono (H.map_le_range grid))
-  have : IsClosed (H.map grid : Set (ℝ × ℝ)) := AddSubgroup.isClosed_of_discrete
+  have : IsClosed (H.map grid : Set (ℝ × ℝ)) := AddSubgroup.isClosed_of_discreteTopology
   have hf : Finite (project H).ker :=
     Nat.finite_of_card_ne_zero ((project_degree H).trans_ne hp.ne')
   have hd : IsDiscrete ((project H).ker : Set (Total H)) :=

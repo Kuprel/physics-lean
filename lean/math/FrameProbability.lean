@@ -76,7 +76,7 @@ theorem grouping {κ : Type} [Fintype κ] (v : κ → Outcome ι) {E : M}
       rw [hu,hw,← add_sub_assoc,add_sub_cancel_left])
     rwa [Fintype.sum_sum_type] at h
   unfold groupProbability
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   exact add_right_cancel ((key _ (resolve he).choose_spec).trans (key v hv).symm)
 
 theorem single (v : Outcome ι) : groupProbability p (panel v) = p v := by

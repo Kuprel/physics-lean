@@ -118,11 +118,11 @@ theorem coeff₂_Y (m n : ℕ) : coeff₂ Y m n = if m = 0 ∧ n = 1 then 1 else
   unfold coeff₂ Y
   rw [PowerSeries.coeff_C]
   by_cases hm : m = 0
-  · rw [if_pos hm, PowerSeries.coeff_X]
+  · rw [ite_eq_left hm, PowerSeries.coeff_X]
     by_cases hn : n = 1
-    · rw [if_pos hn, if_pos (And.intro hm hn)]
-    · rw [if_neg hn, if_neg fun h : m = 0 ∧ n = 1 => hn h.2]
-  · rw [if_neg hm, map_zero, if_neg fun h : m = 0 ∧ n = 1 => hm h.1]
+    · rw [ite_eq_left hn, ite_eq_left (And.intro hm hn)]
+    · rw [ite_eq_right hn, ite_eq_right fun h : m = 0 ∧ n = 1 => hn h.2]
+  · rw [ite_eq_right hm, map_zero, ite_eq_right fun h : m = 0 ∧ n = 1 => hm h.1]
 
 /-- A constant converges on every box. -/
 theorem conv_const (c τ r : ℝ) : Converges (const c) τ r := by
@@ -130,8 +130,8 @@ theorem conv_const (c τ r : ℝ) : Converges (const c) τ r := by
   refine ⟨|c|, fun m n => ?_⟩
   rw [AdSSeries.coeff₂_const]
   by_cases h : m = 0 ∧ n = 0
-  · rw [if_pos h, h.1, h.2, pow_zero, pow_zero, mul_one, mul_one]
-  · rw [if_neg h, abs_zero, zero_mul, zero_mul]
+  · rw [ite_eq_left h, h.1, h.2, pow_zero, pow_zero, mul_one, mul_one]
+  · rw [ite_eq_right h, abs_zero, zero_mul, zero_mul]
     exact abs_nonneg c
 
 /-- The series `y` converges on every box. -/
@@ -140,8 +140,8 @@ theorem conv_Y (τ r : ℝ) : Converges Y τ r := by
   refine ⟨r', fun m n => ?_⟩
   rw [coeff₂_Y]
   by_cases h : m = 0 ∧ n = 1
-  · rw [if_pos h, h.1, h.2, pow_zero, pow_one, abs_one, mul_one, one_mul]
-  · rw [if_neg h, abs_zero, zero_mul, zero_mul]
+  · rw [ite_eq_left h, h.1, h.2, pow_zero, pow_one, abs_one, mul_one, one_mul]
+  · rw [ite_eq_right h, abs_zero, zero_mul, zero_mul]
     exact h2
 
 /-- A sum of series that converge on a box converges on it. -/
@@ -215,10 +215,10 @@ theorem eval_const (c : ℝ) (z : ℝ × ℝ) : eval (const c) z = c := by
     intro p hp
     have hne : ¬(p.1 = 0 ∧ p.2 = 0) := fun h => hp (Prod.ext h.1 h.2)
     unfold term
-    rw [AdSSeries.coeff₂_const, if_neg hne, zero_mul, zero_mul]
+    rw [AdSSeries.coeff₂_const, ite_eq_right hne, zero_mul, zero_mul]
   rw [eval_eq_tsum, tsum_eq_single ((0, 0) : ℕ × ℕ) h]
   unfold term
-  rw [AdSSeries.coeff₂_const, if_pos ⟨rfl, rfl⟩, pow_zero, pow_zero, mul_one, mul_one]
+  rw [AdSSeries.coeff₂_const, ite_eq_left ⟨rfl, rfl⟩, pow_zero, pow_zero, mul_one, mul_one]
 
 /-- The sum of the series `y` is `y`, at every point. -/
 theorem eval_Y (z : ℝ × ℝ) : eval Y z = z.2 := by
@@ -226,10 +226,10 @@ theorem eval_Y (z : ℝ × ℝ) : eval Y z = z.2 := by
     intro p hp
     have hne : ¬(p.1 = 0 ∧ p.2 = 1) := fun h => hp (Prod.ext h.1 h.2)
     unfold term
-    rw [coeff₂_Y, if_neg hne, zero_mul, zero_mul]
+    rw [coeff₂_Y, ite_eq_right hne, zero_mul, zero_mul]
   rw [eval_eq_tsum, tsum_eq_single ((0, 1) : ℕ × ℕ) h]
   unfold term
-  rw [coeff₂_Y, if_pos ⟨rfl, rfl⟩, pow_zero, pow_one, mul_one, one_mul]
+  rw [coeff₂_Y, ite_eq_left ⟨rfl, rfl⟩, pow_zero, pow_one, mul_one, one_mul]
 
 /-- The sum is additive at the points of a box where both series converge. -/
 theorem eval_add {U V : Formal} {τ r : ℝ} (hU : Converges U τ r) (hV : Converges V τ r)

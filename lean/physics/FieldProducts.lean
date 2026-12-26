@@ -213,7 +213,7 @@ theorem regularity (u : Packet) : A.j (raw ht u) ∈ regular A := by
   rcases le_or_gt s 0 with p|p
   · rw [initial A p,dist_self]; exact e
   rw [dist_zero_right,Real.norm_eq_abs,abs_of_pos p] at hs
-  rw [dist_eq_norm,P,dif_pos p,transfer,A.action,← map_sub]
+  rw [dist_eq_norm,P,dite_eq_left p,transfer,A.action,← map_sub]
   apply lt_of_pow_lt_pow_left₀ 2 e.le
   rw [← real_inner_self_eq_norm_sq,A.gram]
   change pairing ht (move ht s (center ht (obs ht u))-center ht (obs ht u))
@@ -239,7 +239,7 @@ theorem inner (u v : Packet) {s : ℝ} (hs : 0 ≤ s) :
     · rw [← e,initial A le_rfl,A.gram,move,show clock 0 = 0 by ext; simp [clock,rounded],
         ForwardShift.zero,PositiveTime.symm]
       rfl
-    rw [P,dif_pos p,transfer,A.action,A.gram]
+    rw [P,dite_eq_left p,transfer,A.action,A.gram]
     exact PositiveTime.symm ht _ _
   have b : Agree ht (move ht s (obs ht v)) (shifted ht v s) := by
     rcases hs.eq_or_lt with e|p

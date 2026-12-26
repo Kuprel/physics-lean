@@ -49,11 +49,11 @@ theorem conjugate_ext (A B : Waves (X × Y) →ₗᵢ[ℂ] Waves (X × Y))
     zero_mem' := by simp [star_nil]
     add_mem' := by
       intro a b ha hb
-      simp only [Set.mem_setOf_eq,map_add,star_sum] at *
+      simp only [Set.mem_ofPred_eq,map_add,star_sum] at *
       rw [ha,hb]
     smul_mem' := by
       intro c a ha
-      simp only [Set.mem_setOf_eq,map_smul,star_mul] at *
+      simp only [Set.mem_ofPred_eq,map_smul,star_mul] at *
       rw [ha] }
   have e := full tensor_total (S:=S)
     (isClosed_eq (star_cont.comp A.continuous) (B.continuous.comp star_cont))

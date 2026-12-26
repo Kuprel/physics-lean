@@ -43,7 +43,7 @@ theorem maximal (loc : GermLocal P) (cmp : LocalComparison S P P (fun _ => True)
   have incl (D : Development S P a d) : D.U ⊆ U := fun _ hx => ⟨D,hx⟩
   have eq (D : Development S P a d) (p) (hp : p ∈ D.U) : D.field p = f p := by
     unfold f
-    rw [dif_pos (incl D hp)]
+    rw [dite_eq_left (incl D hp)]
     exact agree cmp D _ hp (h _ (incl D hp)).choose_spec
   refine ⟨⟨U,?_,?_,f,?_,?_⟩,incl⟩
   · exact isOpen_iff_mem_nhds.mpr fun p ⟨D,hp⟩ =>
@@ -63,7 +63,7 @@ theorem enlarge (D : Development S P a d) (loc : GermLocal P)
     (agree : ∀ p ∈ D.U, p ∈ V → D.field p = v p) : V ⊆ D.U := by
   classical
   let g := fun x => if x ∈ D.U then D.field x else v x
-  have hg (x) (hx : x ∈ D.U) : D.field x = g x := (if_pos hx).symm
+  have hg (x) (hx : x ∈ D.U) : D.field x = g x := (ite_eq_left hx).symm
   have hv (x) (hx : x ∈ V) : v x = g x := by
     unfold g
     split_ifs with l

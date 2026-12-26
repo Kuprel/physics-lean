@@ -224,7 +224,7 @@ theorem comb_flat {η : ℝ} (η0 : 0 ≤ η) (flat : Calm q x A r η) {b : Axis
   have a := lengthen η0 flat hc (List.finRange _) (List.nodup_finRange _) (List.mem_finRange c)
     (v := 0) (b := b) (fun i _ => ⟨by rw [Pi.zero_apply,zero_add]; exact brick_abs hb i,fun k => by
       have := mem_brick.mp hb i
-      rwa [if_neg k] at this⟩) z
+      rwa [ite_eq_right k] at this⟩) z
   rw [total_all,zero_add,List.length_finRange] at a
   have e : level q (((regauge (way x 0) x (b,c) : Uni N) : Matrix N N ℂ) - ((1 : Uni N) : Matrix N N ℂ)) =
       level q (((way x 0 b * x (b,c) : Uni N) : Matrix N N ℂ) - ((way x 0 (b + unit c) : Uni N) : Matrix N N ℂ)) := by
@@ -244,7 +244,7 @@ theorem slide_leg_far {η : ℝ} (η0 : 0 ≤ η) (flat : Calm q x A r η) {m : 
     have st : Stays A r ((n:ℤ) • unit c) b (List.finRange _) := fun i _ => by
       have e := brick_abs hb i
       have e0 := mem_brick.mp hb i
-      refine ⟨?_,fun k => by rwa [if_neg k] at e0⟩
+      refine ⟨?_,fun k => by rwa [ite_eq_right k] at e0⟩
       have z : |((n:ℤ) • unit c : Axis → ℤ) i| ≤ n := by
         by_cases j : i = c
         · subst j; simp [unit]

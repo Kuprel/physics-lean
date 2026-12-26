@@ -45,7 +45,7 @@ theorem excited_bound (E : ℕ → ℝ) (h : ‖path n a b‖ ≤ 1/2) (v : List
       rw [evolve_norm]
       exact ih
     rw [order,pow_succ']
-    exact ((path n a b).l2_opNorm_mulVec (excited n E a b v)).trans
+    exact ((path n a b).l2_opNorm_mulVec (excited n E a b v).ofLp).trans
       (mul_le_mul h ih (norm_nonneg _) (by norm_num))
 
 theorem datum_bound (E : ℕ → ℝ) (h : ‖path n a b‖ ≤ 1/2) (v : List Label) :
@@ -73,7 +73,7 @@ theorem rows {r : ℝ} (h : |r| ≤ 1/4) (i : Fin (n+1)) :
         · have e : j = u := Fin.ext (show j.val = min (i.val+1) n by omega)
           refine le_add_of_nonneg_of_le (nonneg _ _) ?_
           simpa [p,e,wall,last] using h
-        simp only [wall,if_neg last,Complex.ofReal_zero,norm_zero]
+        simp only [wall,ite_eq_right last,Complex.ofReal_zero,norm_zero]
         exact add_nonneg (nonneg _ _) (nonneg _ _)
       · have e : j = l := Fin.ext (show j.val = i.val-1 by omega)
         refine le_add_of_le_of_nonneg ?_ (nonneg _ _)

@@ -31,7 +31,7 @@ theorem LocalCost.reward {S : Set I} {K : ℝ} {w f : C(I → G,ℝ)} (c : Local
   obtain ⟨E,e,h,j⟩ := c.majorant p
   have o : Uses Sᶜ (E*w) := by
     intro x y d
-    simp only [ContinuousMap.mul_apply,e x y d,b x y d]
+    simp only [mul_apply,e x y d,b x y d]
   have t := independent μ 1 (fun _ => zero_lt_one) S (constant_ratio S) a o
   change mean μ 1 (f*(E*w)) - mean μ 1 f * mean μ 1 (E*w) = 0 at t
   simp only [mean_haar,sub_eq_zero] at t
@@ -45,7 +45,7 @@ theorem LocalCost.reward {S : Set I} {K : ℝ} {w f : C(I → G,ℝ)} (c : Local
   rw [← t,← integral_const_mul]
   apply integral_mono (int_cont μ (f*(E*w))) ((int_cont μ (D*(w*f))).const_mul _)
   intro x
-  simp only [ContinuousMap.mul_apply]
+  simp only [mul_apply]
   calc
     _ = E x * (w x * f x) := by ring
     _ ≤ exp K * D x * (w x * f x) :=
@@ -71,7 +71,7 @@ def rewardLayers {X : Type*} {height : X → ℕ} {δ : X → C(I → G,ℝ)} {R
     have t := (u x).mono (show S x ⊆ (S y)ᶜ from fun _ b => disjoint_left.mp o b)
     have q := h.2 y (hy.trans (Nat.mul_le_mul_right R (Nat.le_succ j)))
     intro ω ω' b
-    simp only [ContinuousMap.sub_apply,ContinuousMap.mul_apply,t _ _ b,q _ _ b]
+    simp only [sub_apply,mul_apply,t _ _ b,q _ _ b]
   drop j w h x e := by
     rw [map_sub,sub_mul,one_mul]
     exact sub_le_sub_left (gain x w (h.2 x e.le) h.1) _
@@ -107,7 +107,7 @@ theorem shift_reward {J : Type} [Fintype J] [Nonempty J] {r : ℝ} (g : J → I 
     obtain ⟨j,h⟩ := t x
     apply le_trans _ (Finset.single_le_sum (f := fun l => B (g l*x))
       (fun l _ => mul_nonneg (p _).le (mul_nonneg (q _) (z _))) (Finset.mem_univ j))
-    simp only [B,ContinuousMap.mul_apply,i]
+    simp only [B,mul_apply,i]
     rw [← mul_assoc,mul_left_comm (D (g j*x)),mul_comm (w x)]
     exact mul_le_mul_of_nonneg_right h (q x)
   have v := integral_mono ((int_cont μ (D*w)).const_mul r)

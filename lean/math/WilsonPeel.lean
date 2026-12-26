@@ -111,7 +111,7 @@ theorem word_link {S : Finset Cell} {q : Cell} {p : C(Cell → G,ℝ)}
     obtain ⟨γ',tγ',w',hw',e'⟩ := b
     refine ⟨γ*γ',(tγ.pair tγ').map (g := fun t : ℝ × ℝ => t.1 * t.2) (by fun_prop),w*w',
       Submonoid.mul_mem _ hw hw',fun z => ?_⟩
-    rw [ContinuousMap.mul_apply,e,e']
+    rw [mul_apply,e,e']
     change _ = (γ z * γ' z) * (w (z q) * w' (z q))
     ring
 
@@ -200,7 +200,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.peel [IsProbabilityMeasure P]
       rw [tγ.fiber x y fun i hi => k i (Finset.mem_of_mem_erase hi),fb _ _ (k e he),rst k]⟩
     have s1 := (h.heat_slow (c := c) (M := M) hr a f es calm tJ.sees).mpr (s J tJ)
     have eq (z : Cell → G) : (W * p) z = heat R β ν e J (quiet z) := by
-      rw [ContinuousMap.mul_apply,ew,heat_apply]
+      rw [mul_apply,ew,heat_apply]
       have i (u : G) : bond R β e (Function.update (quiet z) e u) *
           J (Function.update (quiet z) e u) =
             γ z * Real.exp (-β) * (b u * Real.exp (β * R.trace (u * (z q)⁻¹))) := by

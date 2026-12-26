@@ -79,7 +79,7 @@ theorem fray_le (hc : c ≠ a) : fray n a c m j y X ≤ 𝔼 s ∈ stretch m j, 
       (poles a m j y (X + wide m ^ j • unit c) 0)⁻¹ = cord (others a) m j y X c := by
     rw [poles_zero,poles_zero,zero_smul,add_zero,one_mul,inv_one,mul_one]
   simp only [z] at k
-  rw [fray,frame,if_neg hc]
+  rw [fray,frame,ite_eq_right hc]
   refine k.trans (le_of_eq (expect_congr rfl fun s _ => ?_))
   rw [level_sub_rev,dragged]
 
@@ -94,7 +94,7 @@ theorem frame_quad : quad n (wide m ^ j) (fun c X => frame a m j y X c) X a c �
   let F' := frame a m j y (X + ℓ • unit a) c
   let K := cord (others a) m j y X c
   let K' := cord (others a) m j y (X + ℓ • unit a) c
-  have e (Y : Axis → ℤ) : frame a m j y Y a = poles a m j y Y ℓ := if_pos rfl
+  have e (Y : Axis → ℤ) : frame a m j y Y a = poles a m j y Y ℓ := ite_eq_left rfl
   have t1 := gap_tri n (p * F') (p * K') (F * p')
   have t2 := gap_tri n (p * K') (K * p') (F * p')
   have d1 : level n (((p * F' : Uni N) : Matrix N N ℂ) - ((p * K' : Uni N) : Matrix N N ℂ)) =
@@ -190,8 +190,8 @@ theorem fray_small {a c : Axis} (hc : c ≠ a) (X : Axis → ℤ) :
     omega)) X
   have cont : Continuous fun y : Cell → G => (frame a m j (field R y) X c : Matrix N N ℂ) -
       (cord (others a) m j (field R y) X c : Matrix N N ℂ) :=
-    (continuous_subtype_val.comp ((WilsonTwistStep.frame_cont a m j X c).comp (field_cont R))).sub
-      (continuous_subtype_val.comp ((cord_cont _ c m j X).comp (field_cont R)))
+    (continuous_subtypeVal.comp ((WilsonTwistStep.frame_cont a m j X c).comp (field_cont R))).sub
+      (continuous_subtypeVal.comp ((cord_cont _ c m j X).comp (field_cont R)))
   exact (Fine.of_small cont s fun y => fray_le hc).small
 
 variable (t : ∀ a c : Axis, Fine P n (fun y => skewed a c m j (field R y) 0) δ)

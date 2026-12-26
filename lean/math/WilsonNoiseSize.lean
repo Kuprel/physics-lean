@@ -60,7 +60,7 @@ theorem prod_two {W : ℕ → ℝ} {c δ : ℝ} {J : ℕ} (c0 : 0 ≤ c) (W0 : �
     (h : ∀ i < J, W i ≤ δ * (1/2)^(J-i)) (hd : 0 ≤ δ) (hc : c * δ ≤ 1/2) :
     ∏ i ∈ range J, (1 + c*W i) ≤ 2 := by
   have a : ∏ i ∈ range J, (1 + c*W i) ≤ ∏ i ∈ range J, Real.exp (c*W i) :=
-    prod_le_prod (fun i hi => add_nonneg zero_le_one (mul_nonneg c0 (W0 i (mem_range.mp hi))))
+    prod_le_prod₀ (fun i hi => add_nonneg zero_le_one (mul_nonneg c0 (W0 i (mem_range.mp hi))))
       fun i _ => by
         rw [add_comm]
         exact Real.add_one_le_exp _

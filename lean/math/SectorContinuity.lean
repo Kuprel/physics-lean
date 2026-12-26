@@ -59,7 +59,7 @@ theorem orbit (mix : Convex ℝ S) (stable : ∀ g, ρ g '' S = S)
   obtain ⟨u,⟨p⟩,move⟩ := moveInSector x hx y hy eq
   let f : unitInterval → V := fun t => (p t).val x
   have cont : Continuous f :=
-    (continuous_subtype_val.comp p.continuous).clm_apply continuous_const
+    (continuous_subtypeVal.comp p.continuous).clm_apply continuous_const
   refine ⟨range f,?_,⟨0,by simp [f,p.source]⟩,⟨1,by simp [f,p.target,move]⟩,
     isPreconnected_range cont⟩
   rintro _ ⟨t,rfl⟩

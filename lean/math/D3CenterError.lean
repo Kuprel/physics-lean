@@ -29,7 +29,7 @@ theorem split_center (x : Table N) (m : ℕ) :
       ((rise N 1 ^ m) ((fall N 1 ^ (m+1+1)) x)),?_⟩
     rw [add_term,e,add_assoc,map_add (rise N 1),map_add (rise N 1),map_smul,map_smul,
       pow_succ' (rise N 1) (m+1),pow_succ' (rise N 1) m,
-      Module.End.mul_apply,Module.End.mul_apply]
+      mul_apply_eq_comp,mul_apply_eq_comp]
 
 variable [NeZero N]
 

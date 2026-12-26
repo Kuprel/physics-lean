@@ -36,7 +36,7 @@ omit [Fintype ι] in
 theorem outer_plane {a : ι → C(Configuration g l,ℂ)}
     (u : ∀ i, InSlab 0 (a i)) (ij : ι × ι) : InSlab 0 (outer a ij) := by
   intro U V e
-  simp only [outer,ContinuousMap.mul_apply,ContinuousMap.star_apply,u _ U V e]
+  simp only [outer,mul_apply,ContinuousMap.star_apply,u _ U V e]
 
 theorem prediction_square (h : l.val = 4*L) {d n : ℕ} (p : d*(n+1) ≤ L)
     {a b : ι → C(Configuration g l,ℂ)} (u : ∀ i, InSlab 0 (a i))
@@ -67,7 +67,7 @@ theorem prediction_cross (h : l.val = 4*L) {s t : ℕ} (e : s+L+t = 4*L)
   apply integral_congr_ae
   refine ae_of_all _ fun U => ?_
   dsimp only [F]
-  rw [advance_add,e,advance_full h,ContinuousMap.mul_apply,mul_comm]
+  rw [advance_add,e,advance_full h,mul_apply,mul_comm]
 
 theorem prediction_difference (h : l.val = 4*L) {d : ℕ} (p : 2*d ≤ L)
     (f : C(Configuration g l,ℂ)) (a : ι → C(Configuration g l,ℂ))
@@ -156,7 +156,7 @@ theorem twoPlanes_outside {s : ℕ} (hs : s < l.val)
     apply e
     apply outside l s
     exact ⟨b,Or.inr (show height (x + jump l s) = s by rw [advance_height (by omega),k,zero_add])⟩
-  simp only [twoPlanes,predict,ContinuousMap.sum_apply,ContinuousMap.mul_apply,
+  simp only [twoPlanes,predict,sum_apply,mul_apply,
     ContinuousMap.star_apply,ContinuousMap.comp_apply,u _ U V w,v _ _ _ j]
 
 /-- The enlarged region need not fill the strip between the two far

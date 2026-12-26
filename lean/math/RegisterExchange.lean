@@ -97,7 +97,6 @@ theorem ports_iff (L : QuantumTheory.Family F) (same : b 1 = b 0)
   rw [swap,H,swap]
   generalize table T z = t
   induction t with
-  | zero => simp
   | tmul a b => simp
   | add a b ha hb => simp only [map_add,ha,hb]
 

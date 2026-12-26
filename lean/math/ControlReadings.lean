@@ -34,7 +34,7 @@ theorem section_of_inducing (obs : IsInducing ρ) :
     · exact Classical.choose_spec u.property
   refine ⟨s,obs.continuous_iff.mpr ?_,by simp [s],eq⟩
   rw [show ρ ∘ s = Subtype.val from funext eq]
-  exact continuous_subtype_val
+  exact continuous_subtypeVal
 
 theorem lifts (obs : IsInducing ρ) : Lifts ρ := by
   obtain ⟨s,cont,one,rep⟩ := section_of_inducing ρ obs

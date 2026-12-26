@@ -49,9 +49,9 @@ theorem mask_continuous (A : Set I) : Continuous (mask (G := G) A) := by
   apply continuous_pi
   intro i
   by_cases e : i ∈ A
-  · simp only [mask,if_pos e]
+  · simp only [mask,ite_eq_left e]
     exact continuous_apply i
-  · simp only [mask,if_neg e]
+  · simp only [mask,ite_eq_right e]
     exact continuous_const
 
 theorem mask_agree (A : Set I) (z x : I → G) : EqOn (mask A z * x) x Aᶜ := by
@@ -109,7 +109,7 @@ theorem prior_const (A : Set I) {f : C(I → G,ℝ)} (h : Uses Aᶜ f) : prior �
 theorem prior_product (A : Set I) {f : C(I → G,ℝ)} (h : Uses Aᶜ f)
     (g : C(I → G,ℝ)) : prior μ A (g*f) = prior μ A g * f := by
   ext x
-  simp only [ContinuousMap.mul_apply,prior_apply,h.fixed,integral_mul_const]
+  simp only [mul_apply,prior_apply,h.fixed,integral_mul_const]
 
 end
 
@@ -169,10 +169,10 @@ def resample (A : Set I) : C(I → G,ℝ) →ₗ[ℝ] C(I → G,ℝ) where
       (fun x => (prior_pos μ A hd x).ne')⟩
   map_add' f g := by
     ext x
-    simp only [ContinuousMap.coe_mk,mul_add,map_add,ContinuousMap.add_apply,add_div]
+    simp only [ContinuousMap.coe_mk,mul_add,map_add,add_apply,add_div]
   map_smul' r f := by
     ext x
-    simp only [ContinuousMap.coe_mk,mul_smul_comm,map_smul,ContinuousMap.smul_apply,
+    simp only [ContinuousMap.coe_mk,mul_smul_comm,map_smul,smul_apply,
       smul_eq_mul,RingHom.id_apply,mul_div_assoc]
 
 theorem resample_apply (A : Set I) (f : C(I → G,ℝ)) (x : I → G) :
@@ -181,7 +181,7 @@ theorem resample_apply (A : Set I) (f : C(I → G,ℝ)) (x : I → G) :
 theorem resample_fixed (A : Set I) {f : C(I → G,ℝ)} (h : Uses Aᶜ f) :
     resample μ D hd A f = f := by
   ext x
-  rw [resample_apply,prior_product _ _ h,ContinuousMap.mul_apply,
+  rw [resample_apply,prior_product _ _ h,mul_apply,
     mul_div_cancel_left₀ _ (prior_pos μ A hd x).ne']
 
 variable [μ.IsMulRightInvariant]
@@ -195,7 +195,7 @@ theorem resample_num (A : Set I) (f : C(I → G,ℝ)) :
     prior μ A (D * resample μ D hd A f) = prior μ A (D*f) := by
   rw [prior_product _ _ (resample_outside μ D hd A f)]
   ext x
-  rw [ContinuousMap.mul_apply,resample_apply,mul_div_cancel₀ _ (prior_pos μ A hd x).ne']
+  rw [mul_apply,resample_apply,mul_div_cancel₀ _ (prior_pos μ A hd x).ne']
 
 variable [μ.IsMulLeftInvariant]
 
@@ -225,9 +225,9 @@ def mean : C(I → G,ℝ) →ₗ[ℝ] ℝ where
   toFun f := (∫ x, (D*f) x ∂μ) / (∫ x, D x ∂μ)
   map_add' f g := by
     rw [mul_add]
-    simp only [ContinuousMap.add_apply,integral_add (int_cont μ (D*f)) (int_cont μ (D*g)),add_div]
+    simp only [add_apply,integral_add (int_cont μ (D*f)) (int_cont μ (D*g)),add_div]
   map_smul' r f := by
-    simp only [mul_smul_comm,ContinuousMap.smul_apply,smul_eq_mul,integral_const_mul,
+    simp only [mul_smul_comm,smul_apply,smul_eq_mul,integral_const_mul,
       RingHom.id_apply,mul_div_assoc]
 
 include hd in
@@ -278,8 +278,8 @@ omit [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] in
 theorem resample_product (A : Set I) (f : C(I → G,ℝ)) {g : C(I → G,ℝ)} (e : Uses Aᶜ g) :
     resample μ D hd A (f*g) = resample μ D hd A f * g := by
   ext x
-  rw [ContinuousMap.mul_apply,resample_apply,resample_apply,← mul_assoc,
-    prior_product _ _ e,ContinuousMap.mul_apply,div_mul_eq_mul_div]
+  rw [mul_apply,resample_apply,resample_apply,← mul_assoc,
+    prior_product _ _ e,mul_apply,div_mul_eq_mul_div]
 
 theorem pair_preserved (A : Set I) (f : C(I → G,ℝ)) {g : C(I → G,ℝ)} (e : Uses Aᶜ g) :
     (covariance μ D hd).pair (resample μ D hd A f) g =
@@ -322,7 +322,7 @@ theorem resample_local {A S B : Set I} (e : S ⊆ B) (l : LocalRatio D A B)
   have k (z : I → G) : f (mask A z*x) = f (mask A z*y) :=
     u _ _ fun i hi => by simp only [Pi.mul_apply,w (e hi)]
   rw [resample_apply,resample_apply]
-  simp only [prior_apply,ContinuousMap.mul_apply,b,k,mul_assoc,integral_const_mul]
+  simp only [prior_apply,mul_apply,b,k,mul_assoc,integral_const_mul]
   exact mul_div_mul_left _ _ hr.ne'
 
 variable [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
@@ -337,13 +337,13 @@ theorem restrict_update {A L S B : Set I} (a : A ⊆ L) (o : B ∩ L ⊆ A)
   have h : Uses Lᶜ (resample μ D hd A f) := by
     intro x y z
     let w := fun i => if i ∈ B then x i else y i
-    have t : EqOn x w B := fun i hi => (if_pos hi).symm
+    have t : EqOn x w B := fun i hi => (ite_eq_left hi).symm
     have s : EqOn w y Aᶜ := by
       intro i hi
       by_cases j : i ∈ B
-      · rw [show w i = x i from if_pos j]
+      · rw [show w i = x i from ite_eq_left j]
         exact z (show i ∉ L from fun r => hi (o ⟨j,r⟩))
-      exact if_neg j
+      exact ite_eq_right j
     exact (b x w t).trans (c w y s)
   exact (resample_nested μ D hd a f).symm.trans (resample_fixed μ D hd L h)
 
@@ -443,7 +443,7 @@ theorem speed (u : ∀ j, Uses (s j) (e j)) (b : Slow d s)
     Uses (inside d (m+1)) (staggered μ e d f) := by
   intro x y h
   simp only [staggered,WilsonChebyshev.average,LinearMap.smul_apply,LinearMap.add_apply,
-    ContinuousMap.smul_apply,ContinuousMap.add_apply,one_speed μ u b uf 0 x y h,
+    smul_apply,add_apply,one_speed μ u b uf 0 x y h,
     one_speed μ u b uf 1 x y h]
 
 theorem speed_iterate (u : ∀ j, Uses (s j) (e j)) (b : Slow d s)

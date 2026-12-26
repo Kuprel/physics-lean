@@ -27,7 +27,7 @@ theorem cis_neg (x : ℝ) : cis (-x) = (cis x)⁻¹ := by
   rw [cis,cis,Complex.ofReal_neg,neg_mul,Complex.exp_neg]
 
 theorem cis_pow (x : ℝ) (n : ℕ) : cis x ^ n = cis (n*x) := by
-  rw [cis,cis,Complex.ofReal_mul,Complex.ofReal_natCast,mul_assoc,Complex.exp_nat_mul]
+  rw [cis,cis,Complex.ofReal_mul,Complex.ofReal_natCast,mul_assoc,Complex.exp_natCast_mul]
 
 theorem phase_eq (x y : ℝ) :
     cis (2*x) = cis (2*y) ↔ ∃ k : ℤ, x = k*π+y := by

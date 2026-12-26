@@ -33,7 +33,7 @@ variable {ι : Type*} [Fintype ι] {H : ι → Type*}
     [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace ℂ (H i)] [∀ i, CompleteSpace (H i)]
     (U : ∀ i, SharpMass.Action (H i)) (hu : ∀ i, SharpMass.Eligible (U i))
     (ε : ι → ℝ) (hf : ∀ i l, Represents (U i) l → Field l (ε i))
-    (V : MultilinearMap ℂ H ℂ)
+    (V : MultilinearMap (RingHom.id ℂ) H ℂ)
     (hv : ∃ w, V w ≠ 0)
     (sym : ∀ w, V (fun i => U i fullTurn (w i)) = V w)
 

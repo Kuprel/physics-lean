@@ -60,7 +60,7 @@ def combine (w : ι → ℝ) (a : ι → C(Configuration g l,ℂ)) :=
 theorem combine_plane (w : ι → ℝ) {a : ι → C(Configuration g l,ℂ)}
     (e : ∀ i, InSlab 0 (a i)) : InSlab 0 (combine w a) := by
   intro U V h
-  simp only [combine,ContinuousMap.sum_apply,ContinuousMap.smul_apply,e _ U V h]
+  simp only [combine,sum_apply,smul_apply,e _ U V h]
 
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] (β : ℝ)
 open Rectangle

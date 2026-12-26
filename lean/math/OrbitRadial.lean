@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Schwarzschild geodesics and circular orbits
@@ -344,8 +345,9 @@ theorem time_integral (Y : ℝ) :
     HasDerivAt (fun t => ∫ y in (0:ℝ)..Y, travel t y) (sinh Y + coefficient Y) 0 := by
   have hc : Continuous ratio :=
     continuous_const.div continuous_cosh (fun x => (cosh_pos x).ne')
-  have ho : Continuous optical :=
-    hc.add (continuous_const.div (continuous_const.add hc) (fun x => by linarith [(ratios x).1]))
+  have hd : Continuous fun x => 1 + ratio x := continuous_const.add hc
+  have hn : ∀ x, 1 + ratio x ≠ 0 := fun x => by linarith [(ratios x).1]
+  have ho : Continuous optical := hc.add (continuous_const.div hd hn)
   have r : Regular Y (kernel ratio) (rate ratio) :=
     regular ratio hc.continuousOn (fun x _ => ⟨(ratios x).1,by linarith [(ratios x).2]⟩)
   have s : Regular Y (kernel optical) (rate optical) :=
@@ -413,7 +415,7 @@ theorem shapiro {b r₁ r₂ Y₁ Y₂ : ℝ} (hb : 0 < b) (h₁ : 0 ≤ Y₁) (
     exact abs_le.mpr ⟨by linarith,by linarith⟩
   · have h := (delay_rate Y₁).2.add (delay_rate Y₂).2
     rw [← zero_div b] at h
-    apply ((h.comp 0 ((hasDerivAt_id' 0).div_const b)).const_mul b).congr_deriv
+    apply ((h.comp (0:ℝ) ((hasDerivAt_id' (0:ℝ)).div_const b)).const_mul b).congr_deriv
     field_simp
     ring
 

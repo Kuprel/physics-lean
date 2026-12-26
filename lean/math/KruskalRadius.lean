@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The radial coordinate in the Kruskal extension
@@ -49,11 +50,11 @@ theorem solve {z : ℝ} (hz : -1 < z) : ∃ x, 0 < x ∧ relation x = z := by
 def inverse (z : ℝ) := if h : -1 < z then (solve h).choose else 0
 
 theorem pos {z : ℝ} (hz : -1 < z) : 0 < inverse z := by
-  rw [inverse, dif_pos hz]
+  rw [inverse, dite_eq_left hz]
   exact (solve hz).choose_spec.1
 
 theorem right {z : ℝ} (hz : -1 < z) : relation (inverse z) = z := by
-  rw [inverse, dif_pos hz]
+  rw [inverse, dite_eq_left hz]
   exact (solve hz).choose_spec.2
 
 theorem left {x : ℝ} (hx : 0 < x) : inverse (relation x) = x :=

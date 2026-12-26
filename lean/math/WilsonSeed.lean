@@ -290,7 +290,7 @@ theorem word_split [DecidableEq Cell] {E₀ : Finset Cell} {p : C(Cell → G,ℝ
     obtain ⟨k,l,v,w,dv,dw,e⟩ := a
     obtain ⟨k',l',v',w',dv',dw',e'⟩ := b
     refine ⟨_,_,_,_,dv.mul dv',dw.mul dw',fun z => ?_⟩
-    rw [ContinuousMap.mul_apply,e,e']
+    rw [mul_apply,e,e']
     ring
 
 /-- **The growth of the states of the slices 0 and 1.** -/
@@ -310,15 +310,15 @@ theorem _root_.Theory.WilsonVacuum.Limit.seed [IsProbabilityMeasure P] (h : Limi
   let S' := E₀ ∪ E₀.image opp
   have sub : S ⊆ S' := fun e he => by
     by_cases q : e.1 0 = 1
-    · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨e,he,if_pos q⟩)
+    · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨e,he,ite_eq_left q⟩)
     exact Finset.mem_union_right _ (Finset.mem_image.mpr
-      ⟨opp e,Finset.mem_image.mpr ⟨e,he,if_neg q⟩,opp_opp e⟩)
+      ⟨opp e,Finset.mem_image.mpr ⟨e,he,ite_eq_right q⟩,opp_opp e⟩)
   refine h.dense_slow hr a f (T := S') (w := wall R β E₀) ?_ (fun z => (Real.exp_pos _).ne')
     (fun p hp => ?_) (hg.mono sub)
   · exact (agree_thru R E₀).map (g := fun t : ℝ => Real.exp (-β * t)) (by fun_prop)
   obtain ⟨k,l,v,w,dv,dw,e⟩ := word_split hp
   refine h.seed_word hb hr a f sp hE dv dw fun z => ?_
-  rw [ContinuousMap.mul_apply,e]
+  rw [mul_apply,e]
   rfl
 
 end

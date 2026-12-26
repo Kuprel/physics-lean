@@ -41,7 +41,7 @@ private theorem continuous_lift (C : Space n →ₗ[ℝ] V) (x : Space n) :
   have h : Continuous fun u : range (controls n) =>
       ((lift u x).val : Matrix (Fin n) (Fin n) ℂ) := by
     simp_rw [apply_lift]
-    exact continuous_subtype_val.clm_apply continuous_const
+    exact continuous_subtypeVal.clm_apply continuous_const
   exact R.continuous_of_finiteDimensional.comp (h.subtype_mk (fun u => (lift u x).property))
 
 theorem closed (hn : 1 ≤ n) (c : Space n ≃ₗ[ℝ] V) :

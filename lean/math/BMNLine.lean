@@ -18,10 +18,10 @@ variable {J : ℕ}
 def read (u : Line J) (p : ℕ) := if hp : p ≤ J then u ⟨p,Nat.lt_succ_of_le hp⟩ else 0
 
 @[simp] theorem read_val (u : Line J) (i : Gap J) : read u i.val = u i :=
-  dif_pos (Nat.le_of_lt_succ i.isLt)
+  dite_eq_left (Nat.le_of_lt_succ i.isLt)
 
 theorem read_at (u : Line J) {p : ℕ} (h : p ≤ J) :
-    read u p = u ⟨p,by omega⟩ := dif_pos h
+    read u p = u ⟨p,by omega⟩ := dite_eq_left h
 
 def EvenLine (u : Line J) := ∀ p ≤ J, read u (J-p) = read u p
 
@@ -44,7 +44,7 @@ theorem jump_symmetric (J d : ℕ) : (jump J d).IsHermitian := by
       (if d ≤ k.val then (0:ℝ) - (if k.val-d = l.val then 1 else 0) else 0) =
       (if l.val+d ≤ J then (0:ℝ) - (if l.val+d = k.val then 1 else 0) else 0) := by
     split_ifs <;> norm_num <;> omega
-  simp only [conjTranspose_apply,jump,of_apply,star_trivial,if_neg hij,if_neg (Ne.symm hij)]
+  simp only [conjTranspose_apply,jump,of_apply,star_trivial,ite_eq_right hij,ite_eq_right (Ne.symm hij)]
   rw [pair, pair i j,add_comm]
 
 theorem read_sum (u : Line J) (p : ℕ) :
@@ -52,7 +52,7 @@ theorem read_sum (u : Line J) (p : ℕ) :
   by_cases hp : p ≤ J
   · let i : Gap J := ⟨p,by omega⟩
     have e (j : Gap J) : p = j.val ↔ i = j := ⟨fun h => Fin.ext h,fun h => congrArg Fin.val h⟩
-    simp only [e,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,if_pos (Finset.mem_univ _)]
+    simp only [e,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,ite_eq_left (Finset.mem_univ _)]
     exact (read_at u hp).symm
   · have e (j : Gap J) : p ≠ j.val := by omega
     simp [e,read,hp]

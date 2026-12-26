@@ -73,8 +73,7 @@ theorem unique_charge (G : ℝ) :
       simpa only [map_ofNat] using (isUnit_iff_ne_zero.mpr
         (by norm_num : (12 : ℝ) ≠ 0)).map (algebraMap ℝ Field)
     norm_num
-    exact hu.ne_zero
   rw [ward,ward,sub_right_inj] at eq
-  exact (div_left_inj' (by norm_num : (12 : ℝ) ≠ 0)).mp (smul_left_injective ℝ nz eq)
+  exact (div_left_inj₀ (by norm_num : (12 : ℝ) ≠ 0)).mp (smul_left_injective ℝ nz eq)
 end
 end Theory.BoundaryTransport

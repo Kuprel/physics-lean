@@ -157,7 +157,7 @@ theorem simple_at_leaf (hc : G.Connected) (hn : 3 ≤ Fintype.card V)
   obtain ⟨y,h,_⟩ := degree_eq_one_iff_existsUnique_adj.mp hx
   obtain ⟨D,hs,hd⟩ := (modes (adjacency_hermitian G)).exists_split hr
   rw [D.roots_modes,Multiset.nodup_map_iff_inj_on univ.nodup]
-  exact (D.leaf_injective hs hd hx h (Leaf.parent hc hn hx h)).injOn
+  exact fun _ _ _ _ e => D.leaf_injective hs hd hx h (Leaf.parent hc hn hx h) e
 
 theorem same_degree_swap (hr : (averageMixing G).rank = 2)
     (hne : G.degree x ≠ G.degree y) {w : V} (hw : G.degree w = G.degree x) :

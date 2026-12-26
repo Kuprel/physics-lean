@@ -36,7 +36,7 @@ def central (a : 0 < n) : SU n :=
 
 def colour (a : 2 ≤ n) : Colour (SU n) (Fin n) where
   ρ := standard n
-  cont := continuous_subtype_val
+  cont := continuous_subtypeVal
   unitary _ := rfl
   irreducible M c := irreducible M c (by omega)
   z := central (by omega : 0 < n)

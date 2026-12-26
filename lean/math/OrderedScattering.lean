@@ -28,7 +28,7 @@ theorem same_segment (ha : Regular A) (hb : Regular B) (hab : a ≤ b)
     (hC s (Ico_subset_Icc_self hs)).trans (Real.le_coe_toNNReal _)
   refine ODE_solution_unique_of_mem_Icc_right (v := fun s => A s) (s := fun _ => univ)
     (K := C.toNNReal) (fun s hs =>
-      ((A s).lipschitz.weaken (by exact_mod_cast k s hs)).lipschitzOnWith)
+      ((A s).lipschitzWith.weaken (by exact_mod_cast k s hs)).lipschitzOnWith)
     (fun s _ => (rate t x ha s).continuousAt.continuousWithinAt)
     (fun s _ => (rate t x ha s).hasDerivWithinAt) (fun _ _ => mem_univ _)
     (fun s _ => (rate u y hb s).continuousAt.continuousWithinAt) ?_

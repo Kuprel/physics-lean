@@ -31,7 +31,7 @@ theorem bounded (n : ℕ) {t : ℝ} (ht : 0 ≤ t) : occupation n t ≤ 1 := by
 
 theorem rate_identity (n : ℕ) (t : ℝ) :
     rate t ^ n = (t^n * exp n) * exp (-(n*t)) := by
-  rw [rate, mul_pow, ← Real.exp_nat_mul, mul_sub, mul_one, sub_eq_add_neg, Real.exp_add, mul_assoc]
+  rw [rate, mul_pow, ← Real.exp_natCast_mul, mul_sub, mul_one, sub_eq_add_neg, Real.exp_add, mul_assoc]
 
 theorem outside (n : ℕ) {t : ℝ} (ht : 1 ≤ t) : occupation n t ≤ rate t ^ n := by
   have h0 : 0 ≤ t := zero_le_one.trans ht

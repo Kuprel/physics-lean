@@ -43,7 +43,7 @@ theorem deriv_le (f : Joint) (k : Space) (t : ℝ) (n : ℕ) :
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
   rw [iteratedFDeriv_comp_add_left,show (k,0) + L t = (k,t) by simp [L]]
   apply mul_le_of_le_one_right (norm_nonneg _)
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hL)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => hL)
 
 theorem restrict_bound (s : Finset (ℕ × ℕ)) :
     ∃ S : Finset (ℕ × ℕ), ∃ C : ℝ, 0 ≤ C ∧ ∀ f : Joint, ∀ k : Space,

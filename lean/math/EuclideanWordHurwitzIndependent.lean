@@ -47,7 +47,7 @@ def colourCounts {n N : ℕ} (f : Fin n → Fin N) : Fin N →₀ ℕ :=
 theorem colourCounts_apply {n N : ℕ} (f : Fin n → Fin N) (c : Fin N) :
     colourCounts f c = (univ.filter fun k => f k = c).card := by
   rw [colourCounts, Finsupp.finsetSum_apply, Finset.card_filter]
-  exact Finset.sum_congr rfl fun k _ => Finsupp.single_apply
+  exact Finset.sum_congr rfl fun k _ => Finsupp.single_apply.trans (if_congr eq_comm rfl rfl)
 
 /-- The product of the variables of a colouring is the monomial of its colour counts. -/
 theorem prod_X_eq_monomial_colourCounts {n N : ℕ} (f : Fin n → Fin N) :
@@ -69,17 +69,17 @@ theorem mem_fixedColourings {n N : ℕ} {σ : Perm (Fin n)} {m : Fin N →₀ �
 /-- The coefficient of the monomial `x^m` in `cycleSum N σ` is the number of colourings that are
 constant on the cycles of `σ` and have colour counts `m`. -/
 theorem coeff_cycleSum_eq_card {n N : ℕ} (σ : Perm (Fin n)) (m : Fin N →₀ ℕ) :
-    MvPolynomial.coeff m (cycleSum N σ) = ((fixedColourings σ m).card : ℚ) := by
+    (cycleSum N σ).coeff m = ((fixedColourings σ m).card : ℚ) := by
   rw [cycleSum, MvPolynomial.coeff_sum, fixedColourings, Finset.natCast_card_filter]
   refine Finset.sum_congr rfl fun g _ => ?_
   by_cases h1 : ∀ k, g (σ k) = g k
-  · rw [if_pos h1, prod_X_eq_monomial_colourCounts, MvPolynomial.coeff_monomial]
+  · rw [ite_eq_left h1, prod_X_eq_monomial_colourCounts, MvPolynomial.coeff_monomial]
     by_cases h2 : colourCounts g = m
-    · rw [if_pos h2, if_pos (And.intro h1 h2)]
+    · rw [ite_eq_left h2.symm, ite_eq_left (And.intro h1 h2)]
     · have h3 : ¬((∀ k, g (σ k) = g k) ∧ colourCounts g = m) := fun h => h2 h.2
-      rw [if_neg h2, if_neg h3]
+      rw [ite_eq_right (Ne.symm h2), ite_eq_right h3]
   · have h3 : ¬((∀ k, g (σ k) = g k) ∧ colourCounts g = m) := fun h => h1 h.1
-    rw [if_neg h1, MvPolynomial.coeff_zero, if_neg h3]
+    rw [ite_eq_right h1, MvPolynomial.coeff_zero, zero_apply, ite_eq_right h3]
 
 /-! ## Colourings with the colour counts of the orbits of `ρ` -/
 
@@ -176,8 +176,8 @@ theorem eq_zero_of_forall_ssubset {n N : ℕ} {φ : Perm (Fin n) → ℚ} (hφ :
       (Equiv.Perm.sameCycle_apply_left.mpr (Equiv.Perm.SameCycle.refl ρ k)), rfl⟩
   have hsum : ∑ σ : Perm (Fin n),
       φ σ * ((fixedColourings σ (colourCounts f)).card : ℚ) = 0 := by
-    have h1 := congrArg (MvPolynomial.coeff (colourCounts f)) h0
-    rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at h1
+    have h1 := congrArg (fun q : MvPolynomial _ _ => q.coeff (colourCounts f)) h0
+    rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero, zero_apply] at h1
     refine Eq.trans (Finset.sum_congr rfl fun σ _ => ?_) h1
     rw [MvPolynomial.coeff_smul, coeff_cycleSum_eq_card, smul_eq_mul]
   refine eq_zero_of_sum_mul_card (φ := φ) (ρ := ρ)

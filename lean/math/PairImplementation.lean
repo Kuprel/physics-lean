@@ -61,7 +61,7 @@ theorem base (ho : Orientation J) {O : Operations (F 4).Space}
     rw [weight C hi K J T,product,(PairGroup.product_mem (ha 0) (ha 1)).2,Complex.one_re]
   have h := output C hi K J T D ho g x hx1 hy (by rw [product]; exact run)
   ext i k
-  rw [RegisterExchange.pair_entry,entry,LinearEquiv.coe_coe,h]
+  rw [RegisterExchange.pair_entry,entry,LinearEquiv.coe_toLinearMap,h]
 
 end
 end Theory.PairCoordinates

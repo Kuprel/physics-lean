@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Finite-basis Slater determinant energy
@@ -41,7 +42,7 @@ theorem minors (U : Matrix n r ℂ) (h : Uᴴ * U = 1)
     simp [insertions, add_mul, Matrix.mul_apply, A, B, Fin.sum_univ_two,
       single_apply, ite_and, ite_mul, Finset.sum_add_distrib, Finset.sum_ite_irrel]
   rw [sylvester U h, hab, det_one_add_mul_comm, det_fin_two]
-  simp [Matrix.mul_apply, A, B, one_apply, mul_ite]
+  simp [Matrix.mul_apply, A, B, Matrix.one_apply, mul_ite]
   ring
 
 def oneBody (U : Matrix n r ℂ) (i j : n) :=

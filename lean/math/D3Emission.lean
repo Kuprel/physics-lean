@@ -27,7 +27,7 @@ theorem jump_sum (N q : ℕ) :
     · simp [d,jumpSign]
     simp [d,jumpSign]
   simp_rw [e,mul_add,mul_ite,mul_zero]
-  rw [sum_add_distrib,sum_ite_eq',if_pos (by simp),add_pow,← sum_neg_distrib]
+  rw [sum_add_distrib,sum_ite_eq',ite_eq_left (by simp),add_pow,← sum_neg_distrib]
   congr 1
   · apply sum_congr rfl
     intro j _

@@ -7,6 +7,7 @@ import math.EvaporationVerdict
 import math.EvaporationChannel
 import math.EvaporationReference
 import math.UnsolvedTargets
+import math.AxiomScan
 
 /-!
 # Audit of the evaporation question
@@ -320,6 +321,7 @@ open Lean Elab Command
 -- generated declarations, and the open targets themselves.
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut modules : Nat := 0
   let mut thms : Nat := 0
   let mut names := #[``UnsolvedTargets.evaporationFromCollapse,
@@ -352,7 +354,7 @@ run_cmd do
       names := names.push n
   if modules == 0 || thms == 0 then throwError "Evaporation proofs missing"
   for n in names do
-    for a in (← collectAxioms n) do
+    for a in (← axiomsOf n) do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "{n} depends on the unexpected axiom {a}"
   logInfo m!"Checked {modules} evaporation modules and {thms} theorem declarations"

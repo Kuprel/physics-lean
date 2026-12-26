@@ -64,7 +64,7 @@ theorem second_order (m : ℝ) (k k' a b : Four) (ψ : SpinField) :
     coupling_eq m q a φ
   have hg (φ : SpinField) : coefficients (freeOp m φ) = free m (coefficients φ) :=
     response_eq m φ
-  simp only [LinearMap.add_apply, Module.End.mul_apply, map_add, hv, hg]
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, map_add, hv, hg]
 
 def amplitude (m : ℝ) (p k k' : Four) (u v : Spinor) (a b : Four) :=
   let ψ : SpinField := fun i => AddMonoidAlgebra.single p (u i)

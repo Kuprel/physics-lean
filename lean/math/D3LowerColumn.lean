@@ -40,11 +40,11 @@ theorem fall_all (h : k ≤ N) (d : 0 < k) :
     rw [pow_succ,mul_neg_one,neg_neg]
   apply faithful
   rw [fall_formula,hook_at h j e,map_smul,down_excited j d le_rfl,
-    dif_neg (show ¬ j.val+k < N by omega),sub_zero]
+    dite_eq_right (show ¬ j.val+k < N by omega),sub_zero]
   simp only [Nat.sub_self]
   rw [move_zero,map_smul,
     columnTable,column_zero,expand_ket,state,rest,ground_det,smul_smul,
-    jumpSign,if_neg d.ne',t,e,Nat.add_descFactorial_eq_ascFactorial]
+    jumpSign,ite_eq_right d.ne',t,e,Nat.add_descFactorial_eq_ascFactorial]
 
 theorem fall_less (h : k ≤ N) (d : 0 < q) (u : q < k) :
     fall N q (columnTable N k h) =
@@ -58,8 +58,8 @@ theorem fall_less (h : k ≤ N) (d : 0 < q) (u : q < k) :
     rw [← pow_add,show q+(k-q-1) = k-1 by omega]
   apply faithful
   rw [fall_formula,hook_at h j e,map_smul,down_excited j d u.le,
-    dif_pos f,blocked (by omega) (by omega : j.val+(k-q) < N),smul_zero,zero_sub,
-    smul_neg,smul_smul,map_smul,hook_at _ i v,smul_smul,jumpSign,if_neg d.ne',t,
+    dite_eq_left f,blocked (by omega) (by omega : j.val+(k-q) < N),smul_zero,zero_sub,
+    smul_neg,smul_smul,map_smul,hook_at _ i v,smul_smul,jumpSign,ite_eq_right d.ne',t,
     Nat.add_descFactorial_eq_ascFactorial,← neg_smul]
   congr 1
   rw [e]

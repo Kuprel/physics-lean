@@ -31,7 +31,7 @@ theorem real_cfc_self (h : IsSelfAdjoint B) (g : C(spectrum ℝ B,ℝ)) :
 
 theorem le_form {P Q : H →L[ℂ] H} (h : P ≤ Q) (x : H) :
     (⟪P x,x⟫_ℂ).re ≤ (⟪Q x,x⟫_ℂ).re := by
-  have e := ((ContinuousLinearMap.le_def _ _).mp h).re_inner_nonneg_left x
+  have e := (ContinuousLinearMap.le_def.mp h).re_inner_nonneg_left x
   change 0 ≤ (⟪(Q-P) x,x⟫_ℂ).re at e
   simpa only [sub_apply,inner_sub_left,Complex.sub_re,sub_nonneg] using e
 
@@ -84,7 +84,7 @@ theorem exists_clip (hB : B ∈ M) {L : ℝ} (hL : 0 < L) : Nonempty (Clip M B L
   have h : IsSelfAdjoint A := .star_mul_self _
   let id : C(spectrum ℝ A,ℝ) := (ContinuousMap.id ℝ).restrict (spectrum ℝ A)
   let d : C(spectrum ℝ A,ℝ) := ⟨fun z => L^2 / max (L^2) z.val,
-    continuous_const.div (continuous_const.max continuous_subtype_val)
+    continuous_const.div (continuous_const.max continuous_subtypeVal)
       (fun z => (lt_of_lt_of_le (sq_pos_of_pos hL) (le_max_left _ z.val)).ne')⟩
   let r : C(spectrum ℝ A,ℝ) := ⟨fun z => Real.sqrt (1-d z),
     (continuous_const.sub d.continuous).sqrt⟩

@@ -35,7 +35,7 @@ theorem relative (r : Times (k+1)) (y : ℝ) (g : Profiles (k+1)) :
   cases i using Fin.cases with
   | zero => simp [TimeGaps.zero_gap,label,SliceChain.fill]
   | succ i =>
-    simp only [point,comp_apply,TimeGaps.next_gap,label,Fin.succ_ne_zero,if_false,SliceChain.fill]
+    simp only [point,comp_apply,TimeGaps.next_gap,label,Fin.succ_ne_zero,ite_false,SliceChain.fill]
 
 end
 end Theory.OrderHalf

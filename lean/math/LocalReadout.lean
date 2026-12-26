@@ -82,7 +82,7 @@ def branch (i : Bit) :=
 theorem complete : ∑ i, (test i)ᴴ * test i = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [test, Matrix.sum_apply, Fin.sum_univ_two,
-    Matrix.mul_apply,single_apply,one_apply]
+    Matrix.mul_apply,single_apply,Matrix.one_apply]
 
 theorem selected :
     pair.PosSemidef ∧ pair.trace = 1 ∧
@@ -92,11 +92,11 @@ theorem selected :
     no_signalling test complete pair⟩
   · norm_num [pair,trace_diagonal,Fintype.sum_prod_type,Fin.sum_univ_two]
   · norm_num [branch,pair,test,trace,ptraceA_apply,Matrix.mul_apply,Fintype.sum_prod_type,
-      Fin.sum_univ_two,single_apply,one_apply,diagonal_apply]
+      Fin.sum_univ_two,single_apply,Matrix.one_apply,diagonal_apply]
   · intro he
     have e := congrArg (fun N : Matrix Bit Bit ℂ => N 1 1) he
     norm_num [branch,pair,test,ptraceA_apply,Matrix.mul_apply,Fintype.sum_prod_type,
-      Fin.sum_univ_two,single_apply,one_apply,diagonal_apply] at e
+      Fin.sum_univ_two,single_apply,Matrix.one_apply,diagonal_apply] at e
 
 end
 end Theory.LocalReadout

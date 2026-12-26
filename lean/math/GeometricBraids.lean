@@ -25,15 +25,15 @@ structure Motion (x : Ordered n E) where
 variable {x : Ordered n E}
 
 def project (a : Motion x) : FundamentalGroup (Unordered n E) (forget x) :=
-  (a.paths.map ⟨forget, covering.continuous⟩).cast rfl (covering.map_smul a.perm).symm
+  .fromPath ((a.paths.map ⟨forget, covering.continuous⟩).cast rfl (covering.map_smul a.perm).symm)
 
 theorem endpoint (a : Motion x) :
-    (covering.isCoveringMap.monodromy (project a)
+    (covering.isCoveringMap.monodromy (project a).toPath
       (⟨x, rfl⟩ : (forget : Ordered n E → Unordered n E) ⁻¹' {forget x})).val = a.perm • x := by
   let y : (forget : Ordered n E → Unordered n E) ⁻¹' {forget x} :=
     ⟨a.perm • x, covering.map_smul a.perm⟩
   have e := covering.isCoveringMap.monodromy_eq_of_map_eq
-    (γ := project a) (ex := ⟨x, rfl⟩) (ey := y) a.paths (by
+    (γ := (project a).toPath) (ex := ⟨x, rfl⟩) (ey := y) a.paths (by
       unfold project
       erw [Quotient.cast_cast, Quotient.cast_rfl_rfl])
   exact congrArg Subtype.val e
@@ -47,11 +47,12 @@ theorem project_injective : Function.Injective (project (x := x)) := by
   congr 1
   apply covering.isCoveringMap.injective_path_homotopic_map x (σ • x)
   have he := congrArg (fun z : FundamentalGroup (Unordered n E) (forget x) =>
-    Path.Homotopic.Quotient.cast z rfl (covering.map_smul σ (e := x))) h
-  simpa only [project, Quotient.cast_cast, Quotient.cast_rfl_rfl] using he
+    Path.Homotopic.Quotient.cast z.toPath rfl (covering.map_smul σ (e := x))) h
+  simpa only [project, FundamentalGroup.toPath, FundamentalGroup.toArrow, FundamentalGroup.fromPath,
+    FundamentalGroup.fromArrow, Quotient.cast_cast, Quotient.cast_rfl_rfl] using he
 
 theorem project_surjective : Function.Surjective (project (x := x)) := by
-  intro γ
+  rintro ⟨γ⟩
   induction γ using Path.Homotopic.Quotient.ind with
   | mk γ =>
     obtain ⟨Γ, hΓ, h0⟩ := covering.isCoveringMap.exists_path_lifts
@@ -62,7 +63,7 @@ theorem project_surjective : Function.Surjective (project (x := x)) := by
     refine ⟨⟨σ, Path.Homotopic.Quotient.mk p⟩, ?_⟩
     unfold project
     simp only [← Quotient.mk_map, ← Quotient.mk_cast]
-    exact congrArg Path.Homotopic.Quotient.mk (Path.ext hΓ)
+    exact congrArg (fun p => FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) (Path.ext hΓ)
 
 /-- Use the convention for multiplication in Lean's fundamental group.
 The second motion b runs first. -/
@@ -80,6 +81,7 @@ theorem project_stack (a b : Motion x) : project (stack a b) = project a * proje
     induction b using Path.Homotopic.Quotient.ind with
     | mk b =>
       rw [FundamentalGroup.mul_def]
+      refine congrArg FundamentalGroup.fromPath ?_
       simp only [project, stack, ← Quotient.mk_map, ← Quotient.mk_trans, ← Quotient.mk_cast]
       apply congrArg Path.Homotopic.Quotient.mk
       apply Path.ext

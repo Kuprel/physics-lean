@@ -41,7 +41,8 @@ theorem localized (t : ℝ) (x : H) (f g : C(X,ℂ))
     refine ae_of_all _ fun z => ?_
     simpa only [← h z,sub_self,norm_zero,zero_pow (by decide : 2 ≠ 0)] using!
       ((((phase_limit p z t).mul_const (f z)).sub_const (g z)).norm.pow 2)
-  simp only [integral_zero,← square,r,map_sub,map_mul,sub_apply,mul_apply_eq_comp,
+  simp only [integral_zero,← square] at e
+  simp only [r,map_sub,map_mul,sub_apply,mul_apply_eq_comp,
     ← dist_eq_norm] at e
   have j := (limit Φ p t (Φ f x)).dist (tendsto_const_nhds (x := Φ g x))
   exact dist_eq_zero.mp (tendsto_nhds_unique j
@@ -68,7 +69,7 @@ theorem run_add (z w : ℂ) : run Φ q (z+w) = run Φ q z * run Φ q w := by
   rw [← map_mul]
   congr 1
   ext x : 1
-  simp only [ContinuousMap.mul_apply,continuation_apply,add_mul,exp_add]
+  simp only [mul_apply,continuation_apply,add_mul,exp_add]
 
 theorem run_star (z : ℂ) : star (run Φ q z) = run Φ q (conj z) := by
   unfold run
@@ -106,7 +107,7 @@ theorem run_time {f : C(X,ℂ)} (h : ∀ w, f w ≠ 0 → q w = p.f w)
   rw [run,← mul_apply_eq_comp,← map_mul]
   apply localized
   intro w
-  rw [ContinuousMap.mul_apply,continuation_apply]
+  rw [mul_apply,continuation_apply]
   by_cases he : f w = 0
   · rw [he,mul_zero,mul_zero]
   rw [h w he,wave,axis,ofReal_mul]

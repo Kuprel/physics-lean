@@ -126,7 +126,7 @@ theorem kron_mulVec (X : Matrix (Fin m) (Fin m) ℂ) (Y : Matrix (Fin n) (Fin n)
 /-- The inner product of amplitudes written as matrices is a trace. -/
 theorem dot_vec (A N : Matrix (Fin m) (Fin n) ℂ) :
     star (fun p : Fin m × Fin n => A p.1 p.2) ⬝ᵥ (fun p => N p.1 p.2) = (Aᴴ * N).trace := by
-  simp only [dotProduct, Fintype.sum_prod_type, Pi.star_apply, trace, diag, mul_apply,
+  simp only [dotProduct, Fintype.sum_prod_type, Pi.star_apply, trace, diag, Matrix.mul_apply,
     conjTranspose_apply]
   exact Finset.sum_comm
 
@@ -192,13 +192,13 @@ theorem bobRows_gram :
 /-- The amplitudes are a sum of products of Alice's and Bob's Schmidt vectors. -/
 theorem psi_eq_sum (i : Fin m) (j : Fin n) : ψ (i, j) = ∑ k, frame ψ i k * bobRows ψ k j := by
   have h := congrFun (congrFun (amp_eq ψ) i) j
-  simpa [ampMatrix, mul_apply] using h
+  simpa [ampMatrix, Matrix.mul_apply] using h
 
 /-- A Bob vector with weight zero vanishes. -/
 theorem bobRows_eq_zero {k : Fin m} (hk : schmidtWeight ψ k = 0) (j : Fin n) :
     bobRows ψ k j = 0 := by
   have e := congrFun (congrFun (bobRows_gram ψ) k) k
-  simp only [diagonal_apply_eq, hk, Complex.ofReal_zero, mul_apply, conjTranspose_apply] at e
+  simp only [diagonal_apply_eq, hk, Complex.ofReal_zero, Matrix.mul_apply, conjTranspose_apply] at e
   have h2 : ∑ j, ((Complex.normSq (bobRows ψ k j) : ℝ) : ℂ) = 0 := by
     rw [← e]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -411,9 +411,9 @@ variable {m n : ℕ} (ψ : Fin m × Fin n → ℂ) (k₁ k₂ : Fin m)
 /-- The sign of Bob's first coefficient: `-1` for setting `0` and `+1` for setting `1`. -/
 def sgn (y : Fin 2) : ℝ := if y = 0 then -1 else 1
 
-theorem sgn_zero : sgn 0 = -1 := if_pos rfl
+theorem sgn_zero : sgn 0 = -1 := ite_eq_left rfl
 
-theorem sgn_one : sgn 1 = 1 := if_neg (by decide)
+theorem sgn_one : sgn 1 = 1 := ite_eq_right (by decide)
 
 theorem sgn_sq (y : Fin 2) : sgn y ^ 2 = 1 := by
   fin_cases y

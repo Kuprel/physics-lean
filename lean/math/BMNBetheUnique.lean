@@ -33,7 +33,7 @@ def level (J n : ℕ) (g d : ℝ) := energy J g (root J n g d)
 theorem root_solves (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g) (hd : d ∈ Icc 0 1) :
     Solution J n g d (root J n g d) := by
   have k := (unique_solution hn h hg hd).exists
-  rw [root,dif_pos k]
+  rw [root,dite_eq_left k]
   exact k.choose_spec
 
 theorem Solution.eq_root (s : Solution J n g d x)

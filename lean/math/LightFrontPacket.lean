@@ -106,7 +106,7 @@ theorem visible (p : X) : ∃ f : Test, packet f p 0 ≠ 0 := by
   obtain ⟨b,hb,compact,d,r,w⟩ := exists_contDiff_tsupport_subset (n:=⊤) n
   let f : Test := ⟨b,d,compact,hb.trans inter_subset_left⟩
   have pos : 0 < ∫ v, b v * c v := by
-    refine (d.continuous.mul h).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    refine (d.continuous.mul h).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       compact.mul_right (fun v => ?_) (x:=u) (by simpa [w] using he.ne')
     by_cases hv : v ∈ tsupport b
     · exact mul_nonneg (r (mem_range_self v)).1 (le_of_lt (hb hv).2)

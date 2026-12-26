@@ -55,8 +55,8 @@ theorem exponential {y a b L H : ℝ} (p : a ≤ y) (q : y ≤ b)
   have u := pow_le_pow_left₀ (show 0 ≤ 1-b/64 by linarith)
     (show 1-b/64 ≤ exp (-b/64) by linarith only [add_one_le_exp (-b/64)]) 64
   have v := pow_le_pow_left₀ (by positivity : 0 ≤ a/64+1) (add_one_le_exp (a/64)) 64
-  rw [← exp_nat_mul,show (↑(64:ℕ):ℝ)*(-b/64) = -b by norm_num;ring] at u
-  rw [← exp_nat_mul,show (↑(64:ℕ):ℝ)*(a/64) = a by norm_num;ring] at v
+  rw [← exp_natCast_mul,show (↑(64:ℕ):ℝ)*(-b/64) = -b by norm_num;ring] at u
+  rw [← exp_natCast_mul,show (↑(64:ℕ):ℝ)*(a/64) = a by norm_num;ring] at v
   have z : 0 < (a/64+1)^64 := by positivity
   have t : 0 < H := pos_of_mul_pos_left (zero_lt_one.trans s) z.le
   refine ⟨r.trans_le (u.trans (exp_le_exp.mpr (neg_le_neg q))),?_⟩

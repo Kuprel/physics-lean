@@ -70,7 +70,7 @@ theorem total (h : Cyclic M a) (z : Pair H)
   have ec (T : H →L[ℂ] H) (ht : T ∈ M) : ⟪u,T a⟫_ℂ + ⟪ψ,T v⟫_ℂ = 0 := by
     have e := er (I • T) (M.toSubalgebra.toSubmodule.smul_mem _ ht)
     apply Complex.ext (er T ht)
-    simp at e ⊢
+    simp [inner_smul_right] at e ⊢
     linarith
   have ey (Y) (hy : Y ∈ opposite M) : (⟪u,Y ψ⟫_ℂ).re = (⟪a,Y v⟫_ℂ).re :=
     sub_eq_zero.mp ((cotest ⟨Y,hy⟩ u v).symm.trans (g ⟨Y,hy⟩))

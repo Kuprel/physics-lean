@@ -344,7 +344,7 @@ theorem leviCivita_lower (hinv : g * ginv = 1) (c a b : Fin n) :
     rw [Matrix.mul_apply, Finset.sum_mul]
     exact Finset.sum_congr rfl fun e _ => by ring
   simp only [h, hinv, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-- The Levi-Civita connection is compatible with the metric. -/
 theorem leviCivita_compatible (hg : gᵀ = g) (hinv : g * ginv = 1) :
@@ -749,7 +749,7 @@ theorem divergence_smul_metric (hg : gᵀ = g) (hinv : g * ginv = 1) (hc : Compa
     rw [Matrix.mul_apply, Finset.mul_sum]
     exact Finset.sum_congr rfl fun b _ => by rw [hs b e]; ring
   simp only [h, hinv', Matrix.one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-- Einstein's tensor: the Ricci tensor minus half the scalar curvature times the metric. -/
 noncomputable def einstein : Matrix (Fin n) (Fin n) A :=
@@ -1048,6 +1048,12 @@ theorem first_order_inverse {E N : Matrix (Fin n) (Fin n) A} (hE : E * E = 1)
   rw [h, hE, one_mul, hN, zero_mul]
   abel
 
+/-- Two matrices with the same factor `c` and any matrix between them: the product is zero when
+`c * c = 0`. -/
+theorem smul_mul_smul_zero {c : A} (hc : c * c = 0) (M E : Matrix (Fin n) (Fin n) A) :
+    c • M * E * c • M = 0 := by
+  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hc, zero_smul]
+
 /-- **The weak-field setting.** Four dimensions. The metric is the flat metric of special
 relativity plus one wave. The wave is a constant symmetric pattern `H` times a function `φ`.
 Two derivatives of `φ`, along `μ` and `ν`, give back `φ` times `-(k μ * k ν)`. Here `k` is
@@ -1138,9 +1144,9 @@ theorem ricci_first_order (hw : WeakWave δ₄ Γ₄ g₄ ginv₄ k H φ J) (b d
     simp only [Forces.ricci, Finset.sum_smul, Forces.eta]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.sum_eq_single a]
-    · rw [if_pos rfl, Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc]
+    · rw [ite_eq_left rfl, Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc]
     · intro e _ hne
-      rw [if_neg (Ne.symm hne), map_zero, zero_mul]
+      rw [ite_eq_right (Ne.symm hne), map_zero, zero_mul]
     · intro h
       exact absurd (Finset.mem_univ a) h
   rw [ricci_eq_sum_lowered δ₄ Γ₄ g₄ ginv₄ hw.inverse b d, e1, ← Finset.sum_sub_distrib]
@@ -1160,9 +1166,9 @@ theorem scalar_first_order (hw : WeakWave δ₄ Γ₄ g₄ ginv₄ k H φ J) :
     simp only [Forces.scalar, Finset.sum_smul, Forces.eta]
     refine Finset.sum_congr rfl fun b _ => ?_
     rw [Finset.sum_eq_single b]
-    · rw [if_pos rfl, Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc]
+    · rw [ite_eq_left rfl, Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc]
     · intro d _ hne
-      rw [if_neg (Ne.symm hne), map_zero, zero_mul]
+      rw [ite_eq_right (Ne.symm hne), map_zero, zero_mul]
     · intro h
       exact absurd (Finset.mem_univ b) h
   rw [scalar, e1, ← Finset.sum_sub_distrib]
@@ -1285,7 +1291,7 @@ theorem waveD_commuting (k : Fin 4 → ℝ) : Commuting (waveD k) := by
   simp only [waveD, Derivation.smul_apply, Derivation.map_smul, smul_smul, mul_comm]
 
 /-- The small quantities: those with no number part. -/
-def smallWaves : Ideal FirstOrder := RingHom.ker (TrivSqZeroExt.fstHom ℝ ℝ (ℝ × ℝ))
+def smallWaves : Ideal FirstOrder := RingHom.ker (TrivSqZeroExt.fstHom ℝ ℝ (ℝ × ℝ)).toRingHom
 
 /-- A quantity is small exactly when its number part is zero. -/
 theorem mem_smallWaves (x : FirstOrder) : x ∈ smallWaves ↔ x.fst = 0 := by
@@ -1335,15 +1341,13 @@ def waveConnection (k : Fin 4 → ℝ) (H : Fin 4 → Fin 4 → ℝ) :
 
 /-- The entries of the metric of the model. -/
 theorem waveMetric_apply (H : Fin 4 → Fin 4 → ℝ) (a b : Fin 4) :
-    waveMetric H a b = algebraMap ℝ FirstOrder (Forces.eta a b) + H a b • cosWave := by
-  rw [Algebra.smul_def, mul_comm]
-  rfl
+    waveMetric H a b = algebraMap ℝ FirstOrder (Forces.eta a b) + H a b • cosWave :=
+  congrArg (algebraMap ℝ FirstOrder (Forces.eta a b) + ·)
+    ((mul_comm _ _).trans (Algebra.smul_def (H a b) cosWave).symm)
 
 /-- `waveInverse` is the inverse of the metric of the model. -/
 theorem waveMetric_inverse (H : Fin 4 → Fin 4 → ℝ) : waveMetric H * waveInverse H = 1 := by
-  refine first_order_inverse flat_mul_flat ?_
-  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, cosWave_mul_cosWave,
-    zero_smul]
+  exact first_order_inverse flat_mul_flat (smul_mul_smul_zero cosWave_mul_cosWave _ _)
 
 /-- The metric of the model is symmetric when the pattern is. -/
 theorem waveMetric_symm (H : Fin 4 → Fin 4 → ℝ) (hH : ∀ a b, H a b = H b a) :
@@ -1444,7 +1448,7 @@ theorem weak_field_conservation_from_bianchi (k : Fin 4 → ℝ) (H : Fin 4 → 
     rw [← Finset.sum_smul]
     congr 1
     rw [Finset.sum_eq_single b]
-    · rw [Forces.eta, if_pos rfl]
+    · rw [Forces.eta, ite_eq_left rfl]
       ring
     · intro e _ hne
       rw [Forces.eta_of_ne (Ne.symm hne), zero_mul]
@@ -1673,7 +1677,6 @@ theorem smoothD_commuting (n : ℕ) : Commuting (smoothD n) := by
     simp
   have h2 : minSmoothness ℝ 2 ≤ (∞ : WithTop ℕ∞) := by
     simp
-    exact ENat.LEInfty.out
   rw [key, key]
   exact ((smooth_contDiff f).contDiffAt.isSymmSndFDerivAt h2) _ _
 
@@ -1795,7 +1798,7 @@ theorem dualDer_commuting {δ : Fin n → Derivation ℝ R R} (hδ : Commuting �
   · simp only [dualDer_snd, hδ i j]
 
 /-- The small quantities: those with no part outside `ε`. -/
-def epsPart : Ideal (TrivSqZeroExt R R) := RingHom.ker (TrivSqZeroExt.fstHom ℝ R R)
+def epsPart : Ideal (TrivSqZeroExt R R) := RingHom.ker (TrivSqZeroExt.fstHom ℝ R R).toRingHom
 
 /-- A quantity is small exactly when its part outside `ε` is zero. -/
 theorem mem_epsPart (x : TrivSqZeroExt R R) : x ∈ epsPart ↔ x.fst = 0 := by
@@ -1833,10 +1836,9 @@ theorem smallMetric_apply (h : Matrix (Fin 4) (Fin 4) R) (a b : Fin 4) :
 /-- `smallInverse` is the inverse of the metric. -/
 theorem smallMetric_inverse (h : Matrix (Fin 4) (Fin 4) R) :
     smallMetric h * smallInverse h = 1 := by
-  refine first_order_inverse flat_mul_flat ?_
   have he : (TrivSqZeroExt.inr 1 : TrivSqZeroExt R R) * TrivSqZeroExt.inr 1 = 0 :=
     TrivSqZeroExt.inr_mul_inr R 1 1
-  rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, he, zero_smul]
+  exact first_order_inverse flat_mul_flat (smul_mul_smul_zero he _ _)
 
 /-- The metric is symmetric when `h` is. -/
 theorem smallMetric_symm (h : Matrix (Fin 4) (Fin 4) R) (hh : hᵀ = h) :

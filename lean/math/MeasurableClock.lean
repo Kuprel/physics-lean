@@ -33,7 +33,7 @@ theorem small_differences {ι : Type*} [Fintype ι] (r : ℝ → ι → ℝ)
     have z : volume (⋃ i, S i) = 0 := measure_iUnion_null_iff.mpr fun i => nonpos_iff_eq_zero.mp (h i)
     rw [cover] at z
     exact (isOpen_univ.measure_pos volume univ_nonempty).ne' z
-  have hm : MeasurableSet (S i) := (measurable_pi_lambda _ meas) measurableSet_ball
+  have hm : MeasurableSet (S i) := (Measurable.of_eval meas) measurableSet_ball
   filter_upwards [Measure.sub_mem_nhds_zero_of_addHaar_pos volume (S i) hm pos] with h hh
   obtain ⟨u,hu,v,hv,eq⟩ := Set.mem_sub.mp hh
   refine ⟨u,v,eq,?_⟩

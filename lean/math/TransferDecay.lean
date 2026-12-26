@@ -146,7 +146,7 @@ theorem eval_read {f : Site n → ℝ} (u : ∀ i, f i ≠ 0 → 2*i.1.val < (n+
     have b := i.property
     have ne : i.val.1 ≠ 0 := by intro e; simp [e] at b
     change 2*(-i.val.1).val < _ at k
-    rw [Fin.val_neg,if_neg ne] at k b
+    rw [Fin.val_neg,ite_eq_right ne] at k b
     omega
   simp only [h,zero_mul,sum_const_zero,add_zero]
   rfl

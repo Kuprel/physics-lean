@@ -223,7 +223,7 @@ theorem split (f : Test) (c : HasCompactSupport (fun x => f x)) (b : ∀ x, 0 �
   refine ⟨↥t,inferInstance,fun j => g j,⟨fun j => nn j,?_,?_⟩,?_,?_⟩
   · intro j
     obtain ⟨x,hx⟩ := (mem_filter.mp j.property).2
-    exact integral_pos_of_integrable_nonneg_nonzero (g j).continuous (g j).integrable (nn j) hx
+    exact integral_pos_of_integrable_nonneg_ne_zero (g j).continuous (g j).integrable (nn j) hx
   · intro x
     rw [← sum_subtype t (fun _ => Iff.rfl) (fun j => g j x)]
     have e : ∑ j ∈ t, g j x = ∑ j, g j x := by

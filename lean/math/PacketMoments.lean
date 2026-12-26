@@ -37,7 +37,7 @@ theorem pointwise {d : ℕ} (f : Fin d → ℝ) (k : ℕ) :
     (((∏ i, f i)^k)^2) ≤ 1 + ∑ i, (f i^(d*k))^2 := by
   by_cases b : (univ : Finset (Fin d)).Nonempty
   · obtain ⟨i,hi,h⟩ := exists_max_image univ (fun i => |f i|) b
-    have a := prod_le_prod (s := univ) (fun j _ => abs_nonneg (f j)) (g := fun _ => |f i|) h
+    have a := prod_le_prod₀ (s := univ) (fun j _ => abs_nonneg (f j)) (g := fun _ => |f i|) h
     rw [prod_const,card_univ,Fintype.card_fin,← Finset.abs_prod] at a
     rw [← sq_abs,abs_pow]
     refine (pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (abs_nonneg _) a k) 2).trans ?_

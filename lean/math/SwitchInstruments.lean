@@ -30,9 +30,9 @@ theorem complete (K : I → Matrix N N ℂ) (L : J → Matrix N N ℂ)
   simp only [gate,blockDiagonal_conjTranspose,← blockDiagonal_mul]
   ext ⟨i,b⟩ ⟨j,d⟩
   by_cases p : b = d
-  · simpa only [Matrix.sum_apply,blockDiagonal_apply',p,if_true,Pi.one_apply] using
+  · simpa only [Matrix.sum_apply,blockDiagonal_apply',p,ite_true,Pi.one_apply] using
       congrArg (fun T : Matrix N N ℂ => T i j) (e b)
-  · simp only [Matrix.sum_apply,blockDiagonal_apply',p,if_false,Finset.sum_const_zero]
+  · simp only [Matrix.sum_apply,blockDiagonal_apply',p,ite_false,Finset.sum_const_zero]
 
 def block (D : Matrix (N × Fin 2) (N × Fin 2) ℂ) (b : Fin 2) :=
   D.submatrix (fun i => (i,b)) (fun i => (i,b))
@@ -46,7 +46,7 @@ theorem branch_output (D : Matrix (N × Fin 2) (N × Fin 2) ℂ) (U V : Matrix N
   simp only [block,dephase,Matrix.submatrix_apply,blockDiagonal_apply_eq,
     gate,Matrix.mul_apply,Fintype.sum_prod_type,blockDiagonal_apply',
     conjTranspose_apply,apply_ite star,star_zero,ite_mul,zero_mul,mul_ite,mul_zero,
-    Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 def joint (D : Matrix (N × Fin 2) (N × Fin 2) ℂ) (U V : Matrix N N ℂ) (b : Fin 2) :=
   (block (dephase (gate U V * D * (gate U V)ᴴ)) b).trace
@@ -65,11 +65,11 @@ theorem coarse (D : Matrix (N × Fin 2) (N × Fin 2) ℂ)
   · refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Locc.trace_kraus_rect L (K i * block D 0 * (K i)ᴴ) hl]
     simp only [joint,branch_output]
-    simp only [branches,if_true,conjTranspose_mul,Matrix.mul_assoc]
+    simp only [branches,ite_true,conjTranspose_mul,Matrix.mul_assoc]
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [← Locc.trace_kraus_rect K (L j * block D 1 * (L j)ᴴ) hk]
     simp only [joint,branch_output]
-    simp only [branches,one_ne_zero,if_false,conjTranspose_mul,Matrix.mul_assoc]
+    simp only [branches,one_ne_zero,ite_false,conjTranspose_mul,Matrix.mul_assoc]
 
 theorem branch_weights (D : Matrix (N × Fin 2) (N × Fin 2) ℂ)
     (K : I → Matrix N N ℂ) (L : J → Matrix N N ℂ)

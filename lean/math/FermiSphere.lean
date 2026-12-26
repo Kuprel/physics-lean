@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Spin-half Fermi sphere and zero-temperature equation of state

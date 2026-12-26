@@ -1,7 +1,7 @@
 /-
 Adapted from The Omega Institute's trureturing project (Apache-2.0).
 Modified by extracting the relevant lemmas, changing imports and
-namespaces, and porting to Lean 4.33. See ../licenses/NOTICE and ../licenses/Apache-2.0.txt.
+namespaces, and porting to Lean 4.38. See ../licenses/NOTICE and ../licenses/Apache-2.0.txt.
 Sources: Projectors, ProjectorMixing, EnergyEigenstateStationarity, TopEigenspace.
 -/
 import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -69,7 +69,7 @@ private theorem sum_cosine (N : ℕ) (k : ℤ) :
       if 2 * ((N : ℤ) + 1) ∣ k then (N : ℝ) else if 2 ∣ k then -1 else 0 := by
   have hq : (N : ℝ) + 1 ≠ 0 := by positivity
   by_cases hk : 2 * ((N : ℤ) + 1) ∣ k
-  · rw [if_pos hk]
+  · rw [ite_eq_left hk]
     obtain ⟨m, hm⟩ := hk
     have hc (r : Fin N) : cosine k r = 1 := by
       rw [cosine, hm, show (((2 * ((N : ℤ) + 1) * m : ℤ) : ℝ) *
@@ -77,7 +77,7 @@ private theorem sum_cosine (N : ℕ) (k : ℤ) :
           ((m * pathLabel r : ℤ) : ℝ) * (2 * Real.pi) by push_cast; field_simp]
       exact Real.cos_int_mul_two_pi _
     simp [hc]
-  rw [if_neg hk]
+  rw [ite_eq_right hk]
   let x : ℝ := (k : ℝ) * Real.pi / ((N : ℝ) + 1)
   have hs : Real.sin (x / 2) ≠ 0 := by
     intro hz
@@ -118,11 +118,11 @@ private theorem sum_cosine (N : ℕ) (k : ℤ) :
     linear_combination Real.cos (x / 2) * hz
   rw [he]
   by_cases hp : 2 ∣ k
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     obtain ⟨m, hm⟩ := hp
     rw [hm, show (((2 * m : ℤ) : ℝ) * Real.pi / 2) = (m : ℝ) * Real.pi by push_cast; ring]
     nlinarith [Real.sin_sq_add_cos_sq ((m : ℝ) * Real.pi), Real.sin_int_mul_pi m]
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hm : k = 2 * (k / 2) + 1 := by omega
     rw [show (k : ℝ) * Real.pi / 2 = Real.pi / 2 + ((k / 2 : ℤ) : ℝ) * Real.pi by
       have hc : (k : ℝ) = 2 * ((k / 2 : ℤ) : ℝ) + 1 := by exact_mod_cast hm
@@ -163,7 +163,7 @@ private theorem sine_product_sum (u v : Fin N) :
     intro hd
     have := eq_zero_of_dvd_in_interval (by omega) (by omega) hd
     omega
-  rw [if_neg ha]
+  rw [ite_eq_right ha]
   by_cases huv : u = v
   · subst v
     have hp : 2 ∣ pathLabel u + pathLabel u := by omega
@@ -174,7 +174,7 @@ private theorem sine_product_sum (u v : Fin N) :
       apply label_injective
       have := eq_zero_of_dvd_in_interval (by omega) (by omega) hd
       omega
-    rw [if_neg hd, if_neg huv]
+    rw [ite_eq_right hd, ite_eq_right huv]
     have hp : 2 ∣ pathLabel u - pathLabel v ↔ 2 ∣ pathLabel u + pathLabel v := by omega
     simp [hp]
 
@@ -300,7 +300,7 @@ theorem sum_hadamard_sq_projectors (N : ℕ) :
     intro hd
     have := eq_zero_of_dvd_in_interval (by omega) (by omega) hd
     omega
-  rw [if_neg hn, if_neg hn'] at h
+  rw [ite_eq_right hn, ite_eq_right hn'] at h
   have hq : (N : ℝ) + 1 ≠ 0 := by positivity
   apply mul_left_cancel₀ (pow_ne_zero 2 hq)
   rw [h]

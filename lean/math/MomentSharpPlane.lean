@@ -162,9 +162,9 @@ theorem line_slopes {T : ℝ} (hT : 0 ≤ T) (p d : ℝ × ℝ) {ι : Type*} [Li
 
 /-! ### The probe points -/
 
-theorem vec_zero : vec 0 = 0 := if_pos rfl
+theorem vec_zero : vec 0 = 0 := ite_eq_left rfl
 
-theorem vec_ne {i : ℕ} (hi : i ≠ 0) : vec i = ((i : ℝ), 1) := if_neg hi
+theorem vec_ne {i : ℕ} (hi : i ≠ 0) : vec i = ((i : ℝ), 1) := ite_eq_right hi
 
 theorem defect_self (i : ℕ) : defect i i = 0 := by
   rw [defect, length_double]
@@ -319,10 +319,10 @@ theorem no_universal {δ : ℝ} (hδ : δ < 1) :
       atTop (𝓝 (∑ i ∈ Icc 1 n, ∑ j ∈ Icc 1 n, if i = j then w else 0)) := by
     refine tendsto_finsetSum _ fun i hi => tendsto_finsetSum _ fun j hj => ?_
     by_cases hij : i = j
-    · rw [if_pos hij, hij, defect_self]
+    · rw [ite_eq_left hij, hij, defect_self]
       simp only [mul_zero, exp_zero, mul_one]
       exact tendsto_const_nhds
-    · rw [if_neg hij]
+    · rw [ite_eq_right hij]
       have hi0 : i ≠ 0 := by
         have := (mem_Icc.mp hi).1
         omega
@@ -336,7 +336,7 @@ theorem no_universal {δ : ℝ} (hδ : δ < 1) :
       exact h2
   have sumeq : (∑ i ∈ Icc 1 n, ∑ j ∈ Icc 1 n, if i = j then w else 0) = n * w := by
     calc (∑ i ∈ Icc 1 n, ∑ j ∈ Icc 1 n, if i = j then w else 0) = ∑ i ∈ Icc 1 n, w :=
-          sum_congr rfl fun i hi => by rw [sum_ite_eq, if_pos hi]
+          sum_congr rfl fun i hi => by rw [sum_ite_eq, ite_eq_left hi]
       _ = n * w := by rw [sum_const, Nat.card_Icc, nsmul_eq_mul, Nat.add_sub_cancel]
   rw [sumeq] at lim
   have hlt : (n : ℝ) * w < (n : ℝ) ^ 2 := by

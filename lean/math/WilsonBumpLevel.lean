@@ -73,8 +73,8 @@ theorem within_dir {y : Axis → ℤ} {c : Axis} (hc : c ∈ A) {e : Cell}
   have a := within_low h e.2
   have b := within_high h e.2
   have ic : e.2 ≠ c := fun q => k (q ▸ hc)
-  rw [if_neg k] at a b
-  rw [if_neg ic,if_pos rfl] at b
+  rw [ite_eq_right k] at a b
+  rw [ite_eq_right ic,ite_eq_left rfl] at b
   simp only [add_zero] at b
   omega
 

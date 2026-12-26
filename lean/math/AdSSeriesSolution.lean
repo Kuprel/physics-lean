@@ -132,24 +132,24 @@ theorem approx_succ (c : ℝ) (M : ℕ) : approx c (M + 1) = step M (approx c M)
 /-- A step keeps the coefficients of `tᵐ` with `m ≤ M` of the first series. -/
 theorem coeff_step_fst_of_le (M : ℕ) (V : Formal × Formal) {m : ℕ} (h : m ≤ M) :
     PowerSeries.coeff m (step M V).1 = PowerSeries.coeff m V.1 := by
-  rw [step_fst, PowerSeries.coeff_mk, if_pos h]
+  rw [step_fst, PowerSeries.coeff_mk, ite_eq_left h]
 
 /-- A step keeps the coefficients of `tᵐ` with `m ≤ M` of the second series. -/
 theorem coeff_step_snd_of_le (M : ℕ) (V : Formal × Formal) {m : ℕ} (h : m ≤ M) :
     PowerSeries.coeff m (step M V).2 = PowerSeries.coeff m V.2 := by
-  rw [step_snd, PowerSeries.coeff_mk, if_pos h]
+  rw [step_snd, PowerSeries.coeff_mk, ite_eq_left h]
 
 /-- The coefficient of `tᴹ⁺¹` of the first series after a step. -/
 theorem coeff_step_fst_succ (M : ℕ) (V : Formal × Formal) :
     PowerSeries.coeff (M + 1) (step M V).1 =
       PowerSeries.C (((M : ℝ) + 1)⁻¹) * PowerSeries.coeff M (psiRhs V.1 V.2) := by
-  rw [step_fst, PowerSeries.coeff_mk, if_neg (by omega : ¬(M + 1 ≤ M)), if_pos rfl]
+  rw [step_fst, PowerSeries.coeff_mk, ite_eq_right (by omega : ¬(M + 1 ≤ M)), ite_eq_left rfl]
 
 /-- The coefficient of `tᴹ⁺¹` of the second series after a step. -/
 theorem coeff_step_snd_succ (M : ℕ) (V : Formal × Formal) :
     PowerSeries.coeff (M + 1) (step M V).2 =
       PowerSeries.C (((M : ℝ) + 1)⁻¹) * PowerSeries.coeff M (chiRhs V.1 V.2) := by
-  rw [step_snd, PowerSeries.coeff_mk, if_neg (by omega : ¬(M + 1 ≤ M)), if_pos rfl]
+  rw [step_snd, PowerSeries.coeff_mk, ite_eq_right (by omega : ¬(M + 1 ≤ M)), ite_eq_left rfl]
 
 /-- The truncation of order `M` has the coefficients of `psi c` up to `tᴹ`. -/
 theorem coeff_approx_fst (c : ℝ) {m M : ℕ} (h : m ≤ M) :
@@ -235,7 +235,7 @@ theorem chi_equation (c : ℝ) : dt (chi c) =
 /-- The coefficient of `t⁰` of `psi c` is the constant `c`. -/
 theorem coeff_psi_zero (c : ℝ) : PowerSeries.coeff 0 (psi c) = PowerSeries.C c := by
   unfold psi
-  rw [PowerSeries.coeff_mk, approx_zero_fst, coeff_const, if_pos rfl]
+  rw [PowerSeries.coeff_mk, approx_zero_fst, coeff_const, ite_eq_left rfl]
 
 /-- The coefficient of `t⁰` of `chi c` is zero. -/
 theorem coeff_chi_zero (c : ℝ) : PowerSeries.coeff 0 (chi c) = 0 := by
@@ -420,8 +420,8 @@ theorem coeff_psi_one (c : ℝ) : PowerSeries.coeff 1 (psi c) = 0 := by
 theorem coeff₂_chi_one_zero (c : ℝ) : coeff₂ (chi c) 1 0 = -16 * c := by
   have h := chi_coeff₂_succ c 0 0
   have h1 : coeff₂ (psi c) 0 1 = 0 := by
-    rw [coeff₂_psi_zero, if_neg (by decide : ¬((1 : ℕ) = 0))]
-  have h0 : coeff₂ (psi c) 0 0 = c := by rw [coeff₂_psi_zero, if_pos rfl]
+    rw [coeff₂_psi_zero, ite_eq_right (by decide : ¬((1 : ℕ) = 0))]
+  have h0 : coeff₂ (psi c) 0 0 = c := by rw [coeff₂_psi_zero, ite_eq_left rfl]
   rw [coeff₂_chiRhs_zero, coeff₂_g_zero, h1, h0] at h
   norm_num at h
   linarith

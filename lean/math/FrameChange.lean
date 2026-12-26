@@ -63,7 +63,7 @@ theorem inverse (L M : Section k) (f : Lp V 2 μ) :
   filter_upwards [apply_ae D cont unit L M f] with p h
   have e : relative M L p * relative L M p = 1 := Subtype.ext (by simp [relative,mul_assoc])
   change D (relative M L p) _ = _
-  rw [h,change,← Module.End.mul_apply,← map_mul,e,map_one,Module.End.one_apply]
+  rw [h,change,← mul_apply_eq_comp,← map_mul,e,map_one,one_apply_eq_self]
 
 def unitary (L M : Section k) : Lp V 2 μ ≃ₗᵢ[ℂ] Lp V 2 μ where
   toFun := apply D cont unit L M
@@ -83,7 +83,8 @@ def unitary (L M : Section k) : Lp V 2 μ ≃ₗᵢ[ℂ] Lp V 2 μ where
     simp only [change,e,Pi.smul_apply,map_smul,ef]
   norm_map' f := by
     have e : eLpNorm (change D L M f) 2 μ = eLpNorm f 2 μ :=
-      eLpNorm_congr_norm_ae (Filter.Eventually.of_forall fun p => unit _ _)
+      eLpNorm_congr_norm_ae (mem D cont unit L M f).aestronglyMeasurable
+        (Lp.aestronglyMeasurable f) (Filter.Eventually.of_forall fun p => unit _ _)
     change ‖apply D cont unit L M f‖ = ‖f‖
     rw [apply,Lp.norm_toLp,e,Lp.norm_def]
 
@@ -95,7 +96,7 @@ theorem intertwine (L M : Section k) (g : Lifted) (f : Shell m → V) :
     change D L M (formula D L g f) = formula D M g (change D L M f) := by
   funext p
   rw [change,formula,formula,map_smul,induced_apply,induced_apply,change,
-    ← Module.End.mul_apply,← map_mul,relation,map_mul,Module.End.mul_apply]
+    ← mul_apply_eq_comp,← map_mul,relation,map_mul,mul_apply_eq_comp]
 
 include cont unit in
 /-- One fixed unitary intertwines all motions, with arbitrary Borel

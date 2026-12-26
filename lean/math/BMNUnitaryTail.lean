@@ -13,7 +13,7 @@ variable {g : ℝ}
 
 theorem turn_formula (g : ℝ) {m n : ℕ} (h : n < m) :
     turn g m n = mixing g m n - g^2*m^2*n^2/(bulkEnergy g m - bulkEnergy g n) := by
-  rw [turn,traceRate,if_neg h.ne',mixing,← neg_sub (bulkEnergy g m),div_neg_eq_neg_div]
+  rw [turn,traceRate,ite_eq_right h.ne',mixing,← neg_sub (bulkEnergy g m),div_neg_eq_neg_div]
   ring
 
 theorem turn_rate (hg : 0 < g) (n : ℕ) :

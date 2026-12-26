@@ -194,7 +194,7 @@ theorem rp_cauchy_sum (h : l.val = 4*L) {a b : ι → C(Configuration g l,ℂ)}
     intro i _
     have t : InSlab (2*L) (a i - r • b i) := by
       intro U V e
-      simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,u i U V e,v i U V e]
+      simp only [sub_apply,smul_apply,u i U V e,v i U V e]
     have k := rp_nonneg ν β h t
     unfold rp at *
     rw [sub_left,sub_right,scale_left,sub_right,scale_right,scale_right,

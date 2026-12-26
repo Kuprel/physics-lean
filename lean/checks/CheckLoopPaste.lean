@@ -34,9 +34,9 @@ theorem absorb (h : l.val = 2*T) (t : 2 ≤ T)
   by_cases a : e ∈ cuts l T
   · rcases e with ⟨x,i⟩
     obtain ⟨rfl,q⟩ := (show i = timeAxis ∧ edge T x from a)
-    simp only [mask,Set.mem_compl_iff,not_true_eq_false,a,if_false,turn,inside _ _ _ a]
-    simp only [k,if_pos q,if_neg (edge_next x h t q),inv_one,mul_one,inv_mul_cancel]
-  simp only [mask,Set.mem_compl_iff,if_pos a,turn,HaarSeams.outside _ _ _ a,Pi.mul_apply,mul_assoc]
+    simp only [mask,Set.mem_compl_iff,not_true_eq_false,a,ite_false,turn,inside _ _ _ a]
+    simp only [k,ite_eq_left q,ite_eq_right (edge_next x h t q),inv_one,mul_one,inv_mul_cancel]
+  simp only [mask,Set.mem_compl_iff,ite_eq_left a,turn,HaarSeams.outside _ _ _ a,Pi.mul_apply,mul_assoc]
 
 def paste (T : ℕ) (U V : Configuration g l) :=
   mask (cuts l T)ᶜ (splice (near l T) U (flip 1 g l V))
@@ -59,19 +59,19 @@ theorem paste_prior (h : l.val = 2*T) (t : 2 ≤ T)
 theorem paste_cut {x : Site l} (e : edge T x) :
     paste T U V (x,timeAxis) = 1 := by
   have v : (x,timeAxis) ∈ cuts l T := ⟨rfl,e⟩
-  simp only [paste,mask,Set.mem_compl_iff,v,not_true_eq_false,if_false]
+  simp only [paste,mask,Set.mem_compl_iff,v,not_true_eq_false,ite_false]
 
 theorem paste_left {x : Site l} {i : Axis} (a : height x < T)
     (b : i = timeAxis → ¬edge T x) : paste T U V (x,i) = U (x,i) := by
   have v : (x,i) ∉ cuts l T := fun s => b s.1 s.2
   have k : (x,i) ∈ near l T := a
-  simp only [paste,mask,Set.mem_compl_iff,if_pos v,inside _ _ _ k]
+  simp only [paste,mask,Set.mem_compl_iff,ite_eq_left v,inside _ _ _ k]
 
 theorem paste_right {x : Site l} {i : Axis} (a : T ≤ height x)
     (b : i = timeAxis → ¬edge T x) : paste T U V (x,i) = flip 1 g l V (x,i) := by
   have v : (x,i) ∉ cuts l T := fun s => b s.1 s.2
   have k : (x,i) ∉ near l T := not_lt.mpr a
-  simp only [paste,mask,Set.mem_compl_iff,if_pos v,HaarSeams.outside _ _ _ k]
+  simp only [paste,mask,Set.mem_compl_iff,ite_eq_left v,HaarSeams.outside _ _ _ k]
 
 theorem paste_flip (h : l.val = 2*T) : flip 1 g l (paste T U V) = paste T V U := by
   funext e

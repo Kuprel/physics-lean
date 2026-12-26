@@ -15,7 +15,7 @@ open Theory.QEDScattering
 open Theory.Soft (slash dot gam)
 open MeasureTheory
 open scoped Matrix.Norms.Elementwise
-local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toContinuousENorm
+local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 /-- Remaining photon factors, end matrices, traces, and symmetry weights
 are linear in the selected fermion line. -/

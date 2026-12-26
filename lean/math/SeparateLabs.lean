@@ -242,7 +242,6 @@ theorem classical_slice {n m : ℕ} (x : (classicalSystem (n*m)).Space) (i : Fin
   have he (t : (classicalSystem n).Space ⊗[ℝ] (classicalSystem m).Space) :
       classicalEquiv m (slice t (read i)) j = f t (finProdFinEquiv (i,j)) := by
     induction t with
-    | zero => simp [slice]
     | add a b ha hb => simp [slice] at ha hb ⊢; rw [ha,hb]
     | tmul a b =>
       rw [slice_product, map_smul, Pi.smul_apply, smul_eq_mul]

@@ -109,7 +109,7 @@ theorem coordinates (s t : Config ι n) :
         change sorted s j ∈ (↑s.val : Set ι)
         rw [← sorted_range]
         exact Set.mem_range_self j))
-    exact if_neg e
+    exact ite_eq_right e
 
 theorem coefficient (s t : Config ι n) : coeff (slater s) t = if s = t then 1 else 0 := by
   rw [coeff,slater,coordinates,mul_div_cancel₀ _ (root_ne n)]

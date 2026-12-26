@@ -41,7 +41,7 @@ variable [CompleteSpace H] (h : Stationary α x)
 include h in
 theorem moving (i : I) : Continuous fun s => x (α.change (-s) i) := by
   have a : Continuous fun s => ((flow h).U (-s) (state x i)).val :=
-    continuous_subtype_val.comp (((flow h).strong (state x i)).comp continuous_neg)
+    continuous_subtypeVal.comp (((flow h).strong (state x i)).comp continuous_neg)
   simp only [flow_state] at a
   exact a
 

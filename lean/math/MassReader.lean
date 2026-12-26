@@ -79,7 +79,7 @@ theorem inner_moment (x t : ℝ) (n : ℕ) :
   unfold innerRead sample kernel
   apply setIntegral_congr_fun measurableSet_Ioi
   intro E _
-  simp only [shell,damp,mul_assoc,← Real.exp_nat_mul,← Real.exp_add]
+  simp only [shell,damp,mul_assoc,← Real.exp_natCast_mul,← Real.exp_add]
   congr 2
   ring
 

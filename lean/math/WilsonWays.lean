@@ -40,7 +40,7 @@ theorem one_val : (1 : Axis).val = 1 := ax_val (i := 1) (by omega)
 
 theorem put_zero (t : ℕ) (h : Deck w) : put t h 0 = 0 := rfl
 
-theorem put_one (t : ℕ) (h : Deck w) : put t h 1 = t := if_pos one_val
+theorem put_one (t : ℕ) (h : Deck w) : put t h 1 = t := ite_eq_left one_val
 
 theorem ax_deck (i : Fin (Extra.D+1)) : (ax (i.val+2)).val = i.val+2 := ax_val (by omega)
 
@@ -53,7 +53,7 @@ theorem ax_deck_ne (i : Fin (Extra.D+1)) : ax (i.val+2) ≠ 1 ∧ ax (i.val+2) �
 
 theorem put_ax (t : ℕ) (h : Deck w) (i : Fin (Extra.D+1)) : put t h (ax (i.val+2)) = h i := by
   have a := ax_deck i
-  rw [put,if_neg (by omega),dif_pos (by omega)]
+  rw [put,ite_eq_right (by omega),dite_eq_left (by omega)]
   exact congrArg (fun j => (h j : ℕ)) (Fin.ext (by simp only [a]; omega))
 
 theorem put_le {t r : ℕ} (ht : t ≤ r) (hw : w ≤ r) (h : Deck w) (a : Axis) : put t h a ≤ r := by
@@ -89,9 +89,9 @@ theorem put_side (t s : ℕ) (h : Deck w) : Function.update (put t h) 1 s = put 
 /-- The first j coordinates of k and the other coordinates of h. -/
 def mix (j : ℕ) (h k : Deck w) : Deck w := fun i => if i.val < j then k i else h i
 
-theorem mix_zero (h k : Deck w) : mix 0 h k = h := funext fun _ => if_neg (Nat.not_lt_zero _)
+theorem mix_zero (h k : Deck w) : mix 0 h k = h := funext fun _ => ite_eq_right (Nat.not_lt_zero _)
 
-theorem mix_full (h k : Deck w) : mix (Extra.D+1) h k = k := funext fun i => if_pos i.isLt
+theorem mix_full (h k : Deck w) : mix (Extra.D+1) h k = k := funext fun i => ite_eq_left i.isLt
 
 theorem mix_next (s : ℕ) {j : ℕ} (hj : j < Extra.D+1) (h k : Deck w) :
     Function.update (put s (mix j h k)) (ax (j+2)) (put s k (ax (j+2))) = put s (mix (j+1) h k) := by
@@ -102,7 +102,7 @@ theorem mix_next (s : ℕ) {j : ℕ} (hj : j < Extra.D+1) (h k : Deck w) :
   · have e' : i = ⟨j,hj⟩ := Fin.ext e
     subst e'
     rw [Function.update_self]
-    exact (put_ax s k ⟨j,hj⟩).trans (congrArg Fin.val (if_pos (Nat.lt_succ_self _)).symm)
+    exact (put_ax s k ⟨j,hj⟩).trans (congrArg Fin.val (ite_eq_left (Nat.lt_succ_self _)).symm)
   have e' : ax (i.val+2) ≠ ax (j+2) := fun q => by
     have := congrArg Fin.val q
     rw [ax_deck i,ax_deck ⟨j,hj⟩] at this
@@ -149,8 +149,8 @@ theorem mem_cross {s : ℕ} {h k : Deck w} {j : ℕ} (hj : j ≤ Extra.D+1) {e :
     refine ⟨i,Nat.lt_succ_self _,a,?_,?_,fun l hl => ?_,fun l hl => ?_⟩
     · rw [b _ n.2.symm,put_zero]; rfl
     · rw [b _ n.1.symm,put_one]
-    · rw [o l hl.ne,mix,if_pos (show l.val < j from hl)]
-    rw [o l hl.ne',mix,if_neg (by have : i.val < l.val := hl; change j < _ at this; omega)]
+    · rw [o l hl.ne,mix,ite_eq_left (show l.val < j from hl)]
+    rw [o l hl.ne',mix,ite_eq_right (by have : i.val < l.val := hl; change j < _ at this; omega)]
 
 theorem cross_nodup (s : ℕ) (h k : Deck w) {j : ℕ} (hj : j ≤ Extra.D+1) :
     ((cross s h k j).map Prod.fst).Nodup := by

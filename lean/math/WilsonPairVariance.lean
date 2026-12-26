@@ -55,18 +55,18 @@ variable [ν.IsHaarMeasure] {σ : G → Matrix n n ℂ}
 theorem Family.absorb (h : Family σ) (g : G) : σ g * average ν σ = average ν σ := by
   ext i j
   have e : ∫ x, σ (g*x) i j ∂ν = ∫ x, σ x i j ∂ν := integral_mul_left_eq_self (fun x => σ x i j) g
-  simp only [← h.mul,mul_apply] at e
+  simp only [← h.mul,Matrix.mul_apply] at e
   rw [integral_finsetSum _ fun k _ => (entry_int ν h.cont k j).const_mul _] at e
-  simpa only [mul_apply,average,integral_const_mul] using e
+  simpa only [Matrix.mul_apply,average,integral_const_mul] using e
 
 theorem Family.idem (h : Family σ) : average ν σ * average ν σ = average ν σ := by
   ext i j
   have a (g : G) : ∑ k, σ g i k * average ν σ k j = average ν σ i j := by
-    rw [← mul_apply,h.absorb ν]
+    rw [← Matrix.mul_apply,h.absorb ν]
   have e : ∫ g, ∑ k, σ g i k * average ν σ k j ∂ν = average ν σ i j := by
     simp only [a,integral_const,probReal_univ,one_smul]
   rw [integral_finsetSum _ fun k _ => (entry_int ν h.cont i k).mul_const _] at e
-  simpa only [mul_apply,average,integral_mul_const] using e
+  simpa only [Matrix.mul_apply,average,integral_mul_const] using e
 
 theorem Family.herm (h : Family σ) : (average ν σ)ᴴ = average ν σ := by
   have a (g : G) : (average ν σ)ᴴ * σ g = (average ν σ)ᴴ := by
@@ -75,11 +75,11 @@ theorem Family.herm (h : Family σ) : (average ν σ)ᴴ = average ν σ := by
   have b : (average ν σ)ᴴ * average ν σ = (average ν σ)ᴴ := by
     ext i j
     have a (g : G) : ∑ k, (average ν σ)ᴴ i k * σ g k j = (average ν σ)ᴴ i j := by
-      rw [← mul_apply,a]
+      rw [← Matrix.mul_apply,a]
     have e : ∫ g, ∑ k, (average ν σ)ᴴ i k * σ g k j ∂ν = (average ν σ)ᴴ i j := by
       simp only [a,integral_const,probReal_univ,one_smul]
     rw [integral_finsetSum _ fun k _ => (entry_int ν h.cont k j).const_mul _] at e
-    simpa only [mul_apply,average,integral_const_mul] using e
+    simpa only [Matrix.mul_apply,average,integral_const_mul] using e
   have c := congrArg conjTranspose b
   rw [conjTranspose_mul,conjTranspose_conjTranspose] at c
   exact b.symm.trans c
@@ -95,7 +95,7 @@ theorem Family.trace (h : Family σ) :
   rw [e]
   push_cast
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [diag_apply,mul_apply]
+  rw [diag_apply,Matrix.mul_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [conjTranspose_apply,Complex.star_def,Complex.mul_conj,Complex.normSq_eq_norm_sq]
   push_cast
@@ -200,8 +200,8 @@ theorem variance_ge [Nonempty N] (hr : ∃ g, R.ρ g ≠ 1) :
     have e : σ g * σ 1 * (σ g)ᴴ = σ 1 := by rw [h.star,h.mul,h.mul,mul_one,mul_inv_cancel]
     ext ⟨i,j⟩
     have k := congrFun (congrFun e i) j
-    rw [mul_apply] at k
-    simp only [mul_apply,Finset.sum_mul,conjTranspose_apply,Complex.star_def] at k
+    rw [Matrix.mul_apply] at k
+    simp only [Matrix.mul_apply,Finset.sum_mul,conjTranspose_apply,Complex.star_def] at k
     simp only [mulVec,dotProduct,Fintype.sum_prod_type,kronecker_apply,map_apply,v]
     rw [← k,Finset.sum_comm]
     exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun m _ => by ring

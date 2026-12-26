@@ -135,7 +135,7 @@ theorem sector_series (d : ∀ i, A i ⊆ S i) (p : ∀ i, (A i).Nonempty)
   unfold entry at y ⊢
   split
   next h => exact ⟨h.exact d,(norm_prod _ _).le⟩
-  next h => exact (y (if_neg h)).elim
+  next h => exact (y (ite_eq_right h)).elim
 
 
 end

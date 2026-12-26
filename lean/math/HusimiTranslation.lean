@@ -26,13 +26,13 @@ theorem off_slice {i j : Fin n} (h : j ≠ i) (z : ℂ) (p : Fock (Fin n)) :
     rw [pderiv_mul,map_add,map_mul,map_mul,map_mul,pderiv_mul,hp]
     by_cases e : k = i
     · subst k
-      rw [slice_X,if_pos rfl,pderiv_C,pderiv_X_of_ne (Ne.symm h),map_zero]
-    rw [slice_X,if_neg e,pderiv_X]
+      rw [slice_X,ite_eq_left rfl,pderiv_C,pderiv_X_of_ne (Ne.symm h),map_zero]
+    rw [slice_X,ite_eq_right e,pderiv_X]
     by_cases d : k = j <;> simp [d]
 
 theorem spectator {i j : Fin n} (h : j ≠ i) (p q : Fock (Fin n)) (z : ℂ) :
     atPoint i p (pderiv j q) z = atPoint i (X j * p) q z := by
-  rw [atPoint,atPoint,off_slice h,map_mul,slice_X,if_neg h]
+  rw [atPoint,atPoint,off_slice h,map_mul,slice_X,ite_eq_right h]
   exact congrArg (· * (PlaneGaussian.gaussian z:ℂ))
     (ladder_adjoint j (slice i z p) (slice i z q)).symm
 

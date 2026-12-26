@@ -50,7 +50,7 @@ theorem product_orientation (ho : Orientation J) (a b : Coord 2 → ℝ) :
     J (SwapCnot.prodState a b) = SwapCnot.prodState (SiteAxes.axis J 0 a) (SiteAxes.axis J 1 b) := by
   by_cases eq : J = LinearEquiv.refl ℝ _
   · simp [eq,SiteAxes.axis]
-  simp only [SiteAxes.axis,eq,or_false,if_true,one_ne_zero,if_false,LinearEquiv.refl_apply]
+  simp only [SiteAxes.axis,eq,or_false,ite_true,one_ne_zero,ite_false,LinearEquiv.refl_apply]
   rw [ho.resolve_left eq]
   change Turns.localPair 1 W (SwapCnot.prodState a b) = _
   rw [SwapCnot.product_turn,one_mulVec]

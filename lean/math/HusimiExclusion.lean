@@ -43,7 +43,7 @@ def kernelNorm (z : ℂ) (d : ℕ) : ℝ :=
 
 theorem slice_coherent (i : Fin n) (z : ℂ) (d : ℕ) :
     slice i z (coherent i z d) = C (kernelNorm z d : ℂ) := by
-  simp only [coherent, kernelNorm, Complex.ofReal_sum, map_sum, map_smul, map_pow, slice_X, if_true]
+  simp only [coherent, kernelNorm, Complex.ofReal_sum, map_sum, map_smul, map_pow, slice_X, ite_true]
   simp only [MvPolynomial.smul_eq_C_mul]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← map_pow C, ← map_mul]
@@ -82,7 +82,7 @@ theorem lift_norm (hp : Alternating p) (z : ℂ) :
   have e := inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (lift p z)
   rw [RCLike.ofReal_eq_complex_ofReal, ← Complex.ofReal_pow] at e
   rw [← e]
-  simp only [lift, sum_inner, inner_sum, lift_pair hp, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+  simp only [lift, sum_inner, inner_sum, lift_pair hp, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
     evaluation, Complex.ofReal_mul, Complex.ofReal_sum, Finset.mul_sum]
 
 theorem eval_bound (hp : Alternating p) (z : ℂ) :

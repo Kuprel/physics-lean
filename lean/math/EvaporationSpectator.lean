@@ -177,6 +177,7 @@ theorem neutral (h : S.Neutral) : (experiment S).Neutral := by
     change Complex.I • deriv (fun s => U.U s x) 0 = 0
     rw [hd.deriv, smul_zero]⟩
 
+set_option maxRecDepth 4000 in
 theorem covariant (h : S.O.Covariant S.D) : (experiment S).O.Covariant (experiment S).D := by
   intro n t f g hfg x
   let Q := view K (J n)
@@ -220,7 +221,7 @@ theorem calibrated (h : S.Calibrated) : (experiment S).Calibrated := by
   · refine ⟨(hl true none).trans ?_, (hr true none).trans ?_⟩
     · have hn : Sum.inr none ∉ (detector d).localized := by
         simp [detector,Finset.mem_map,occupied]
-      exact (he true).1.trans (if_neg hn).symm
+      exact (he true).1.trans (ite_eq_right hn).symm
     · change R.residual n (Q x true) none = ((0 : ℝ) : ℂ) • _
       rw [Complex.ofReal_zero,zero_smul]
       exact (he true).2.1

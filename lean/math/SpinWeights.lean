@@ -45,7 +45,7 @@ theorem diagonal (t : ℝ) (x : Bits n) :
   rw [Finset.card_univ,Fintype.card_fin] at sum
   have count := congrArg (fun a : ℕ => (a:ℂ)) sum
   rw [Nat.cast_add] at count
-  simp only [power,Matrix.of_apply,entry,Finset.prod_ite,Finset.prod_const,← Complex.exp_nat_mul,
+  simp only [power,Matrix.of_apply,entry,Finset.prod_ite,Finset.prod_const,← Complex.exp_natCast_mul,
     ← Complex.exp_add,phase,weight,Fintype.card_subtype]
   congr 1
   linear_combination -((t:ℂ)*I/2) * count

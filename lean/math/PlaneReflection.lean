@@ -42,11 +42,11 @@ theorem half (i : Half n) : coord (other i).1 < 0 := by
   have u := i.property
   change i.val.1.val < (-i.val.1).val at u
   have k : i.val.1 ≠ 0 := by intro e; simp [e] at u
-  rw [Fin.val_neg,if_neg k] at u
+  rw [Fin.val_neg,ite_eq_right k] at u
   have h := i.val.1.isLt
   have z : 0 < i.val.1.val := Nat.pos_of_ne_zero (fun e => k (Fin.ext e))
   change coord (-i.val.1) < 0
-  rw [coord,Fin.val_neg,if_neg k,if_neg (by omega)]
+  rw [coord,Fin.val_neg,ite_eq_right k,ite_eq_right (by omega)]
   exact mul_neg_of_neg_of_pos (neg_neg_of_pos (by exact_mod_cast (show
     0 < (n+1)*(n+1)-((n+1)*(n+1)-i.val.1.val) by omega))) (spacing_pos n)
 

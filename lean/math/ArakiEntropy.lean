@@ -29,7 +29,7 @@ theorem expectation (M : Algebra H) (u v y : H) (f : ℂ → ℂ) (hf : Continuo
       ⟪y,cfc f (compression M u v) y⟫_ℂ := by
   rw [cfc_apply f _ (compression_positive M u v).isSelfAdjoint.isStarNormal hf.continuousOn]
   exact VectorMeasure.integral (calcOp M u v) y
-    ⟨fun z => f z.val,hf.comp continuous_subtype_val⟩
+    ⟨fun z => f z.val,hf.comp continuous_subtypeVal⟩
 
 theorem reflected (c : Cyclic N.toStarSubalgebra a) (x y : H) :
     observed N.commutant.toStarSubalgebra x a y =

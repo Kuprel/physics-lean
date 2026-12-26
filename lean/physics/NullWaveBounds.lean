@@ -27,7 +27,7 @@ theorem simple_bounds (v : Mode) (g : Sheet) (ℏ : ℝ) :
   let a := fun z : ℂ => g (z.re,z.im)
   have ca : Continuous a := g.continuous.comp (continuous_re.prodMk continuous_im)
   have ia : MemLp a 2 volume :=
-    (g.memLp 2 volume).comp_measurePreserving volume_preserving_equiv_real_prod
+    (g.memLp 2 two_ne_zero volume).comp_measurePreserving volume_preserving_equiv_real_prod
   have cv : Continuous (v.potential ℏ) :=
     continuous_iff_continuousAt.mpr fun u => (v.potential_deriv ℏ u).continuousAt
   have e : (simple v g).profile ℏ = fun z u => a z * v.potential ℏ u :=

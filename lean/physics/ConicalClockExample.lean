@@ -56,7 +56,7 @@ theorem scaled {s : ℕ} (hs : 0 < s) :
     outer 48 16 ((s:ℝ)^2*4) (s^2*1) < (stations s).a ∧
     survey (stations s) 48 16 ((s:ℝ)^2*4) (s^2*1) (1/√((s:ℝ)^3)) = data := by
   have h : 0 < (s:ℝ) := by exact_mod_cast hs
-  rw [stations,dif_pos h,scale_outer h,scale_survey h,observed]
+  rw [stations,dite_eq_left h,scale_outer h,scale_survey h,observed]
   exact ⟨mul_lt_mul_of_pos_left outside h,rfl⟩
 
 theorem runs_all :
@@ -82,7 +82,7 @@ theorem area_at_scale {s : ℕ} (hs : 0 < s) :
     (by norm_num : (0:ℝ) < 4) one_pos sites outside 1 one_pos
   dsimp only at h
   rw [observed,calibrated.2.2.2.2] at h
-  rw [stations,dif_pos a,h,mul_comm]
+  rw [stations,dite_eq_left a,h,mul_comm]
 
 theorem twice_as_many {s : ℕ} (hs : 0 < s) :
     (possible (stations s) 48 16 data).Finite ∧
@@ -98,7 +98,7 @@ theorem twice_as_many {s : ℕ} (hs : 0 < s) :
   have h := multiplicity hn hl (by positivity) (by positivity) (scaled hs).1
     (by positivity : 0 < 1/√((s:ℝ)^3)) f
   dsimp only at h
-  rw [(scaled hs).2,if_neg (by nlinarith),a] at h
+  rw [(scaled hs).2,ite_eq_right (by nlinarith),a] at h
   exact h
 
 end

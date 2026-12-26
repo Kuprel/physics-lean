@@ -34,7 +34,7 @@ theorem entropy :
     ((int_cont μ D).const_mul (log Z + 1))) (integrable_const Z)
     (show (fun x => β*((D*E) x)) + (fun x => (log Z+1)*D x) ≤ fun _ => Z from by
       intro x
-      simp only [Pi.add_apply,ContinuousMap.mul_apply,weight,neg_mul]
+      simp only [Pi.add_apply,mul_apply,weight,neg_mul]
       linarith only [tangent p (β*E x)])
   rw [integral_add' ((int_cont μ (D*E)).const_mul β)
     ((int_cont μ D).const_mul (log Z+1)),integral_const_mul,integral_const_mul,

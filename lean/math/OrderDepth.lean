@@ -28,7 +28,7 @@ theorem same (y : ℝ) : c.depths y y = y • speed := by
 
 theorem adjacent : c.velocity c.i = c.velocity c.j := by
   simp only [velocity,Pi.sub_apply,speed,step,i_val,j_val,lt_self_iff_false,
-    Nat.lt_succ_self,if_false,if_true,Nat.cast_add,Nat.cast_one]
+    Nat.lt_succ_self,ite_false,ite_true,Nat.cast_add,Nat.cast_one]
   ring
 
 theorem stable (t : Times c.size) (x : ℝ) :
@@ -84,7 +84,7 @@ theorem at_right (t : Times c.size) (y δ : ℝ) (i : Fin (c.n+1)) :
   have e : c.m < (i.natAdd (c.m+1)).val := by rw [Fin.val_natAdd]; omega
   rw [← TimePlane.positions]
   simp only [place,depths,velocity,step,Pi.add_apply,Pi.sub_apply,Pi.smul_apply,
-    smul_eq_mul,if_pos e,offset,ofReal_add,ofReal_mul,ofReal_sub,ofReal_one]
+    smul_eq_mul,ite_eq_left e,offset,ofReal_add,ofReal_mul,ofReal_sub,ofReal_one]
   ring
 
 def central (t : Times c.size) (δ : ℝ) : ℂ := (t c.j:ℂ) - t c.i - δ*I

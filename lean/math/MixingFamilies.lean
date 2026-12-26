@@ -70,8 +70,8 @@ theorem Split.unique (h : D.Split) (g : F.Split) :
 theorem Split.feature_eq (h : D.Split) (u i j : V) :
     D.feature u (i,j) = if i = j then (D.Q u i)^2 else 0 := by
   by_cases he : i = j
-  · rw [he,D.diag_entry,if_pos rfl]
-  · rw [h.off _ _ _ he, if_neg he]
+  · rw [he,D.diag_entry,ite_eq_left rfl]
+  · rw [h.off _ _ _ he, ite_eq_right he]
 
 end Modes
 

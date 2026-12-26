@@ -73,7 +73,7 @@ def split : M ≃ₜ Event F.Slice where
   continuous_toFun := ((F.continuous_meet.comp (continuous_id.prodMk continuous_const)).subtype_mk
     (fun p => F.level p 0)).prodMk F.cont
   continuous_invFun := F.continuous_meet.comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 def causality [T2Space M] : Causality F.Slice where
   J p q := D.J (F.split.symm p) (F.split.symm q)

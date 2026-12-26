@@ -65,19 +65,19 @@ theorem partition_bound {s M β} (hb : 0 < β) (chg : Boundary E G s M) :
   have col (j : I) : ∑ i, W i j = 1 := by
     have eq := congrArg (fun X : Matrix I I ℂ => X j j)
       (show U.valᴴ * U.val = 1 from Unitary.coe_star_mul_self U)
-    simp only [mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
+    simp only [Matrix.mul_apply,conjTranspose_apply,Complex.star_def,Complex.conj_mul',
       ← Complex.ofReal_pow,← Complex.ofReal_sum,one_apply_eq] at eq
     unfold W
     exact_mod_cast eq
   have row (i : I) : ∑ j, W i j = 1 := by
     have eq := congrArg (fun X : Matrix I I ℂ => X i i)
       (show U.val * U.valᴴ = 1 from Unitary.coe_mul_star_self U)
-    simp only [mul_apply,conjTranspose_apply,Complex.star_def,Complex.mul_conj',
+    simp only [Matrix.mul_apply,conjTranspose_apply,Complex.star_def,Complex.mul_conj',
       ← Complex.ofReal_pow,← Complex.ofReal_sum,one_apply_eq] at eq
     unfold W
     exact_mod_cast eq
   have entry (i : I) : ((U.val * diagR G * U.valᴴ) i i).re = ∑ j, W i j * G j := by
-    rw [mul_apply,Complex.re_sum]
+    rw [Matrix.mul_apply,Complex.re_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [diagR,mul_diagonal,conjTranspose_apply,mul_right_comm,Complex.star_def,
       Complex.mul_conj',← Complex.ofReal_pow,← Complex.ofReal_mul,Complex.ofReal_re]

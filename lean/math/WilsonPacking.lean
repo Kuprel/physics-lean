@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Absolute sums of exact covers with an optional marked term
@@ -88,9 +89,9 @@ theorem first_weight (d : Exact A D b) {x : X} (t : x ∈ D) :
   rw [← d.2] at t
   obtain ⟨i,h,k⟩ := mem_biUnion.mp t
   rw [sum_eq_single_of_mem i h]
-  · rw [if_pos k,mul_prod_erase _ _ h]
+  · rw [ite_eq_left k,mul_prod_erase _ _ h]
   intro j v c
-  rw [if_neg (disjoint_left.mp (d.1 i h j v c.symm) k),zero_mul]
+  rw [ite_eq_right (disjoint_left.mp (d.1 i h j v c.symm) k),zero_mul]
 
 
 theorem cover_cost (p : ∀ i, (A i).Nonempty) (z : ∀ i, 0 ≤ w i) (q : Paid A w)
@@ -118,7 +119,7 @@ theorem cover_cost (p : ∀ i, (A i).Nonempty) (z : ∀ i, 0 ≤ w i) (q : Paid 
     · have a : D \ A i ⊂ D := by
         rw [ssubset_iff_of_subset sdiff_subset]
         exact ⟨x,t,fun m => (mem_sdiff.mp m).2 c⟩
-      simp only [v,if_pos c]
+      simp only [v,ite_eq_left c]
       exact mul_le_of_le_one_right (z i) (ih _ a (exact_rest u i))
     · simp [v,c]
 

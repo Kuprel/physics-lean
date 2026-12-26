@@ -16,7 +16,7 @@ noncomputable section
 def freq (r : ℝ) (z : Circle) := (r:ℂ) * (z:ℂ)
 
 theorem freq_cont (r : ℝ) : Continuous (freq r) :=
-  continuous_const.mul continuous_subtype_val
+  continuous_const.mul continuous_subtypeVal
 
 theorem freq_norm {r : ℝ} (hr : 0 ≤ r) (z : Circle) : ‖freq r z‖ = r := by
   rw [freq,norm_mul,Circle.norm_coe,mul_one,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hr]
@@ -91,7 +91,7 @@ theorem restrict_radius {r t : ℝ} (hr : 0 < r) (ht : 0 ≤ t) (ne : r ≠ t)
       rintro z ⟨x,_,e⟩
       exact ne ((freq_norm hr.le x).symm.trans ((congrArg norm e).trans (freq_norm ht z)))
     have a := congrArg (fun μ : Measure ℂ => μ (freq r '' S)) h
-    simpa only [Measure.add_apply,distribution,Measure.map_apply (freq_cont r).measurable me,
+    simpa only [add_apply,distribution,Measure.map_apply (freq_cont r).measurable me,
       Measure.map_apply (freq_cont t).measurable me,Set.preimage_image_eq _ inj,
       empty,measure_empty,add_zero] using a
   filter_upwards [(withDensity_eq_iff (measurable f).aemeasurable (measurable g).aemeasurable
@@ -143,7 +143,7 @@ theorem disjoint {r t : ℝ} (hr : 0 < r) (ht : 0 ≤ t) (ne : r ≠ t)
     obtain ⟨A,rfl⟩ := spin_onto a
     have e := separate hr ht ne s b v (D r s A w) x (D t b A y) (by
       intro u
-      simpa only [map_mul,Module.End.mul_apply] using h (shear u * A))
+      simpa only [map_mul,mul_apply_eq_comp] using h (shear u * A))
     filter_upwards [e,D_ae r s A w] with z hz he
     have np : phase r s A z ≠ 0 :=
       norm_ne_zero_iff.mp (by rw [norm_phase]; exact one_ne_zero)

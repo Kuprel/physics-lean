@@ -53,7 +53,7 @@ theorem bound (h : axis s ∈ tube k) (F : Tests k) (i : Fin k) (hr : 0 < r)
     {z : ℂ} {ε : ℝ} (b : ∀ u : Times k, (∀ j, s j ≤ u j ∧ u j ≤ s j+r) →
       axis u ∈ tube k ∧ ‖value A i F u - z‖ ≤ ε) :
     ‖variation ht i (probes s F r) - z‖ ≤ ε := by
-  rw [variation,probes,dif_pos hr]
+  rw [variation,probes,dite_eq_left hr]
   let G : Tests k := fun j => smooth (F j) (s j) hr
   change ‖(state ht (∏ j, Φ ht (update G i (generator rotation (G i)) j)) : ℂ) - z‖ ≤ ε
   rw [PlaneWard.prod_update,mul_comm]

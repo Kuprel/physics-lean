@@ -106,7 +106,7 @@ open Theory.SpecialColour Matrix
 /-- The defining representation of SU(n). -/
 def defining (n : ℕ) : Colour (SU n) (Fin n) where
   ρ := standard n
-  cont := continuous_subtype_val
+  cont := continuous_subtypeVal
   unitary _ := rfl
 
 /-- The central element exp(2πi/n). -/

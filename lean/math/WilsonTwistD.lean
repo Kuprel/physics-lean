@@ -108,7 +108,7 @@ theorem leg_poles : leg (fun e : Cell => frame a m j y (wide m ^ j • e.1) e.2)
     poles a m j y (wide m ^ j • v) (wide m ^ j * t)) (by rw [mul_zero]; rfl) (fun t => ?_) t
   have e : frame a m j y (wide m ^ j • (v + t • unit a)) a =
       poles a m j y (wide m ^ j • v + (wide m ^ j * t) • unit a) (wide m ^ j) := by
-    rw [frame,if_pos rfl,smul_add,smul_smul]
+    rw [frame,ite_eq_left rfl,smul_add,smul_smul]
   rw [leg_succ,mul_add,mul_one,poles_add]
   change _ ↔ _ * frame a m j y (wide m ^ j • (v + t • unit a)) a = _
   rw [e,mul_left_inj]
@@ -240,13 +240,13 @@ theorem frame_other (h : c ≠ a) :
     base a m j y 0 * frame a m (j+1) y 0 c * (base a m j y (wide m • unit c))⁻¹ =
       mid (stretch m (j+1)) 0 fun s => mid (brick (others a) m) 0 fun b =>
         member a m j y c (glue a m j s b) := by
-  rw [frame,if_neg h,← mid_mul]
+  rw [frame,ite_eq_right h,← mid_mul]
   refine congrArg _ (funext fun s => ?_)
   rw [zero_add,zero_add,cord_succ,← mid_mul,← mid_mul]
   refine mid_congr zero_brick fun b hb => ?_
   have hb' : b a = 0 := by
     have k := mem_brick.mp hb a
-    rwa [if_neg (by simp [mem_others])] at k
+    rwa [ite_eq_right (by simp [mem_others])] at k
   have e := member_eq a m j y c (glue a m j s b)
   rw [glue_step a m j b s hb',glue_slice a m j b s hb'] at e
   exact e
@@ -277,7 +277,7 @@ theorem frame_along (i : (Axis → ℤ) × ℤ) :
   have h1 := poles_swap a m (j+1) y 0 (wide m ^ (j+1)) (wide m ^ j * i.1 a + i.2)
   have h2 := poles_swap a m j y (wide m ^ j • i.1) (wide m ^ (j+1)) i.2
   rw [zero_add,zero_add] at h1
-  rw [gap,way_thins,path,path,leg_frames,slack,frame,if_pos rfl,x2,x3,x4,lift,lift,lift,x5,x1,
+  rw [gap,way_thins,path,path,leg_frames,slack,frame,ite_eq_left rfl,x2,x3,x4,lift,lift,lift,x5,x1,
     smul_zero,zero_add,zero_add,← L,add_comm i.1 (wide m • unit a)]
   rw [← eq_mul_inv_iff_mul_eq] at h1 h2
   rw [h1,h2]

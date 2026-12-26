@@ -56,7 +56,7 @@ theorem curve_eq {idx : E → ℝ} {f : E → Screen m} {x : ℝ} {v : Screen m}
     (m : x ∈ range idx) (h : ∀ e, idx e = x → f e = v) :
     curve idx f x = v := by
   have a : ∃ e, idx e = x := m
-  rw [curve,dif_pos a]
+  rw [curve,dite_eq_left a]
   exact h _ a.choose_spec
 
 variable (r : Fin m) (P : E → Report m)

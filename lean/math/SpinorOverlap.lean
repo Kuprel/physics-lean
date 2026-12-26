@@ -38,8 +38,8 @@ theorem coeff_inner (hm : 0 < m) {x : Point} (hx : x.1 ∈ region m) (b : Bool) 
   rw [e] at h
   cases b
   · simpa [coeff,first,second] using h
-  · simp only [coeff,first,second,if_true]
-    simpa only [if_true,mul_comm] using h
+  · simp only [coeff,first,second,ite_true]
+    simpa only [ite_true,mul_comm] using h
 
 theorem pointwise (hm : 0 < m) {x : Point} (hx : x.1 ∈ region m)
     (ε l r : ℝ) (b : Bool) (i : Fin 2) :

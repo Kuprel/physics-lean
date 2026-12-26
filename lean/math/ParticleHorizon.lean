@@ -31,7 +31,7 @@ theorem particle_iff (ht : 0 < t) (ha : ∀ u ∈ Ioi (0:ℝ), 0 < a u)
     have pos (s) : 0 < y s := by unfold y; split <;> assumption
     have e : id =ᶠ[𝓝[>] (0:ℝ)] y := by
       filter_upwards [self_mem_nhdsWithin] with s hs
-      exact (if_pos (mem_Ioi.mp hs)).symm
+      exact (ite_eq_left (mem_Ioi.mp hs)).symm
     have lim : Tendsto y (𝓝[>] 0) (𝓝 0) :=
       (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).congr' e
     refine integrableOn_Ioc_of_intervalIntegral_norm_bounded_left (I := B) ?_ lim ?_

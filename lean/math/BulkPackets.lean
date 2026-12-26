@@ -37,7 +37,7 @@ theorem short {f : Test} (h : Slab f) : Short (fun n => (part f : Site n → ℝ
   unfold coord at a b
   split at a
   next q =>
-    rw [if_pos q,spacing,← div_eq_mul_inv,div_le_iff₀ (by positivity)] at b
+    rw [ite_eq_left q,spacing,← div_eq_mul_inv,div_le_iff₀ (by positivity)] at b
     exact_mod_cast b
   next q =>
     have d := Nat.sub_pos_of_lt i.1.isLt
@@ -61,7 +61,7 @@ theorem accurate (hs : 0 < s) :
   rw [Int.cast_natCast] at e
   change (_,_) = (coord (clock s n:Axis n),coord (0:Axis n))
   rw [location,e,Int.cast_natCast]
-  simp only [coord,Fin.val_zero,zero_le,if_true,Nat.cast_zero,zero_mul]
+  simp only [coord,Fin.val_zero,zero_le,ite_true,Nat.cast_zero,zero_mul]
   rfl
 
 end

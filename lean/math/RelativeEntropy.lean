@@ -29,7 +29,7 @@ def relativeEntropy (ρ σ : Matrix n n ℂ) : EReal :=
 theorem of_support (hs : Supported ρ σ) :
     relativeEntropy ρ σ = ↑(ρ * (cfc log ρ - cfc log σ)).trace.re := by
   classical
-  exact if_pos hs
+  exact ite_eq_left hs
 
 theorem top_iff : relativeEntropy ρ σ = ⊤ ↔ ¬Supported ρ σ := by
   classical

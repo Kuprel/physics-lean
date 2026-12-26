@@ -46,10 +46,10 @@ theorem back_wave (θ : ℝ) {p : ℕ} (hp : p ≤ J) :
   unfold backward
   by_cases h : p = 0
   · subst p
-    rw [if_neg (by decide),if_pos rfl,Nat.cast_zero,mul_zero,mul_zero,zero_sub,neg_mul,
+    rw [ite_eq_right (by decide),ite_eq_left rfl,Nat.cast_zero,mul_zero,mul_zero,zero_sub,neg_mul,
       show -((J:ℝ)*θ)-2*θ = -(((J:ℝ)+2)*θ) by ring,cos_neg,cos_neg,← gap_trig]
     ring
-  rw [if_pos (by omega),if_neg h,standing_read _ hp,standing_read _ (by omega),
+  rw [ite_eq_left (by omega),ite_eq_right h,standing_read _ hp,standing_read _ (by omega),
     Nat.cast_sub (by omega),Nat.cast_one,add_zero]
   congr 3
   ring

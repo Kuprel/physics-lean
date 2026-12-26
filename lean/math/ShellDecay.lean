@@ -28,9 +28,9 @@ theorem freq_cont : Continuous (freq (m := m)) := by
   intro i
   have h := (continuous_apply i).comp (@continuous_momentum m)
   by_cases hi : i = 0
-  · simp only [if_pos hi]
+  · simp only [ite_eq_left hi]
     exact h.div_const _
-  · simp only [if_neg hi]
+  · simp only [ite_eq_right hi]
     exact h.neg.div_const _
 
 theorem dual (q : Shell m) (i : Fin 4) :

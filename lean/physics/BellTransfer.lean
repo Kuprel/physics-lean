@@ -24,7 +24,7 @@ theorem basis : ∑ j, ketbra (bell j) (bell j) = 1 := by
   have hc : (starRingEnd ℂ) amp = amp := Complex.conj_ofReal _
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
     norm_num [Matrix.sum_apply,Fin.sum_univ_succ,ketbra_apply,bell,star_mul,
-      hc,pauli,one_apply,amp_sq]
+      hc,pauli,Matrix.one_apply,amp_sq]
 
 /-- The source shares bell 0 and measures in the full bell basis. -/
 def transfer (j : Fin 4) : Mat :=
@@ -53,7 +53,7 @@ theorem teleport (ρ : Mat) (h : ρ.trace = 1) :
   · have eq : ρ 0 0 + ρ 1 1 = 1 := by simpa [trace,Fin.sum_univ_two] using h
     ext a b
     fin_cases a <;> fin_cases b <;>
-      norm_num [Matrix.sum_apply,Fin.sum_univ_succ,branch,pauli,Matrix.mul_apply,one_apply] <;>
+      norm_num [Matrix.sum_apply,Fin.sum_univ_succ,branch,pauli,Matrix.mul_apply,Matrix.one_apply] <;>
       linear_combination (norm := ring) (1/2 : ℂ) * eq
   · rw [branch,smul_smul,show (4:ℂ)*(1/4) = 1 by norm_num,one_smul,
       ← Matrix.mul_assoc,← Matrix.mul_assoc, unit,Matrix.one_mul,

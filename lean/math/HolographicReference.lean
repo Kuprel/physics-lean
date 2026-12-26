@@ -88,7 +88,7 @@ theorem one_test {τ : Matrix A A ℂ} :
       MulOpposite.op_one,one_smul,kronecker_apply,flat,diagonal_apply] at e
     have hc : (Fintype.card K : ℂ)⁻¹ ≠ 0 := by positivity
     apply mul_left_cancel₀ hc
-    rw [← smul_eq_mul,e,Matrix.smul_apply,one_apply]
+    rw [← smul_eq_mul,e,Matrix.smul_apply,Matrix.one_apply]
     simp [eq_comm,mul_ite,ite_mul]
   intro h
   rw [joint_product h,pair_right]

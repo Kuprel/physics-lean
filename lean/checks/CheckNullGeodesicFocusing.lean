@@ -1,4 +1,5 @@
 import physics.NullAreaEntropy
+import math.AxiomScan
 
 /-!
 # Audit the scalar null energy and stationary focusing bounds
@@ -35,6 +36,7 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let targets := #[``Theory.NullStress.upper_limsup, ``Theory.NullStress.focusing,
     ``Theory.NullStress.flat_vacuum]
   let mut seen : NameSet := {}
@@ -46,7 +48,7 @@ run_cmd do
       unless ci.isTheorem && !seen.contains ci.name do continue
       seen := seen.insert ci.name
       count := count + 1
-      for a in ← collectAxioms ci.name do
+      for a in ← axiomsOf ci.name do
         unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
           throwError "Unexpected axiom {a} used by {ci.name}"
   for target in targets do

@@ -51,12 +51,12 @@ theorem Reads.inter {A B : Set (Link l)} {f : C(Configuration g l,ℂ)}
     (u : Reads A f) (v : Reads B f) : Reads (A ∩ B) f := by
   intro x y r
   let w := fun i => if i ∈ A then x i else y i
-  have a : EqOn x w A := fun _ h => (if_pos h).symm
+  have a : EqOn x w A := fun _ h => (ite_eq_left h).symm
   have b : EqOn w y B := by
     intro i j
     by_cases h : i ∈ A
-    · exact (show w i = x i from if_pos h).trans (r ⟨h,j⟩)
-    exact if_neg h
+    · exact (show w i = x i from ite_eq_left h).trans (r ⟨h,j⟩)
+    exact ite_eq_right h
   exact (u x w a).trans (v w y b)
 
 theorem reads_frame (A : Set (Link l)) (f : C(Configuration g l,ℂ)) :

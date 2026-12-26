@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Step 9: the menu of forces
@@ -523,11 +524,11 @@ theorem sgn_3 : sgn 3 = 1 := rfl
 /-- The metric of flat spacetime as a table. -/
 def eta (μ ν : Fin 4) : ℝ := if μ = ν then sgn μ else 0
 
-theorem eta_of_ne {μ ν : Fin 4} (h : μ ≠ ν) : eta μ ν = 0 := if_neg h
-theorem eta_00 : eta 0 0 = -1 := by rw [eta, if_pos rfl, sgn_0]
-theorem eta_11 : eta 1 1 = 1 := by rw [eta, if_pos rfl, sgn_1]
-theorem eta_22 : eta 2 2 = 1 := by rw [eta, if_pos rfl, sgn_2]
-theorem eta_33 : eta 3 3 = 1 := by rw [eta, if_pos rfl, sgn_3]
+theorem eta_of_ne {μ ν : Fin 4} (h : μ ≠ ν) : eta μ ν = 0 := ite_eq_right h
+theorem eta_00 : eta 0 0 = -1 := by rw [eta, ite_eq_left rfl, sgn_0]
+theorem eta_11 : eta 1 1 = 1 := by rw [eta, ite_eq_left rfl, sgn_1]
+theorem eta_22 : eta 2 2 = 1 := by rw [eta, ite_eq_left rfl, sgn_2]
+theorem eta_33 : eta 3 3 = 1 := by rw [eta, ite_eq_left rfl, sgn_3]
 theorem eta_01 : eta 0 1 = 0 := eta_of_ne (by decide)
 theorem eta_02 : eta 0 2 = 0 := eta_of_ne (by decide)
 theorem eta_03 : eta 0 3 = 0 := eta_of_ne (by decide)
@@ -893,7 +894,7 @@ theorem yukawa_radial (μ r : ℝ) (hr : r ≠ 0) :
 /-- A function whose derivative is zero at every positive `r` takes one value on `r > 0`. -/
 theorem const_on_pos {F : ℝ → ℝ} (hF : ∀ r, 0 < r → HasDerivAt F 0 r) {r : ℝ} (hr : 0 < r) :
     F r = F 1 :=
-  isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+  (isOpen_Ioi (a := (0 : ℝ))).is_const_of_deriv_eq_zero isPreconnected_Ioi
     (fun x hx => (hF x hx).differentiableAt.differentiableWithinAt)
     (fun x hx => (hF x hx).deriv) hr (show (0 : ℝ) < 1 from one_pos)
 

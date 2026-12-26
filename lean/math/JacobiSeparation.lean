@@ -42,7 +42,7 @@ theorem half_period (i : ℕ) : phase (-levels i) π = (-1 : ℂ)^i := by
       (i:ℂ) * (-(π:ℂ) * Complex.I) := by
     simp [Complex.real_smul,levels]
     ring
-  rw [phase,e,Complex.exp_nat_mul,neg_mul,Complex.exp_neg,Complex.exp_pi_mul_I]
+  rw [phase,e,Complex.exp_natCast_mul,neg_mul,Complex.exp_neg,Complex.exp_pi_mul_I]
   simp
 
 theorem flips (x : Space n) :
@@ -82,7 +82,8 @@ theorem mean_distance (x y : Space n) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
     ‖⟪x,step (wall n 0) coupling x⟫_ℂ - ⟪y,step (wall n 0) coupling y⟫_ℂ‖ ≤ ‖x-y‖ := by
   let B := step (n := n) (wall n 0) coupling
   have bound {z : Space n} (hz : ‖z‖ = 1) : ‖B z‖ ≤ 1/2 := by
-    have e := (path n (wall n 0) coupling).l2_opNorm_mulVec z
+    have e : ‖B z‖ ≤ ‖path n (wall n 0) coupling‖ * ‖z‖ :=
+      (path n (wall n 0) coupling).l2_opNorm_mulVec z.ofLp
     rw [hz,mul_one] at e
     exact e.trans (contraction (by norm_num) _)
   have e : ⟪x,B x⟫_ℂ - ⟪y,B y⟫_ℂ = ⟪x-y,B x⟫_ℂ + ⟪B y,x-y⟫_ℂ := by

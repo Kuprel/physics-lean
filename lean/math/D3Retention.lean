@@ -92,7 +92,7 @@ theorem lost (d : 0 < k) (h : k ≤ N) : retained N k < 1 := by
   let a := singleColumn N k h
   have ne : a ≠ zeroIndex positiveCharge := by
     unfold a singleColumn
-    rw [dif_pos d]
+    rw [dite_eq_left d]
     exact fun e => one_ne_zero (show (1:ℕ) = 0 from congrArg Sigma.fst e)
   have out := mt (basis_test a).mp ne
   have u := (sector N).norm_starProjection_apply_le (BosonLevels.basis a)

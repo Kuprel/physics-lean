@@ -200,7 +200,7 @@ theorem even_spatial (p : 0 < t) :
   rw [stepDown,sub_add_cancel]
   exact mul_le_mul_of_nonneg_left (sub_le_sub_right
     (A.change_y_falls (show 0 < t-2 by linarith) (show 0 < t-1 by linarith)
-      (by linarith)) _) (by norm_num)
+      (show t-2 ≤ t-1 by linarith)) _) (by norm_num)
 
 
 end Data

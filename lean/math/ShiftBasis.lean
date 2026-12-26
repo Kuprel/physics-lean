@@ -14,18 +14,18 @@ theorem created (i : ι) :
   rw [graph_pair,raises]
   constructor
   · intro j
-    simp only [basis,ket,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,lp.single_apply,Pi.single_apply,
+    simp only [basis,ket,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,lp.single_apply,Pi.single_apply,
       S.inj.eq_iff]
     split <;> simp_all
   · intro j h
     have ne : j ≠ S.push i := fun e => h ⟨i,e.symm⟩
-    simp only [basis,ket,lp.coeFn_smul,Pi.smul_apply,lp.single_apply,Pi.single_eq_of_ne ne,smul_zero]
+    simp only [basis,ket,FunLike.coe_smul,Pi.smul_apply,lp.single_apply,Pi.single_eq_of_ne ne,smul_zero]
 
 theorem destroyed (i : ι) :
     (basis (S.push i),(S.rate i:ℂ) • basis i) ∈ (S.operator false).graph := by
   rw [graph_pair,lowers]
   intro j
-  simp only [basis,ket,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,lp.single_apply,Pi.single_apply,
+  simp only [basis,ket,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,lp.single_apply,Pi.single_apply,
     S.inj.eq_iff]
   split <;> simp_all
 

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Pure-state LOCC in Schmidt coordinates
@@ -93,7 +94,7 @@ theorem relabel_basis (σ : Equiv.Perm D) : relabel σ ∈ unitaryGroup D ℂ :=
   rw [mem_unitaryGroup_iff,Matrix.star_eq_conjTranspose,relabel,
     conjTranspose_submatrix,conjTranspose_one,one_submatrix_mul]
   ext i j
-  simp [one_apply]
+  simp [Matrix.one_apply]
 
 theorem relabel_diag (σ : Equiv.Perm D) (p : D → ℝ) :
     relabel σ * diagC p * (relabel σ)ᴴ = diagC (p ∘ σ) := by
@@ -115,13 +116,13 @@ theorem permutations {p q : D → ℝ} (hp : Prob p) (hq : Prob q)
   have sum (i) : ∑ j, a j i = 1 := by
     by_cases h : p i = 0
     · simpa [a,h] using hw.2
-    · simp only [a,if_neg h,← Finset.sum_div,he,div_self h]
+    · simp only [a,ite_eq_right h,← Finset.sum_div,he,div_self h]
   have mul (j i) : p i * a j i = w j * q (σ j i) := by
     by_cases h : p i = 0
     · have ht := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ)
         (fun t _ => mul_nonneg (hw.1 t) (hq.1 (σ t i)))).mp ((he i).trans h) j (Finset.mem_univ _)
       rw [h,zero_mul,ht]
-    · rw [show a j i = _ from if_neg h,mul_div_cancel₀ _ h]
+    · rw [show a j i = _ from ite_eq_right h,mul_div_cancel₀ _ h]
   have effect (j) : (ket (a j))ᴴ * ket (a j) = diagC (a j) := by
     rw [ket,diagonal_conjTranspose,diagonal_mul_diagonal,diagC,diagonal_eq_diagonal_iff]
     intro i
@@ -131,7 +132,7 @@ theorem permutations {p q : D → ℝ} (hp : Prob p) (hq : Prob q)
     hp hw (fun _ => hq) ?_ (fun _ => relabel_basis _) ?_ (fun _ => Protocol.done)
   · ext i k
     by_cases h : i = k <;>
-      simp [effect,Matrix.sum_apply,diagC,one_apply,h,← Complex.ofReal_sum,sum]
+      simp [effect,Matrix.sum_apply,diagC,Matrix.one_apply,h,← Complex.ofReal_sum,sum]
   · intro j
     rw [effect,relabel_diag,ket,diagC,diagC,diagonal_mul_diagonal,diagonal_mul_diagonal,
       diagonal_eq_diagonal_iff]

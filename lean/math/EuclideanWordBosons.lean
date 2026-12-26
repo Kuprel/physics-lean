@@ -68,7 +68,7 @@ theorem trunc_nonneg {x : ℝ} (h0 : 0 ≤ x) (s : Finset ℕ) (δ : Diagram) : 
 theorem trunc_support {x : ℝ} {s : Finset ℕ} {δ : Diagram} (h : trunc x s δ ≠ 0) :
     δ.support ⊆ s := by
   by_contra hc
-  exact h (if_neg hc)
+  exact h (ite_eq_right hc)
 
 /-- Euler's product for finitely many column heights. -/
 theorem trunc_hasSum {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) (s : Finset ℕ) :
@@ -115,7 +115,7 @@ theorem trunc_hasSum {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) (s : Finset ℕ) :
         rw [Finsupp.support_erase, Finset.mem_erase] at hj
         exact (Finset.mem_insert.mp (hs hj.2)).resolve_left hj.1
       have hval : (x ^ (a + 1)) ^ (δ a) * trunc x s (δ.erase a) = trunc x (insert a s) δ := by
-        rw [trunc, trunc, if_pos hes, if_pos hs]
+        rw [trunc, trunc, ite_eq_left hes, ite_eq_left hs]
         conv_rhs => rw [← diagram_erase_add δ a]
         rw [size_add, size_single, pow_add x (size (δ.erase a)) (δ a * (a + 1)),
           mul_comm (δ a) (a + 1), pow_mul x (a + 1) (δ a)]
@@ -134,7 +134,7 @@ theorem trunc_hasSum {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) (s : Finset ℕ) :
         · rw [Finset.mem_singleton.mp (Finsupp.support_single_subset h)]
           exact Finset.mem_insert_self a s
       show trunc x (insert a s) (δ' + Finsupp.single a n) = (x ^ (a + 1)) ^ n * trunc x s δ'
-      rw [trunc, trunc, if_pos hsub, if_pos hs', size_add, size_single,
+      rw [trunc, trunc, ite_eq_left hsub, ite_eq_left hs', size_add, size_single,
         pow_add x (size δ') (n * (a + 1)), mul_comm n (a + 1), pow_mul x (a + 1) n]
       ring
 
@@ -149,7 +149,7 @@ theorem euler_diagrams {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
     · show Tendsto (fun s => trunc x s δ) atTop (𝓝 (x ^ size δ))
       refine tendsto_const_nhds.congr' ?_
       filter_upwards [eventually_ge_atTop δ.support] with s hs
-      exact (if_pos (show δ.support ⊆ s from hs)).symm
+      exact (ite_eq_left (show δ.support ⊆ s from hs)).symm
     · show ‖trunc x s δ‖ ≤ x ^ size δ
       unfold trunc
       split_ifs
@@ -159,7 +159,7 @@ theorem euler_diagrams {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
   exact key.congr fun s => (trunc_hasSum h0 h1 s).tsum_eq
 
 theorem level_eq (b : ℝ) (k : ℕ) : ThermalCircle.level b 1 k = Real.exp (-b) ^ (k + 1) := by
-  rw [ThermalCircle.level, ← Real.exp_nat_mul]
+  rw [ThermalCircle.level, ← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring
@@ -206,7 +206,7 @@ theorem stringZ_dedekind (t : ℝ) :
     stringZ t = (∑' m : ℤ, Winding.fluxWeight t m) * Real.exp (-(t / 24)) /
       ThermalCircle.dedekind (t / 2) ^ 2 := by
   have e : Real.exp (-(t / 2) / 24) ^ 2 = Real.exp (-(t / 24)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -237,12 +237,12 @@ theorem stringZ_modular {t : ℝ} (ht : 0 < t) :
     rw [Real.sq_sqrt (show (0 : ℝ) ≤ t / 2 / (2 * π) by positivity)]
     ring
   have e1 : Real.exp (-(8 * π ^ 2 / t) / 24) ^ 2 = Real.exp (-(2 * π ^ 2 / (3 * t))) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
   have e2 : Real.exp (-(t / 2) / 24) ^ 2 = Real.exp (-(t / 24)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -283,10 +283,10 @@ theorem flux_tendsto_one :
       (fun m => ?_) ?_
     · by_cases hm : m = 0
       · subst hm
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         simp only [Winding.fluxWeight_zero]
         exact tendsto_const_nhds
-      · rw [if_neg hm]
+      · rw [ite_eq_right hm]
         have hm' : (m : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hm
         have hc : 0 < (m : ℝ) ^ 2 / 2 := by
           have h := pow_pos (abs_pos.mpr hm') 2
@@ -319,10 +319,10 @@ theorem diagrams_tendsto_one :
     refine tendsto_tsum_of_dominated_convergence (diagram_summable h0 h1) (fun δ => ?_) ?_
     · by_cases hδ : δ = 0
       · subst hδ
-        rw [if_pos rfl, size_zero]
+        rw [ite_eq_left rfl, size_zero]
         simp only [pow_zero]
         exact tendsto_const_nhds
-      · rw [if_neg hδ]
+      · rw [ite_eq_right hδ]
         have h := Real.tendsto_exp_neg_atTop_nhds_zero.pow (size δ)
         rwa [zero_pow (size_pos hδ).ne'] at h
     · filter_upwards [eventually_ge_atTop 1] with b hb δ

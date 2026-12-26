@@ -37,7 +37,7 @@ def simple (v : Mode) (g : Sheet) : Core where
   finite := Submodule.subset_span ⟨(v,g),rfl⟩
   realization := by
     filter_upwards [tensor_ae v.ket (g.toLp 2 volume),first_ae (Y:=Plane) v.ket_ae,
-      second_ae (X:=ℝ) (g.coeFn_toLp 2 volume)] with p a b c
+      second_ae (X:=ℝ) (g.coeFn_toLp two_ne_zero volume)] with p a b c
     rw [a,b,c,Mode.amplitude_times,mul_comm]
   sharp ℏ z u a := by
     simpa only [Cut.origin_T,Mode.potential_times,mul_comm (g _)]

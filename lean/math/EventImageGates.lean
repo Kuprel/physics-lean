@@ -26,14 +26,14 @@ theorem gate (a : U.small F) (b : V.small F) {Q Q' : Mat}
   have z : Relational.cost (Normal.gatePair (U.site F a) Q t).1 =
       Relational.cost (Normal.gatePair (V.site F b) Q' t).1 := by
     rw [Normal.cost_at _ u,Normal.cost_at _ v,U.vertical,V.vertical]
-  rw [Relational.cost,Relational.cost,div_left_inj' pi_pos.ne',neg_inj] at z
+  rw [Relational.cost,Relational.cost,div_left_inj₀ pi_pos.ne',neg_inj] at z
   have x := congrArg exp z
   rw [exp_log m.1,exp_log n.1] at x
   have y : Normal.ratio (Normal.gatePair (U.site F a) Q t) =
       Normal.ratio (Normal.gatePair (V.site F b) Q' t) := by
     rw [Normal.ratio_eq m,Normal.ratio_eq n,Normal.cosine_at _ u,Normal.cosine_at _ v,
       U.vertical,V.vertical]
-  rw [Normal.ratio,Normal.ratio,x,div_left_inj' n.1.ne'] at y
+  rw [Normal.ratio,Normal.ratio,x,div_left_inj₀ n.1.ne'] at y
   exact Prod.ext x y
 
 def elapsed (U : Factor G) (S T : Shot G) (b c : Bool) :=

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A mass gap test on three successive correlations
@@ -257,7 +258,7 @@ theorem gaussian_cosine (τ r : ℝ) (n : ℕ) :
       (ae_of_all _ fun _ => (Complex.norm_exp_ofReal_mul_I _).le)
   have a : charFun (timeLaw τ n) r = (weight ((τ*r)^2)^n : ℝ) := by
     unfold timeLaw weight
-    rw [charFun_gaussianReal,← Real.exp_nat_mul,Complex.ofReal_exp]
+    rw [charFun_gaussianReal,← Real.exp_natCast_mul,Complex.ofReal_exp]
     rw [show (variance τ n : ℝ) = 2 * n * Real.log 2 * τ^2 from rfl]
     congr 1
     push_cast

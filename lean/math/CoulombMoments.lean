@@ -38,13 +38,13 @@ theorem zero_layer (hM : Coherent M) (h : ∀ i, read n M i = 0)
   induction j using Nat.twoStepInduction generalizing a b c with
   | zero =>
     have he := h ⟨⟨a+b, by omega⟩, ⟨a, by dsimp; omega⟩⟩
-    simp only [read, show a ≤ a+b by omega, if_true, Nat.add_sub_cancel_left,
+    simp only [read, show a ≤ a+b by omega, ite_true, Nat.add_sub_cancel_left,
       show n-1-(a+b) = c by omega] at he
     exact he
   | one =>
     let d := a+b+1
     have he := h ⟨⟨d, by unfold d; omega⟩, ⟨d+1+a, by dsimp [d]; omega⟩⟩
-    simp only [read, show ¬d+1+a ≤ d by omega, if_false,
+    simp only [read, show ¬d+1+a ≤ d by omega, ite_false,
       show d+1+a-d-1 = a by omega, show 2*d-(d+1+a) = b by unfold d; omega,
       show n-1-d = c by unfold d; omega] at he
     exact he
@@ -79,7 +79,7 @@ theorem vanishing (hr : Recurs κ β M)
   intro a b c j
   generalize hk : a+b+c+j = k
   induction k using Nat.strong_induction_on generalizing a b c j with
-  | h k ih =>
+  | ind k ih =>
     by_cases h : κ * (↑(a+b+c+j+1 : ℕ) : ℝ) = β
     · exact he _ _ _ _ h
     have hh : (κ : ℂ) * ↑(a+b+c+j+1 : ℕ) ≠ (β : ℂ) := by exact_mod_cast h

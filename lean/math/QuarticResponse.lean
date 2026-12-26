@@ -118,7 +118,7 @@ theorem margin (h : Centered μ) {C R a : ℝ} (hC : 0 ≤ C) (hR : 0 ≤ R)
     (fun u hu => (G.derivative X hu.1).continuousWithinAt.mono Icc_subset_Ici_self)
     (fun u hu => (G.derivative X hu.1.le).hasDerivAt (Ici_mem_nhds hu.1))
   have b := (convex_Icc (0:ℝ) t).norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun u hu => (curvature G X hu.1).mono Icc_subset_Ici_self)
+    (fun u (hu : u ∈ Icc 0 t) => (curvature G X hu.1).mono Icc_subset_Ici_self)
     (fun u hu => bound G X hC hR (hc u hu)) (left_mem_Icc.mpr ht.le)
     (show s ∈ Icc 0 t from ⟨hs.1.le,hs.2.le⟩)
   rw [Real.norm_eq_abs,G.coefficient X h,Real.norm_eq_abs,sub_zero,abs_of_pos hs.1] at b

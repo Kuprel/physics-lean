@@ -53,9 +53,9 @@ def jointRadius (p : Record × Record) :=
 theorem joint_radius (l : 0 < L) (z : t ≠ 0) : jointRadius (joint L t) = L := by
   unfold jointRadius
   by_cases h : (joint L t).1.B = 0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact read_radius (t := √2*t) l (fun b => z (both_zero l.ne' h b))
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact read_radius (t := t) l h
 
 /-- A set-theoretic inverse on exact pairs of records. At launch all
@@ -68,7 +68,7 @@ theorem joint_time (l : 0 < L) (t : ℝ) : jointTime (joint L t) = t := by
   · simp [jointTime,joint,z,snapshot_eq l.ne']
   have c : ¬ ((joint L t).1.B = 0 ∧ (joint L t).2.B = 0) :=
     fun h => z (both_zero l.ne' h.1 h.2)
-  rw [jointTime,if_neg c,joint_radius l z]
+  rw [jointTime,ite_eq_right c,joint_radius l z]
   exact Function.leftInverse_invFun (joint_injective l.ne') t
 
 /-- A common unknown rate leaves a time-unit ambiguity, even for the pair. -/

@@ -37,9 +37,9 @@ theorem gap_moment (e : Integrable (fun p => exp (-p)) ν)
     Integrable (fun p => p) ν := by
   let : SigmaFinite spectralMeasure := by
     apply SigmaFinite.of_map _ (show Measurable (Subtype.val : Param → ℝ) from
-      measurable_subtype_coe).aemeasurable
+      measurable_subtypeVal).aemeasurable
     unfold spectralMeasure
-    rw [map_comap_subtype_coe measurableSet_Ioi]
+    rw [map_comap_subtypeVal measurableSet_Ioi]
     infer_instance
   have u (r : Param) : Integrable (fun p => gap p r) ν := by
     have hr : 0 < (r:ℝ) := r.property

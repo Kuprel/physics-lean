@@ -27,7 +27,7 @@ theorem compare (f g : C(Spectrum T, ℂ))
       ContinuousLinearMap.adjoint_inner_right,real]
     exact sub_nonneg.mpr (pow_le_pow_left₀ (norm_nonneg _) (h v) 2)
   filter_upwards [(SpectralEnergy.test_nonneg (calculus T) (star g*g - star f*f)).mp e x] with u hu
-  simp only [ContinuousMap.sub_apply,ContinuousMap.mul_apply,ContinuousMap.star_apply,star_def,
+  simp only [sub_apply,mul_apply,ContinuousMap.star_apply,star_def,
     sub_re,← normSq_eq_conj_mul_self,normSq_eq_norm_sq,ofReal_re] at hu
   exact le_of_sq_le_sq (sub_nonneg.mp hu) (norm_nonneg _)
 
@@ -56,7 +56,7 @@ theorem lower {a : ℝ} (h : EuclideanGap.Resolvent (H T L) a) :
   have e : (frequency T L u : ℂ) = b T L u / r T L u :=
     Complex.conj_eq_iff_re.mp ((model T L).real u d)
   have j : g u = (‖R‖:ℂ)*((↑(frequency T L u-a):ℂ)*r T L u) := by
-    simp only [g,ContinuousMap.smul_apply,ContinuousMap.sub_apply,smul_eq_mul,ofReal_sub,
+    simp only [g,smul_apply,sub_apply,smul_eq_mul,ofReal_sub,
       e,sub_mul,div_mul_cancel₀ _ d]
   rw [j,norm_mul,norm_mul,cR,norm_real,Real.norm_eq_abs,← mul_assoc] at c
   exact le_of_mul_le_mul_right ((one_mul _).le.trans c) (norm_pos_iff.mpr d)

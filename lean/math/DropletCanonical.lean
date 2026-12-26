@@ -50,8 +50,8 @@ theorem Canonical.commutator (h : Canonical N q j Ω X Y) (hn : 0 < N) (hq : 0 <
 theorem Canonical.action (h : Canonical N q j Ω X Y) (hn : 0 < N) (hq : 0 < q) :
     lower X Y (raise X Y Ω) = ((q:ℂ)/(N:ℂ)^2) • Ω := by
   have t := DFunLike.congr_fun (h.commutator hn hq) Ω
-  simpa only [LinearMap.sub_apply,Module.End.mul_apply,h.annihilate,map_zero,sub_zero,
-    LinearMap.smul_apply,Module.End.one_apply] using t
+  simpa only [LinearMap.sub_apply,mul_apply_eq_comp,h.annihilate,map_zero,sub_zero,
+    LinearMap.smul_apply,one_apply_eq_self] using t
 
 theorem Canonical.vacuum_scale (h : Canonical N q j Ω X Y) (hn : 0 < N) (hq : 0 < q) :
     ‖j (raise X Y Ω)‖ = Real.sqrt q / N := by
@@ -68,7 +68,7 @@ theorem Canonical.vacuum_scale (h : Canonical N q j Ω X Y) (hn : 0 < N) (hq : 0
 
 theorem Canonical.light_energy (h : Canonical N q j Ω X Y) (hn : 0 < N) (hq : 0 < q) :
     ordered N q X Y (raise X Y Ω) = (q:ℂ) • raise X Y Ω := by
-  rw [ordered,LinearMap.smul_apply,Module.End.mul_apply,h.action hn hq,map_smul,smul_smul,
+  rw [ordered,LinearMap.smul_apply,mul_apply_eq_comp,h.action hn hq,map_smul,smul_smul,
     hamiltonian hn hq]
   congr 1
   push_cast

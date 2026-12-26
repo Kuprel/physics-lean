@@ -85,7 +85,8 @@ theorem Inside.unique {p q : Path x y} (hp : Inside v p) (hq : Inside v q) :
     unfold IsSimplyConnected
     infer_instance
   exact Path.Homotopic.Quotient.eq.mpr
-    (PolygonalLoops.inside (fun _ h => zone_inj h) sc p q hp hq)
+    (PolygonalLoops.inside (S := {x | Function.Injective x}) (T := zone v)
+      (fun _ h => zone_inj h) sc p q hp hq)
 
 def straight (x y : Config n) (h : ∀ z ∈ segment ℝ x.val y.val, Function.Injective z) :
     Path x y where

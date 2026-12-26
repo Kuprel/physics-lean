@@ -229,7 +229,7 @@ private theorem pole_eq_single : pole 2 = Pi.single (Sum.inl ()) 1 := by
 private theorem mul_vecMulVec_mul {ι : Type*} [Fintype ι] (A C : Matrix ι ι ℝ) (u v : ι → ℝ) :
     A * Matrix.vecMulVec u v * Cᵀ = Matrix.vecMulVec (A *ᵥ u) (C *ᵥ v) := by
   ext a b
-  simp only [mul_apply, vecMulVec_apply, transpose_apply, mulVec, dotProduct, Finset.sum_mul,
+  simp only [Matrix.mul_apply, vecMulVec_apply, transpose_apply, mulVec, dotProduct, Finset.sum_mul,
     Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring1
 
@@ -404,33 +404,33 @@ private theorem permGate_conj {π : Fin 2 × Fin 2 → Fin 2 × Fin 2} (hπ : �
     fun a b => ⟨fun h => by rw [h, hπ], fun h => by rw [← h, hπ]⟩
   have hs : ∀ c : Prop, ∀ _ : Decidable c, star (if c then (1 : ℂ) else 0) = if c then 1 else 0 :=
     fun c _ => by split_ifs <;> simp
-  simp only [permGate, mul_apply, conjTranspose_apply, of_apply, key, hs, ite_mul, one_mul,
-    zero_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [permGate, Matrix.mul_apply, conjTranspose_apply, of_apply, key, hs, ite_mul, one_mul,
+    zero_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 private theorem permGate_unitary {π : Fin 2 × Fin 2 → Fin 2 × Fin 2} (hπ : ∀ p, π (π p) = p) :
     (permGate π)ᴴ * permGate π = 1 := by
   have hinj : Function.Injective π := Function.LeftInverse.injective hπ
   ext p q
-  simp [permGate, mul_apply, conjTranspose_apply, one_apply, hinj.eq_iff]
+  simp [permGate, Matrix.mul_apply, conjTranspose_apply, Matrix.one_apply, hinj.eq_iff]
   exact if_congr eq_comm rfl rfl
 
 private theorem expect_permGate {π : Fin 2 × Fin 2 → Fin 2 × Fin 2} (hπ : ∀ p, π (π p) = p)
     (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
     expect (permGate π * ρ * (permGate π)ᴴ) A B =
       ∑ p, ∑ q, ρ (π p) (π q) * (A ⊗ₖ B) q p := by
-  simp only [expect, trace, diag_apply, mul_apply (M := permGate π * ρ * (permGate π)ᴴ),
+  simp only [expect, trace, diag_apply, Matrix.mul_apply (M := permGate π * ρ * (permGate π)ᴴ),
     permGate_conj hπ]
 
 private theorem expect_expand (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)
     (A B : Matrix (Fin 2) (Fin 2) ℂ) :
     expect ρ A B = ∑ p, ∑ q, ρ p q * (A q.1 p.1 * B q.2 p.2) := by
-  simp only [expect, trace, diag_apply, mul_apply, kroneckerMap_apply]
+  simp only [expect, trace, diag_apply, Matrix.mul_apply, kroneckerMap_apply]
 
 private theorem expect_swap (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)
     (A B : Matrix (Fin 2) (Fin 2) ℂ) :
     expect (permGate Prod.swap * ρ * (permGate Prod.swap)ᴴ) A B = expect ρ B A := by
   rw [expect_permGate Prod.swap_swap]
-  simp only [expect, trace, diag_apply, mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+  simp only [expect, trace, diag_apply, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
     kronecker_apply, Prod.swap_prod_mk]
   ring
 
@@ -495,7 +495,9 @@ private theorem cnot_blochPair (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) �
     simp only [blochPair, blochLeft, blochRight, blochCorr, cnotMap, LinearMap.coe_mk,
       AddHom.coe_mk, Sum.elim_inl, Sum.elim_inr, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one] <;>
-    (congr 1
+    (first
+      | refine congrArg Complex.re ?_
+      | refine (congrArg Complex.re ?_).trans (Complex.neg_re _)
      rw [expect_cnot, expect_expand]
      simp [Fintype.sum_prod_type, Fin.sum_univ_two, cnotIdx, pauli, Qubit.σx, Qubit.σy,
        Qubit.σz]
@@ -544,7 +546,7 @@ theorem swapAndCnot_of_gates (S C : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ
 
 private theorem frob_eq_trace {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) :
     ∑ i, ∑ j, M i j * M i j = (M * Mᵀ).trace := by
-  simp [Matrix.trace, mul_apply]
+  simp [Matrix.trace, Matrix.mul_apply]
 
 /-- **The hypotheses of `reversible_keeps_length` can hold together, with two qubits.** Take
 for `B` the ordinary dot product of triples, and for `𝒢` the set made of the local rotations
@@ -625,7 +627,7 @@ private theorem qTurn_mem : qTurn ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ 
   rw [mem_rotations_iff]
   refine ⟨?_, ?_⟩
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [qTurn, mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [qTurn, Matrix.mul_apply, Fin.sum_univ_two]
   · simp [qTurn, det_fin_two]
 
 private theorem split_parts (M : Matrix (Fin 2) (Fin 2) ℝ) : M = rotPart M + refPart M := by
@@ -638,7 +640,7 @@ private theorem rotPart_eq (M : Matrix (Fin 2) (Fin 2) ℝ) :
     rotPart M = !![(M 0 0 + M 1 1) / 2, (M 0 1 - M 1 0) / 2;
       (M 1 0 - M 0 1) / 2, (M 0 0 + M 1 1) / 2] := by
   ext i j
-  simp only [rotPart, qTurn, Matrix.add_apply, Matrix.smul_apply, mul_apply, transpose_apply,
+  simp only [rotPart, qTurn, Matrix.add_apply, Matrix.smul_apply, Matrix.mul_apply, transpose_apply,
     Fin.sum_univ_two, smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
@@ -646,7 +648,7 @@ private theorem refPart_eq (M : Matrix (Fin 2) (Fin 2) ℝ) :
     refPart M = !![(M 0 0 - M 1 1) / 2, (M 0 1 + M 1 0) / 2;
       (M 1 0 + M 0 1) / 2, (M 1 1 - M 0 0) / 2] := by
   ext i j
-  simp only [refPart, qTurn, Matrix.sub_apply, Matrix.smul_apply, mul_apply, transpose_apply,
+  simp only [refPart, qTurn, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, transpose_apply,
     Fin.sum_univ_two, smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
@@ -930,7 +932,7 @@ theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hSubspace : Sh
   obtain ⟨f, hf, hfK⟩ := hSubspace
   have hfu : ∀ u, f u = f.linear u + f 0 := by
     intro u
-    have h := f.linearMap_vsub u 0
+    have h := f.linear_apply_vsub u 0
     rw [vsub_eq_sub, vsub_eq_sub, sub_zero] at h
     rw [h]
     abel
@@ -1081,13 +1083,13 @@ theorem shared_is_qubit {𝒮 : Set (Pair 2)} (hP : Nonneg 𝒮) (hSubspace : Sh
       · rw [mirror_shape]
         congr 1
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [reflectionOf_apply, mul_apply, Fin.sum_univ_two] <;>
+        fin_cases i <;> fin_cases j <;> simp [reflectionOf_apply, Matrix.mul_apply, Fin.sum_univ_two] <;>
           linarith
     · rintro ⟨_, ⟨s, p, hle, rfl⟩, rfl⟩
       rw [mirror_shape]
       refine ⟨s, reflectionOf p * !![1, 0; 0, -1], (hT _).mpr ?_, ?_, rfl⟩
-      · simp [reflectionOf_apply, mul_apply, Fin.sum_univ_two]
-      · simp [reflectionOf_apply, mul_apply, Fin.sum_univ_two]
+      · simp [reflectionOf_apply, Matrix.mul_apply, Fin.sum_univ_two]
+      · simp [reflectionOf_apply, Matrix.mul_apply, Fin.sum_univ_two]
         nlinarith
 
 /-- **The hypotheses of `shared_is_qubit` hold for two qubits.** The states of two qubits,

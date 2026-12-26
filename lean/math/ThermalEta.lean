@@ -24,7 +24,7 @@ variable {b : ℝ}
 theorem level_sum (hb : 0 < b) (a : ℝ) : Summable (level b a) := by
   have h := summable_geometric_of_lt_one (exp_pos (-b)).le (exp_lt_one_iff.mpr (neg_neg_of_pos hb))
   refine (h.mul_right (exp (-b*a))).congr fun n => ?_
-  rw [level,← exp_nat_mul,← exp_add]
+  rw [level,← exp_natCast_mul,← exp_add]
   ring_nf
 
 theorem level_test (hb : 0 < b) (a s : ℝ) :
@@ -54,7 +54,7 @@ theorem eta_real (hb : 0 < b) : eta (tau b) = (dedekind b:ℂ) := by
     rfl
   have g (n : ℕ) : eta_q n (tau b) = (↑(level b 1 n) : ℂ) := by
     rw [eta_q_eq_pow,phase,← Complex.ofReal_exp,← Complex.ofReal_pow,
-      ← exp_nat_mul,level,Nat.cast_succ,mul_comm]
+      ← exp_natCast_mul,level,Nat.cast_succ,mul_comm]
   have h := (euler_product hb).map Complex.ofRealHom Complex.continuous_ofReal
   rw [eta,f,dedekind,Complex.ofReal_mul]
   congr 1

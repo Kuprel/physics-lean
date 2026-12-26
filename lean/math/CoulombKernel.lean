@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Coulomb integrals for square- and fourth-power integrable orbitals
 

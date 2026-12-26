@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Comparing quantities measured only on part of a domain
@@ -45,7 +46,7 @@ theorem common_iff : Agree valid value ↔
       Real.sigmoid,Real.sigmoid_injective,?_⟩
     intro i x hi
     have hx : ∃ j, valid j x := ⟨i,hi⟩
-    simp only [Function.comp_apply,r,dif_pos hx]
+    simp only [Function.comp_apply,r,dite_eq_left hx]
     exact congrArg Real.sigmoid (h _ _ x hx.choose_spec hi)
   · rintro ⟨r,_,meter,inj,cal⟩ i j x hi hj
     exact inj ((cal i x hi).symm.trans (cal j x hj))
@@ -56,11 +57,11 @@ theorem constant_rate {f : ℝ → ℝ} (meas : Measurable f)
     (t : ℝ) (ht : 0 ≤ t) : f t = f 1 * t := by
   let g := fun x => if 0 ≤ x then f x else -f (-x)
   have zero : f 0 = 0 := by simpa using (add 0 0 le_rfl le_rfl).symm
-  have pos (x) (h : 0 ≤ x) : g x = f x := if_pos h
+  have pos (x) (h : 0 ≤ x) : g x = f x := ite_eq_left h
   have neg (x) (h : x ≤ 0) : g x = -f (-x) := by
     rcases h.eq_or_lt with rfl|hx
     · simp [g,zero]
-    exact if_neg hx.not_ge
+    exact ite_eq_right hx.not_ge
   have cross (x y : ℝ) (hx : 0 ≤ x) (hy : y ≤ 0) : g (x+y) = g x + g y := by
     rw [pos _ hx,neg _ hy]
     rcases le_total 0 (x+y) with h|h

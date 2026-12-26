@@ -30,7 +30,7 @@ theorem reach_closed (hc : IsClosed {e : M × M | J e.1 e.2}) {s : Set M}
       exact ⟨x.val,x.property,h⟩⟩
   rw [e]
   exact isClosedMap_snd_of_compactSpace _ (hc.preimage
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))
 
 theorem reach_open (h : ∀ x, IsOpen {y | I x y}) (s : Set M) : IsOpen (reach I s) := by
   rw [show reach I s = ⋃ x ∈ s, {y | I x y} by ext; simp [reach]]

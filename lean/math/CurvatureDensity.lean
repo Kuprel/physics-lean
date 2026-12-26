@@ -44,7 +44,7 @@ def coefficient (k : ℝ) : Curv := fun a b i j =>
 
 theorem contract (k : ℝ) (V : Curv) : pair (coefficient k) V = k * scalar V := by
   simp only [pair, coefficient, ite_mul, zero_mul, ← Finset.ite_sum_zero,
-    Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
   simp only [scalar,Finset.mul_sum,mul_assoc]
 

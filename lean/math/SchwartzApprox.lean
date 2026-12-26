@@ -69,7 +69,7 @@ theorem window_bound (n : ℕ) :
   apply (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans
   refine le_trans ?_ (h (shrink m x))
   exact mul_le_of_le_one_right (norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => shrink_norm _))
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => shrink_norm _))
 
 theorem uniform (f : 𝓢(X,ℂ)) (k n : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ m, SchwartzMap.seminorm ℝ k n (truncate f m - f) ≤ B := by

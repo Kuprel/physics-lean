@@ -115,7 +115,7 @@ theorem complete [μ.IsMulRightInvariant] {v : ℕ → G} (r : DenseRange v)
   have i : Integrable f μ :=
     f.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have k : 0 < ∫ x, g x ∂μ := by
-    simp only [g,ContinuousMap.sub_apply,ContinuousMap.const_apply]
+    simp only [g,sub_apply,ContinuousMap.const_apply]
     rw [integral_sub i (integrable_const _),integral_const,probReal_univ,one_smul]
     exact sub_pos.mpr h
   obtain ⟨a,z⟩ := HaarCertificate.necessary μ r k
@@ -134,9 +134,9 @@ theorem complete [μ.IsMulRightInvariant] {v : ℕ → G} (r : DenseRange v)
   apply lt_of_lt_of_le e
   apply Finset.sum_le_sum
   intro k _
-  simp only [ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-  simp only [g,ContinuousMap.sub_apply,ContinuousMap.const_apply,lower]
+  simp only [g,sub_apply,ContinuousMap.const_apply,lower]
   push_cast
   have o : f (v (a.2 k).2 * u l) - f (u (j k) * u l) ≤ δ :=
     (abs_le.mp (b (v (a.2 k).2) (u l))).2

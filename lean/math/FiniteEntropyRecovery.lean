@@ -23,7 +23,7 @@ variable {A : ℝ → VonNeumannAlgebra H} (inc : Monotone (fun t => (A t).toSta
 
 def family : Graphs (States H) (Pair H) :=
   system (fun t => (A t).toStarSubalgebra) inc a ha cyc
-    (continuous_subtype_val (p:=fun x : H => ‖x‖ = 1)) (fun x => x.property)
+    (continuous_subtypeVal (p:=fun x : H => ‖x‖ = 1)) (fun x => x.property)
 
 theorem finite_recovery (x : States H) (l : ℝ)
     (i : Integrable ((family inc a ha cyc).deficit x l) spectralMeasure) :
@@ -37,7 +37,7 @@ theorem finite_recovery (x : States H) (l : ℝ)
   let G := family inc a ha cyc
   obtain ⟨y,lim,pr⟩ := prepare_sequence (A l) (cyc l) x
   have meas (z : States H) (t : ℝ) : AEStronglyMeasurable (G.deficit z t) spectralMeasure :=
-    (spectral_continuity inc a ha cyc continuous_subtype_val
+    (spectral_continuity inc a ha cyc continuous_subtypeVal
       (fun z : States H => z.property) z t).aestronglyMeasurable
   refine ⟨y,lim,?_,?_⟩
   · intro n

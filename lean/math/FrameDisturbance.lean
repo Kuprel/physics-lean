@@ -53,7 +53,7 @@ theorem proportional_kraus [Nonempty κ] (hk : ∑ j, (K j)ᴴ * K j = 1)
     have h := congrArg (fun D : Matrix (κ × ι) ι ℂ => D (j,a) b) e
     have entry (x : κ) : (if x = o then U else 0) a b = if x = o then U a b else 0 := by
       split <;> rfl
-    simpa [Matrix.mul_apply,Fintype.sum_prod_type,one_apply,stack,entry,mul_ite] using h.symm
+    simpa [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,stack,entry,mul_ite] using h.symm
 
 /-- Factorization holds for every input matrix, even without positivity. -/
 theorem record_product [Nonempty κ] (hk : ∑ j, (K j)ᴴ * K j = 1)

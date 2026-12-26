@@ -30,7 +30,7 @@ theorem line_at (m : Depth) (j : ℕ) (p : Location) :
       if (j:Depth) < m then channel j p else 0 := by
   have h : (j:Depth) < ⊤ := WithTop.coe_lt_top j
   change _ = if _ then SpatialSource.line time (device ⊤) ground (basis (oneIndex j)) p else _
-  rw [device_line,device_line,device_at,device_at,if_pos h,mul_ite,mul_zero]
+  rw [device_line,device_line,device_at,device_at,ite_eq_left h,mul_ite,mul_zero]
 
 theorem position_ne (q : Address) : position q ≠ 0 := by
   rw [position_explicit]
@@ -42,7 +42,7 @@ theorem position_ne (q : Address) : position q ≠ 0 := by
 theorem channel_ne (j : ℕ) (p : Location) : channel j p ≠ 0 := by
   have h : (j:Depth) < ⊤ := WithTop.coe_lt_top j
   change SpatialSource.line time (device ⊤) ground (basis (oneIndex j)) p ≠ 0
-  rw [device_line,device_at,if_pos h,component]
+  rw [device_line,device_at,ite_eq_left h,component]
   exact mul_ne_zero ((map_ne_zero _).mpr (QuantumField.phase_ne_zero _))
      (mul_ne_zero (Complex.ofReal_ne_zero.mpr (by unfold scale; positivity))
       (pow_ne_zero _ (position_ne _)))

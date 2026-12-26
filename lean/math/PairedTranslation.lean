@@ -39,7 +39,7 @@ theorem moment_of_linear_bound {ν : Measure ℝ} [IsFiniteMeasure ν]
     refine ne_of_lt (lt_of_le_of_lt (liminf_le_of_frequently_le ?_)
       (ENNReal.ofReal_lt_top (r:=C + ∫ p, 2*exp (-p) ∂ν)))
     refine Eventually.frequently (.of_forall fun n => ?_)
-    rw [← ofReal_integral_norm_eq_lintegral_enorm (h n).1]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm (h n).1]
     apply ENNReal.ofReal_le_ofReal
     have a := integral_mono (h n).1.norm ((h n).1.add (e.const_mul 2)) (sine_tail (pos n))
     rw [integral_add' (h n).1 (e.const_mul 2),(h n).2] at a

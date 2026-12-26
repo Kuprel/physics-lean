@@ -70,11 +70,11 @@ theorem orthonormal {m M : ℕ} (hm : m ≤ M) (n : ℕ) :
   rw [dot,pair_sum hm,pair_symm n (-(m:ℤ))]
   by_cases h : m = n
   · subst m
-    rw [if_pos rfl,pair_weight]
+    rw [ite_eq_left rfl,pair_weight]
     have a := size_pos n
     field_simp
     linarith [size_sq n]
-  rw [if_neg h,pair_other h]
+  rw [ite_eq_right h,pair_other h]
   simp
 
 

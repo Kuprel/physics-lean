@@ -65,7 +65,7 @@ theorem restore_single (n : 0 < N) (h : m ≤ N) :
     Cell.mass (restore (project N) (state N m)) = m.factorial := by
   have d := Nat.sub_le N m
   have t := (preserves n) (N-m) d
-  rwa [raw_mass d,raw,if_pos d,column,Nat.sub_sub_self h] at t
+  rwa [raw_mass d,raw,ite_eq_left d,column,Nat.sub_sub_self h] at t
 
 end
 end Theory.Droplet.Vacancy

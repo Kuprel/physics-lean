@@ -59,7 +59,7 @@ theorem cost_bound (A : History G) (m : ℕ) (h : 45 ≤ log (log (A.levels.cloc
   push_cast
   apply (mul_le_mul (mul_le_mul_of_nonneg_left t (by norm_num : (0:ℝ) ≤ 2)) v
     (by positivity) (by positivity)).trans_eq
-  rw [mul_pow,← exp_nat_mul]
+  rw [mul_pow,← exp_natCast_mul]
   push_cast
   rw [show (4:ℝ) * (2*x) = 8*x by ring]
   calc

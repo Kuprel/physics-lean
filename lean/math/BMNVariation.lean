@@ -70,10 +70,10 @@ def test (X : Sheet) : Sheet where
   x p := cutoff p.1 * X.x p
   t p := rate p.1 * X.x p + cutoff p.1 * X.t p
   s p := cutoff p.1 * X.s p
-  cx := Continuous.mul (by unfold cutoff; fun_prop) X.cx
-  ct := Continuous.add (Continuous.mul (by unfold rate; fun_prop) X.cx)
-    (Continuous.mul (by unfold cutoff; fun_prop) X.ct)
-  cs := Continuous.mul (by unfold cutoff; fun_prop) X.cs
+  cx := Continuous.fun_mul (by unfold cutoff; fun_prop) X.cx
+  ct := Continuous.fun_add (Continuous.fun_mul (by unfold rate; fun_prop) X.cx)
+    (Continuous.fun_mul (by unfold cutoff; fun_prop) X.ct)
+  cs := Continuous.fun_mul (by unfold cutoff; fun_prop) X.cs
   time r σ := (cutoff_deriv r).mul (X.time r σ)
   space r σ := (X.space r σ).const_mul (cutoff r)
   closed r := by rw [X.closed]

@@ -45,7 +45,7 @@ theorem reciprocal (hL : 0 < L) :
 theorem ordinary (F : Fn) (h : constant frame F) : ∃ m : ℝ, F = constFn m := by
   refine smooth_constant F fun i => ?_
   have hv := Schwarzschild.frame_chartCoord 0 i i
-  rw [if_pos rfl,Schwarzschild.frame_apply] at hv
+  rw [ite_eq_left rfl,Schwarzschild.frame_apply] at hv
   exact (IsUnit.of_mul_eq_one _ hv).mul_left_cancel ((h i).trans (mul_zero _).symm)
 
 theorem fixed (x : ℝ) : constant frame (constFn x) :=

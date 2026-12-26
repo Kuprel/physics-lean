@@ -326,7 +326,7 @@ theorem overlap_le {Γ : Type} [Fintype Γ] [Nonempty Γ] {b : ℝ} (hb : 0 < b)
   have k0 : 0 ≤ κ := by positivity
   have t (n : ℕ) (hn : (n:ℝ) ≤ M) : (1 + κ)^n - 1 ≤ Real.exp 1 * κ * n := by
     have a : (1+κ)^n ≤ Real.exp (κ*n) := by
-      rw [mul_comm,Real.exp_nat_mul]
+      rw [mul_comm,Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (by positivity) (by linarith only [Real.add_one_le_exp κ]) n
     have c : κ*n ≤ 1 := (mul_le_mul_of_nonneg_left hn k0).trans small
     have d : Real.exp (κ*n) - 1 ≤ κ*n * Real.exp (κ*n) := by
@@ -476,9 +476,9 @@ theorem stair_root (h : Limit R ν β P) (hb : 0 ≤ β) {J r : ℕ} (hr : 4 * 2
   let w (j : ℕ) : ℝ := if j = 0 then 0 else √(lack R P (2^(j+1)) (2^j))
   have side (i : ℕ) (hi : i ≤ 2*J) (ne : i ≠ J) : f i ≤ w (rank J i) := by
     by_cases z : rank J i = 0
-    · simp only [f,w,z,pow_zero,Nat.mod_one,zero,if_true,Real.sqrt_zero]
+    · simp only [f,w,z,pow_zero,Nat.mod_one,zero,ite_true,Real.sqrt_zero]
       exact le_rfl
-    simp only [f,w,if_neg z]
+    simp only [f,w,ite_eq_right z]
     refine Real.sqrt_le_sqrt ((mono2 _ (Nat.mod_lt _ (by positivity)).le).trans
       (mono1 _ (mark_length hr U hi ne)))
   have mid : f J ≤ √(lack R P r (2^J)) := by
@@ -491,8 +491,8 @@ theorem stair_root (h : Limit R ν β P) (hb : 0 ≤ β) {J r : ℕ} (hr : 4 * 2
     rcases Nat.eq_zero_or_pos J with z | z
     · subst z; simp
     rw [Finset.range_eq_Ico,Finset.sum_eq_sum_Ico_succ_bot z]
-    simp only [w,if_true,zero_add]
-    refine Finset.sum_congr rfl fun j hj => if_neg ?_
+    simp only [w,ite_true,zero_add]
+    refine Finset.sum_congr rfl fun j hj => ite_eq_right ?_
     have := (Finset.mem_Ico.mp hj).1
     omega
   change ∑ i ∈ Finset.range (2*J+1), f i ≤ _

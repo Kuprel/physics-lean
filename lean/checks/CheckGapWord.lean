@@ -27,7 +27,7 @@ def delta (Q A : Op T) : Op T := Complex.I • (Q*A - A*Q)
 theorem delta_paired (p : Paired T Q Q) (k : Paired T A B) :
     Paired T (delta Q A) (delta Q B) := by
   intro v w
-  simp only [delta,LinearMap.smul_apply,LinearMap.sub_apply,Module.End.mul_apply,
+  simp only [delta,LinearMap.smul_apply,LinearMap.sub_apply,mul_apply_eq_comp,
     Submodule.coe_smul,Submodule.coe_sub,inner_smul_left,inner_smul_right,Complex.conj_I,
     inner_sub_left,inner_sub_right]
   rw [p,k,k,p]

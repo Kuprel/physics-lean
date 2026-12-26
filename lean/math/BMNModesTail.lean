@@ -92,7 +92,7 @@ def Linearized (g : ℝ) (n : ℕ) (b : ℝ) (v : ℕ → ℂ) :=
 theorem forced {g b : ℝ} (hg : 0 < g) {m n : ℕ} (hm : n < m) {v : ℕ → ℂ}
     (h : Linearized g n b v) : v m = (mixing g m n:ℂ) := by
   have a := h m
-  rw [if_neg (Ne.symm hm.ne),add_zero] at a
+  rw [ite_eq_right (Ne.symm hm.ne),add_zero] at a
   have d := sub_ne_zero.mpr (energy_strict hg hm).ne
   rw [mixing,Complex.ofReal_div,eq_div_iff (Complex.ofReal_ne_zero.mpr d),Complex.ofReal_sub]
   linear_combination -a

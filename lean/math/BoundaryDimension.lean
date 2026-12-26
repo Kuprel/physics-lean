@@ -34,7 +34,7 @@ theorem realize_entropy (D : Type*) [Fintype D] [DecidableEq D] [Nonempty D] {s 
     (by split; exact sub_nonneg.mpr ht.2; exact le_rfl)
     (mul_nonneg ht.1 (Fano.uniform_nonneg i))
   have tp : ∑ i, p t i = 1 := by
-    simp only [p,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,
+    simp only [p,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,
       ← Finset.mul_sum,Fano.uniform_sum Fintype.card_pos]
     ring
   refine ⟨_,real_diagonal_pos hn,?_,?_⟩

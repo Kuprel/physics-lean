@@ -256,8 +256,8 @@ theorem total_first (a : Axis) (u v : (Cell → G) → Uni N) (m : (Cell → G) 
 def pair {u v : (Cell → G) → Uni N} (cu : Continuous u) (cv : Continuous v) :
     C(Cell → G,Matrix (N ⊕ N) (N ⊕ N) ℂ) where
   toFun x := Matrix.fromBlocks (u x) 0 0 (v x)
-  continuous_toFun := (continuous_subtype_val.comp cu).matrix_fromBlocks continuous_const continuous_const
-    (continuous_subtype_val.comp cv)
+  continuous_toFun := (continuous_subtypeVal.comp cu).matrix_fromBlocks continuous_const continuous_const
+    (continuous_subtypeVal.comp cv)
 
 /-- A matrix function as the upper right block. -/
 def corner {m : (Cell → G) → Matrix N N ℂ} (cm : Continuous m) : C(Cell → G,Matrix (N ⊕ N) (N ⊕ N) ℂ) where
@@ -380,7 +380,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.climb_fine (h : Limit R ν β P) {a : A
     obtain ⟨s,hs,use⟩ := flat
     refine use _ _ fun e he => ?_
     obtain ⟨e0,ea⟩ := hs e he
-    rw [reflectAlong,if_neg ea,e0,neg_zero,← e0,Function.update_eq_self]
+    rw [reflectAlong,ite_eq_right ea,e0,neg_zero,← e0,Function.update_eq_self]
   have slab : Needs (InSlab a 1) fun x =>
       f x - (u x : Matrix N N ℂ) * f (shift (unit a) x) * (v x : Matrix N N ℂ)ᴴ := by
     have s0 : Needs (InSlab a 1) f := needs_mono flat fun e k =>

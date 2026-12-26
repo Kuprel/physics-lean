@@ -120,7 +120,7 @@ theorem laplaceSamples_eq (T : Hierarchy C) (w : Word T) (τ : ℝ) :
   unfold laplaceSamples sample weight
   apply integral_congr_ae
   filter_upwards with e
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 

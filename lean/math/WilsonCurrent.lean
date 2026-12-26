@@ -45,11 +45,11 @@ def plaq (e : Cell) : Plane := ⟨(0,if e.2 = 0 then 1 else e.2),by
   · simp [h]
   · simpa [h] using Fin.pos_of_ne_zero h⟩
 
-theorem plaq_snd {e : Cell} (h : e.2 ≠ 0) : (plaq e).val.2 = e.2 := if_neg h
+theorem plaq_snd {e : Cell} (h : e.2 ≠ 0) : (plaq e).val.2 = e.2 := ite_eq_right h
 
 theorem far_face {e : Cell} (h : e.2 ≠ 0) (x : Cell → G) :
     (grid unit).face (e.1,plaq e) x = far x e * (x e)⁻¹ := by
-  simp only [Sides.face,grid,plaq,if_neg h,far_apply,mul_assoc]
+  simp only [Sides.face,grid,plaq,ite_eq_right h,far_apply,mul_assoc]
 
 theorem far_cont [TopologicalSpace G] [IsTopologicalGroup G] :
     Continuous (far : (Cell → G) → Cell → G) := by
@@ -80,7 +80,7 @@ theorem near_glue (hL : L = 2*H) (x y : Link L → G) {e : Cell} (h0 : e.1 0 = 0
   change glue H x (midway y) (wrapSite L e.1,e.2) = (y (wrapSite L e.1,0))⁻¹ *
     (y (wrapSite L e.1,0) * y (wrapSite L (e.1 + unit 0),e.2) *
       (y (wrapSite L (e.1 + unit e.2),0))⁻¹) * ((y (wrapSite L (e.1 + unit e.2),0))⁻¹)⁻¹
-  rw [glue_space _ _ _ _ h,if_neg (by omega),midway_space _ _ h,f,a]
+  rw [glue_space _ _ _ _ h,ite_eq_right (by omega),midway_space _ _ h,f,a]
   group
 
 /-- The next slice comes from the first half. -/
@@ -100,8 +100,8 @@ theorem far_glue (hL : L = 2*H) (hH : 1 ≤ H) (x y : Link L → G) {e : Cell} (
         (glue H x (midway y) (wrapSite L (e.1 + unit e.2),0))⁻¹ = (y (wrapSite L e.1,0))⁻¹ *
     (x (wrapSite L e.1,0) * x (wrapSite L (e.1 + unit 0),e.2) *
       (x (wrapSite L (e.1 + unit e.2),0))⁻¹) * ((y (wrapSite L (e.1 + unit e.2),0))⁻¹)⁻¹
-  rw [wrap_add,wrap_add,glue_time,if_pos s0,glue_space _ _ _ _ h,if_pos (by omega),glue_time,
-    if_pos s2,midway_time,midway_time,f,f']
+  rw [wrap_add,wrap_add,glue_time,ite_eq_left s0,glue_space _ _ _ _ h,ite_eq_left (by omega),glue_time,
+    ite_eq_left s2,midway_time,midway_time,f,f']
   group
 
 omit [NeZero L] in
@@ -109,8 +109,8 @@ theorem wing_far (x : Link L → G) {e : Cell} (h0 : e.1 0 = 0) (h : e.2 ≠ 0) 
     wing H x (wrapFace L (e.1,plaq e)) = far (unroll L x) e := by
   have s0 : height (wrapSite L e.1) = 0 := base_height h0
   unfold wing
-  rw [if_pos (show (wrapFace L (e.1,plaq e)).2.val.1 = 0 from rfl),
-    if_pos (show height (wrapFace L (e.1,plaq e)).1 = 0 from s0)]
+  rw [ite_eq_left (show (wrapFace L (e.1,plaq e)).2.val.1 = 0 from rfl),
+    ite_eq_left (show height (wrapFace L (e.1,plaq e)).1 = 0 from s0)]
   change x (wrapSite L e.1,0) * x (wrapSite L e.1 + side L 0,(plaq e).val.2) *
     (x (wrapSite L e.1 + side L (plaq e).val.2,0))⁻¹ = x (wrapSite L e.1,0) *
       x (wrapSite L (e.1 + unit 0),e.2) * (x (wrapSite L (e.1 + unit e.2),0))⁻¹
@@ -240,7 +240,7 @@ theorem torus_quartic (hL : L = 2*H) (hH : 1 ≤ H) {β : ℝ} (hb : 0 < β) {e 
     (fun a a' b b' p q => by
       change ‖R.ρ (b e) - R.ρ (a e)‖^4 = ‖R.ρ (b' e) - R.ρ (a' e)‖^4
       rw [p e (by simp),q e (by simp)])
-  simp only [Finset.sum_singleton,ContinuousMap.one_apply,mul_one,integral_const,
+  simp only [Finset.sum_singleton,one_apply,mul_one,integral_const,
     smul_eq_mul,ContinuousMap.coe_mk] at one four
   have pl := probability R ν L β
   rw [probReal_univ] at one
@@ -456,7 +456,7 @@ theorem torus_current (hL : L = 2*H) (hH : 1 ≤ H) {β : ℝ} (hb : 0 < β)
       change ⟪drift R V φ E c c a,drift R V φ E a c a⟫_ℝ =
         ⟪drift R V φ E c' c' a',drift R V φ E a' c' a'⟫_ℝ
       rw [drift_local F q q p,drift_local F p q p])
-  simp only [Q,ContinuousMap.one_apply,mul_one,integral_const,smul_eq_mul,
+  simp only [Q,one_apply,mul_one,integral_const,smul_eq_mul,
     ContinuousMap.coe_mk] at one two
   have pl := probability R ν L β
   rw [probReal_univ] at one
@@ -499,7 +499,7 @@ theorem face_turn (q : Plane) (x : Cell → G) :
     simp only [Function.comp_apply,unit,Pi.single_apply]
     exact if_congr (by rw [Equiv.eq_symm_apply]) rfl rfl
   have z : (0 : Axis → ℤ) ∘ (swap q.val.1) = 0 := rfl
-  have p : (plaq ((0 : Axis → ℤ),q.val.2)).val.2 = q.val.2 := if_neg j0
+  have p : (plaq ((0 : Axis → ℤ),q.val.2)).val.2 = q.val.2 := ite_eq_right j0
   have p' : (plaq ((0 : Axis → ℤ),q.val.2)).val.1 = 0 := rfl
   simp only [Sides.face,grid,turn,zero_add,p,p',a,b,u,z]
 
@@ -565,7 +565,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.quartic_face (h : Limit R ν β P) (hb 
       rw [h0,k] at this
       exact absurd this (by simp)
     have e : plaq ((0 : Axis → ℤ),q.val.2) = q :=
-      Subtype.ext (Prod.ext h0.symm (if_neg j0))
+      Subtype.ext (Prod.ext h0.symm (ite_eq_right j0))
     rw [← e]
     exact time _ j0
   have j0 : q.val.2 ≠ 0 := fun k => by

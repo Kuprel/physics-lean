@@ -34,7 +34,7 @@ theorem cubic {x : ℝ} (hx : 0 < x) : x + x^3/6 ≤ sinh x := by
 theorem kernel_bound (x : ℝ) : thermal x * (x^2 + 1) ≤ 1/π := by
   have pos (u : ℝ) (h : 0 < u) : thermal u*(u^2+1) ≤ 1/π := by
     have hs : 0 < sinh (π*u) := sinh_pos_iff.mpr (by positivity)
-    rw [thermal,if_neg h.ne',div_mul_eq_mul_div,div_le_div_iff₀ hs pi_pos,one_mul]
+    rw [thermal,ite_eq_right h.ne',div_mul_eq_mul_div,div_le_div_iff₀ hs pi_pos,one_mul]
     have he : 6 ≤ π^2 := by nlinarith [pi_gt_three]
     have hh := mul_le_mul_of_nonneg_right he (show 0 ≤ π*u^3 by positivity)
     linarith only [cubic (mul_pos pi_pos h),hh]

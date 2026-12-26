@@ -47,21 +47,21 @@ def model : Exterior where
   J := glue z.s (leftJ G z.s z.c) G.J
   hh := (sub_pos.mpr z.delta.1).trans z.inside.1
   hp := z.inside.2.trans z.delta.2
-  horizon := by rw [glue,if_pos z.inside.2,z.zero]
+  horizon := by rw [glue,ite_eq_left z.inside.2,z.zero]
   photon := by rw [glue_right z.delta.2.le,glue_right z.delta.2.le,G.photon]
   first x _ := joinedF G z.s z.c z.above.le x
   second x _ := joinedA G z.s z.c z.above.le x
   rising x h := by
     rcases lt_or_ge x z.s with v|v
-    · rw [glue,if_pos v]; exact (z.safe h v).2.1
+    · rw [glue,ite_eq_left v]; exact (z.safe h v).2.1
     · rw [glue_right v]; exact G.rising _ (z.above.le.trans v)
   falling x h := by
     rcases lt_or_ge x z.s with v|v
-    · rw [glue,if_pos v]; exact (z.safe h v).2.2.1
+    · rw [glue,ite_eq_left v]; exact (z.safe h v).2.2.1
     · rw [glue_right v]; exact G.falling _ (z.above.le.trans v)
   bounded x h := by
     rcases lt_or_ge x z.s with v|v
-    · rw [glue,if_pos v]; exact (z.safe h v).1.le
+    · rw [glue,ite_eq_left v]; exact (z.safe h v).1.le
     · rw [glue_right v]; exact G.bounded _ (z.above.le.trans v)
 
 theorem beyond (a : z.s ≤ x) :
@@ -75,7 +75,7 @@ theorem energy (n : G.Dominant) (u : z.model.h ≤ x) :
   rcases lt_or_ge x z.s with v|v
   · have e := (z.safe u v).energy (n.1.2 _ z.above.le) (n.2 _ z.above.le) (sub_nonneg.mpr v.le)
     simp only [coeffD,coeffT,sub_sub_cancel] at e
-    simpa only [Exterior.D,Exterior.T,model,glue,if_pos v,leftF,leftA,leftJ] using e
+    simpa only [Exterior.D,Exterior.T,model,glue,ite_eq_left v,leftF,leftA,leftJ] using e
   · have k := z.above.le.trans v
     obtain ⟨f,a,j⟩ := z.beyond v
     rw [Exterior.D,Exterior.T,f,a,j]

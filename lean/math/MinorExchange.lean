@@ -75,7 +75,7 @@ theorem second (a b i j : Fin N) :
         simp [basis,apply_ite (pderiv (a,j))]
       have z (M : Square N) : (M.updateCol j 0).det = 0 := by
         simpa using M.det_updateCol_smul j 0 (0 : Fin N → Ring N)
-      simp only [updateCol_self,t,z,if_true]
+      simp only [updateCol_self,t,z,ite_true]
     simp [matrix,d,pderiv_X,Pi.single_apply]
     rfl
   intro c v d
@@ -87,7 +87,7 @@ theorem exchange (a b i j : Fin N) :
   rw [second,second]
   by_cases d : b = j
   · simp [d]
-  rw [if_neg d,if_neg d]
+  rw [ite_eq_right d,ite_eq_right d]
   let M := ((matrix N).updateCol j (basis a)).updateCol b (basis i)
   have e : ((matrix N).updateCol j (basis i)).updateCol b (basis a) =
       M.submatrix id (Equiv.swap b j) := by

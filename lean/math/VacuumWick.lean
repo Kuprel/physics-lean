@@ -34,7 +34,7 @@ theorem slide (f : T) (p l : List T) :
     change ⟪_,embed (product A p (down (A f) 1))⟫_ℂ = 0
     simp [down_vac]
   | cons g l ih =>
-    rw [prod_cons,Module.End.mul_apply,step_down,map_add,map_smul,map_add,map_smul,
+    rw [prod_cons,mul_apply_eq_comp,step_down,map_add,map_smul,map_add,map_smul,
       inner_add_right,inner_smul_right,contract,← ih,prod_append,prod_cons]
     unfold moment
     rw [prod_append]
@@ -44,7 +44,7 @@ theorem recurrence (f : T) (l : List T) :
     moment A (f::l) = contract (fun x y => cov (A x) (A y)) f (moment A) [] l := by
   rw [← slide]
   unfold moment
-  rw [prod_cons,Module.End.mul_apply,phi,LinearMap.add_apply,map_add,inner_add_right]
+  rw [prod_cons,mul_apply_eq_comp,phi,LinearMap.add_apply,map_add,inner_add_right]
   have he := congrArg (starRingEnd ℂ) (adjoint (A f) (product A l 1) 1)
   rw [inner_conj_symm,inner_conj_symm,down_vac,map_zero,inner_zero_left] at he
   rw [he,zero_add]
@@ -60,7 +60,7 @@ theorem overlap (p l : List T) :
   induction p generalizing l with
   | nil => rfl
   | cons f p ih =>
-    rw [prod_cons,Module.End.mul_apply,symmetric,List.reverse_cons,List.append_assoc,
+    rw [prod_cons,mul_apply_eq_comp,symmetric,List.reverse_cons,List.append_assoc,
       List.singleton_append,← ih,prod_cons]
     rfl
 

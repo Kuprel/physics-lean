@@ -51,20 +51,20 @@ theorem avg_current (v : Vector d) :
   refine sum_congr rfl fun i _ => ?_
   rw [avg_sum _ _ (h i),sum_eq_single_of_mem i (mem_univ _)]
   · simp only [beat,frequency_mode,scale_avg,avg_mode]
-    simp only [sub_self,kr,if_true,mul_one,
+    simp only [sub_self,kr,ite_true,mul_one,
       Complex.conj_mul',pairWeight,Complex.ofReal_mul,Complex.ofReal_pow]
     push_cast
     ring
   intro j _ ne
   have t : (i.val:ℤ) - j.val ≠ 0 := by
     exact sub_ne_zero.mpr (by exact_mod_cast mt Fin.ext (Ne.symm ne))
-  simp only [beat,frequency_mode,scale_avg,avg_mode,kr,if_neg t,mul_zero]
+  simp only [beat,frequency_mode,scale_avg,avg_mode,kr,ite_eq_right t,mul_zero]
 
 theorem avg_stress (z : ℝ) {v : Vector d} (hv : normSq v = 1) :
     avg (fun x => (stress z v x : ℂ)) = (energyMean z v:ℂ) := by
   have a : Continuous (current v) := by unfold current beat phase; fun_prop
   have b : avg (fun _ => (z:ℂ)) = z := by
-    simpa only [avg_mode,kr,if_true,mode,Int.cast_zero,zero_mul,Complex.exp_zero,mul_one]
+    simpa only [avg_mode,kr,ite_true,mode,Int.cast_zero,zero_mul,Complex.exp_zero,mul_one]
       using (scale_avg (z:ℂ) (mode 0)).trans (congrArg ((z:ℂ)*·) (avg_mode 0))
   simp only [stress_complex]
   rw [split_avg continuous_const a,b,avg_current,← Complex.ofReal_add]

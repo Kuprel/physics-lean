@@ -740,7 +740,7 @@ theorem posSemidef_col_eq_zero {ι : Type*} [Fintype ι] [DecidableEq ι] {A : M
   have h : star (Pi.single p (1 : ℂ)) ⬝ᵥ A *ᵥ Pi.single p 1 = 0 := by
     rw [Pi.star_single, star_one, single_one_dotProduct, mulVec_single_one]
     exact hp
-  have h2 := congrFun ((hA.dotProduct_mulVec_zero_iff _).mp h) q
+  have h2 := congrFun (hA.dotProduct_mulVec_zero_iff.mp h) q
   rwa [mulVec_single_one] at h2
 
 /-- A positive semidefinite matrix with a zero diagonal entry has a zero row there. -/

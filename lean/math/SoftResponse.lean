@@ -39,7 +39,7 @@ theorem response {ψ : DiracResponse.Path} (h : FirstOrder m p q q (e • a) 0 u
   have he : perturb m q (e • a) (incoming p u) (p+q) =
       e • (slash gam a *ᵥ u) := by
     change DiracModes.insertion m (p+q-q) (e • a) *ᵥ incoming p u (p+q-q) = _
-    rw [add_sub_cancel_right, DiracModes.charge_vertex, incoming, if_pos rfl, smul_mulVec]
+    rw [add_sub_cancel_right, DiracModes.charge_vertex, incoming, ite_eq_left rfl, smul_mulVec]
   rw [he, electron, hs, mulVec_smul, smul_mulVec, numerator hu, smul_add, smul_add]
   congr 1
   · rw [smul_smul, smul_smul]

@@ -32,19 +32,19 @@ variable [Fintype M]
 
 theorem ground :
     destroy M 1 = 0 := by
-  simp [destroy,LinearMap.sum_apply,Module.End.mul_apply,fockLower_one]
+  simp [destroy,LinearMap.sum_apply,mul_apply_eq_comp,fockLower_one]
 
 theorem bottom :
     hamiltonian M 1 = ((Fintype.card M:ℂ) / 2) • (1 : Fock M) := by
   simp only [hamiltonian,LinearMap.sum_apply,symmetric,LinearMap.add_apply,
-    Module.End.mul_apply,fockLower_one,map_zero,zero_add,LinearMap.smul_apply,
-    Module.End.one_apply,Finset.sum_const,Finset.card_univ]
+    mul_apply_eq_comp,fockLower_one,map_zero,zero_add,LinearMap.smul_apply,
+    one_apply_eq_self,Finset.sum_const,Finset.card_univ]
   rw [← Nat.cast_smul_eq_nsmul ℂ,smul_smul,mul_one_div]
 
 theorem adjoint (f g : Fock M) :
     ⟪embed (create M f),embed g⟫_ℂ = ⟪embed f,embed (destroy M g)⟫_ℂ := by
   simp only [create,destroy,LinearMap.sum_apply,map_sum,sum_inner,inner_sum,
-    Module.End.mul_apply,ladder_adjoint]
+    mul_apply_eq_comp,ladder_adjoint]
 
 theorem commute_square {R : Type*} [Ring R] (a b : R) :
     a * (b*b) - b*b*a = (a*b-b*a)*b + b*(a*b-b*a) := by noncomm_ring
@@ -65,7 +65,7 @@ theorem single (i j : M) :
 theorem cross (i : M) :
     fockLower i * create M - create M * fockLower i = (2:ℂ) • fockRaise i := by
   rw [create,Finset.mul_sum,Finset.sum_mul,← Finset.sum_sub_distrib]
-  simp only [single,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [single,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 omit [Fintype M] in
 theorem double (i j : M) :
@@ -77,7 +77,7 @@ theorem double (i j : M) :
   · next h =>
       subst j
       have e := fock_commutator i i
-      rw [if_pos rfl] at e
+      rw [ite_eq_left rfl] at e
       rw [symmetric,mul_smul_comm,smul_mul_assoc,sub_eq_iff_eq_add.mp e]
       module
   simp
@@ -89,7 +89,7 @@ theorem total :
   apply Finset.sum_congr rfl
   intro i _
   rw [create,Finset.mul_sum,Finset.sum_mul,← Finset.sum_sub_distrib]
-  simp only [double,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [double,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 end
 end Theory.Droplet.Affine.Oscillator

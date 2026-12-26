@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Separating the two crossed scalar poles
@@ -30,8 +31,8 @@ theorem angle_deriv {a : ℝ} (ha : 0 < a) (x : ℝ) :
 theorem twoPoles_cont {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (c d : ℝ) :
     Continuous (twoPoles a b c d) := by
   unfold twoPoles
-  exact (Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity)).add
-    (Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity))
+  exact (Continuous.div₀ (by fun_prop) (by fun_prop) (fun x => by positivity)).add
+    (Continuous.div₀ (by fun_prop) (by fun_prop) (fun x => by positivity))
 
 theorem distinct {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : b^2 ≠ a^2) (c d : ℝ) :
     (∫ x in (0:ℝ)..1, twoPoles a b c d x) = singular a b c d := by
@@ -62,10 +63,10 @@ theorem integral_twoPoles {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (c d : ℝ) :
       refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
         (f := fun y x => twoPoles a (a+y^2) c d x) ?_ _ _
       unfold Function.uncurry twoPoles
-      exact (Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity)).add
-        (Continuous.div (by fun_prop) (by fun_prop) (fun x => by positivity))
+      exact (Continuous.div₀ (by fun_prop) (by fun_prop) (fun x => by positivity)).add
+        (Continuous.div₀ (by fun_prop) (by fun_prop) (fun x => by positivity))
     have s : Continuous (fun y : ℝ => singular a (a+y^2) c d) :=
-      Continuous.div (by fun_prop) (by fun_prop) (fun _ => by positivity)
+      Continuous.div₀ (by fun_prop) (by fun_prop) (fun _ => by positivity)
     have e := tendsto_nhds_unique_of_eventuallyEq (t.continuousWithinAt
         (s := ({0}:Set ℝ)ᶜ) (x := 0)).tendsto s.continuousWithinAt.tendsto (by
       filter_upwards [self_mem_nhdsWithin] with y hy

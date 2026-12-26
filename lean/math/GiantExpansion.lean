@@ -17,7 +17,7 @@ variable {n d m : ℕ}
 
 theorem low_stack (s : Series) (h : d < threshold n m) :
     coeff d (s * stack n m) = 0 := by
-  rw [stack,← mul_assoc s,mul_comm s, mul_assoc,coeff_X_pow_mul',if_neg (not_le.mpr h)]
+  rw [stack,← mul_assoc s,mul_comm s, mul_assoc,coeff_X_pow_mul',ite_eq_right (not_le.mpr h)]
 
 theorem below_first (s : Series) (h : d ≤ n) (m : ℕ) :
     coeff d (s * partialSum n m) = coeff d s := by
@@ -37,7 +37,7 @@ private theorem expansion_aux (k : ℕ) (h : 0 < n) (le : d ≤ n+k)
     obtain _|n := n
     · omega
     have step := threshold_rank (n+1) (m+1)
-    rw [remainder,map_add,coeff_X_pow_mul',if_neg (not_le.mpr bound),add_zero,
+    rw [remainder,map_add,coeff_X_pow_mul',ite_eq_right (not_le.mpr bound),add_zero,
       ← rank_step n,multiply_factor,multiply_factor,ih (by omega) (by omega) (by omega)]
     split
     · rw [ih (by omega) (by omega) (by omega)]
@@ -64,7 +64,7 @@ theorem first_error (h : 0 < n) (m : ℕ) :
   have e := exact_through h b
   rw [partial_succ,mul_add,map_add] at e
   rw [map_sub,← e,sub_add_cancel_left,stack,← mul_assoc free,mul_comm free,mul_assoc,
-    coeff_X_pow_mul',if_pos le_rfl,Nat.sub_self,coeff_zero_eq_constantCoeff_apply,
+    coeff_X_pow_mul',ite_eq_left le_rfl,Nat.sub_self,coeff_zero_eq_constantCoeff_apply,
     map_mul,map_mul,free_constant,ordinary_constant,map_pow,map_neg,map_one]
   ring
 

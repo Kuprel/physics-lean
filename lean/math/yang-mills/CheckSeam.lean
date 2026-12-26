@@ -42,7 +42,7 @@ theorem rp_bound (h : l.val = 4*L) {f j : C(Configuration g l,ℂ)}
   have a (r : ℝ) : 0 ≤ rp ν β j j * (r*r) + (-2*rp ν β f j) * r + rp ν β f f := by
     have b : InSlab (2*L) (f - r • j) := by
       intro U V e
-      simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,v U V e,w U V e]
+      simp only [sub_apply,smul_apply,v U V e,w U V e]
     have t := rp_nonneg ν β h b
     unfold rp at *
     rw [sub_left,sub_right,scale_left,sub_right,scale_right,scale_right,
@@ -75,9 +75,9 @@ theorem InSlab.turn (h : l.val = 4*L) {a : C(Configuration g l,ℂ)}
     have m := advance_back_height h (show 2*L < l.val by omega) hx
     by_cases v : i = timeAxis
     · subst i
-      rw [temporal_closed,m,if_pos rfl]
+      rw [temporal_closed,m,ite_eq_left rfl]
       omega
-    rw [spatial_closed _ _ v,m,if_neg v]
+    rw [spatial_closed _ _ v,m,ite_eq_right v]
     omega
   change timeMirrorLinks (advance g l (2*L) U) (x,i) = timeMirrorLinks (advance g l (2*L) V) (x,i)
   have w : advance g l (2*L) U (bonds l (x,i)) = advance g l (2*L) V (bonds l (x,i)) := e j
@@ -135,7 +135,7 @@ theorem rp_sum (a : ι → C(Configuration g l,ℂ)) (f : C(Configuration g l,�
   have : IsProbabilityMeasure (wilsonLaw g l β ν) := by
     rw [law_eq]
     exact tilt_prob _ _ (density_pos _)
-  simp only [rp,reflect,ContinuousMap.sum_apply,star_sum,Finset.sum_mul,
+  simp only [rp,reflect,sum_apply,star_sum,Finset.sum_mul,
     integral_finsetSum _ (fun i _ => prod_int (wilsonLaw g l β ν) (reversal g l) (a i) f),
     Complex.re_sum]
 
@@ -156,9 +156,9 @@ theorem pair_norm {a : ι → C(Configuration g l,ℂ)} {A : ℝ}
     (v : ∀ U, ∑ i, ‖a i U‖^2 ≤ A) (L : ℕ) (U : Configuration g l) :
     ‖(∑ i, star (opposedPair L (a i))) U‖ ≤ A := by
   let V := timeMirrorLinks (advance g l (2*L) U)
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   apply (norm_sum_le _ _).trans
-  simp only [ContinuousMap.star_apply,norm_star,opposedPair,ContinuousMap.mul_apply,
+  simp only [ContinuousMap.star_apply,norm_star,opposedPair,mul_apply,
     reversedArc,ContinuousMap.coe_mk,norm_mul,RCLike.norm_conj]
   change ∑ i, ‖a i U‖ * ‖a i V‖ ≤ A
   have b := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => ‖a i U‖) (fun i => ‖a i V‖)
@@ -173,7 +173,7 @@ theorem seam_square (h : l.val = 4*L)
   let Y := ∑ i, star (opposedPair L (a i))
   have y : InSlab (2*L) Y := by
     intro U V e
-    simp only [Y,ContinuousMap.sum_apply,ContinuousMap.star_apply]
+    simp only [Y,sum_apply,ContinuousMap.star_apply]
     refine Finset.sum_congr rfl fun i _ => congrArg star ?_
     have t : InSlab (2*L) (a i) := (w i).mono (by omega)
     exact (t.mul (t.turn h)) U V e

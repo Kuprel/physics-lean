@@ -105,7 +105,7 @@ theorem gust_cont (hf : Continuous f) (hg : Continuous g) (j : ℕ) (y : Axis �
   refine mean_cont _ fun b => ?_
   have a := (way_cont (wide m • y) b).comp (follow_cont A m hf hg j)
   have b := (way_cont (wide m • y) b).comp ((knits_cont A m j).comp hg)
-  exact ((continuous_subtype_val.comp a).sub (continuous_subtype_val.comp b)).norm.pow 2
+  exact ((continuous_subtypeVal.comp a).sub (continuous_subtypeVal.comp b)).norm.pow 2
 
 theorem blur_cont (hf : Continuous f) (hg : Continuous g) (j : ℕ) (y : Axis → ℤ) :
     Continuous fun x => blur A m (f x) (g x) j y := by
@@ -118,9 +118,9 @@ theorem blur_cont (hf : Continuous f) (hg : Continuous g) (j : ℕ) (y : Axis �
 theorem cost_cont (hf : Continuous f) (hg : Continuous g) (J : ℕ) (c : Axis) :
     Continuous fun x => cost A m J c (f x) (g x) := by
   have a : Continuous fun x => (follow A m (f x) (g x) J (0,c) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((continuous_apply (0,c)).comp (follow_cont A m hf hg J))
+    continuous_subtypeVal.comp ((continuous_apply (0,c)).comp (follow_cont A m hf hg J))
   have b : Continuous fun x => (knits A m J (g x) (0,c) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((continuous_apply (0,c)).comp ((knits_cont A m J).comp hg))
+    continuous_subtypeVal.comp ((continuous_apply (0,c)).comp ((knits_cont A m J).comp hg))
   have d := blur_cont A m hf hg J 0
   have e := blur_cont A m hf hg J (unit c)
   simp only [cost]
@@ -133,12 +133,12 @@ theorem mismatch_cont (hf : Continuous f) (hg : Continuous g) (J : ℕ) (c : Axi
   have t1 : Continuous fun x => ties A m (f x) (g x) (fun _ => 1) J (unit c) :=
     (continuous_apply _).comp t
   have a : Continuous fun x => (knits A m J (f x) (0,c) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((continuous_apply (0,c)).comp ((knits_cont A m J).comp hf))
+    continuous_subtypeVal.comp ((continuous_apply (0,c)).comp ((knits_cont A m J).comp hf))
   have b : Continuous fun x => knits A m J (g x) (0,c) :=
     (continuous_apply (0,c)).comp ((knits_cont A m J).comp hg)
   have p : Continuous fun x => ((ties A m (f x) (g x) (fun _ => 1) J 0 * knits A m J (g x) (0,c) *
       (ties A m (f x) (g x) (fun _ => 1) J (unit c))⁻¹ : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((t0.mul b).mul t1.inv)
+    continuous_subtypeVal.comp ((t0.mul b).mul t1.inv)
   simp only [mismatch]
   exact (a.sub p).norm
 

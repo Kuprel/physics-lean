@@ -79,7 +79,7 @@ theorem antisymmetric (c : ℝ) (h : Regular T) (m n : ℤ) :
   by_cases e : m+n = 0
   · rw [show n = -m by omega,Int.cast_neg]
     ring
-  · simp only [kr,if_neg e]; ring
+  · simp only [kr,ite_eq_right e]; ring
 
 /-- In a nested bracket only the noncentral coefficient acts. -/
 theorem jacobi (c : ℝ) (h : Regular T) (m n p : ℤ) :
@@ -93,7 +93,7 @@ theorem jacobi (c : ℝ) (h : Regular T) (m n p : ℤ) :
   · have ep : (p:ℂ) = -(m:ℂ)-n := by exact_mod_cast (show p = -m-n by omega)
     rw [ep]
     ring
-  · simp only [kr,if_neg e]; ring
+  · simp only [kr,ite_eq_right e]; ring
 
 def shifted (c : ℝ) (m : ℤ) (T : ℝ → ℂ) := charge m T + (c:ℂ)/24*kr m
 

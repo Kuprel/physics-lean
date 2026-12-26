@@ -114,7 +114,7 @@ theorem nonzero {x : H} (n : x ≠ 0) : ∃ r : ℝ, avg V (bump r) x ≠ 0 := b
     · exact mul_nonneg (le_max_right _ _) (le_of_lt (b (by simpa using h)))
     rw [max_eq_right (sub_nonpos.mpr h),zero_mul]
   have pos : 0 < ∫ u, bump r u * z u :=
-    ( (bump r).continuous.mul c).integral_pos_of_hasCompactSupport_nonneg_nonzero
+    ( (bump r).continuous.mul c).integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (compact r).mul_right nn (x := 0) (by simpa [bump,hr.le] using mul_ne_zero hr.ne' p.ne')
   refine ⟨r,fun h => pos.ne' ?_⟩
   let T := Complex.reCLM.comp ((innerSL ℂ x).restrictScalars ℝ)

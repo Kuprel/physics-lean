@@ -47,8 +47,8 @@ theorem realized (h : Identifies O C) (c : Code O W) :
 theorem upper (h : Identifies O C) (c : Code O W) : W ≤ N := by
   obtain ⟨E, he, _, hit⟩ := realized h c
   exact Capacity.capacity_le_mixed (C ∘ c.x) E (fun i => (h.states.mapsTo (c.prep i)).1)
-    (fun j => (he j).1) (fun i => (hit i i).trans (if_pos rfl))
-    (fun i j hij => (hit i j).trans (if_neg hij))
+    (fun j => (he j).1) (fun i => (hit i i).trans (ite_eq_left rfl))
+    (fun i j hij => (hit i j).trans (ite_eq_right hij))
 
 theorem uniform (h : Identifies O C) (c : Code O W) (hw : 0 < W) :
     Shannon.shannon 1 (fun j => c.e j (∑ i, (1 / (W : ℝ)) • c.x i)) = Real.log W := by
@@ -100,7 +100,7 @@ theorem one (h : Identifies O C) (hn : 1 ≤ N) : Nonempty (Code O 1) := by
     change ((1 * C v).trace).re = 1
     rw [one_mul, (h.states.mapsTo hv).2, Complex.one_re]
   exact ⟨⟨fun _ => x, fun _ => hx, fun _ => e, fun _ => he, fun v hv => by simp [unit v hv],
-    fun i j => by rw [unit x hx, if_pos (Subsingleton.elim i j)]⟩⟩
+    fun i j => by rw [unit x hx, ite_eq_left (Subsingleton.elim i j)]⟩⟩
 
 variable {F : ℕ → StateCount.System} {ops : Family F}
   (r : Reconstructed ops N) (hn : 1 ≤ N) (available : ∀ M : ℝ, Transfer M → Prop)

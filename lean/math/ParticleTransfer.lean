@@ -42,7 +42,8 @@ def lift : Lp H 2 μ ≃ₗᵢ[ℂ] Lp K 2 μ where
     change ‖apply μ T f‖ = ‖f‖
     rw [Lp.norm_def,Lp.norm_def]
     congr 1
-    exact eLpNorm_congr_norm_ae ((ae μ T f).mono fun p hp => by rw [hp,T.norm_map])
+    exact eLpNorm_congr_norm_ae (Lp.aestronglyMeasurable _) (Lp.aestronglyMeasurable f)
+      ((ae μ T f).mono fun p hp => by rw [hp,T.norm_map])
 
 end
 

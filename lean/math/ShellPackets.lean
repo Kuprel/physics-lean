@@ -20,7 +20,7 @@ def Region (μ : Measure (Shell m)) : Prop :=
 
 theorem spatial_measurable : Measurable (fun p : Shell m => spatial p.momentum) := by
   refine Measurable.comp (g := spatial) ?_ continuous_momentum.measurable
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   fin_cases i
   · exact measurable_pi_apply 1

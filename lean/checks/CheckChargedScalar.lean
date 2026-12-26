@@ -1,4 +1,5 @@
 import physics.ChargedScalarField
+import math.AxiomScan
 
 /-!
 # Audit the interacting scalar construction
@@ -120,6 +121,7 @@ run_cmd do
   let target := ``Theory.ChargedScalarField.construction
   let some origin ← findModuleOf? target | throwError "Missing construction"
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut seen : NameSet := {}
   let mut count : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
@@ -129,7 +131,7 @@ run_cmd do
       if ci.isUnsafe || ci.isPartial || seen.contains ci.name then continue
       seen := seen.insert ci.name
       if ci.isTheorem then count := count + 1
-      for a in ← collectAxioms ci.name do
+      for a in ← axiomsOf ci.name do
         unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
           throwError "Unexpected axiom {a} used by {ci.name}"
   unless seen.contains target && (env.find? target).any (·.isTheorem) do

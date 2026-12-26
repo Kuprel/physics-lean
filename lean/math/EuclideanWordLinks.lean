@@ -49,7 +49,7 @@ theorem toCircle_meas : Measurable (AddCircle.toCircle : 𝕋 → Circle) :=
 def haarC : Measure Circle := Measure.map AddCircle.toCircle μ𝕋
 
 instance : IsProbabilityMeasure haarC :=
-  Measure.isProbabilityMeasure_map toCircle_meas.aemeasurable
+  by unfold haarC; infer_instance
 
 instance : haarC.IsMulLeftInvariant := by
   refine ⟨fun g => ?_⟩
@@ -68,15 +68,15 @@ theorem haarC_integral (f : Circle → ℂ) (hf : Continuous f) :
 /-- The mean of `z ^ k` over the circle group. -/
 theorem haarC_zpow (k : ℤ) : ∫ z, ((z ^ k : Circle) : ℂ) ∂haarC = if k = 0 then 1 else 0 := by
   rw [haarC_integral (fun z => ((z ^ k : Circle) : ℂ))
-    (continuous_subtype_val.comp (continuous_zpow k))]
-  have h := orthonormal_iff_ite.mp (orthonormal_fourier (T := 2 * π)) 0 k
-  rw [ContinuousMap.inner_toLp μ𝕋 (fourier 0) (fourier k)] at h
-  simp only [fourier_zero, map_one, mul_one] at h
-  simp_rw [← AddCircle.toCircle_zsmul, ← fourier_apply]
+    (continuous_subtypeVal.comp (continuous_zpow k))]
+  have h := orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := 2 * π)) 0 k
+  rw [ContinuousMap.inner_toLp μ𝕋 (AddCircle.fourier 0) (AddCircle.fourier k)] at h
+  simp only [AddCircle.fourier_zero, map_one, mul_one] at h
+  simp_rw [← AddCircle.toCircle_zsmul, ← AddCircle.fourier_apply]
   rw [h]
   by_cases hk : k = 0
   · simp [hk]
-  · rw [if_neg (Ne.symm hk), if_neg hk]
+  · rw [ite_eq_right (Ne.symm hk), ite_eq_right hk]
 
 variable (L : ℕ)
 
@@ -118,7 +118,7 @@ theorem hol_gauge (v y : Fin L → Circle) :
 
 /-- The holonomy mode `y ↦ hol y ^ m`, the wave function of flux `m`. -/
 def mode (m : ℤ) : C(Fin L → Circle, ℂ) :=
-  ⟨fun y => ((hol L y ^ m : Circle) : ℂ), continuous_subtype_val.comp ((hol_cont L).zpow m)⟩
+  ⟨fun y => ((hol L y ^ m : Circle) : ℂ), continuous_subtypeVal.comp ((hol_cont L).zpow m)⟩
 
 theorem mode_apply (m : ℤ) (y : Fin L → Circle) : mode L m y = ((hol L y ^ m : Circle) : ℂ) :=
   rfl
@@ -155,7 +155,7 @@ theorem mode_integral (hL : 0 < L) (k : ℤ) :
     Finset.card_univ, Fintype.card_fin]
   by_cases hk : k = 0
   · simp [hk]
-  · rw [if_neg hk, zero_pow hL.ne']
+  · rw [ite_eq_right hk, zero_pow hL.ne']
 
 /-! ## Wilson's kernel factors over the links -/
 
@@ -164,7 +164,7 @@ def wt (β : ℝ) (z : Circle) : ℝ := Real.exp (β * ((z : ℂ).re - 1))
 
 theorem wt_cont (β : ℝ) : Continuous (wt β) :=
   Real.continuous_exp.comp (continuous_const.mul
-    ((Complex.continuous_re.comp continuous_subtype_val).sub continuous_const))
+    ((Complex.continuous_re.comp continuous_subtypeVal).sub continuous_const))
 
 theorem wt_inv (β : ℝ) (z : Circle) : wt β z⁻¹ = wt β z := by
   rw [wt, wt, Circle.coe_inv_eq_conj, Complex.conj_re]
@@ -196,11 +196,11 @@ theorem site (β : ℝ) (m : ℤ) (a : Circle) :
   congr 1
   rw [haarC_integral (fun z => (wt β z : ℂ) * ((z ^ m : Circle) : ℂ))
     ((Complex.continuous_ofReal.comp (wt_cont β)).mul
-      (continuous_subtype_val.comp (continuous_zpow m)))]
+      (continuous_subtypeVal.comp (continuous_zpow m)))]
   have h2 : ∀ θ : 𝕋, (wt β (AddCircle.toCircle θ) : ℂ) *
-      ((AddCircle.toCircle θ ^ m : Circle) : ℂ) = (Abelian.weight β θ : ℂ) * fourier m θ := by
+      ((AddCircle.toCircle θ ^ m : Circle) : ℂ) = (Abelian.weight β θ : ℂ) * AddCircle.fourier m θ := by
     intro θ
-    rw [fourier_apply, AddCircle.toCircle_zsmul]
+    rw [AddCircle.fourier_apply, AddCircle.toCircle_zsmul]
     rfl
   simp_rw [h2]
   exact Abelian.eigen_eq β m
@@ -270,7 +270,7 @@ function of `x` and the links. -/
 def wloopMap : C(ℝ × (Fin L → Circle), ℝ) :=
   ⟨fun p => (1 + ((hol L p.2 : ℂ) * phase p.1).re) / 2, by
     have h1 : Continuous fun p : ℝ × (Fin L → Circle) => (hol L p.2 : ℂ) :=
-      continuous_subtype_val.comp ((hol_cont L).comp continuous_snd)
+      continuous_subtypeVal.comp ((hol_cont L).comp continuous_snd)
     have h2 : Continuous fun p : ℝ × (Fin L → Circle) => phase p.1 :=
       phase_cont.comp continuous_fst
     exact (continuous_const.add (Complex.continuous_re.comp (h1.mul h2))).div_const 2⟩
@@ -293,7 +293,7 @@ theorem wloop_mode (x : ℝ) (m : ℤ) :
     cplx (wloop L x) * mode L m = (1/2 : ℂ) • mode L m + (phase x / 4) • mode L (m + 1) +
       (conj (phase x) / 4) • mode L (m - 1) := by
   ext y
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, mode_succ, mode_pred]
   change (((1 + ((hol L y : ℂ) * phase x).re) / 2 : ℝ) : ℂ) * mode L m y = _
   rw [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.re_eq_add_conj, map_mul]
@@ -316,9 +316,9 @@ theorem ground_prop (g h : Ground T) (hp : ∃ c : ℝ, ∀ x, g.f x = c * h.f x
   refine ⟨?_, c, hc0, hc⟩
   have hf : g.f = c • h.f := by
     ext x
-    rw [hc x, ContinuousMap.smul_apply, smul_eq_mul]
+    rw [hc x, smul_apply, smul_eq_mul]
   have e1 := g.eigen z
-  rw [hf, T.rescale, h.eigen, ContinuousMap.smul_apply, smul_eq_mul] at e1
+  rw [hf, T.rescale, h.eigen, smul_apply, smul_eq_mul] at e1
   have hz : c * h.f z ≠ 0 := (mul_pos hc0 (h.fpos z)).ne'
   apply mul_right_cancel₀ hz
   linear_combination -e1
@@ -360,7 +360,7 @@ theorem kfun_mode (m : ℤ) :
     kfun (slice L ν hb) (ℓ[slice L ν hb] (mode L m)) =
       (((Bessel.c β m.natAbs / (2 * π)) ^ L : ℝ) : ℂ) • mode L m := by
   ext x
-  rw [kfun_vec, ContinuousMap.smul_apply, smul_eq_mul]
+  rw [kfun_vec, smul_apply, smul_eq_mul]
   exact transfer_mode L ν β m x
 
 theorem act_one (x : Fin L → Circle) :
@@ -369,10 +369,10 @@ theorem act_one (x : Fin L → Circle) :
     ext y
     simp [cplx, mode_apply]
   have h := DFunLike.congr_fun (kfun_real (slice L ν hb) 1) x
-  rw [e, kfun_mode, ContinuousMap.smul_apply, smul_eq_mul, Int.natAbs_zero, mode_apply,
+  rw [e, kfun_mode, smul_apply, smul_eq_mul, Int.natAbs_zero, mode_apply,
     zpow_zero, Circle.coe_one, mul_one] at h
   have h3 : (Bessel.c β 0 / (2 * π)) ^ L = (slice L ν hb).act 1 x := Complex.ofReal_injective h
-  rw [ContinuousMap.one_apply, mul_one]
+  rw [one_apply, mul_one]
   exact h3.symm
 
 /-- The constant function is a positive ground state, with eigenvalue the `L`-th power of the
@@ -406,7 +406,7 @@ theorem mode_orthonormal (hL : 0 < L) :
   by_cases h : m = n
   · subst h
     simp
-  · rw [if_neg (sub_ne_zero.mpr (Ne.symm h)), if_neg h]
+  · rw [ite_eq_right (sub_ne_zero.mpr (Ne.symm h)), ite_eq_right h]
 
 /-- The holonomy modes: an isometry from the flux space into the square-integrable functions of
 the links, sending the flux `m` to the mode `hol ^ m`. -/

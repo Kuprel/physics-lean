@@ -60,7 +60,7 @@ theorem axes {p : Snapshot} {t : ℝ} (g : Full.Good p) (q : Q*Qᵀ = 1) (s : S*
   have z : T 0 0 = T 2 2 := by
     have h := congrArg (fun M : Mat => M 0 2) w
     change (C.generator*T) 0 2 = (T*C.generator) 0 2 at h
-    simp [generator,mul_apply,Fin.sum_univ_three] at h
+    simp [generator,Matrix.mul_apply,Fin.sum_univ_three] at h
     exact mul_left_cancel₀ C.angularRate_pos.ne' (by linarith)
   have l : T = signs (T 0 0) (T 1 1) := by
     refine r.trans ?_

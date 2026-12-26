@@ -63,7 +63,7 @@ theorem variance_compare {a : ℝ} (l : ∀ x, D x ≤ a * E x) (f : C(I → G,�
   rw [← centered_pair μ E he,mean_scaled μ D hd,mean_scaled μ E he,← integral_const_mul]
   refine integral_mono (int_cont μ (D*(g*g))) ((int_cont μ (E*(g*g))).const_mul a) ?_
   intro x
-  simp only [ContinuousMap.mul_apply,← mul_assoc a]
+  simp only [mul_apply,← mul_assoc a]
   exact mul_le_mul_of_nonneg_right (l x) (mul_self_nonneg _)
 
 end
@@ -174,7 +174,7 @@ theorem independent (A : Set I) (j : LocalRatio D A A)
   have c := Uses.intersection p q
   have h : a = a 1 • (1 : C(I → G,ℝ)) := by
     ext x
-    rw [ContinuousMap.smul_apply,ContinuousMap.one_apply,smul_eq_mul,mul_one]
+    rw [smul_apply,one_apply,smul_eq_mul,mul_one]
     exact c x 1 fun _ e => False.elim (e.2 e.1)
   rw [← pair_preserved μ D hd A f w,(covariance μ D hd).symm]
   change Form.pair (covariance μ D hd) v a = _
@@ -215,7 +215,7 @@ theorem product_comparison {a b t : ℝ} (l : ∀ x, 1 ≤ a * E x) (u : ∀ x, 
     Form.Poincare (covariance μ E he) (resample μ E he A) (resample μ E he B) t := by
   have h : ∀ x, 0 < (1 : C(I → G,ℝ)) x := fun _ => one_pos
   apply poincare_compare μ 1 E h he (r := √(1/2)) l
-    (fun x => by simpa only [ContinuousMap.one_apply,mul_one] using u x) _ A B
+    (fun x => by simpa only [one_apply,mul_one] using u x) _ A B
   · intro f
     rw [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 1/2),show 2*(1/2:ℝ) = 1 by norm_num,one_mul]
     exact factorized μ _ h A B c (constant_ratio A) f
@@ -306,12 +306,12 @@ theorem cut_ratio (u : ∀ j, Uses (s j) (e j)) (S F : Set I) :
     by_cases a : j ∈ cut s S F
     · intro x y _
       simp [retained,a]
-    · simpa only [z,retained,if_neg a] using u j
+    · simpa only [z,retained,ite_eq_right a] using u j
   apply density_ratio b
   intro j h
   by_cases i : j ∈ cut s S F
   · simp [z,i] at h
-  · simp only [z,if_neg i] at h ⊢
+  · simp only [z,ite_eq_right i] at h ⊢
     by_contra k
     exact i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h,k⟩)
 
@@ -479,7 +479,7 @@ theorem physical_scale {F A : ℝ} (hf : 0 ≤ F) {n i : ℕ} {a : ℝ}
     (e : (n:ℝ)*a = i * log 4) (h : cosh (n*a)^2 * F ≤ A) :
     F ≤ (4*A) * (1/16:ℝ)^i := by
   have q : (4:ℝ)^i / 2 ≤ cosh (n*a) := by
-    rw [e,cosh_eq,exp_nat_mul,exp_log (by norm_num : (0:ℝ) < 4)]
+    rw [e,cosh_eq,exp_natCast_mul,exp_log (by norm_num : (0:ℝ) < 4)]
     exact div_le_div_of_nonneg_right (le_add_of_nonneg_right (exp_pos _).le) (by norm_num)
   have v := (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) q 2) hf).trans h
   rw [div_pow,← pow_mul,mul_comm i, pow_mul,show (4:ℝ)^2 = 16 by norm_num] at v

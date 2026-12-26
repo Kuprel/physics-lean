@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Uniform fourth-order error for an even response near zero
@@ -85,7 +86,7 @@ theorem taylor_control (hc : Control f R C) (he : Function.Even f) {k : V} (hk :
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.mpr zero_le_one
   have h2 : iteratedDeriv 2 g 0 = fderiv ℝ (fderiv ℝ f) 0 k k := by
     rw [along L (hc _ (hp _ h0)).1 2 (by decide), map_zero, h₁, iteratedFDeriv_two_apply]
-  have ht := taylor_mean_remainder_bound (n := 3) zero_le_one
+  have ht := taylor_mean_remainder_bound (n := 3)
     (f := g) (fun t h => (hg t h).contDiffWithinAt) (right_mem_Icc.mpr zero_le_one) hb
   rw [taylorWithinEval_succ _ 2, taylorWithinEval_succ _ 1, taylorWithinEval_succ _ 0,
     taylor_within_zero_eval, hd _ h0 1 (by decide), hd _ h0 2 (by decide), hd _ h0 3 (by decide),

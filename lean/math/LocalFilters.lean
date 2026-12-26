@@ -66,7 +66,7 @@ theorem almost (h : LocalTest N W A) (f : 𝓢(Event,ℂ)) : Almost N (W.filterO
       exact L.zero_mem
   · apply (W.tails A f hc).congr
     filter_upwards [eventually_ge_atTop (2*r)] with t ht
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
 
 theorem excite {p : Event} (hp : p ∈ W.spectrum) {U : Set Event} (hu : U ∈ 𝓝 p) :
     ∃ A : Op H, LocalTest N W A ∧ (W.spec (A W.Ω) ∩ U).Nonempty := by

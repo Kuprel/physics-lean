@@ -36,7 +36,7 @@ theorem insert_iso (hn : star ψ ⬝ᵥ ψ = 1) : (insert X Y ψ)ᴴ * insert X 
   have h : ∑ a, ∑ b, star (ψ (a,b)) * ψ (a,b) = 1 := by
     simpa [dotProduct,Fintype.sum_prod_type] using hn
   by_cases e : x = u <;> by_cases f : y = v <;>
-    simp [insert,Fintype.sum_prod_type,one_apply,ite_and,
+    simp [insert,Fintype.sum_prod_type,Matrix.one_apply,ite_and,
       ite_mul,apply_ite,e,f]
   · exact h
   all_goals grind

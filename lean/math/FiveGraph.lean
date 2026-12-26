@@ -21,7 +21,6 @@ def sign (a : Bit) : ℂ := if a = 0 then 1 else -1
 
 theorem sign_add (a b : Bit) : sign (a+b) = sign a * sign b := by
   fin_cases a <;> fin_cases b <;> norm_num [sign]
-  decide
 
 @[simp] theorem sign_star (a : Bit) : star (sign a) = sign a := by
   unfold sign
@@ -135,7 +134,7 @@ theorem isometry : encodeᴴ * encode = 1 := by
   ext l r
   have ht : ((fun _ : Site => l) = (fun _ => r)) ↔ l = r :=
     ⟨fun h => congrFun h 0,by rintro rfl; rfl⟩
-  rw [Matrix.mul_apply,one_apply]
+  rw [Matrix.mul_apply,Matrix.one_apply]
   simpa only [conjTranspose_apply,encode,of_apply,ht] using
     orthogonal (fun _ => l) (fun _ => r)
 
@@ -174,7 +173,7 @@ theorem criterion : ScalarBlocks pauli := by
     intro x _
     rw [conjTranspose_apply,shift,shift,star_mul,sign_star]
     ring
-  simp only [h,separate,Matrix.smul_apply,smul_eq_mul,one_apply]
+  simp only [h,separate,Matrix.smul_apply,smul_eq_mul,Matrix.one_apply]
   by_cases eq : u = v
   · have ha : p.2.1 = q.2.1 := (patterns p.1 q.1 p.2.1 p.2.2 q.2.1 q.2.2).2 (congrFun eq)
     change sign _ * sign _ * (if u = v ∧ l = r then 1 else 0) = _
@@ -218,7 +217,7 @@ theorem entry (i : Site) (K : Gate) (x y : Word) [Decidable (agree i x y)] :
 
 theorem action {k : Type*} (i : Site) (K : Gate) (B : Matrix Word k ℂ) (x : Word) (j : k) :
     (site i K * B) x j = ∑ b, K (x i) b * B (Function.update x i b) j := by
-  simp only [mul_apply,site,of_apply,Finset.sum_mul]
+  simp only [Matrix.mul_apply,site,of_apply,Finset.sum_mul]
   rw [Finset.sum_comm]
   simp
 
@@ -244,8 +243,8 @@ theorem site_complete {ι : Type*} [Fintype ι] (i : Site) (K : ι → Gate)
       · rwa [hj]
       · exact h j hj⟩
     have hm := congrArg (fun M : Gate => M (x i) (y i)) ht
-    simp only [h,if_true,one_apply]
-    simpa only [Matrix.sum_apply,mul_apply,one_apply,eq] using hm
+    simp only [h,ite_true,Matrix.one_apply]
+    simpa only [Matrix.sum_apply,Matrix.mul_apply,Matrix.one_apply,eq] using hm
   · have heq : x ≠ y := by rintro rfl; exact h fun _ _ => rfl
     simp [h,heq]
 

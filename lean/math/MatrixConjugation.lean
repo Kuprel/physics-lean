@@ -64,10 +64,10 @@ theorem read_derivative (i j : Fin n) (A : Mat n) (f : Poly (Entry n)) :
     congr 1
     · by_cases h : b = j
       · simp [h, read_X]
-      · rw [mul_single_apply_of_ne _ _ _ _ _ h, if_neg h, map_zero]
+      · rw [mul_single_apply_of_ne _ _ _ _ _ h, ite_eq_right h, map_zero]
     · by_cases h : a = i
       · simp [h, read_X]
-      · rw [single_mul_apply_of_ne _ _ _ _ _ h, if_neg h, map_zero]
+      · rw [single_mul_apply_of_ne _ _ _ _ _ h, ite_eq_right h, map_zero]
   induction f using MvPolynomial.induction_on with
   | C c =>
     simp only [read_C, generate, pderiv_C, mul_zero, sub_zero, Finset.sum_const_zero, map_zero]

@@ -1,3 +1,4 @@
+import math.Irreducible
 import math.MixingFamilies
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The unit hyperboloid in signature (2,2) and real determinant-one matrices
@@ -39,9 +40,9 @@ def identify : AdS ≃ₜ SL where
   left_inv x := Subtype.ext (coords.symm_apply_apply x.1)
   right_inv m := Subtype.ext (coords.apply_symm_apply m.1)
   continuous_toFun := continuous_induced_rng.mpr
-    (coords.toContinuousLinearEquiv.continuous.comp continuous_subtype_val)
+    (coords.toContinuousLinearEquiv.continuous.comp continuous_subtypeVal)
   continuous_invFun := continuous_induced_rng.mpr
-    (coords.symm.toContinuousLinearEquiv.continuous.comp continuous_subtype_val)
+    (coords.symm.toContinuousLinearEquiv.continuous.comp continuous_subtypeVal)
 
 /-- The ambient linear action restricts to the hyperboloid and preserves the induced metric. -/
 def ambient (g h : SL) : Four →ₗ[ℝ] Four where

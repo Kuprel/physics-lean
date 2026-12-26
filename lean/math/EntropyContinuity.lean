@@ -133,21 +133,21 @@ theorem fannes_audenaert_sharp (hd : 2 ≤ Fintype.card n) {t : ℝ} (ht : t ∈
     simp [p]
   have hb : (diagR q).trace = 1 := by
     rw [diagR, trace_diagonal, ← Complex.ofReal_sum, split_sum q (t / d)
-      (fun i hi => if_neg hi), mul_div_cancel₀ _ h.ne']
+      (fun i hi => ite_eq_right hi), mul_div_cancel₀ _ h.ne']
     simp [q]
   refine ⟨diagR p, diagR q, real_diagonal_pos hp, real_diagonal_pos hq, ha, hb,
     (diag_distance hp hq ha hb).trans ?_, ?_⟩
   · unfold variation
     rw [split_sum _ 0 (by
       intro i hi
-      simp only [p, q, if_neg hi, zero_sub]
+      simp only [p, q, ite_eq_right hi, zero_sub]
       exact max_eq_right (neg_nonpos.mpr hx))]
     simp [p, q, max_eq_left ht.1]
   · rw [diag_entropy hp, diag_entropy hq, entropy_sum, entropy_sum,
       split_sum (fun i => negMulLog (p i)) 0 (fun i hi => by simp [p, hi]),
       split_sum (fun i => negMulLog (q i)) (negMulLog (t / d)) (fun i hi => by simp [q, hi]),
       flat_tail h]
-    simp only [p, q, if_true, negMulLog_one, mul_zero, add_zero, zero_sub, abs_neg]
+    simp only [p, q, ite_true, negMulLog_one, mul_zero, add_zero, zero_sub, abs_neg]
     rw [← add_assoc, add_comm (negMulLog (1 - t)), ← qary_eq _ (by omega)]
     exact abs_of_nonneg (qaryEntropy_nonneg ht.1 ht.2)
 

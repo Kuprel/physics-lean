@@ -66,7 +66,7 @@ theorem cosine_norm (h : 2*n ≤ J) :
       ∑ p ∈ range (J+1), cos ((2*(p:ℝ)+1)*angle J n)^2 := by
     rw [← Fin.sum_univ_eq_sum_range]
     simp only [dotProduct,cosine,sq]
-  rw [eq,Modes.multiplicity,if_neg e]
+  rw [eq,Modes.multiplicity,ite_eq_right e]
   linarith
 
 theorem mode_norm (h : 2*n ≤ J) : mode J n ⬝ᵥ mode J n = 1 := by
@@ -99,8 +99,8 @@ theorem orthonormal (hJ : 2 ≤ J) {m : ℕ} (hm : 2*m ≤ J) (hn : 2*n ≤ J) :
     mode J m ⬝ᵥ mode J n = if m = n then 1 else 0 := by
   by_cases d : m = n
   · subst m
-    simpa only [if_true] using mode_norm hn
-  rw [if_neg d]
+    simpa only [ite_true] using mode_norm hn
+  rw [ite_eq_right d]
   have e : eigen (angle J m) ≠ eigen (angle J n) := by
     rcases lt_or_gt_of_ne d with a|a
     · exact (distinct a hn).ne

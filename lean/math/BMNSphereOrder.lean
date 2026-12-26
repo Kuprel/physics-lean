@@ -77,7 +77,7 @@ theorem ordered_basis (i j : Bool) (m : Occupation) :
   have f : z = (pairs i j m:ℂ) • state m := by
     apply lp.ext
     funext n
-    rw [count r,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul]
+    rw [count r,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul]
     by_cases e : n = m <;> simp [e,state,ket,lp.single_apply]
   rwa [← f]
 

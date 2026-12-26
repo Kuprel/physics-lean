@@ -31,14 +31,14 @@ theorem profile_moment (hn : 2*n ≤ J) (g e y c : ℝ) :
       if j.val = n then coupling J g j.val*y else 0 := by
     let i : Index J := ⟨n,by omega⟩
     have eq (j : Index J) : j.val = n ↔ j = i := ⟨fun t => Fin.ext t,fun t => congrArg Fin.val t⟩
-    simp only [eq,sum_ite_eq',mem_univ,if_true]
+    simp only [eq,sum_ite_eq',mem_univ,ite_true]
     rfl
   rw [moment,feedback,a,mul_sum,sum_mul,← sum_add_distrib]
   apply sum_congr rfl
   intro i _
   by_cases h : i.val = n
   · simp [profile,channel,h]
-  simp only [profile,channel,if_neg h]
+  simp only [profile,channel,ite_eq_right h]
   ring
 
 theorem root_of_level (hJ : 2 ≤ J) (hn : 2*n ≤ J) (r : Regular J g n e)
@@ -49,8 +49,8 @@ theorem root_of_level (hJ : 2 ≤ J) (hn : 2*n ≤ J) (r : Regular J g n e)
   have a : x = profile J g n e (x i) c := by
     funext j
     by_cases d : j.val = n
-    · exact (congrArg x (show j = i from Fin.ext d)).trans (if_pos d).symm
-    rw [profile,if_neg d,eq_div_iff (r _ (within j) d),mul_comm]
+    · exact (congrArg x (show j = i from Fin.ext d)).trans (ite_eq_left d).symm
+    rw [profile,ite_eq_right d,eq_div_iff (r _ (within j) d),mul_comm]
     exact hx j
   have p : (1-feedback J g n e)*c = coupling J g n * x i := by
     have t := profile_moment hn g e (x i) c
@@ -83,14 +83,14 @@ theorem level_of_root (hJ : 2 ≤ J) (hn : 2*n ≤ J) (r : Regular J g n e)
   · intro a
     have b := congrFun a (⟨n,by omega⟩ : Index J)
     apply v
-    simpa only [x,profile,if_true,Pi.zero_apply] using b
+    simpa only [x,profile,ite_true,Pi.zero_apply] using b
   intro j
   rw [c]
   by_cases a : j.val = n
-  · simp only [x,profile,a,if_true]
+  · simp only [x,profile,a,ite_true]
     unfold scalar at h
     linear_combination -h
-  simp only [x,profile,if_neg a]
+  simp only [x,profile,ite_eq_right a]
   exact mul_div_cancel₀ _ (r _ (within j) a)
 
 end

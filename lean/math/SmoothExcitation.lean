@@ -55,7 +55,7 @@ theorem support (hn : 10000 ≤ n) (a : ThinBand.Strip n) :
     change ((ThinBand.emb n a).2 + 0).val < _
     rw [add_zero]
     exact a.2.isLt
-  rw [coord,coord,if_pos (by omega),if_pos (by omega)]
+  rw [coord,coord,ite_eq_left (by omega),ite_eq_left (by omega)]
   have sp := (spacing_pos n).le
   have v : (j.1.val:ℝ) ≤ 2*(ThinBand.width n:ℝ) := by exact_mod_cast (show
     j.1.val ≤ 2*ThinBand.width n by omega)

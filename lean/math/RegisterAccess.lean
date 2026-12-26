@@ -81,7 +81,7 @@ theorem one_missing_width (n : ℕ) (hn : 1 ≤ n) :
   have hs := extra_states (size n)
   have pair := extra_access (size n)
   have same (m : ℕ) (h : m ≠ n) : extraAt (size n) (size m) = family (size m) :=
-    if_neg (fun e => h (size_inj e))
+    ite_eq_right (fun e => h (size_inj e))
   refine ⟨pair,(second_iff hs pair).mpr ?_,fun m => ?_⟩
   · change (extraAt (size n) (size 0)).changes ≤ (family (size 0)).changes
     rw [same 0 (by omega)]
@@ -93,7 +93,7 @@ theorem one_missing_width (n : ℕ) (hn : 1 ≤ n) :
       (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 1 ≤ n+1))
     let _ : Nontrivial (Fin (size n)) := Fin.nontrivial_iff_two_le.mpr two
     unfold extraAt at sub
-    rw [if_pos rfl] at sub
+    rw [ite_eq_left rfl] at sub
     exact transpose_not_turn _ (sub (transpose_allowed _))
   · intro h g hg
     rw [same m h] at hg

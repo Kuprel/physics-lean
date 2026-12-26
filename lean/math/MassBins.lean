@@ -67,7 +67,7 @@ theorem recover {ρ : Measure ℝ} [SigmaFinite ρ]
     let u := toMeasurable ρ s
     have m : MeasurableSet u := measurableSet_toMeasurable ρ s
     have z : N u = 0 := (counts u m).symm.trans ((measure_toMeasurable (μ := ρ) s).trans hs)
-    refine le_zero_iff.mp ((measure_mono (subset_toMeasurable ρ s)).trans ?_)
+    refine nonpos_iff_eq_zero.mp ((measure_mono (subset_toMeasurable ρ s)).trans ?_)
     simpa [z] using h.upper u m ∞ (fun _ _ => le_top)
   let g := ν.rnDeriv ρ
   have hg : Measurable g := ν.measurable_rnDeriv ρ

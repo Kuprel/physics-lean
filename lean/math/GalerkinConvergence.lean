@@ -64,7 +64,7 @@ theorem System.moving_strong {u : J → ℝ} (a : Tendsto u l (𝓝 t)) :
   have eq : ‖w‖ = ‖x‖ := p.norm _ _ _
   apply Metric.tendsto_nhds.mpr
   intro ε b
-  obtain ⟨y,e⟩ := p.dense.denseRange_val.exists_dist_lt w (half_pos b)
+  obtain ⟨y,e⟩ := p.dense.denseRange_subtypeVal.exists_dist_lt w (half_pos b)
   change dist w y.val < ε/2 at e
   have j : Tendsto (fun i => ‖w‖^2 - 2*(⟪v i (u i),y.val⟫_ℂ).re + ‖y.val‖^2)
       l (𝓝 (dist w y.val ^ 2)) := by

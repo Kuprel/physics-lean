@@ -142,7 +142,7 @@ theorem flux (P : Conn (n+1) A) :
     congrFun (congrFun M.invsymm j.succ) i.succ
   simp only [pair, current, Matrix.of_apply, Fin.sum_univ_succ, map_add, map_sum,
     map_sub, map_mul, M.orthInv, M.orth_left_inv, M.normalInv, hz,
-    if_false, if_true, sub_zero, zero_mul, Finset.sum_const_zero, add_zero, zero_add, q, U, hs]
+    ite_false, ite_true, sub_zero, zero_mul, Finset.sum_const_zero, add_zero, zero_add, q, U, hs]
   ring
 
 def normalRate (B : Mat (n+1) A) := (1/2 : ℝ) • M.α B

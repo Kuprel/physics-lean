@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A positive-energy translation coefficient cannot vanish on an interval
@@ -95,9 +96,9 @@ private theorem across {x : ℝ} (h : ∀ᶠ t : ℝ in 𝓝 x, value S t = 0) :
   have hd := differentiable S (x := (x:ℂ)) (by simp [upper])
   rw [real_derivative S hd h] at hd
   have top : HasDerivWithinAt (extend S) 0 upper (x:ℂ) :=
-    hd.congr (fun y hy => if_pos hy) (by simp [extend])
+    hd.congr (fun y hy => ite_eq_left hy) (by simp [extend])
   have bot : HasDerivWithinAt (extend S) 0 {z : ℂ | z.im < 0} (x:ℂ) :=
-    (hasDerivAt_const _ (0:ℂ)).hasDerivWithinAt.congr (fun y hy => if_neg (not_le.mpr hy))
+    (hasDerivAt_const _ (0:ℂ)).hasDerivWithinAt.congr (fun y hy => ite_eq_right (not_le.mpr hy))
       (by simp [extend,h.self_of_nhds])
   have all := top.union bot
   have eq : upper ∪ {z : ℂ | z.im < 0} = univ := by
@@ -126,20 +127,20 @@ theorem unique {a b : ℝ} (hab : a < b) (h : ∀ t ∈ Ioo a b, value S t = 0)
     · have hn : ∀ᶠ y : ℂ in 𝓝 z, 0 < y.im := continuous_im.continuousAt.eventually (lt_mem_nhds hi)
       have hd' := (differentiable S (x := z) hi.le).hasDerivAt
         (hn.mono fun _ hy => hy.le)
-      exact (hd'.congr_of_eventuallyEq (hn.mono fun _ hy => if_pos hy.le)).differentiableAt
+      exact (hd'.congr_of_eventuallyEq (hn.mono fun _ hy => ite_eq_left hy.le)).differentiableAt
     · have hz' : z.re ∈ Ioo a b := hz.resolve_left (not_lt.mpr hi.ge)
       have eq : (z.re : ℂ) = z := by simpa [← hi] using re_add_im z
       rw [← eq]
       exact (across S ((isOpen_Ioo.eventually_mem hz').mono h)).differentiableAt
     · have hn : ∀ᶠ y : ℂ in 𝓝 z, y.im < 0 := continuous_im.continuousAt.eventually (gt_mem_nhds hi)
       exact ((hasDerivAt_const z (0:ℂ)).congr_of_eventuallyEq
-        (hn.mono fun _ hy => if_neg (not_le.mpr hy))).differentiableAt
+        (hn.mono fun _ hy => ite_eq_right (not_le.mpr hy))).differentiableAt
   have hzero : EqOn (extend S) (fun _ => 0) (top ∪ strip) := by
     apply (hd.analyticOnNhd ho).eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hp
       (z₀ := ↑t - I) (Or.inr (by simp [strip,ht,ht']))
     have hi : (↑t - I).im < 0 := by simp
     filter_upwards [continuous_im.continuousAt.eventually (gt_mem_nhds hi)] with z hz
-    exact if_neg (not_le.mpr hz)
+    exact ite_eq_right (not_le.mpr hz)
   let f := fun t : ℝ => (r:ℂ) + t*I
   have htend : Tendsto f (𝓝[>] 0) (𝓝[upper] (r:ℂ)) := by
     apply tendsto_nhdsWithin_iff.mpr
@@ -152,7 +153,7 @@ theorem unique {a b : ℝ} (hab : a < b) (h : ∀ t ∈ Ioo a b, value S t = 0)
   apply tendsto_const_nhds.congr'
   filter_upwards [self_mem_nhdsWithin] with y hy
   have hi : 0 < (f y).im := by simpa [f] using (show 0 < y from hy)
-  simpa only [extend,if_pos hi.le,Function.comp_apply] using
+  simpa only [extend,ite_eq_left hi.le,Function.comp_apply] using
     (hzero (show f y ∈ top ∪ strip from Or.inl hi)).symm
 
 end

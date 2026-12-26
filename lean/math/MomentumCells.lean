@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Rectangular momentum cells of a periodic three-dimensional box
@@ -28,7 +29,7 @@ def cell (n : Z) := {k | g.index k = n}
 def weight := ∏ i, g.step i
 
 theorem index_measurable : Measurable g.index :=
-  measurable_pi_lambda _ fun i => ((measurable_pi_apply i).div_const _).floor
+  Measurable.of_eval fun i => ((measurable_pi_apply i).div_const _).floor
 
 theorem snap_measurable : Measurable g.snap :=
   (measurable_of_countable g.node).comp g.index_measurable

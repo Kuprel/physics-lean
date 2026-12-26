@@ -31,7 +31,7 @@ theorem move_collected (a : C(Configuration g l,ℂ)) (L j : ℕ) :
     rw [copiesAt,ih]
     apply ContinuousMap.ext
     intro U
-    simp only [copiesAt,moved,ContinuousMap.comp_apply,ContinuousMap.sum_apply]
+    simp only [copiesAt,moved,ContinuousMap.comp_apply,sum_apply]
     rfl
 
 omit [ν.IsHaarMeasure] in
@@ -65,14 +65,14 @@ theorem assemble (e : z.val = sites σ l (jump l R))
   have f : c.comp (frame σ g y) = collect z L (a.comp (frame σ g y)) := by
     apply ContinuousMap.ext
     intro U
-    simp only [collect,c,ContinuousMap.comp_apply,ContinuousMap.sum_apply,moved_copies σ y z e]
+    simp only [collect,c,ContinuousMap.comp_apply,sum_apply,moved_copies σ y z e]
   refine ⟨c,(patch_mem σ y).mpr ⟨?_,f.symm ▸ collected_wall z v L⟩,f⟩
   have a₁ : L*R ≤ w*R := Nat.mul_le_mul_right _ p
   have s (i : Fin L) : InSlab (2*(w*R)) (later (i.val*R) a) := by
     have a₂ := Nat.mul_le_mul_right R i.isLt.le
     exact Rectangle.later_in sm (by omega) u
   intro U V t
-  simp only [c,ContinuousMap.sum_apply,fun i => s i U V t]
+  simp only [c,sum_apply,fun i => s i U V t]
 
 end
 end WilsonPublicCheck.SideMirror

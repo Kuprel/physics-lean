@@ -33,7 +33,7 @@ theorem mark_sum (x y b c : G) :
       exact ⟨by abel,by abel⟩
     rintro ⟨rfl,h⟩
     exact ⟨by abel,by rw [show x-b+c = c-b+x by abel,← h]; abel⟩
-  simp only [hit,k,ite_and,sum_add_distrib,sum_ite_eq,mem_univ,if_true,mark,neg_sub]
+  simp only [hit,k,ite_and,sum_add_distrib,sum_ite_eq,mem_univ,ite_true,mark,neg_sub]
 
 theorem contact_sum (C : G → ℝ) (d x y : G) :
     (∑ a, contact a (a+d) (a+(d+d)) (a+(d+d+d)) (translate C) x y) =

@@ -25,7 +25,7 @@ theorem exact_value {N : ℕ} (n : 3 ≤ N) (k h : ℕ) :
     correlator k h N = (1/(2*(N:ℝ)^2))^k / (N:ℝ)^(2*h) := by
   let _ : NeZero N := ⟨by omega⟩
   have a : 2 ≤ N := by omega
-  rw [correlator,dif_pos a,all_faces,HaarGraph.coefficient (haar N) (colour a) (nonreal n),
+  rw [correlator,dite_eq_left a,all_faces,HaarGraph.coefficient (haar N) (colour a) (nonreal n),
     Fintype.card_fin]
 
 theorem expansion (k h : ℕ) :

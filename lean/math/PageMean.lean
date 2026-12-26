@@ -39,8 +39,8 @@ theorem block (d k j : ℕ) (hd : j ≤ d) (hk : j ≤ k) :
     have e : blockFactor d (k+1) (j+1) * (d + ((k-j:ℕ):ℂ)) =
         blockFactor d (k+1) j * (d-j:ℂ) := by
       simp only [blockFactor,factors, Nat.add_sub_add_right,
-        show k+1-j = k-j+1 by omega, prod_range_succ, if_true,
-        Bool.false_eq_true, if_false]
+        show k+1-j = k-j+1 by omega, prod_range_succ, ite_true,
+        Bool.false_eq_true, ite_false]
       ring
     rw [ih (by omega) (by omega),show d-j = (d-(j+1))+1 by omega,P_step] at e
     have hz : (d:ℂ) + (k-j:ℕ) ≠ 0 := by exact_mod_cast (show d+(k-j) ≠ 0 by omega)

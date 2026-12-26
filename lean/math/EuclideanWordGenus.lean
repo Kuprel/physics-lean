@@ -39,7 +39,7 @@ private theorem factor_gap {v : ℕ → ℤ} {i j : ℕ} (h : v j < v i) :
 
 theorem one_le_weylDim {N : ℕ} {v : ℕ → ℤ}
     (hv : ∀ i j, i ≤ j → j < N → v j ≤ v i) : 1 ≤ weylDim N v := by
-  refine Finset.one_le_prod fun j hj => Finset.one_le_prod fun i hi => ?_
+  refine Finset.one_le_prod₀ fun j hj => Finset.one_le_prod₀ fun i hi => ?_
   exact one_le_factor (hv i j (mem_range.mp hi).le (mem_range.mp hj))
 
 theorem weylDim_flat {N : ℕ} {v : ℕ → ℤ} (hv : Flat N v) : weylDim N v = 1 := by
@@ -76,7 +76,7 @@ theorem weylDim_gap {N : ℕ} {v : ℕ → ℤ}
     change _ ≤ weylDim n v * ∏ i ∈ range n, weylFactor v i n
     by_cases h : Flat n v
     · rw [weylDim_flat h, one_mul, ← weyl_telescopes n, ← Finset.prod_range_reflect]
-      refine Finset.prod_le_prod (fun _ _ => by positivity) fun i hi => ?_
+      refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i hi => ?_
       have hi' := mem_range.mp hi
       rw [show n - 1 - i + 1 = n - i by omega]
       exact factor_gap (by rw [h i hi']; exact hlt)
@@ -90,7 +90,7 @@ theorem weylDim_gap {N : ℕ} {v : ℕ → ℤ}
         simpa using factor_gap hlt
       have hprod : weylFactor v 0 n ≤ ∏ i ∈ range n, weylFactor v i n := by
         rw [← Finset.prod_singleton (f := fun i => weylFactor v i n) 0]
-        exact Finset.prod_le_prod_of_subset_of_one_le (Finset.singleton_subset_iff.mpr
+        exact Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.singleton_subset_iff.mpr
           (mem_range.mpr hn)) (fun i hi => by
             rw [mem_singleton.mp hi]
             exact zero_le_one.trans (hf _ (mem_range.mpr hn))) (fun i hi _ => hf i hi)
@@ -356,7 +356,7 @@ theorem surfaceZSU_lower {N : ℕ} (hN : 2 ≤ N) (h : ℕ) {t : ℝ} (ht : 0 < 
     Real.exp (-(t / 2)) / (N : ℝ) ^ (2 * h) ≤ surfaceZSU N h t - 1 := by
   have h1 : 1 ≤ N := by omega
   have hv : entry (fundamental N).val (N - 1) = 0 := by
-    rw [entry_fundamental (by omega), if_neg (by omega)]
+    rw [entry_fundamental (by omega), ite_eq_right (by omega)]
   let v : SUWeight N := ⟨fundamental N,hv⟩
   have hl := handle_lower (fun w : SUWeight N => w.val) _ h h1 (fun _ => (Real.exp_pos _).le)
     (torusZSU_summable h1 ht) v (fundamental_nonflat hN)

@@ -13,7 +13,7 @@ private theorem window (h : BrightnessWindow P actionLength L) :
     ∃ w : ℝ, 0 < w ∧ actionLength < π * L * w ∧
       ∀ t ∈ Ioo 0 L, w ≤ P.temp t * P.omega t := by
   obtain ⟨w,span,lower⟩ := h.floor
-  refine ⟨w,lt_of_le_of_ne w.property ?_,span,lower⟩
+  refine ⟨w,lt_of_le_of_ne w.val_nonneg ?_,span,lower⟩
   intro e
   have lim : 0 < π * L * (w : ℝ) := actionLength_pos.trans span
   rw [← e,mul_zero] at lim

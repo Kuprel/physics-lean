@@ -20,7 +20,7 @@ def P (s : ℝ) : A.H →L[ℝ] A.H :=
   if h : 0 < s then transfer ht A s h else ContinuousLinearMap.id ℝ _
 
 theorem initial (h : s ≤ 0) (x : A.H) : P A s x = x := by
-  rw [P,dif_neg h.not_gt]
+  rw [P,dite_eq_right h.not_gt]
   rfl
 
 theorem chain (hs : 0 ≤ s) (hu : 0 ≤ u) (x : A.H) :
@@ -29,19 +29,19 @@ theorem chain (hs : 0 ≤ s) (hu : 0 ≤ u) (x : A.H) :
   · rw [← e,zero_add,initial A le_rfl]
   rcases hu.eq_or_lt with e|k
   · rw [← e,add_zero,initial A le_rfl]
-  simp only [P,dif_pos h,dif_pos k,dif_pos (add_pos h k)]
+  simp only [P,dite_eq_left h,dite_eq_left k,dite_eq_left (add_pos h k)]
   exact PhysicalTime.add A h k x
 
 theorem symmetric (s : ℝ) (x y : A.H) : ⟪P A s x,y⟫_ℝ = ⟪x,P A s y⟫_ℝ := by
   by_cases h : 0 < s
-  · rw [P,dif_pos h]
+  · rw [P,dite_eq_left h]
     exact (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (A.adjoint _)) x y
   rw [initial A (not_lt.mp h),initial A (not_lt.mp h)]
 
 theorem decay (hs : 0 ≤ s) (x : A.H) : ‖P A s x‖ ≤ exp (-s/16)*‖x‖ := by
   rcases hs.eq_or_lt with e|h
   · rw [← e,initial A le_rfl]; simp
-  rw [P,dif_pos h]
+  rw [P,dite_eq_left h]
   apply ContinuousLinearMap.le_of_opNorm_le
   apply (A.bound _).trans_eq
   change exp (-(s/2+s/2)/16) = _
@@ -179,7 +179,7 @@ theorem active : Nontrivial (regular A) := by
     unfold half ThinBand.step ThinBand.width
     simp only [d,mul_div_cancel_left₀ _ (by norm_num : (2:ℝ) ≠ 0)]
   have k : P A d ≠ 0 := by
-    rw [P,dif_pos p,transfer,h]
+    rw [P,dite_eq_left p,transfer,h]
     exact (ThinBand.nonzero ht A).1
   have w : ∃ x, P A d x ≠ 0 := by
     by_contra! bad

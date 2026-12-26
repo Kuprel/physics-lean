@@ -79,8 +79,8 @@ theorem entropy_cost (hn : 0 < n) (hL : 0 < L) (he : 0 < E) (hf : 0 < F)
       log ((states n L E F).ncard:ℝ) + if E = F then 0 else log 2 := by
   rw [(multiplicity hn hL he hf hr ht f).2]
   by_cases e : E = F
-  · rw [if_pos e,one_mul,if_pos e,add_zero]
-  rw [if_neg e,Nat.cast_mul,if_neg e,Nat.cast_ofNat,log_mul (by norm_num)
+  · rw [ite_eq_left e,one_mul,ite_eq_left e,add_zero]
+  rw [ite_eq_right e,Nat.cast_mul,ite_eq_right e,Nat.cast_ofNat,log_mul (by norm_num)
     (by positivity),add_comm]
 
 end

@@ -58,7 +58,7 @@ theorem mass (p : Fock ι) :
 
 theorem moment_at (p q : Fock ι) (i : ι) (l k : ℕ) (z : ℂ) :
     conj z ^ l * z^k * atPoint i p q z = atPoint i (X i^l * p) (X i^k * q) z := by
-  simp only [atPoint, map_mul, map_pow, slice_X, if_true]
+  simp only [atPoint, map_mul, map_pow, slice_X, ite_true]
   simp only [← map_pow C, ← MvPolynomial.smul_eq_C_mul, map_smul, inner_smul_left, inner_smul_right]
   rw [map_pow]
   ring

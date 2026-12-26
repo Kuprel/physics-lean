@@ -28,7 +28,7 @@ theorem leading_sum (x : ℝ) (hw : 0 < w) :
   rw [(pair_sum x hw leading_le).tsum_prod,Bethe.series]
   refine tsum_congr fun m => ?_
   rw [tsum_eq_single 0 (fun l a => by simp [leading,adjacent,a])]
-  simp only [profile,leading,adjacent,if_true,upper,lower,oddIndex,Nat.cast_add,
+  simp only [profile,leading,adjacent,ite_true,upper,lower,oddIndex,Nat.cast_add,
     Nat.cast_one,mul_zero,zero_add,pow_zero,mul_one,Bethe.term]
   rw [show (m:ℝ)+1+1=m+2 by ring]
   field_simp

@@ -126,7 +126,7 @@ def diagramCoeff (n : ℕ) : classSpace n →ₗ[ℚ] (↥(diagrams n) → ℚ) 
 /-- The value of `diagramCoeff` at a diagram. -/
 theorem diagramCoeff_apply (n : ℕ) (φ : classSpace n) (δ : ↥(diagrams n)) :
     diagramCoeff n φ δ =
-      MvPolynomial.coeff (exponent n δ.1) (vandermonde n * symPoly n (φ : Perm (Fin n) → ℚ)) :=
+      (vandermonde n * symPoly n (φ : Perm (Fin n) → ℚ)).coeff (exponent n δ.1) :=
   rfl
 
 /-- **The sum over transpositions is diagonal on the diagram coefficients**, with the content of
@@ -148,9 +148,9 @@ theorem diagramCoeff_pow {n : ℕ} (hcj : CutJoin n n) (k : ℕ) (φ : classSpac
     diagramCoeff n ((swapOpClass n ^ k) φ) δ =
       (Strings.content δ.1 : ℚ) ^ k * diagramCoeff n φ δ := by
   induction k generalizing φ with
-  | zero => rw [pow_zero, pow_zero, Module.End.one_apply, one_mul]
+  | zero => rw [pow_zero, pow_zero, one_apply_eq_self, one_mul]
   | succ k ih =>
-    rw [pow_succ' (swapOpClass n) k, Module.End.mul_apply, diagramCoeff_swapOpClass hcj, ih,
+    rw [pow_succ' (swapOpClass n) k, mul_apply_eq_comp, diagramCoeff_swapOpClass hcj, ih,
       pow_succ' (Strings.content δ.1 : ℚ) k, mul_assoc]
 
 /-- **The diagram coefficients determine a class function.** -/

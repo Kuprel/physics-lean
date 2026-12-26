@@ -75,7 +75,7 @@ def rotation (z : Circle) : Light := move 0 0 (2 * (z:ℂ).arg)
   simp [rotation,on_move]
 
 theorem rot_cont : Continuous rotation :=
-  continuous _ (by simp; exact continuous_subtype_val) (by simp; exact continuous_const)
+  continuous _ (by simp; exact continuous_subtypeVal) (by simp; exact continuous_const)
 
 theorem rot_one : rotation 1 = 1 := ext (by simp) (by simp)
 

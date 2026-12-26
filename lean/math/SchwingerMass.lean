@@ -178,9 +178,9 @@ theorem form {x y : M.F} (hp : (x,y) ∈ (Stone.generator F).graph) :
     refine M.dense.induction_on (p := fun z =>
       Δ * (‖(e.symm z).val.1‖^2 - ‖⟪Ω,(e.symm z).val.1⟫_ℂ‖^2) ≤
         (⟪(e.symm z).val.1,(e.symm z).val.2⟫_ℂ).re) w ?_ ?_
-    · have ht := continuous_subtype_val.comp hc
-      exact isClosed_le (continuous_const.mul ((ht.fst.norm.pow 2).sub
-        ((continuous_const.inner ht.fst).norm.pow 2))) (Complex.continuous_re.comp
+    · have ht := continuous_subtypeVal.comp hc
+      exact isClosed_le (continuous_const.fun_mul ((ht.fst.norm.fun_pow 2).fun_sub
+        ((continuous_const.inner ht.fst).norm.fun_pow 2))) (Complex.continuous_re.comp
         (ht.fst.inner ht.snd))
     · intro f
       obtain ⟨g,hg⟩ := resolve L f
@@ -231,7 +231,8 @@ theorem gap {r : ℝ} (hr : r ∈ Set.Ioo 0 Δ) :
     simpa [unit,a] using norm_inner_le_norm (𝕜 := ℂ) Ω x
   have az : ‖a‖ ≤ r⁻¹ * ‖z‖ := by
     have hz := norm_inner_le_norm (𝕜 := ℂ) Ω z
-    rw [show ⟪Ω,z⟫_ℂ = -(r:ℂ)*a by simp [z,a,orth],norm_mul,norm_neg,
+    rw [show ⟪Ω,z⟫_ℂ = -(r:ℂ)*a by
+      simp only [z,a,inner_sub_right,inner_smul_right,orth]; ring,norm_mul,norm_neg,
       norm_real,Real.norm_eq_abs,abs_of_pos pos,unit,one_mul] at hz
     exact (le_inv_mul_iff₀ pos).mpr hz
   have xz := (Complex.re_le_norm _).trans (norm_inner_le_norm (𝕜 := ℂ) x z)

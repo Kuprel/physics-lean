@@ -20,7 +20,7 @@ theorem from_zero {f g : ℝ → ℂ} {B y : ℝ} (b : 0 ≤ B) (p : 0 < y)
     ‖f y‖ ≤ B * y := by
   let K : NNReal := ⟨B,b⟩
   have e : LipschitzOnWith K f (Ioc 0 y) := by
-    exact (convex_Ioc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    exact (convex_Ioc _ _).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (fun x u => (d x u).hasDerivWithinAt) (fun x u => h x u)
   have u : Tendsto (fun x => dist (f y) (f x)) (𝓝[>] 0) (𝓝 ‖f y‖) := by
     simpa using (tendsto_const_nhds (x := f y)).dist l
@@ -54,8 +54,8 @@ theorem uniform (c : Continuous D) (z : D 0 = 0)
     ⟨add_nonneg (u p).1 (mul_nonneg zero_le_two (u _).1),fun y q r => ?_⟩⟩
   let K : NNReal := ⟨2*A (D p),mul_nonneg zero_le_two (u _).1⟩
   have i : LipschitzOnWith K (J p) (Ioc 0 1) := by
-    apply (convex_Ioc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
-      (fun x hx => (k p x hx.1 hx.2).hasDerivWithinAt)
+    apply (convex_Ioc _ _).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
+      (fun x (hx : x ∈ Ioc (0:ℝ) 1) => (k p x hx.1 hx.2).hasDerivWithinAt)
     intro x hx
     change ‖(2*x:ℝ) • (Complex.I * J (D p) x)‖ ≤ 2*A (D p)
     have e := (u (D p)).2 x hx.1 hx.2

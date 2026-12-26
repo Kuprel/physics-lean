@@ -200,7 +200,7 @@ theorem line_herm (α : ℝ) : (lineQ L α)ᴴ = lineQ L α := by
 theorem as_succ [NeZero L] (i : Fin L) (h : i.val + 1 < L) :
     i + 1 = ⟨i.val+1,h⟩ := by
   apply Fin.ext
-  rw [val_succ (by omega), if_pos h]
+  rw [val_succ (by omega), ite_eq_left h]
 
 theorem ring_line (n : ℕ) (α : ℝ) :
     charge (n+1) α = lineQ (n+1) α + edge α (Fin.last n) 0 := by
@@ -210,7 +210,7 @@ theorem ring_line (n : ℕ) (α : ℝ) :
     · subst i
       simp [lineTerm]
     · have hl : i.val + 1 < n+1 := by have := mt Fin.ext hi; simp at this; omega
-      rw [lineTerm, dif_pos hl, if_neg hi, add_zero, as_succ i hl]
+      rw [lineTerm, dite_eq_left hl, ite_eq_right hi, add_zero, as_succ i hl]
   change (∑ i : Fin (n+1), edge α i (i+1)) = _
   simp_rw [e]
   simp [Finset.sum_add_distrib,lineQ]
@@ -242,16 +242,16 @@ theorem bracket_norm [NeZero L] {α : ℝ} (ha : α ∈ Icc 0 (1/2 : ℝ)) (x y 
             (norm_nonneg _) (by norm_num)
           linarith
         by_cases h1 : i = x
-        · have e : cost i x = 2 := if_pos h1
+        · have e : cost i x = 2 := ite_eq_left h1
           linarith
         by_cases h2 : i = y
-        · have e : cost i y = 2 := if_pos h2
+        · have e : cost i y = 2 := ite_eq_left h2
           linarith
         by_cases h3 : i+1 = x
-        · have e : cost (i+1) x = 2 := if_pos h3
+        · have e : cost (i+1) x = 2 := ite_eq_left h3
           linarith
         by_cases h4 : i+1 = y
-        · have e : cost (i+1) y = 2 := if_pos h4
+        · have e : cost (i+1) y = 2 := ite_eq_left h4
           linarith
         rw [edge_far α h1 h2 h3 h4, norm_zero]
         linarith
@@ -362,7 +362,7 @@ theorem split_majorana_right (m : ℕ) (i : Fin n) (P : BitMat) :
   rw [majorana, split_string]
   have e₁ (j : Fin m) : (if Fin.castAdd n j < Fin.natAdd m i then Qubit.σz
       else if Fin.castAdd n j = Fin.natAdd m i then P else (1 : BitMat)) = Qubit.σz :=
-    if_pos (by simp only [Fin.lt_def, Fin.val_castAdd, Fin.val_natAdd]; omega)
+    ite_eq_left (by simp only [Fin.lt_def, Fin.val_castAdd, Fin.val_natAdd]; omega)
   have e₂ (j : Fin n) : (if Fin.natAdd m j < Fin.natAdd m i then Qubit.σz
       else if Fin.natAdd m j = Fin.natAdd m i then P else (1 : BitMat)) =
       if j < i then Qubit.σz else if j = i then P else 1 := by
@@ -400,12 +400,12 @@ theorem split_right (m n : ℕ) (α : ℝ) :
       parity m ⊗ₖ lineTerm α j := by
     by_cases hj : j.val+1 < n
     · have e : (Fin.natAdd m j).val+1 < m+n := by simp only [Fin.val_natAdd]; omega
-      rw [lineTerm, dif_pos e, lineTerm, dif_pos hj,
+      rw [lineTerm, dite_eq_left e, lineTerm, dite_eq_left hj,
         show (⟨(Fin.natAdd m j).val+1, e⟩ : Fin (m+n)) =
           Fin.natAdd m ⟨j.val+1,hj⟩ from Fin.ext (by simp [Nat.add_assoc])]
       exact split_edge_right _ _ _ _
     · have e : ¬(Fin.natAdd m j).val+1 < m+n := by simp only [Fin.val_natAdd]; omega
-      rw [lineTerm, dif_neg e, lineTerm, dif_neg hj, kronecker_zero]
+      rw [lineTerm, dite_eq_right e, lineTerm, dite_eq_right hj, kronecker_zero]
       rfl
   simp_rw [h]
   ext ⟨i,j⟩ ⟨k,l⟩
@@ -417,7 +417,7 @@ theorem split_left (m n : ℕ) (α : ℝ) :
   rw [Fin.sum_univ_castSucc, split_add, split_sum]
   have hs : lineTerm α (Fin.castAdd (n+1) (Fin.last m)) = seam m n α := by
     have h : (Fin.castAdd (n+1) (Fin.last m)).val+1 < m+1+(n+1) := by simp
-    rw [lineTerm, dif_pos h, seam]
+    rw [lineTerm, dite_eq_left h, seam]
     congr 1
   rw [hs]
   congr 1
@@ -426,7 +426,7 @@ theorem split_left (m n : ℕ) (α : ℝ) :
     have h₁ : j.castSucc.val+1 < m+1 := by simp
     have h₂ : (Fin.castAdd (n+1) j.castSucc).val+1 < m+1+(n+1) := by
       simp only [Fin.val_castAdd]; omega
-    rw [lineTerm, dif_pos h₂, lineTerm, dif_pos h₁]
+    rw [lineTerm, dite_eq_left h₂, lineTerm, dite_eq_left h₁]
     exact split_edge_left _ _ j.castSucc ⟨j.castSucc.val+1,h₁⟩
   simp_rw [h]
   rw [lineQ, Fin.sum_univ_castSucc, show lineTerm α (Fin.last m) = 0 by simp [lineTerm], add_zero]

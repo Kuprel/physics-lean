@@ -47,7 +47,7 @@ theorem lost (d : ι ≃ Fin (k+1)) (X : Matrix ι ι ℂ) :
   have hb : (block e X).trace = ∑ i : Fin k, X (d.symm i.succ) (d.symm i.succ) := by
     apply Finset.sum_congr rfl
     intro i _
-    simp [block_apply,inclusion,mul_apply,e,keep]
+    simp [block_apply,inclusion,Matrix.mul_apply,e,keep]
     rfl
   have he : (X * padN e 1).trace = (block e X).trace := by
     rw [pad_apply,block_apply,Matrix.mul_one,← Matrix.mul_assoc,trace_mul_cycle,

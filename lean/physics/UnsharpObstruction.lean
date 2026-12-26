@@ -20,7 +20,7 @@ theorem omissions : TestExtension.Subspaces O := by
   intro k hk x p hx hp read _
   let j : Fin (k+1) := ⟨1,by omega⟩
   have ne : (0 : Fin (k+1)) ≠ j := by simp [j,Fin.ext_iff]
-  exact (impossible (hx j) (hx 0) (hp 0) (by rw [read,if_neg ne]) (by rw [read,if_pos rfl])).elim
+  exact (impossible (hx j) (hx 0) (hp 0) (by rw [read,ite_eq_right ne]) (by rw [read,ite_eq_left rfl])).elim
 
 /-- The states and controls used to verify ClosedControls and PureTransport are the actual
 ones in the laboratory, at every positive size. -/
@@ -71,7 +71,7 @@ def physical : Prop :=
   E1 T ∧ E2 T ∧ E3 T ∧ E4 T
 
 theorem observations : physical :=
-  ⟨fun _ _ _ _ _ => rfl,fun _ d => d.property,⟨1,one_pos,by simp⟩,
+  ⟨fun _ _ _ _ _ => rfl,fun _ d => d.val_nonneg,⟨1,one_pos,by simp⟩,
     fun _ _ => (finite_range _).bddBelow,ReconstructionObstruction.observations.2.2.2.2⟩
 
 /-- The laboratory meets the approximation clause and fails BitCompleteness

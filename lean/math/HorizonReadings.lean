@@ -39,7 +39,7 @@ theorem spontaneous (hc : 0 < c) (ha : 0 < a) (hw : 0 < ω) (g : ℝ) :
   have eq := RindlerThermometer.canonical hc ha hw
   dsimp only at eq
   rw [sub_eq_iff_eq_add] at eq
-  simp only [down, eq, LinearMap.add_apply, Module.End.one_apply, map_add,
+  simp only [down, eq, LinearMap.add_apply, one_apply_eq_self, map_add,
     map_one, Complex.add_re, Complex.one_re, number, occupation]
 
 /-- Least positive imaginary proper-time period of the worldline
@@ -120,7 +120,7 @@ theorem unequal_contacts (hc : 0 < c) (ha : 0 < a) (hw : 0 < ω) :
   have u := rates hc ha hw one_ne_zero
   rw [← u.2.2 _ (least_period hc ha)]
   intro eq
-  have e := (div_left_inj' u.2.1.ne').mp eq
+  have e := (div_left_inj₀ u.2.1.ne').mp eq
   have hu := u.1
   norm_num [up] at hu e
   linarith

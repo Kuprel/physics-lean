@@ -179,7 +179,7 @@ theorem way_mem {H : Type} [Group H] (S : Subgroup H) {x : Cell → H}
   classical
   let x' : Cell → S := fun e => if w : Within lo hi e then ⟨x e,h e w⟩ else 1
   have e : way x v b = way (fun e => S.subtype (x' e)) v b :=
-    way_same (fun f w => by simp only [x',dif_pos w,Subgroup.subtype_apply]) a a' k k'
+    way_same (fun f w => by simp only [x',dite_eq_left w,Subgroup.subtype_apply]) a a' k k'
   rw [e,← way_map]
   exact (way x' v b).2
 

@@ -41,7 +41,7 @@ theorem update_brick {m : ℕ} {v : Axis → ℤ} (h : v ∈ brick univ m) (a : 
   rw [mem_brick] at h ⊢
   intro i
   have b := h i
-  rw [if_pos (mem_univ i)] at b
+  rw [ite_eq_left (mem_univ i)] at b
   by_cases k : i = a
   · subst k
     simp [mem_others]
@@ -158,7 +158,7 @@ end
 
 theorem box_ends (c : Axis) (l r : ℤ) (X : Axis → ℤ) :
     X c - r ≤ (X - rad univ r) c ∧ (X + l • unit c + rad univ r) c ≤ X c + l + r := by
-  simp only [Pi.add_apply,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,unit_at,rad_univ,if_true,mul_one]
+  simp only [Pi.add_apply,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,unit_at,rad_univ,ite_true,mul_one]
   exact ⟨le_rfl,le_rfl⟩
 
 theorem _root_.Theory.WilsonTwist.hub_beam (m j : ℕ) (c : Axis) :

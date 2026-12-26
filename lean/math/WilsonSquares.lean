@@ -79,7 +79,7 @@ theorem frame_cord (hc : c ≠ a) : ‖(frame a m j y X c : Matrix N N ℂ) -
       (poles a m j y (X + wide m ^ j • unit c) 0)⁻¹ = cord (others a) m j y X c := by
     rw [poles_zero,poles_zero,zero_smul,add_zero,one_mul,inv_one,mul_one]
   simp only [z] at n
-  rw [frame,if_neg hc]
+  rw [frame,ite_eq_right hc]
   refine n.trans (le_of_eq (expect_congr rfl fun s _ => ?_))
   rw [norm_sub_rev,drag]
 
@@ -95,7 +95,7 @@ theorem frame_plane : square (wide m ^ j) (fun c X => frame a m j y X c) X a c �
   let F' := frame a m j y (X + ℓ • unit a) c
   let K := cord (others a) m j y X c
   let K' := cord (others a) m j y (X + ℓ • unit a) c
-  have e (Y : Axis → ℤ) : frame a m j y Y a = poles a m j y Y ℓ := if_pos rfl
+  have e (Y : Axis → ℤ) : frame a m j y Y a = poles a m j y Y ℓ := ite_eq_left rfl
   have t1 := dist_tri (p * F') (p * K') (F * p')
   have t2 := dist_tri (p * K') (K * p') (F * p')
   have d1 : ‖((p * F' : Uni N) : Matrix N N ℂ) - (p * K' : Uni N)‖ =

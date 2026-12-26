@@ -73,7 +73,7 @@ theorem compare (y : ℚ) :
     exact ⟨i,fun z => by simpa [F] using l z,fun z => by simpa [F] using r z⟩
   have a : Table F u δ (shift δ A y) := by
     intro i j
-    simp only [F,ContinuousMap.sub_apply,ContinuousMap.const_apply,shift]
+    simp only [F,sub_apply,ContinuousMap.const_apply,shift]
     push_cast
     rw [show (A i j:ℝ) - y + 3*δ - (f (u i*u j) - (y - 3*δ)) =
       A i j - f (u i*u j) by ring]
@@ -81,7 +81,7 @@ theorem compare (y : ℚ) :
   have e : (∫ x, F x ∂μ) = (∫ x, f x ∂μ) - ((y:ℝ) - 3*δ) := by
     have l : Integrable f μ :=
       f.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    simp only [F,ContinuousMap.sub_apply,ContinuousMap.const_apply]
+    simp only [F,sub_apply,ContinuousMap.const_apply]
     rw [integral_sub l (integrable_const _),integral_const,probReal_univ,one_smul]
   constructor
   · intro yes
@@ -104,6 +104,7 @@ theorem error (k : ℕ) :
     have p : 0 < (δ:ℝ) := by exact_mod_cast d
     rw [abs_le] at ih ⊢
     rw [center]
+    dsimp only
     rw [pow_succ,← div_div]
     split
     next a =>

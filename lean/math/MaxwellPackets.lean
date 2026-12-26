@@ -138,7 +138,7 @@ theorem overlap {ε : ℝ} (he : 0 < ε) (l r : ℝ) (b : Bool) (i j : Fin 3) :
     simp_rw [product ε l r b i j]
     rw [integral_prod_mul (fun p : ℝ × ℝ => (radial i p : ℂ) * radial j p *
       wave (-(ε:ℂ) * Complex.I) (r-l) p) (PhotonMoments.harmonic (order b j - order b i)),
-      angular, if_neg hn, mul_zero]
+      angular, ite_eq_right hn, mul_zero]
 
 open Filter Topology
 

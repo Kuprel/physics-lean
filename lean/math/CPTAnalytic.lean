@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Holomorphic uniqueness from a real open set of configurations -/
 namespace Theory.CPT

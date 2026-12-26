@@ -22,6 +22,7 @@ def spaceSq (p : Four) := (p 1)^2 + (p 2)^2 + (p 3)^2
 def spatial (p v : Four) := p 1 * v 1 + p 2 * v 2 + p 3 * v 3
 
 theorem closed : IsClosed cone := by
+  rw [cone,Set.ofPred_and]
   apply IsClosed.inter (isClosed_le continuous_const (continuous_apply 0))
   have c : Continuous Wigner.interval := by unfold Wigner.interval; fun_prop
   exact isClosed_le c (continuous_const (y := (0 : ℝ)))

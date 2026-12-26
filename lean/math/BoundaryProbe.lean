@@ -32,7 +32,7 @@ theorem dephasing (hstar : Pᴴ = P) (hsq : P * P = P) (hne : P ≠ 0) (hproper 
       ∀ T, P * T = T * P → kept V T = T := by
   let L : Bool → Matrix K K ℂ := fun i => if i then P else 1 - P
   have comp : (∑ i, (L i)ᴴ * L i) = 1 := by
-    simp only [L,Fintype.sum_bool,if_true,Bool.false_eq_true,if_false,conjTranspose_sub,
+    simp only [L,Fintype.sum_bool,ite_true,Bool.false_eq_true,ite_false,conjTranspose_sub,
       conjTranspose_one,hstar,Matrix.sub_mul,Matrix.one_mul,Matrix.mul_sub,Matrix.mul_one,hsq]
     abel
   let V := Stinespring.stack L
@@ -51,7 +51,7 @@ theorem dephasing (hstar : Pᴴ = P) (hsq : P * P = P) (hne : P ≠ 0) (hproper 
   intro T h
   have r : kept V T = evolve L T := (Stinespring.dilation (channel comp) rfl).discard T
   rw [r,evolve,Fintype.sum_bool]
-  simp only [L,if_true,Bool.false_eq_true,if_false,conjTranspose_sub,conjTranspose_one,hstar,
+  simp only [L,ite_true,Bool.false_eq_true,ite_false,conjTranspose_sub,conjTranspose_one,hstar,
     Matrix.sub_mul,Matrix.one_mul,Matrix.mul_sub,Matrix.mul_one,h,Matrix.mul_assoc,hsq]
   abel
 

@@ -61,7 +61,7 @@ theorem dense : Dense {u : H | ∃ ψ, Core ψ ∧ state ψ = u} := by
   rintro u ⟨f, he, hc, hs⟩
   let ψ := hc.toSchwartzMap hs
   refine ⟨ψ, hc, Lp.ext ?_⟩
-  exact (ψ.coeFn_toLp 2 volume).trans he.symm
+  exact (ψ.coeFn_toLp two_ne_zero volume).trans he.symm
 
 end
 end Theory.PacketDomain

@@ -53,8 +53,8 @@ theorem theta_mul {N : ℕ} (a : Fin N) (F G : Poly N) :
 theorem theta_X {N : ℕ} (a i : Fin N) : theta a (X i : Poly N) = if i = a then X a else 0 := by
   rw [theta_apply]
   by_cases h : i = a
-  · rw [if_pos h, h, pderiv_X_self, mul_one]
-  · rw [if_neg h, pderiv_X_of_ne h, mul_zero]
+  · rw [ite_eq_left h, h, pderiv_X_self, mul_one]
+  · rw [ite_eq_right h, pderiv_X_of_ne h, mul_zero]
 
 /-- `ϑ_a` multiplies the monomial `x^α` by `α_a`. -/
 theorem theta_monomial {N : ℕ} (a : Fin N) (α : Fin N →₀ ℕ) (c : ℚ) :
@@ -83,11 +83,11 @@ theorem sum_theta_X_mul {N : ℕ} (i : Fin N) (G : Fin N → Poly N) :
     intro c
     rw [theta_X]
     by_cases hic : i = c
-    · rw [if_pos hic, if_pos hic, hic]
-    · rw [if_neg hic, if_neg hic, zero_mul]
+    · rw [ite_eq_left hic, ite_eq_left hic, hic]
+    · rw [ite_eq_right hic, ite_eq_right hic, zero_mul]
   have h' : ∑ c, theta c (X i : Poly N) * G c = ∑ c, if i = c then X i * G i else 0 :=
     Finset.sum_congr rfl fun c _ => h c
-  rw [h', Finset.sum_ite_eq, if_pos (Finset.mem_univ i)]
+  rw [h', Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ i)]
 
 /-! ## The operator `euler` -/
 

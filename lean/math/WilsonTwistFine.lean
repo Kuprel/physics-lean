@@ -101,7 +101,7 @@ theorem thins_tilt (he : e ≠ a) : level q ((thins a m j y s (v,e) : Matrix N N
       (WilsonTwistStep.lift a m j y s (v + unit e))⁻¹ = _
     rw [r,WilsonTwistStep.lift,WilsonTwistStep.lift,smul_add,add_comm (s • unit a)]
     group
-  rw [k,k,gap_right q,gap_left q,tilt,if_neg he,poles_zero,poles_zero,inv_one,mul_one,one_mul,zero_smul,add_zero,
+  rw [k,k,gap_right q,gap_left q,tilt,ite_eq_right he,poles_zero,poles_zero,inv_one,mul_one,one_mul,zero_smul,add_zero,
     level_sub_rev]
   rfl
 

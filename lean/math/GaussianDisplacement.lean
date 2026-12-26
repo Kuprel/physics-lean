@@ -15,13 +15,12 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsGaussian μ]
   (h : Centered μ) (X : StrongDual ℝ E)
 
-omit [BorelSpace E] in
 include h in
 theorem moment (s : ℝ) : mgf X μ s = exp (Var[X; μ] * s^2/2) := by
-  rw [mgf_gaussianReal (IsGaussian.map_eq_gaussianReal X),h X,zero_mul,zero_add,
+  rw [mgf_gaussianReal ⟨X.continuous.measurable.aemeasurable,IsGaussian.map_eq_gaussianReal X⟩,
+    h X,zero_mul,zero_add,
     Real.coe_toNNReal _ (variance_nonneg X μ)]
 
-omit [BorelSpace E] in
 include h in
 theorem integrable (s : ℝ) : Integrable (fun x => exp (s * X x)) μ := by
   by_contra bad
@@ -66,7 +65,7 @@ theorem translate (s : ℝ) :
   have : IsProbabilityMeasure (μ.tilted (fun x => s * X x)) :=
     isProbabilityMeasure_tilted (integrable h X s)
   have : IsProbabilityMeasure (μ.map (fun x => x + s • v)) :=
-    Measure.isProbabilityMeasure_map (by fun_prop)
+    inferInstance
   apply Measure.ext_of_charFunDual
   ext1 Y
   have all : integrableExpSet (⇑Y) (μ.map (fun x => x + s • v)) = Set.univ := by

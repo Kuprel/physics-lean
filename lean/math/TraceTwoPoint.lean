@@ -54,7 +54,7 @@ def twoPoint (n p : ℕ) : ℝ :=
 
 theorem twoPoint_eq (hn : p ≤ n) (hp : 1 < p) : twoPoint n p = (p:ℝ)^2 / mass n p := by
   have h : (p:ℝ) - 1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hp.ne')
-  rw [twoPoint,if_pos hn,← ratio_rising,← ratio_rising,← telescope n (by omega),
+  rw [twoPoint,ite_eq_left hn,← ratio_rising,← ratio_rising,← telescope n (by omega),
     mul_comm ((p:ℝ)-1),mul_div_mul_right _ _ h]
 
 theorem twoPoint_pos (hn : p ≤ n) (hp : 1 < p) : 0 < twoPoint n p := by

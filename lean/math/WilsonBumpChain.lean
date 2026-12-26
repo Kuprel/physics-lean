@@ -166,7 +166,7 @@ theorem trek_alone {H : Type} [Group H] (x : Cell → H) {b : Axis → ℤ} {c :
 theorem way_unit {H : Type} [Group H] (x : Cell → H) (v : Axis → ℤ) (c : Axis) :
     way x v (unit c) = x (v,c) := by
   rw [way,trek_alone x (c := c) _ (List.nodup_finRange _) (List.mem_finRange c)
-    fun i hi => by rw [unit_apply,if_neg hi],unit_apply,if_pos rfl,leg_one]
+    fun i hi => by rw [unit_apply,ite_eq_right hi],unit_apply,ite_eq_left rfl,leg_one]
 
 /-- **The changed link in the gauge of the comb.** -/
 theorem start_bump {u v w τ : Cell → Uni N} {g : Uni N} {l : Cell} (hl : l.2 ∈ A) (hu : u l = τ l)
@@ -196,21 +196,21 @@ theorem start_bump {u v w τ : Cell → Uni N} {g : Uni N} {l : Cell} (hl : l.2 
     rw [inv_inv,← smul_neg,neg_sub]
   · intro e he k
     have el : e ≠ l := fun q => k (q ▸ hn)
-    exact ⟨(off e el).1,(off e el).2,if_neg el⟩
-  · rw [sum_eq_single_of_mem l hn fun e _ he => by rw [if_neg he,zero_smul,norm_zero]]
-    rw [if_pos rfl,one_smul,norm_smul,Real.norm_of_nonneg (by norm_num)]
+    exact ⟨(off e el).1,(off e el).2,ite_eq_right el⟩
+  · rw [sum_eq_single_of_mem l hn fun e _ he => by rw [ite_eq_right he,zero_smul,norm_zero]]
+    rw [ite_eq_left rfl,one_smul,norm_smul,Real.norm_of_nonneg (by norm_num)]
     have x := norm_sub_le ((g' : Matrix N N ℂ) - 1) (((g'⁻¹ : Uni N) : Matrix N N ℂ) - 1)
     rw [sub_sub_sub_cancel_right,norm_inv_sub_one,a] at x
     linarith only [x]
   · rw [sum_eq_single_of_mem l hn fun e _ he => by
-      rw [if_neg he,(off e he).1,(off e he).2,zero_smul,sub_self,sub_zero,add_zero,norm_zero,add_zero]]
-    rw [if_pos rfl,one_smul,eu,ev,ew,Submonoid.coe_one,half_turn,half_turn_inv]
+      rw [ite_eq_right he,(off e he).1,(off e he).2,zero_smul,sub_self,sub_zero,add_zero,norm_zero,add_zero]]
+    rw [ite_eq_left rfl,one_smul,eu,ev,ew,Submonoid.coe_one,half_turn,half_turn_inv]
     have x := turn_square_le g'
     rw [a] at x
     linarith only [x]
   · rw [sum_eq_single_of_mem l hn fun e _ he => by
-      rw [if_neg he,(off e he).1,(off e he).2,zero_smul,mul_zero,sub_zero,two_smul,sub_self,norm_zero]]
-    rw [if_pos rfl,one_smul,eu,ev,ew,Submonoid.coe_one,turn_second,norm_neg]
+      rw [ite_eq_right he,(off e he).1,(off e he).2,zero_smul,mul_zero,sub_zero,two_smul,sub_self,norm_zero]]
+    rw [ite_eq_left rfl,one_smul,eu,ev,ew,Submonoid.coe_one,turn_second,norm_neg]
     have x := turn_square_le g'
     rw [a] at x
     have y := (norm_mul_le _ _).trans (mul_le_mul x x (norm_nonneg _) (by positivity))

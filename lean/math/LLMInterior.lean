@@ -34,10 +34,10 @@ theorem interior_data {f : ℂ → ℝ} (hf : Continuous f) (hb : ∀ z, f z ∈
     h.mono' (c.mul hf).aestronglyMeasurable (ae_of_all _ fun z => by
       rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (kernel_nonneg _ _ _) (hb z).1)]
       exact mul_le_of_le_one_right (kernel_nonneg _ _ _) (hb z).2)
-  have a := integral_pos_of_integrable_nonneg_nonzero (c.mul hf) g
+  have a := integral_pos_of_integrable_nonneg_ne_zero (c.mul hf) g
     (fun z => mul_nonneg (kernel_nonneg _ _ _) (hb z).1) (x := p)
     (mul_pos (kernel_pos _ hy _) hp).ne'
-  have b := integral_pos_of_integrable_nonneg_nonzero (c.sub (c.mul hf)) (h.sub g)
+  have b := integral_pos_of_integrable_nonneg_ne_zero (c.sub (c.mul hf)) (h.sub g)
     (fun z => sub_nonneg.mpr (mul_le_of_le_one_right (kernel_nonneg _ _ _) (hb z).2))
     (x := q) (sub_pos.mpr (mul_lt_of_lt_one_right (kernel_pos _ hy _) hq)).ne'
   simp only [Pi.sub_apply, Pi.mul_apply, integral_sub h g, kernel_mass x hy] at b

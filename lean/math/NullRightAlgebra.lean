@@ -28,8 +28,8 @@ theorem probe_shift (C D : Cut) (ℏ : ℝ) (z : ℂ) (w a b : ℝ) (n : ℕ)
   filter_upwards [probe_ae C ℏ z w a n,probe_ae D ℏ z (w-b) a n] with p i j
   rw [i,j]
   by_cases k : p.2 ∈ window z n
-  · rw [if_pos k,if_pos k,h _ k,show C.height p.2 + b + (w-b) = C.height p.2 + w by ring]
-  rw [if_neg k,if_neg k]
+  · rw [ite_eq_left k,ite_eq_left k,h _ k,show C.height p.2 + b + (w-b) = C.height p.2 + w by ring]
+  rw [ite_eq_right k,ite_eq_right k]
 
 end
 end Theory.NullStress

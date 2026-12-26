@@ -62,8 +62,8 @@ theorem j_injective : Function.Injective j := by
   intro f g e
   apply DFunLike.coe_injective
   apply (f.continuous.ae_eq_iff_eq volume g.continuous).mp
-  have ef : ⇑(j f) =ᵐ[volume] ⇑f := f.coeFn_toLp _ _
-  exact (e ▸ ef.symm : ⇑f =ᵐ[volume] ⇑(j g)).trans (g.coeFn_toLp _ _)
+  have ef : ⇑(j f) =ᵐ[volume] ⇑f := f.coeFn_toLp two_ne_zero _
+  exact (e ▸ ef.symm : ⇑f =ᵐ[volume] ⇑(j g)).trans (g.coeFn_toLp two_ne_zero _)
 
 variable {a : ℝ} (ha : 0 < a)
 

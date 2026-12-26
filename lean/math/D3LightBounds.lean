@@ -36,7 +36,7 @@ theorem lower_weight (d : 2 ≤ q) (h : q ≤ N) :
 
 theorem bare_upper (d : 0 < q) (h : q ≤ N) :
     bare N q ≤ (q:ℝ) * (N+1).ascFactorial q := by
-  rw [bare,if_neg d.ne']
+  rw [bare,ite_eq_right d.ne']
   calc
     _ ≤ ∑ _ ∈ Ico (N-q) N, ((N+1).ascFactorial q:ℝ) := by
       apply sum_le_sum

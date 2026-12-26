@@ -109,7 +109,7 @@ theorem continuous (k : ℕ) : Continuous (linear ht hs k) := by
   have z : Tendsto (fun P : source k => cost P.val ^ 2 * gauss 512 (k+k)) (𝓝 0) (𝓝 0) := by
     have e : cost (0 : Joint k) = 0 := by simp [cost,SchwartzMoves.cost]
     simpa only [Submodule.coe_zero,e,zero_pow (by decide : 2 ≠ 0),zero_mul,Function.comp_apply]
-      using (((c.comp continuous_subtype_val).tendsto (0 : source k)).pow 2).mul_const
+      using (((c.comp continuous_subtypeVal).tendsto (0 : source k)).pow 2).mul_const
         (gauss 512 (k+k))
   apply Metric.tendsto_nhds.mpr
   intro ε p

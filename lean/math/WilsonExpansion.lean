@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Extracting an area factor from a finite Wilson integral
@@ -43,7 +44,7 @@ theorem slope_diff (A : C(Ω,ℝ)) : DifferentiableAt ℝ (dslope (weight A) 0) 
   have h : AnalyticAt ℝ (weight A) 0 :=
     (exp_analytic _).comp (analyticAt_id.smul analyticAt_const)
   obtain ⟨p,hp⟩ := h
-  exact hp.has_fpower_series_dslope_fslope.analyticAt.differentiableAt
+  exact hp.dslope_fslope.analyticAt.differentiableAt
 
 omit [MeasurableSpace Ω] [BorelSpace Ω] in
 theorem slope_zero (A : C(Ω,ℝ)) : dslope (weight A) 0 0 = A := by

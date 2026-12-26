@@ -56,7 +56,7 @@ theorem mem (v : Tangent D p) : sampleRate D p v.val ∈ profiles D := by
   have e : directions D p ≤ (profiles D).comap (sampleRate D p) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨c,rfl⟩
-    exact (profiles D).closed_of_finiteDimensional.mem_of_tendsto (limit b c)
+    exact (profiles D).isClosed_of_finiteDimensional.mem_of_tendsto (limit b c)
       (Eventually.of_forall fun t => (slope c t).property)
   exact e v.property
 

@@ -48,7 +48,8 @@ theorem bf_bound {k : ℝ} (hk : 2 ≤ k) (c : Branch) :
   · norm_num [offset]
     constructor
     · nlinarith
-    exact ⟨fun e => by exfalso; nlinarith,fun e => nomatch e.1⟩
+    intro e
+    nlinarith
 
 variable {k : ℕ}
 

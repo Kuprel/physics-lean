@@ -30,7 +30,7 @@ theorem mix {X Y : Pair} {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
 
 theorem sufficient {X : Pair} (hx : Both X) : Separable X := by
   induction hcx : complexity X using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : 2 ≤ dimNull X
     · exact low hx h
     by_cases g : 2 ≤ dimNull (pt X)

@@ -779,7 +779,6 @@ theorem Evolution.forward_deriv {A : Type*} [CStarAlgebra A] {K U : ℝ → A}
       (Complex.I • br (K t) (adj (star (U t)) x)) t := by
   simp only [adj,star_star]
   convert ((e.der t).mul_const x).mul (e.der t).star using 1
-  · rfl
   simp only [br,star_smul,star_mul,(e.sa t).star_eq,Complex.star_def,
     Complex.conj_I,neg_smul,mul_neg,mul_smul_comm,smul_mul_assoc,
     mul_assoc]
@@ -1012,13 +1011,13 @@ theorem small_time (k : ℕ) {t : ℝ} (ht : 32*t ≤ k) :
       (Real.pow_div_factorial_le_exp a a0 16)
   have u : Real.exp (3/5) ≤ 2 := by
     have v : Real.exp (3/5)^5 ≤ 2^5 := by
-      rw [← Real.exp_nat_mul,show (↑(5:ℕ):ℝ)*(3/5)=(↑(3:ℕ):ℝ)*1 by norm_num,Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul,show (↑(5:ℕ):ℝ)*(3/5)=(↑(3:ℕ):ℝ)*1 by norm_num,Real.exp_natCast_mul]
       exact (pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_three.le 3).trans (by norm_num)
     exact le_of_pow_le_pow_left₀ (by decide : 5 ≠ 0) (by norm_num) v
   have m : Real.exp (17*t)*Real.exp a ≤ 2^k := by
     rw [← Real.exp_add]
     apply (Real.exp_le_exp.mpr (show 17*t+a ≤ (k:ℝ)*(3/5) by dsimp [a]; linarith [Nat.cast_nonneg (α:=ℝ) k])).trans
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     gcongr
   calc
     _ = Real.exp (17*t) * (20^16*a^16) := by unfold a;ring

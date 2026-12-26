@@ -17,7 +17,7 @@ def applyOp (A : Block M) (v : State M) :=
 
 theorem unitary_bound {U : Block M} (h : U ∈ unitary (Block M)) (x : State M) :
     ‖applyOp U x‖ ≤ ‖x‖ := by
-  have a := U.l2_opNorm_mulVec x
+  have a : ‖applyOp U x‖ ≤ ‖U‖ * ‖x‖ := U.l2_opNorm_mulVec x.ofLp
   rw [CStarRing.norm_of_mem_unitary h,one_mul] at a
   exact a
 

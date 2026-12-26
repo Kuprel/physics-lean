@@ -63,7 +63,7 @@ theorem to_top (k : Fin (n+1)) : (spin hm n (tilt hm) (basis k)).1 0 ≠ 0 := by
 /-- The first column has no zero entries. -/
 theorem from_top (x : Bits n) : (spin hm n (tilt hm) (basis 0)).1 x ≠ 0 := by
   simp only [tilt_apply,basis_apply,weight_zero,mul_ite,mul_one,mul_zero,
-    Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   change (∏ i, mix (x i) 0) ≠ 0
   apply Finset.prod_ne_zero_iff.mpr
   intro i _

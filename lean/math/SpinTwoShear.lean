@@ -107,6 +107,8 @@ def LocalStationary (κ : ℝ) (H : Table) (Γ : Coeff) (x : Vec) : Prop :=
   TorsionFree (atEvent Γ x) ∧ ∀ P : Connection, TorsionFree P →
     HasDerivAt (fun t : ℝ => ev x (bulk κ H (Γ + t • liftConnection P))) 0 0
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 theorem local_stationary_iff {κ : ℝ} (hκ : κ ≠ 0) {H : Table} (Γ : Coeff)
     {x k : Vec} {h : Field} (hj : Jet H x k h) :
     LocalStationary κ H Γ x ↔ Stationary k h (atEvent Γ x) := by

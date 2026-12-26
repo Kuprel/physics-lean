@@ -90,7 +90,7 @@ theorem change_stem (a : 2*k < c.val) (x : Site c) (v : Fin k → G.El)
   induction j with
   | zero => rfl
   | succ j h =>
-    by_cases u : j < 2*k <;> simp only [stemValue,h,u,dif_pos,dif_neg,not_false_eq_true]
+    by_cases u : j < 2*k <;> simp only [stemValue,h,u,dite_eq_left,dite_eq_right,not_false_eq_true]
     simp [change_else a x v _ (by decide : (0:Fin 5) ≠ 1)]
 
 theorem change_loop (a : 2*k < c.val) (x : Site c) (v : Fin k → G.El)

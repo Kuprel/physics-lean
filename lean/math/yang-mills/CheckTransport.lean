@@ -52,7 +52,7 @@ theorem transfer_eq (t : ℝ) (w : Raw C) :
     funext i
     apply Prod.ext
     · simp only [loc,PiLp.add_apply,PiLp.smul_apply,velocity_at,mem_past,sites,comp_apply]
-      by_cases p : time (w.get i).1 < 0 <;> simp only [if_pos,if_false,p,EuclideanData.along_eq,smul_zero,add_zero]
+      by_cases p : time (w.get i).1 < 0 <;> simp only [ite_eq_left,ite_false,p,EuclideanData.along_eq,smul_zero,add_zero]
     · rfl
   rw [e]
   exact read_ofFn _ _ _
@@ -69,10 +69,10 @@ theorem transfer_split (t L : ℝ) (d : 0 ≤ L) (f : w ∈ Future C) (D : Wilso
     have j : time z.1 < 0 := by
       rw [← e,flip_time]
       exact neg_lt_zero.mpr (f.2 y (List.mem_reverse.mp hy))
-    exact Prod.ext (if_pos j) rfl
+    exact Prod.ext (ite_eq_left j) rfl
   · conv_rhs => rw [← List.map_id (shift L w)]
     exact List.map_congr_left fun z hz => Prod.ext
-      (if_neg (not_lt.mpr ((shift_future f d).2 _ (List.mem_map_of_mem hz)).le)) rfl
+      (ite_eq_right (not_lt.mpr ((shift_future f d).2 _ (List.mem_map_of_mem hz)).le)) rfl
 
 def joined (D : WilsonData B C) (w : Raw C) (L : ℝ) := reflected D w ++ shift L w
 

@@ -131,12 +131,12 @@ theorem transfer_abs {C : Type} [Fintype C] (P : FluxPump.Profile C) (n : ℕ) (
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => P.positive _ _ i j x
   by_cases hq : q < 0
   · have neg (x : C) : transfer P n q x ≤ 0 := by
-      simp only [transfer, FluxPump.flux, hq, if_true, neg_neg, hz]
+      simp only [transfer, FluxPump.flux, hq, ite_true, neg_neg, hz]
       exact mul_nonpos_of_nonneg_of_nonpos (by linarith) (sub_nonpos.mpr (hp x))
     simp_rw [abs_of_nonpos (neg _)]
     rw [Finset.sum_neg_distrib, FluxPump.total, abs_of_neg hq, neg_mul]
   · have pos (x : C) : 0 ≤ transfer P n q x := by
-      simp only [transfer, FluxPump.flux, hq, if_false, hz, mul_one, sub_zero]
+      simp only [transfer, FluxPump.flux, hq, ite_false, hz, mul_one, sub_zero]
       exact mul_nonneg (le_of_not_gt hq) (hp x)
     simp_rw [abs_of_nonneg (pos _)]
     rw [FluxPump.total, abs_of_nonneg (le_of_not_gt hq)]
@@ -187,7 +187,7 @@ theorem controlled_matter (l : List Kind) (u : ℝ) :
     simp only [AnomalyTraces.weights, one_mul, add_zero, sub_zero]
     apply Controlled.mul
     by_cases hc : k.colours = 3 <;> by_cases hw : k.partners = 2 <;>
-      simp only [hc, hw, if_true, if_false] <;>
+      simp only [hc, hw, ite_true, ite_false] <;>
       repeat' first | apply Controlled.add | apply controlled_transfer
 
 theorem charge_norm (l : List Kind) (u : ℝ) :

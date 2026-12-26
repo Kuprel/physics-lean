@@ -85,7 +85,7 @@ theorem support_volume (R : ℝ) (f : Test) : measure R (tsupport f) < ⊤ := by
   rw [measure,Measure.map_apply cp.measurable mf,withDensity_apply _ pre,
     Measure.restrict_restrict pre]
   apply lt_of_le_of_lt (lintegral_mono_set sub)
-  exact (lintegral_ofReal_le_lintegral_enorm _).trans_lt
+  exact (lintegral_ofReal_le_lintegral_eNorm _).trans_lt
     (den.integrableOn_compact (μ := volume) compact).2
 
 def size (n : ℕ) : ℝ := 1 / (n+1:ℝ)
@@ -187,9 +187,10 @@ theorem remainder_integrable {f g : Test} (hf : tsupport f ⊆ L.box)
     have c := (L.shape _ (hf hz.1) _ (hg hz.2)).2.2.2.continuousAt
     exact (((Complex.continuous_ofReal.comp (f.continuous.comp continuous_fst)).mul
       (Complex.continuous_ofReal.comp (g.continuous.comp continuous_snd))).continuousAt.mul c).continuousWithinAt
+  have sigma : SFinite (measure R) := by unfold measure; infer_instance
   apply (integrableOn_iff_integrable_of_support_subset supp).mp
   exact cont.integrableOn_of_subset_isCompact compact compact.measurableSet Subset.rfl
-    (Measure.prod_prod_le _ _ |>.trans_lt
+    (Measure.prod_prod _ _ |>.trans_lt
       (ENNReal.mul_lt_top (support_volume R f) (support_volume R g))).ne
 
 def smear (R : ℝ) (f g : Test) (K : Event × Event → ℂ) : ℂ :=

@@ -114,7 +114,7 @@ theorem spacelike (y : Four) (hy : 0 < SpinStatistics.interval y) :
   obtain ⟨A,hA⟩ := SpacelikeModes.align y hy
   refine ⟨A,hA,fun x hx ε => ?_⟩
   rw [packet_mode ε _ true hx, Matrix.mul_smul, Matrix.smul_mul,
-    ← mode_covariant A, hA, if_pos rfl]
+    ← mode_covariant A, hA, ite_eq_left rfl]
 
 end
 end Theory.PhotonPolarization

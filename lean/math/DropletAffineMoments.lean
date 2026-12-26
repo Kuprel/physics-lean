@@ -45,7 +45,7 @@ theorem brackets (hn : 0 < N) :
 
 theorem step (hn : 0 < N) (v : V) : A (C v) = v + C (A v) := by
   have b := DFunLike.congr_fun (h.brackets hn).1 v
-  simp only [LinearMap.sub_apply,Module.End.mul_apply,Module.End.one_apply] at b
+  simp only [LinearMap.sub_apply,mul_apply_eq_comp,one_apply_eq_self] at b
   exact sub_eq_iff_eq_add.mp b
 
 theorem pair (hn : 0 < N) : A (C (C Ω)) = (2:ℂ) • C Ω := by
@@ -53,11 +53,11 @@ theorem pair (hn : 0 < N) : A (C (C Ω)) = (2:ℂ) • C Ω := by
 
 theorem mixed (hn : 0 < N) : A (R Ω) = (2:ℂ) • C Ω := by
   have b := DFunLike.congr_fun (h.brackets hn).2.1 Ω
-  simpa only [LinearMap.sub_apply,Module.End.mul_apply,h.lower1,map_zero,sub_zero,
+  simpa only [LinearMap.sub_apply,mul_apply_eq_comp,h.lower1,map_zero,sub_zero,
     LinearMap.smul_apply] using b
 
 theorem centered (hn : 0 < N) : A (relative C R Ω) = 0 := by
-  rw [relative,LinearMap.sub_apply,Module.End.mul_apply,map_sub,h.mixed hn,h.pair hn,sub_self]
+  rw [relative,LinearMap.sub_apply,mul_apply_eq_comp,map_sub,h.mixed hn,h.pair hn,sub_self]
 
 theorem orthogonal {v : V} (p : A v = 0) : ⟪j (C (C Ω)),j v⟫_ℂ = 0 := by
   rw [h.adjoint1,p,map_zero,inner_zero_right]
@@ -69,7 +69,7 @@ theorem projection (hn : 0 < N) {v : V} (p : A v = 0) :
     rw [map_sub,h.centered hn,p,sub_self])
   rw [map_sub] at t
   have e : j (R Ω) - j v = j (C (C Ω)) + (j (relative C R Ω) - j v) := by
-    rw [relative,LinearMap.sub_apply,Module.End.mul_apply,map_sub]
+    rw [relative,LinearMap.sub_apply,mul_apply_eq_comp,map_sub]
     abel
   rw [e,norm_add_sq (𝕜 := ℂ),t]
   simp
@@ -84,7 +84,7 @@ theorem pair_norm (hn : 0 < N) : ‖j (C (C Ω))‖^2 = 2 := by
 
 theorem bare_norm (hn : 0 < N) : ‖j (R Ω)‖^2 = 2*(N:ℝ)^2 := by
   have b := DFunLike.congr_fun (h.brackets hn).2.2 Ω
-  simp only [LinearMap.sub_apply,Module.End.mul_apply,h.lower2,map_zero,sub_zero,
+  simp only [LinearMap.sub_apply,mul_apply_eq_comp,h.lower2,map_zero,sub_zero,
     LinearMap.smul_apply,h.bottom,smul_smul,disk_value] at b
   have t := h.adjoint2 Ω (R Ω)
   rw [b,map_smul,inner_smul_right,inner_self_eq_norm_sq_to_K,

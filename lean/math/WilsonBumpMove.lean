@@ -142,7 +142,7 @@ theorem trek_small {b : Axis → ℤ} {M : ℕ} (hb : ∀ i, |b i| ≤ M) (ε0 :
       · exact a' i
     have one := leg_small_int (hb c) ε0 h a a' t t'
     have two := ih nd t t' fun i hi => by
-      rw [e,if_neg (show ¬i = c from fun j => hc (j ▸ hi))]
+      rw [e,ite_eq_right (show ¬i = c from fun j => hc (j ▸ hi))]
       exact k i (List.mem_cons_of_mem c hi)
     rw [trek,List.length_cons]
     rw [Nat.cast_add,Nat.cast_one,add_mul,one_mul]

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Local averages of Hilbert space valued functions
@@ -40,7 +41,7 @@ theorem regular_bump (n : ℕ) : Continuous (bump a n) :=
     (continuous_const.sub ((continuous_id.dist continuous_const).pow 2))
 
 theorem mass_pos (n : ℕ) : 0 < ∫ y, bump a n y ∂μ := by
-  refine (regular_bump a n).integral_pos_of_hasCompactSupport_nonneg_nonzero
+  refine (regular_bump a n).integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (.of_compactSpace _) (fun _ => expNegInvGlue.nonneg _) (x := a) ?_
   apply (expNegInvGlue.pos_of_pos _).ne'
   simpa using pow_pos (radius_pos n) 2

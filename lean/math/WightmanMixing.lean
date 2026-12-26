@@ -37,7 +37,7 @@ theorem mixing (h : Cluster w a) (x y : M.F) :
     apply LipschitzWith.of_dist_le_mul
     intro u v
     rw [dist_eq_norm,← inner_sub_right,← map_sub,dist_eq_norm]
-    simpa only [LinearIsometryEquiv.norm_map,coe_nnnorm] using
+    simpa only [LinearIsometryEquiv.norm_map,coe_nnNorm] using
       norm_inner_le_norm (𝕜 := ℂ) (M.j z) (D.U (a n) (u-v))
   refine M.dense.induction_on y (second.isClosed_setOfPred_tendsto
     (f := fun u => ⟪M.j z,(Ω M).val⟫_ℂ * ⟪(Ω M).val,u⟫_ℂ) (by fun_prop)) ?_

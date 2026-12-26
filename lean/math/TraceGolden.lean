@@ -149,7 +149,7 @@ theorem tendsto_pow [Nontrivial A] {q : ℝ → A} {x : A} (q0 : q 0 = 1) (hq : 
   have k := norm_pow_sub_le B1 a1 b1 (2^n)
   rw [← e] at k
   refine k.trans_eq ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   simp only [Function.comp_apply,zero_add,Pi.sub_apply,q0,zero_smul,NormedSpace.exp_zero,sub_self,sub_zero]
   rw [_root_.norm_smul,norm_inv,Real.norm_of_nonneg r0]
   push_cast

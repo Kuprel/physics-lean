@@ -49,8 +49,8 @@ theorem flip_dist (x y : Spacetime) : ‖flip x - flip y‖ = ‖x-y‖ := by
   apply Finset.sum_congr rfl
   intro i _
   by_cases a : i = timeAxis
-  · simp only [PiLp.sub_apply,flip,if_pos a,neg_sub_neg,norm_sub_rev]
-  · simp only [PiLp.sub_apply,flip,if_neg a]
+  · simp only [PiLp.sub_apply,flip,ite_eq_left a,neg_sub_neg,norm_sub_rev]
+  · simp only [PiLp.sub_apply,flip,ite_eq_right a]
 
 theorem Spread.moved (a : Spread c w) (x : Spacetime) : Spread c (move x w) := by
   rw [Spread,move,List.pairwise_map]

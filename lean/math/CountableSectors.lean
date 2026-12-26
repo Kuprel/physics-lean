@@ -37,7 +37,7 @@ theorem minimum (compact : IsCompact (range ρ)) (z : V) :
   have pos : 0 ≤ B := (norm_nonneg _).trans (bound _ (mem_range_self (1 : G)))
   have step (x y : V) : d x - d y ≤ B * dist x y := by
     have h : dist (ρ (g y) x) (ρ (g y) y) ≤ B * dist x y :=
-      ((ρ (g y)).lipschitz.dist_le_mul x y).trans
+      ((ρ (g y)).lipschitzWith.dist_le_mul x y).trans
         (mul_le_mul_of_nonneg_right (bound _ (mem_range_self (g y))) dist_nonneg)
     exact sub_le_iff_le_add.mpr ((low x (g y)).trans
       ((dist_triangle _ (ρ (g y) y) _).trans (add_le_add_left h _)))

@@ -82,9 +82,9 @@ theorem mem_leg {x : Axis → ℕ} {a : Axis} {t : ℕ} {e : Cell} (h : e ∈ (l
     subst k
     refine ⟨rfl,fun b hb => ?_,?_⟩
     · change (pos y + i • unit a) b = _
-      rw [Pi.add_apply,WilsonStaircase.unit_steps,if_neg hb,add_zero,pos,off b hb]
+      rw [Pi.add_apply,WilsonStaircase.unit_steps,ite_eq_right hb,add_zero,pos,off b hb]
     change (pos y + i • unit a) a = _
-    rw [Pi.add_apply,WilsonStaircase.unit_steps,if_pos rfl,pos]
+    rw [Pi.add_apply,WilsonStaircase.unit_steps,ite_eq_left rfl,pos]
   unfold leg at h
   split_ifs at h with q
   · obtain ⟨i,hi,k⟩ := mem_lift h
@@ -198,13 +198,13 @@ theorem undo_ends (r : ℕ) (a : Step) : source (undo r a) = across r (target a)
   have fb := flip_base r (p,i)
   by_cases h : i = 1
   · subst h
-    rw [if_pos rfl] at fb
+    rw [ite_eq_left rfl] at fb
     have s := across_side r p
-    cases b <;> simp only [undo,source,target,flip_axis,fb,s,if_true,Bool.false_eq_true,if_false,
+    cases b <;> simp only [undo,source,target,flip_axis,fb,s,ite_true,Bool.false_eq_true,ite_false,
       and_self]
-  rw [if_neg h] at fb
+  rw [ite_eq_right h] at fb
   have s := across_add r p h
-  cases b <;> simp only [undo,source,target,flip_axis,fb,s,h,if_true,Bool.false_eq_true,if_false,
+  cases b <;> simp only [undo,source,target,flip_axis,fb,s,h,ite_true,Bool.false_eq_true,ite_false,
     Bool.not_true,Bool.not_false,and_self]
 
 theorem turnback_route (r : ℕ) {p q : Axis → ℤ} {l : List Step} (h : Route p l q) :

@@ -63,7 +63,7 @@ def inclusion {a b : ℕ} (h : a < b) :
         · exact le_rfl
       · rw [he,hg]
         exact Finset.sum_eq_zero fun i hi => by
-          rw [hf,dif_neg (not_lt.mpr (Finset.mem_filter.mp hi).2)]
+          rw [hf,dite_eq_right (not_lt.mpr (Finset.mem_filter.mp hi).2)]
     · rintro ⟨hy,hy'⟩
       rw [he] at hy'
       let v : Fin a → ℝ := fun i => C y (Fin.castLE h.le i)
@@ -165,9 +165,9 @@ theorem not_unique : ¬ BitAxioms.SureYesIsUnique simple := by
     have h0 : 0 ≤ g (tail x) := hx 1
     rw [neg_apply]; constructor <;> linarith
   have eq := hu (-g) 1 valid ⟨_,vertex 1,by simp [hv]⟩ _ (vertex 0) _ (vertex 2)
-    (by norm_num [hv]) (by norm_num [hv]; decide)
+    (by norm_num [hv]) (by norm_num [hv])
   have hh := congrArg (fun z : V => z 1) eq
-  norm_num [tail_apply,atom_entry] at hh; exact absurd hh (by decide)
+  norm_num [tail_apply,atom_entry] at hh
 
 /-- The number of allowed vertices of a classical face is the dimension
 of the smaller system's weighted span. -/
@@ -227,7 +227,7 @@ theorem endpoint (e : V →ᵃ[ℝ] ℝ) (h : ∀ a ∈ simple, 0 ≤ e a)
 
 theorem agree {x y : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1) :
     x * (1-y) + (1-x) * y = 0 ↔ (x = 0 ∧ y = 0) ∨ (x = 1 ∧ y = 1) := by
-  rw [add_eq_zero_iff_of_nonneg (mul_nonneg hx.1 (sub_nonneg.mpr hy.2))
+  rw [add_eq_zero_iff_of_nonneg_left (mul_nonneg hx.1 (sub_nonneg.mpr hy.2))
     (mul_nonneg (sub_nonneg.mpr hx.2) hy.1), mul_eq_zero,mul_eq_zero,
     sub_eq_zero,sub_eq_zero]
   grind

@@ -62,7 +62,7 @@ theorem trial_bound (h : l.val = 4*L) {s : ℕ}
   obtain ⟨i,j,k⟩ := b
   have w : InSlab (2*L) (f'' - r • f) := z.sub (by
     intro U V d
-    simp only [ContinuousMap.smul_apply,x U V d])
+    simp only [smul_apply,x U V d])
   have a' := rp_bound ν β h j y
   rw [← m] at a'
   refine eliminate v (rp_nonneg ν β h y) (rp_nonneg ν β h w)

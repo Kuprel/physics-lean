@@ -109,7 +109,7 @@ theorem at_free (k : x.table.Free) :
     x.matrix k.val.1 k.val.2 = x.table.bits x.word k := by
   change x.valid.complete _ _ _ = _
   rw [x.valid.at_pair x.word ⟨k.val,(mem_sdiff.mp k.property).1⟩]
-  exact dif_pos k.property
+  exact dite_eq_left k.property
 
 theorem carries_iff (e : Equiv.Perm V) :
     x.Carries y e ↔ reindexAlgEquiv ℝ ℝ e x.matrix = y.matrix := by

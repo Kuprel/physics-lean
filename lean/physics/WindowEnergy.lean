@@ -49,7 +49,7 @@ theorem negative :
     · exact ⟨0,by simp,le_rfl⟩
   · intro h
     have bad := h 1 0 0 0 one_pos (by norm_num) {p} isCompact_singleton
-    rw [setIntegral_dirac,if_pos (mem_singleton p)] at bad
+    rw [setIntegral_dirac,ite_eq_left (mem_singleton p)] at bad
     norm_num [observed,SpectralBoost.energy,p] at bad
 end
 end Theory.WindowEnergy

@@ -60,14 +60,14 @@ theorem axis_inner (l j : ℕ) (x y : Sphere) :
 
 theorem axis_norm (l : ℕ) (x : Sphere) : ‖axis l x‖ = 1 := by
   have d : (l:ℂ)+1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero l
-  rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), axis_inner, if_pos rfl, wave, cosine_self, zonal_pole,
+  rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), axis_inner, ite_eq_left rfl, wave, cosine_self, zonal_pole,
     Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one, div_self d,
     RCLike.one_re, Real.sqrt_one]
 
 theorem axis_orthonormal (x : Sphere) : Orthonormal ℂ (fun l => axis l x) := by
   constructor
   · exact fun l => axis_norm l x
-  · exact fun i j h => by simp only [axis_inner, if_neg h]
+  · exact fun i j h => by simp only [axis_inner, ite_eq_right h]
 
 end
 end Theory.Cylinder

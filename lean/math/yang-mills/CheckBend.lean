@@ -166,7 +166,7 @@ theorem bend_test_of_exponential (u : ExponentialBend C) :
   intro N t
   have y : Real.log 16 ≤ 2*(2*α)*(2*(k+1):ℕ) := by push_cast; linarith
   have b := pow_le_pow_left₀ (abs_nonneg _) t 2
-  rw [sq_abs,mul_pow,← Real.exp_nat_mul] at b
+  rw [sq_abs,mul_pow,← Real.exp_natCast_mul] at b
   unfold scaledBend
   apply (mul_le_mul (scale_exp C _ m (by positivity : 0 < 2*α) y) b
     (sq_nonneg _) (Real.exp_pos _).le).trans_eq

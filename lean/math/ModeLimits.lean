@@ -20,7 +20,7 @@ theorem square_iff (f : J → ℂ) : Memℓp f 2 ↔ Summable (fun j => ‖f j�
   simpa using memℓp_gen_iff (f := f) (p := 2) (by norm_num)
 
 theorem square_sum (f : Space J) : Summable (fun j => ‖f j‖^2) :=
-  (square_iff _).mp f.property
+  (square_iff _).mp (lp.memℓp f)
 
 theorem norm_squared (f : Space J) : ‖f‖^2 = ∑' j, ‖f j‖^2 := by
   simpa using lp.norm_rpow_eq_tsum (by norm_num : (0:ℝ) < (2 : ENNReal).toReal) f

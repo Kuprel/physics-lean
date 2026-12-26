@@ -33,7 +33,7 @@ theorem supports_of_falling (d : ∀ x, 0 < x → HasDerivAt p (-a x) x)
       (sub_nonneg.mpr h.le)
   · simp [h]
   obtain ⟨z,u,e⟩ := between y t hy h
-  have v := mul_le_mul_of_nonneg_right (m (lt_trans hy u.1) q u.2.le)
+  have v := mul_le_mul_of_nonneg_right (m (mem_Ioi.mpr ((mem_Ioi.mp hy).trans u.1)) q u.2.le)
     (sub_nonneg.mpr h.le)
   linarith only [e,v]
 

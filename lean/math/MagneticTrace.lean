@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Proper-time traces in a constant Abelian color background
@@ -19,11 +20,11 @@ def orbital (z : ℝ) :=
 
 theorem landau {z : ℝ} (hz : 0 < z) : orbital z = z / sinh z := by
   have f (l : ℕ) : exp (-((2*(l:ℝ)+1)*z)) = exp (-z) * exp (-2*z)^l := by
-    rw [← exp_nat_mul,← exp_add]
+    rw [← exp_natCast_mul,← exp_add]
     congr 1
     ring
   have sm : exp (-2*z) < 1 := exp_lt_one_iff.mpr (by linarith)
-  simp_rw [orbital,if_neg hz.ne',f,tsum_mul_left,
+  simp_rw [orbital,ite_eq_right hz.ne',f,tsum_mul_left,
     tsum_geometric_of_lt_one (exp_pos _).le sm]
   have eq : exp (-2*z) = exp (-z) * exp (-z) := by rw [← exp_add]; congr 1; ring
   have s := sub_pos.mpr sm

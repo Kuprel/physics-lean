@@ -24,7 +24,7 @@ variable {n : ℕ} {s D : ℝ} {i : Axis}
 theorem margin_constant : (1:ℝ)/15000 < exp (-6)/35 := by
   have k : exp 1 < 273/100 := by linarith only [exp_one_lt_d9]
   have b := pow_lt_pow_left₀ k (exp_pos _).le (by decide : (6:ℕ) ≠ 0)
-  rw [← exp_nat_mul] at b
+  rw [← exp_natCast_mul] at b
   norm_num at b
   rw [exp_neg,← one_div]
   field_simp

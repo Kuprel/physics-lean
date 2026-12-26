@@ -117,13 +117,13 @@ theorem action (i j : Bool) (m n : ℤ) :
   rfl
 
 theorem commuting {i j : Bool} (h : i ≠ j) (m n : ℤ) : poisson hL G s i j m n = 0 := by
-  rw [action,generator,if_neg h]
+  rw [action,generator,ite_eq_right h]
   simp [ward,charge,avg]
 
 theorem brown_henneaux (i : Bool) (m n : ℤ) :
     I * poisson hL G s i i m n =
       ((m:ℂ)-n) * Q hL G s i (m+n) + central (3*L/(2*G)) m n := by
-  rw [action,generator,if_pos rfl]
+  rw [action,generator,ite_eq_left rfl]
   exact virasoro (brownHenneaux L G) (smooth_state hL G s i) m n
 
 open BTZQuotient (left right)

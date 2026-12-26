@@ -250,7 +250,7 @@ theorem matrix_sum (ψ : C(Cell → G,Frob I)) :
         ⟨fun z => (toMat (ψ z) i j).im,Complex.continuous_im.comp ((continuous_apply j).comp
           ((continuous_apply i).comp (toMat_cont.comp ψ.continuous)))⟩) := by
   ext z
-  simp only [ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.add_apply,times_apply,
+  simp only [FunLike.coe_sum,Finset.sum_apply,add_apply,times_apply,
     ContinuousMap.coe_mk]
   apply (LinearEquiv.refl ℝ (Matrix I I ℂ)).injective
   change toMat (ψ z) = toMat _

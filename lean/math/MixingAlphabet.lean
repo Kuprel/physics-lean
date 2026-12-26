@@ -63,7 +63,7 @@ theorem charpoly_mem : (G.adjMatrix ℝ).charpoly ∈ polynomials V := by
     by_cases hi : σ i = i
     · rw [hi, charmatrix_apply_eq]
       simp [SimpleGraph.adjMatrix_apply]
-    · rw [if_neg hi, charmatrix_apply_ne _ _ _ hi]
+    · rw [ite_eq_right hi, charmatrix_apply_ne _ _ _ hi]
       simp [SimpleGraph.adjMatrix_apply, h i hi]
   next h =>
     push Not at h

@@ -51,7 +51,7 @@ def action : Multiplicative ℝ →* Module.End ℂ V where
     intro f
     apply D.distinguish
     funext p
-    simp only [L.time,Module.End.mul_apply,show (t*u).toAdd = t.toAdd + u.toAdd from rfl,character]
+    simp only [L.time,mul_apply_eq_comp,show (t*u).toAdd = t.toAdd + u.toAdd from rfl,character]
     rw [← mul_assoc,← Complex.exp_add]
     push_cast
     ring_nf

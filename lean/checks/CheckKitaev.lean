@@ -1,4 +1,5 @@
 import physics.KitaevStrict
+import math.AxiomScan
 
 /-!
 # Check the Kitaev restoration bounds in isolation
@@ -46,6 +47,7 @@ theorem CheckKitaev.endpoints (h : kitaevSupersymmetry) :
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut modules : Nat := 0
   let mut decls : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
@@ -57,7 +59,7 @@ run_cmd do
     modules := modules + 1
     for name in data.constNames, decl in data.constants do
       if decl.isAxiom then throwError "New axiom {name}"
-      for ax in ← collectAxioms name do
+      for ax in ← axiomsOf name do
         unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
           throwError "{name} depends on {ax}"
       decls := decls + 1

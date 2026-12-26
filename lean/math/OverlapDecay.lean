@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Comparing exponential scales including all sufficiently large parameters

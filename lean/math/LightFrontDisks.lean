@@ -61,7 +61,7 @@ theorem membership (z : ℂ) (A : ℝ) (p : Plane) :
 theorem area {A : ℝ} (h : 0 < A) (z : ℂ) : volume.real (disk z A) = A := by
   rw [Measure.real,disk,Complex.volume_closedBall,ENNReal.toReal_mul,ENNReal.toReal_pow,
     ENNReal.toReal_ofReal (positive A).le,ENNReal.coe_toReal,NNReal.coe_real_pi,
-    radius,if_pos h,Real.sq_sqrt (by positivity),div_mul_cancel₀ _ Real.pi_ne_zero]
+    radius,ite_eq_left h,Real.sq_sqrt (by positivity),div_mul_cancel₀ _ Real.pi_ne_zero]
 
 theorem radius_limit : Tendsto radius (𝓝[>] 0) (𝓝 0) := by
   have a : Continuous (fun t : ℝ => Real.sqrt (t/π)) := by fun_prop
@@ -69,7 +69,7 @@ theorem radius_limit : Tendsto radius (𝓝[>] 0) (𝓝 0) := by
   simp only [zero_div,Real.sqrt_zero] at h
   refine h.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with t ht
-  exact (if_pos (show 0 < t from ht)).symm
+  exact (ite_eq_left (show 0 < t from ht)).symm
 
 theorem patches (z : ℂ) : Patches volume z (disk z) where
   finite := Eventually.of_forall fun _ => measure_closedBall_lt_top

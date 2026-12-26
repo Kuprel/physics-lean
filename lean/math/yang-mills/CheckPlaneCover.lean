@@ -33,8 +33,8 @@ theorem readPlane_local (a : C(Configuration g l,ℂ)) : InSlab 0 (a.comp (readP
   apply congrArg a
   funext i
   by_cases h : i ∈ walls l 0
-  · simp only [readPlane,ContinuousMap.coe_mk,mask,if_pos h,e (Or.inr h)]
-  simp only [readPlane,ContinuousMap.coe_mk,mask,if_neg h]
+  · simp only [readPlane,ContinuousMap.coe_mk,mask,ite_eq_left h,e (Or.inr h)]
+  simp only [readPlane,ContinuousMap.coe_mk,mask,ite_eq_right h]
 
 /-- Place a copy of each input plane at the required end of the slab.
 Values of the other links will not affect the conditional mean. -/
@@ -44,8 +44,8 @@ def pastePlanes (g : GaugeGroup) (l : ℕ+) (L : ℕ) :
     apply continuous_pi
     intro i
     by_cases h : height i.1 = 0
-    · simp only [if_pos h]; exact (continuous_apply i).comp continuous_fst
-    simp only [if_neg h]
+    · simp only [ite_eq_left h]; exact (continuous_apply i).comp continuous_fst
+    simp only [ite_eq_right h]
     exact (continuous_apply i).comp ((advance g l (2*L)).continuous.comp continuous_snd)⟩
 
 theorem pastePlanes_eq (h : l.val = 4*L) (U : Configuration g l) :
@@ -56,15 +56,15 @@ theorem pastePlanes_eq (h : l.val = 4*L) (U : Configuration g l) :
   change height x = 0 ∨ height x = 2*L at b
   rcases b with b|b
   · have v : (x,i) ∈ walls l 0 := ⟨a,Or.inl b⟩
-    simp only [pastePlanes,ContinuousMap.coe_mk,b,if_true,readPlane,mask,if_pos v]
+    simp only [pastePlanes,ContinuousMap.coe_mk,b,ite_true,readPlane,mask,ite_eq_left v]
   have z : height x ≠ 0 := by omega
   have m : (x + jump l (2*L),i) ∈ walls l 0 := by
     refine ⟨a,Or.inl ?_⟩
     change height (x + opposite l L) = 0
-    rw [opposite_height h,b,if_neg (lt_irrefl _),Nat.sub_self]
-  simp only [pastePlanes,ContinuousMap.coe_mk,if_neg z]
+    rw [opposite_height h,b,ite_eq_right (lt_irrefl _),Nat.sub_self]
+  simp only [pastePlanes,ContinuousMap.coe_mk,ite_eq_right z]
   change mask (walls l 0) (advance g l (2*L) U) (x+jump l (2*L),i) = _
-  rw [mask,if_pos m]
+  rw [mask,ite_eq_left m]
   change advance g l (2*L) (advance g l (2*L) U) (x,i) = _
   rw [advance_add,show 2*L+2*L = 4*L by omega,advance_full h]
 

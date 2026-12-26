@@ -105,7 +105,7 @@ noncomputable instance core : InnerProductSpace.Core ℂ Wave where
   smul_left f g r := by simp only [map_smul, inner_smul_left]
   definite f hf := by
     have h0 : toL2 f = toL2 0 := by rw [map_zero]; exact inner_self_eq_zero.mp hf
-    exact injective_toLp (E := ℝ) (F := ℂ) 2 volume h0
+    exact injective_toLp (E := ℝ) (F := ℂ) two_ne_zero volume h0
 
 /-- The length of a wave function, from the `L²` inner product. -/
 noncomputable instance : NormedAddCommGroup Wave :=
@@ -306,8 +306,8 @@ theorem not_finiteDimensional : ¬ FiniteDimensional ℂ Wave := by
   have hcomm : position * momentum 1 - momentum 1 * position
       = (Complex.I * ((1 : ℝ) : ℂ)) • (1 : Wave →ₗ[ℂ] Wave) := by
     refine LinearMap.ext fun φ => ?_
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply,
-      Module.End.one_apply]
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply,
+      one_apply_eq_self]
     exact commutator 1 φ
   have h := Uncertainty.no_canonical_pair_of_matrices hN (LinearMap.toMatrix b b position)
     (LinearMap.toMatrix b b (momentum 1)) (Complex.I * ((1 : ℝ) : ℂ)) (by

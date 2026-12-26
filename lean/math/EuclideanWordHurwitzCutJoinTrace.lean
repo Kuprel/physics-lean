@@ -47,12 +47,12 @@ theorem cycleSum_eq_sum_fixMono (N : ℕ) {n : ℕ} (σ : Perm (Fin n)) :
 /-- The diagonal entries of `Sg σ * Dg`. -/
 theorem Sg_mul_Dg_apply_self {N n : ℕ} (σ : Perm (Fin n)) (f : Col N n) :
     (Sg σ * Dg N n : Matrix (Col N n) (Col N n) (Poly N)) f f = fixMono σ f := by
-  rw [Sg, rowOp_mul_apply, if_pos trivial, Dg, Matrix.diagonal_apply, fixMono]
+  rw [Sg, rowOp_mul_apply, ite_eq_left trivial, Dg, Matrix.diagonal_apply, fixMono]
   by_cases h : ∀ k, f (σ k) = f k
   · have h' : f ∘ σ = f := funext h
-    rw [if_pos h, if_pos h', h']
+    rw [ite_eq_left h, ite_eq_left h', h']
   · have h' : ¬(f ∘ σ = f) := fun e => h fun k => congrFun e k
-    rw [if_neg h, if_neg h']
+    rw [ite_eq_right h, ite_eq_right h']
 
 /-- The trace of `Sg σ * Dg` is `cycleSum N σ`. -/
 theorem trace_Sg_mul_Dg {N n : ℕ} (σ : Perm (Fin n)) :
@@ -82,17 +82,17 @@ theorem theta_mono {N n : ℕ} (a : Fin N) (f : Col N n) :
   rw [theta_X]
   by_cases h : f k = a
   · have key := Finset.prod_erase_mul univ (fun j => (X (f j) : Poly N)) (Finset.mem_univ k)
-    rw [if_pos h, if_pos h, one_mul, ← h]
+    rw [ite_eq_left h, ite_eq_left h, one_mul, ← h]
     exact key
-  · rw [if_neg h, if_neg h, mul_zero, zero_mul]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero, zero_mul]
 
 /-- The number of sheets of a colour is a constant polynomial. -/
 theorem theta_cnt {N n : ℕ} (a b : Fin N) (f : Col N n) : theta a (cnt b f) = 0 := by
   rw [cnt, map_sum]
   refine Finset.sum_eq_zero fun k _ => ?_
   by_cases h : f k = b
-  · rw [if_pos h, theta_one]
-  · rw [if_neg h, map_zero]
+  · rw [ite_eq_left h, theta_one]
+  · rw [ite_eq_right h, map_zero]
 
 theorem theta_cnt_mul {N n : ℕ} (a b : Fin N) (f : Col N n) (G : Poly N) :
     theta a (cnt b f * G) = cnt b f * theta a G := by
@@ -102,8 +102,8 @@ theorem theta_fixMono {N n : ℕ} (a : Fin N) (σ : Perm (Fin n)) (f : Col N n) 
     theta a (fixMono σ f) = cnt a f * fixMono σ f := by
   rw [fixMono]
   by_cases h : ∀ k, f (σ k) = f k
-  · rw [if_pos h, theta_mono]
-  · rw [if_neg h, map_zero, mul_zero]
+  · rw [ite_eq_left h, theta_mono]
+  · rw [ite_eq_right h, map_zero, mul_zero]
 
 /-- `ϑ_a` of `cycleSum`: each colouring is weighted by its number of sheets of colour `a`. -/
 theorem theta_cycleSum {N n : ℕ} (a : Fin N) (σ : Perm (Fin n)) :
@@ -121,7 +121,7 @@ theorem theta_theta_cycleSum {N n : ℕ} (a : Fin N) (σ : Perm (Fin n)) :
 theorem sum_cnt {N n : ℕ} (f : Col N n) : ∑ a : Fin N, cnt a f = (n : Poly N) := by
   have h : ∀ k : Fin n, ∑ a : Fin N, (if f k = a then (1 : Poly N) else 0) = 1 := by
     intro k
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ (f k))]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ (f k))]
   calc ∑ a : Fin N, cnt a f
       = ∑ a : Fin N, ∑ k : Fin n, (if f k = a then (1 : Poly N) else 0) := rfl
     _ = ∑ k : Fin n, ∑ a : Fin N, (if f k = a then (1 : Poly N) else 0) := Finset.sum_comm

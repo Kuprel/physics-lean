@@ -46,7 +46,7 @@ theorem vec_ind (T : Torus h r) (P : (V) → Prop) (hz : P 0)
     apply LinearMap.ext
     intro z
     apply WithLp.ofLp_injective 2
-    simp only [Module.End.mul_apply,Matrix.toEuclideanLin,Matrix.toLpLin_apply,WithLp.ofLp_toLp,
+    simp only [mul_apply_eq_comp,Matrix.toEuclideanLin,Matrix.toLpLin_apply,WithLp.ofLp_toLp,
       Matrix.mulVec_mulVec,T.H_mul i j]
   · intro a v hv
     exact he a v.ofLp fun i => congrArg WithLp.ofLp (hv i)
@@ -86,7 +86,7 @@ theorem ad_comm (T : Torus h r) (i j) : Commute (T.ad i) (T.ad j) := by
   apply LinearMap.ext
   intro x
   obtain ⟨x,rfl⟩ := (flat.submoduleMap (space h)).surjective x
-  simp only [Module.End.mul_apply,ad_apply]
+  simp only [mul_apply_eq_comp,ad_apply]
   congr 1
   apply Subtype.ext
   change T.H i * (T.H j * x.val - x.val * T.H j) -

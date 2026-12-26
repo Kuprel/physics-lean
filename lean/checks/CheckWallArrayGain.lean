@@ -46,15 +46,15 @@ theorem chain_odd (p : OddBlock L a) (r : 2*(N*L) < l.val) :
       rw [← Nat.add_mul,← Nat.mul_assoc]
       exact Nat.mul_le_mul_right _ (by omega)
     intro U V e
-    simp only [chain,ContinuousMap.sum_apply,fun i => v i U V e]
+    simp only [chain,sum_apply,fun i => v i U V e]
   intro U
-  simp only [chain,ContinuousMap.sum_apply,reverse_term p,Finset.sum_neg_distrib]
+  simp only [chain,sum_apply,reverse_term p,Finset.sum_neg_distrib]
   exact congrArg Neg.neg (Equiv.sum_comp Fin.revPerm (fun i : Fin N => later (2*i.val*L) a U))
 
 theorem scale_odd (p : OddBlock L a) (c : ℝ) : OddBlock L (c • a) := by
   refine ⟨in_scale p.1 _,?_⟩
   intro U
-  simp only [ContinuousMap.smul_apply,p.2,smul_neg]
+  simp only [smul_apply,p.2,smul_neg]
 
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] (β : ℝ)
   (z : Offset l)
@@ -88,7 +88,7 @@ theorem chain_score (h : l.val = 2*T) (u : OnWalls T a) (v : InSlab T f)
   let A (i : Fin N) := copiesAt z a (i.val*w)
   have m : OnWalls T ((1/2:ℝ) • G) := by
     intro U V b
-    simp only [G,ContinuousMap.smul_apply,ContinuousMap.sum_apply,
+    simp only [G,smul_apply,sum_apply,
       fun k => copies_wall z u k U V b]
   rw [score,wall_rp ν β h u,wall_rp ν β h u]
   refine WallGain.accumulated (fun k => rp ν β (copiesAt z a k) f) n p
@@ -136,11 +136,11 @@ theorem odd_gain (σ : Equiv.Perm Axis) (y : Site l) (h : l.val = 2*T)
     simp_rw [eq]
     apply ContinuousMap.ext
     intro U
-    simp only [chain,ContinuousMap.comp_apply,ContinuousMap.smul_apply,ContinuousMap.sum_apply]
+    simp only [chain,ContinuousMap.comp_apply,smul_apply,sum_apply]
   have m : OnWalls T (((1/2:ℝ) • chain N (w*R) a).comp (frame σ g y)) := by
     rw [t]
     intro U V k
-    simp only [B,A,ContinuousMap.smul_apply,ContinuousMap.sum_apply,fun j => copies_wall z u j U V k]
+    simp only [B,A,smul_apply,sum_apply,fun j => copies_wall z u j U V k]
   have best : score (wilsonLaw g l β ν) f ((1/2:ℝ) • (∑ i : Fin N, B i)) ≤
       oddScore ν β (N*(w*R)) σ y T f :=
     (block_best ν β _ σ y T f).2 ⟨_,scale_odd (chain_odd p r') _,m,by rw [t]⟩

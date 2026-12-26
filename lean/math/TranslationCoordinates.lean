@@ -21,8 +21,8 @@ theorem circle_norm (u : Spectrum T) : ‖circle T L u‖ = 1 := by
     rw [map_mul, map_star, circle_at, map_one]
     exact (StoneCayley.unitary_op _).1
   have h := congrArg (fun f : C(Spectrum T, ℂ) => ‖f u‖) e
-  simp only [ContinuousMap.mul_apply, ContinuousMap.star_apply, norm_mul, norm_star,
-    ContinuousMap.one_apply, norm_one] at h
+  simp only [mul_apply, ContinuousMap.star_apply, norm_mul, norm_star,
+    one_apply, norm_one] at h
   nlinarith [norm_nonneg (circle T L u)]
 
 def r : C(Spectrum T, ℂ) := (2 * I)⁻¹ • (1 - circle T L)
@@ -77,7 +77,7 @@ def frequency (u : Spectrum T) : ℝ := (b T L u / r T L u).re
 theorem phase (t : ℝ) (u : Spectrum T) (h : r T L u ≠ 0) :
     wave T (t • L) u = exp (↑(t * frequency T L u) * I) := by
   have e := congrArg (fun f : C(Spectrum T, ℂ) => f u) (regularized T L (-t))
-  simp only [neg_neg, ContinuousMap.mul_apply, mode, ContinuousMap.coe_mk, value] at e
+  simp only [neg_neg, mul_apply, mode, ContinuousMap.coe_mk, value] at e
   apply mul_right_cancel₀ h
   rw [e, mul_comm (r T L u)]
   unfold frequency

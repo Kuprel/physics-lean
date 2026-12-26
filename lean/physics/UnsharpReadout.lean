@@ -87,8 +87,8 @@ theorem grouped (ha : 1 ≤ a) (hb : 1 ≤ b) : Recorded devices ha hb := by
     exact laboratory.odds a b ha hb z hz.1 _ (answer_mem e he _) _ (answer_mem f hf _)
   · intro z hz
     rw [Fintype.sum_prod_type]
-    simp only [JointOutcomes.diagonal,Fintype.sum_bool,answer,if_true,Bool.false_eq_true,
-      if_false,LinearMap.sub_apply,map_sub]
+    simp only [JointOutcomes.diagonal,Fintype.sum_bool,answer,ite_true,Bool.false_eq_true,
+      ite_false,LinearMap.sub_apply,map_sub]
     linarith [u.total z,show (laboratory.tests (a*b)).total z = 1 from hz.2]
   · intro x hx y hy i
     rw [JointOutcomes.diagonal,JointOutcomes.diagonal]

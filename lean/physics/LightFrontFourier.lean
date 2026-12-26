@@ -31,7 +31,7 @@ theorem angular_ae (f : 𝓢(ℝ,ℂ)) :
     SchwartzMap.toLp_fourier_eq f
   rw [angular,LinearIsometryEquiv.trans_apply,h]
   filter_upwards [dilation_ae factor_pos ((𝓕 f).toLp 2),
-    (dilation_preserves factor_pos).ae ((𝓕 f).coeFn_toLp 2 volume)] with k a b
+    (dilation_preserves factor_pos).ae ((𝓕 f).coeFn_toLp two_ne_zero volume)] with k a b
   rw [a,b,SchwartzMap.fourier_coe,Real.fourier_real_eq_integral_exp_smul]
   congr 1
   refine integral_congr_ae (ae_of_all _ fun y => ?_)
@@ -49,7 +49,7 @@ theorem angular_real (x : Waves ℝ) : star (parity (angular x)) = angular (star
   let g := f.postcompCLM conjCLE.toContinuousLinearMap
   have h : star (f.toLp 2 volume) = g.toLp 2 volume := by
     apply Lp.ext
-    filter_upwards [star_ae (f.toLp 2 volume),f.coeFn_toLp 2 volume,g.coeFn_toLp 2 volume]
+    filter_upwards [star_ae (f.toLp 2 volume),f.coeFn_toLp two_ne_zero volume,g.coeFn_toLp two_ne_zero volume]
       with t a b c
     rw [a,b,c]
     rfl

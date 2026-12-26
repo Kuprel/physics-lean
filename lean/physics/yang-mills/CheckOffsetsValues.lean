@@ -34,7 +34,7 @@ theorem lossReading_limit (n : ℕ) (s : ℝ) :
   intro i h
   have t (r : ℝ) : Tendsto (fun b => M.lateral b n i r) latticeLimit
       (𝓝 (across timeAxis i (WilsonLaplace.increment timeAxis M.data.density) (stamp n) r)) := by
-    simp only [lateral,dif_pos h]
+    simp only [lateral,dite_eq_left h]
     exact M.response_limit n _
   have e : across timeAxis i (WilsonLaplace.increment timeAxis M.data.density) (stamp n) 0 =
       M.level n := by
@@ -52,7 +52,7 @@ theorem lossReading_bounds :
   intro n h s
   have v (i : Axis) (e : i ∈ side timeAxis) (z : ℝ) :
       |M.lateral b n i z| ≤ M.reading b n := by
-    rw [lateral,dif_pos e]
+    rw [lateral,dite_eq_left e]
     exact (j n h).2 _
   constructor
   · exact Finset.sum_nonneg fun i e => add_nonneg

@@ -37,7 +37,7 @@ variable [μ.IsMulRightInvariant] {D : C(I → G,ℝ)} {A : Set I} {b : ℝ} {n 
 theorem visible (D : C(I → G,ℝ)) (A : Set I) (b : ℝ) (n : ℕ)
     (f : C(I → G,ℝ)) : Uses Aᶜᶜ (part μ D A b n f) := by
   intro x y h
-  simp only [part,weighted,marginal,ContinuousMap.coe_mk,ContinuousMap.smul_apply,
+  simp only [part,weighted,marginal,ContinuousMap.coe_mk,smul_apply,
     prior_outside μ Aᶜ (D*f) x y h,prior_outside μ Aᶜ D x y h]
 
 theorem reads (D : C(I → G,ℝ)) (A : Set I) (b : ℝ) (n : ℕ)
@@ -59,7 +59,7 @@ theorem point_error (f : C(I → G,ℝ)) (x : I → G) :
   let t := resample μ D hd Aᶜ f x
   have eq : t - part μ D A b n f x =
       (1 - marginal μ D A x * (approx b n).eval (marginal μ D A x)) * t := by
-    simp only [part,ContinuousMap.coe_mk,weighted_eq μ hd,ContinuousMap.mul_apply,t]
+    simp only [part,ContinuousMap.coe_mk,weighted_eq μ hd,mul_apply,t]
     ring
   change 9 * (t - _)^2 ≤ t^2
   rw [eq,mul_pow]
@@ -81,8 +81,8 @@ theorem one_loss (f : C(I → G,ℝ)) :
   rw [← smul_eq_mul,← map_smul]
   apply weighted_le μ hd
   intro x
-  simpa only [ContinuousMap.smul_apply,smul_eq_mul,ContinuousMap.mul_apply,
-    ContinuousMap.sub_apply,d,sq] using point_error μ hd r p k f x
+  simpa only [smul_apply,smul_eq_mul,mul_apply,
+    sub_apply,d,sq] using point_error μ hd r p k f x
 
 theorem total (hd : ∀ x, 0 < D x) (A : Set I) (f : C(I → G,ℂ)) :
     let R := resample μ D hd Aᶜ

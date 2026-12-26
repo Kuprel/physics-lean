@@ -16,7 +16,7 @@ noncomputable section
 open Set WernerLocality
 
 theorem sphere_compact : CompactSpace Dir := by
-  apply isCompact_iff_compactSpace.mp
+  refine (isCompact_iff_compactSpace (s := {x : Fin 3 → ℝ | ∑ i, x i ^ 2 = 1})).mp ?_
   have c : IsCompact {x : Vec | ∀ i, x i ∈ Icc (-1:ℝ) 1} :=
     isCompact_pi_infinite fun _ => isCompact_Icc
   refine c.of_isClosed_subset (isClosed_eq (by fun_prop) continuous_const) ?_
@@ -34,7 +34,7 @@ theorem optimum {m n : ℕ} (F : Table m n →ₗ[ℝ] ℝ) :
         (continuous_apply i).comp continuous_fst
       have cj : Continuous (fun p : (Fin m → Dir) × (Fin n → Dir) => p.2 j) :=
         (continuous_apply j).comp continuous_snd
-      have coe : Continuous (fun x : Dir => (x.val : Vec)) := continuous_subtype_val
+      have coe : Continuous (fun x : Dir => (x.val : Vec)) := continuous_subtypeVal
       have ev (k : Fin 3) : Continuous (fun x : Dir => x.val k) :=
         (continuous_apply k).comp coe
       exact continuous_finsetSum _ fun k _ => ((ev k).comp ci).mul ((ev k).comp cj))

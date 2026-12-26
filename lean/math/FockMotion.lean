@@ -17,7 +17,7 @@ noncomputable section
 variable {J : Type*} (E : J → ℝ)
 
 def rotate (t : ℝ) (f : Space J) : Space J :=
-  ⟨fun j => phase (t * (-E j)) * f j, f.property.mono' fun j => by
+  ⟨fun j => phase (t * (-E j)) * f j, (lp.memℓp f).mono' fun j => by
     simp only [norm_mul, norm_phase, one_mul, le_refl]⟩
 
 theorem rotate_apply (t : ℝ) (f : Space J) (j : J) :
@@ -59,7 +59,7 @@ theorem domain_invariant (t : ℝ) (f : (energy E).domain) :
     flow E t f.val ∈ (energy E).domain := by
   change Memℓp (fun j => (E j : ℂ) * flow E t f.val j) 2
   simp_rw [flow_apply, mul_left_comm (E _ : ℂ)]
-  exact (flow E t (energy E f)).property
+  exact (lp.memℓp (flow E t (energy E f)))
 
 theorem intertwine (t : ℝ) (f : (energy E).domain) :
     energy E ⟨flow E t f.val, domain_invariant E t f⟩ = flow E t (energy E f) := by
@@ -120,7 +120,7 @@ theorem schrodinger (f : (energy E).domain) (t : ℝ) :
   refine HasDerivAt.fun_sum (fun j _ => ?_)
   have h := phase_derivative ((hasDerivAt_id' u).mul_const (-E j))
   apply (h.smul_const (ket j (f.val j))).congr_deriv
-  simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, DiagonalEnergy.apply, ket_mul,
+  simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, DiagonalEnergy.apply, ket_mul,
     smul_smul, one_mul, ofReal_neg]
   congr 1
   ring

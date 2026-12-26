@@ -111,6 +111,8 @@ theorem commutator (i j : Fin 3) (Y : Vec n) :
     sub_mulVec, add_mulVec, diff_comm i j]
   abel
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 /-- Differentiating a pulled back connection produces one mixed partial of
 the family. It will cancel when the parameter directions are exchanged. -/
 theorem derivative_omega (i j : Fin 3) :

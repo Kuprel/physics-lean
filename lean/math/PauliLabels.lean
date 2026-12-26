@@ -163,7 +163,7 @@ def pauliLabels (U : System) {J : Type} [DecidableEq J] (w : J → U.W)
   traceless := by
     intro a
     have h := U.orth (w a) U.id
-    rw [U.ident, mul_one, if_neg (hid a)] at h
+    rw [U.ident, mul_one, ite_eq_right (hid a)] at h
     unfold tr at *
     rw [trace_smul, smul_eq_mul, mul_div_assoc, h, mul_zero]
   orth := by

@@ -48,7 +48,7 @@ theorem incompatible (g : Legs A → Legs B → ℂ) (a : A → Fin r) (b : B �
   intro e
   have bad : ¬∀ i, tag a i = tag b (e i) := fun he => h (same_support a b e he)
   obtain ⟨i,hi⟩ := not_forall.mp bad
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
 
 theorem relabel (g : Legs A → Legs B → ℂ) (e : Fin r → Fin D) (h : Function.Injective e)
     (a : A → Fin r) (b : B → Fin r) : term g D (e ∘ a) (e ∘ b) = term g r a b := by

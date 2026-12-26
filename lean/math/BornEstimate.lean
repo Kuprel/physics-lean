@@ -38,7 +38,7 @@ theorem split (hv : HasCompactSupport (⇑v)) (hu : Solution v a k u) (k' : Thre
   rw [← integral_sub]
   · refine integral_congr_ae (.of_forall fun x => ?_)
     dsimp only
-    rw [BoundedContinuousFunction.sub_apply,BoundedContinuousFunction.mul_apply,← product]
+    rw [sub_apply,mul_apply,← product]
     ring
   · exact ((plane (-k')).continuous.mul u.continuous).integrable_of_hasCompactSupport
       (hu.support hv).mul_left
@@ -58,7 +58,7 @@ theorem quadratic (hs : HasCompactSupport (⇑v))
     apply hv
     intro h
     apply hx
-    rw [BoundedContinuousFunction.sub_apply,BoundedContinuousFunction.mul_apply,hu x,h]
+    rw [sub_apply,mul_apply,hu x,h]
     ring
   rw [← mul_sub,split hs hu,norm_mul,norm_neg]
   apply (mul_le_mul_of_nonneg_left ((fourier_le hd k').trans

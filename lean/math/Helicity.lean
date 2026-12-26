@@ -576,7 +576,7 @@ theorem phase_mul_mirror (Λ : Matrix (Fin 4) (Fin 4) ℝ) : phase (Λ * mirror)
 /-- Powers of the phase of a move of the plane. -/
 theorem phase_zpow (a b θ : ℝ) (k : ℤ) :
     phase (Wigner.planeMotion a b θ) ^ k = Complex.exp (k * θ * I) := by
-  rw [phase_planeMotion, ← Complex.exp_int_mul, mul_assoc]
+  rw [phase_planeMotion, ← Complex.exp_intCast_mul, mul_assoc]
 
 /-- The phase of an element of the little group is not zero. -/
 theorem phase_ne_zero (g : littleGroup) : phase (mat g) ≠ 0 := by
@@ -669,7 +669,7 @@ theorem mirror_flips_helicity {W : Type*} [AddCommGroup W] [Module ℂ W]
     (U : fullLittleGroup →* Module.End ℂ W) (h : ℝ) (v : W)
     (hv : ∀ θ : ℝ, U (rotationM θ) v = Complex.exp (-(h * θ) * I) • v) (θ : ℝ) :
     U (rotationM θ) (U mirrorM v) = Complex.exp (h * θ * I) • U mirrorM v := by
-  rw [← Module.End.mul_apply, ← map_mul, rotationM_mul_mirrorM, map_mul, Module.End.mul_apply,
+  rw [← mul_apply_eq_comp, ← map_mul, rotationM_mul_mirrorM, map_mul, mul_apply_eq_comp,
     hv, map_smul]
   congr 2
   push_cast
@@ -698,7 +698,7 @@ theorem two_states {W : Type*} [AddCommGroup W] [Module ℂ W]
     intro hw
     apply hv0
     have e : U mirrorM (U mirrorM v) = v := by
-      rw [← Module.End.mul_apply, ← map_mul, mirrorM_mul_mirrorM, map_one, Module.End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, mirrorM_mul_mirrorM, map_one, one_apply_eq_self]
     rw [← e, hw, map_zero]
   have hθ : h * (Real.pi / (2 * h)) = Real.pi / 2 := by
     field_simp
@@ -767,7 +767,7 @@ theorem helicity_pair_invariant {W : Type*} [AddCommGroup W] [Module ℂ W]
     intro a b θ
     rw [← shiftM_mul_rotationM, map_mul, hshift, one_mul]
   have hmm : U mirrorM (U mirrorM v) = v := by
-    rw [← Module.End.mul_apply, ← map_mul, mirrorM_mul_mirrorM, map_one, Module.End.one_apply]
+    rw [← mul_apply_eq_comp, ← map_mul, mirrorM_mul_mirrorM, map_one, one_apply_eq_self]
   have hgen : ∀ y ∈ Set.range ![v, U mirrorM v], y ∈ S.comap (U g) := by
     rintro y ⟨i, rfl⟩
     rw [Submodule.mem_comap]
@@ -779,10 +779,10 @@ theorem helicity_pair_invariant {W : Type*} [AddCommGroup W] [Module ℂ W]
       rw [hmove, mirror_flips_helicity U h v hv]
       exact S.smul_mem _ hwS
     · show U (moveM a b θ * mirrorM) v ∈ S
-      rw [map_mul, Module.End.mul_apply, hmove, mirror_flips_helicity U h v hv]
+      rw [map_mul, mul_apply_eq_comp, hmove, mirror_flips_helicity U h v hv]
       exact S.smul_mem _ hwS
     · show U (moveM a b θ * mirrorM) (U mirrorM v) ∈ S
-      rw [map_mul, Module.End.mul_apply, hmm, hmove, hv]
+      rw [map_mul, mul_apply_eq_comp, hmm, hmove, hv]
       exact S.smul_mem _ hvS
   exact Submodule.span_le.mpr hgen hx
 
@@ -861,7 +861,7 @@ def twoStateMatrix (n : ℤ) (Λ : Matrix (Fin 4) (Fin 4) ℝ) : Matrix (Fin 2) 
 /-- On a move of the plane the matrix is the turn part. -/
 theorem twoStateMatrix_planeMotion (n : ℤ) (a b θ : ℝ) :
     twoStateMatrix n (Wigner.planeMotion a b θ) = turnPart n θ := by
-  rw [twoStateMatrix, if_pos (det_planeMotion a b θ), phase_zpow, phase_zpow]
+  rw [twoStateMatrix, ite_eq_left (det_planeMotion a b θ), phase_zpow, phase_zpow]
   simp only [turnPart, Int.cast_neg, neg_mul]
 
 /-- On a move of the plane followed by the mirror the matrix is the swap part. -/
@@ -870,7 +870,7 @@ theorem twoStateMatrix_planeMotion_mirror (n : ℤ) (a b θ : ℝ) :
   have hdet : (Wigner.planeMotion a b θ * mirror).det ≠ 1 := by
     rw [Matrix.det_mul, det_planeMotion, det_mirror]
     norm_num
-  rw [twoStateMatrix, if_neg hdet, phase_mul_mirror, phase_zpow, phase_zpow]
+  rw [twoStateMatrix, ite_eq_right hdet, phase_mul_mirror, phase_zpow, phase_zpow]
   simp only [swapPart, Int.cast_neg, neg_mul]
 
 /-- The two-state representation as a function on the little group with mirrors. -/
@@ -989,7 +989,7 @@ theorem helicity_is_whole {W : Type*} [AddCommGroup W] [Module ℂ W]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Wigner.rotZ]
   have e := hv (2 * Real.pi)
-  rw [h2, map_one, Module.End.one_apply] at e
+  rw [h2, map_one, one_apply_eq_self] at e
   apply whole_of_exp
   have e2 : (1 - Complex.exp (-(h * (2 * Real.pi : ℝ)) * I)) • v = 0 := by
     rw [sub_smul, one_smul, ← e, sub_self]
@@ -1114,9 +1114,9 @@ theorem lower_eigen (Jx Jy Jz : Module.End ℂ V)
   | zero => simp [hz]
   | succ k ih =>
     have h1 := congrArg (fun T : Module.End ℂ V => T ((f ^ k) ψ)) hc
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.neg_apply] at h1
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.neg_apply] at h1
     rw [sub_eq_iff_eq_add] at h1
-    rw [pow_succ', Module.End.mul_apply, h1, ih, map_smul]
+    rw [pow_succ', mul_apply_eq_comp, h1, ih, map_smul]
     push_cast
     module
 
@@ -1144,7 +1144,7 @@ theorem massive_spin_states (Jx Jy Jz : Module.End ℂ V)
         exact_mod_cast hn.symm
       intro k hk
       have hk0 : k = 0 := by omega
-      rw [hk0, pow_zero, Module.End.one_apply]
+      rw [hk0, pow_zero, one_apply_eq_self]
       exact hψ
     · have t := Spin.sl2_of_spin Jx Jy Jz hxy hyz hzx hJz
       have P : t.HasPrimitiveVectorWith ψ (2 * s) :=
@@ -1614,7 +1614,7 @@ theorem twoStateRep_meets_finrank_eq_two (n : ℤ) (hn : n ≠ 0) :
   obtain ⟨hs, hrot, _⟩ := twoState_spec n
   refine ⟨fun a b => ?_, twoStateRep_irreducible n hn, by exact_mod_cast hn, ?_, fun θ => ?_⟩
   · refine LinearMap.ext fun x => ?_
-    rw [twoStateRep_apply, hs, Matrix.one_mulVec, Module.End.one_apply]
+    rw [twoStateRep_apply, hs, Matrix.one_mulVec, one_apply_eq_self]
   · intro h
     have := congrFun h 0
     simp at this

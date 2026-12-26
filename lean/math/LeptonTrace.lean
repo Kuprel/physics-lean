@@ -23,7 +23,7 @@ theorem trace_two (p k : Four) : trace (G p * G k) = 4*g p k := by
 
 theorem trace_wrap (M : SpinMatrix) : trace (wrap M) = 4 * trace M := by
   have he (i : Fin 4) : trace (sign i • (γ i * M * γ i)) = trace M := by
-    rw [trace_smul,trace_mul_cycle,γ,square,metric,if_pos rfl,Matrix.smul_mul,
+    rw [trace_smul,trace_mul_cycle,γ,square,metric,ite_eq_left rfl,Matrix.smul_mul,
       one_mul,trace_smul,smul_smul,sign_sq,one_smul]
   rw [wrap,trace_sum]
   simp [he]

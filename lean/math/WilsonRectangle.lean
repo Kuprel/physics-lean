@@ -81,7 +81,7 @@ def remainderAction : C(Grid w h Z G E,ℝ) :=
 omit [Nonempty n] [Fintype Z] [DecidableEq Z] [IsTopologicalGroup E] in
 theorem fixed (i : Tiles w h) (p : Grid w h Z G E) :
     remainderAction R S B (shift i (fun _ => R.z) * p) = remainderAction R S B p := by
-  simp only [remainderAction,ContinuousMap.add_apply,ContinuousMap.sum_apply,cross_fixed,
+  simp only [remainderAction,add_apply,sum_apply,cross_fixed,
     ContinuousMap.comp_apply,ContinuousMap.coe_mk]
   simp [shift]
 

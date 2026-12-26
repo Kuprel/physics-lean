@@ -30,9 +30,7 @@ theorem gauge_at {p : Event} {A : OneForm} {χ : Scalar}
     rfl
   ext i j
   simp only [curvature,of_apply,e,t]
-  rw [(k.isSymmSndFDerivAt (by
-    simp
-    exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))).eq (basis4 i) (basis4 j)]
+  rw [(k.isSymmSndFDerivAt (by simp)).eq (basis4 i) (basis4 j)]
   ring
 
 def GaugeInvariant (U : TensorField) :=

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The radius and the momentum magnitude of a spherical Gaussian

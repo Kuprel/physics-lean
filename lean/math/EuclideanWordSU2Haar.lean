@@ -84,7 +84,7 @@ def nrm (q : ℍ) : SU2 := ⟨nrmV q, nrmV_mem q⟩
 
 theorem nrm_coe {q : ℍ} (h : q ≠ 0) : (nrm q : ℍ) = ‖q‖⁻¹ • q := by
   show nrmV q = _
-  rw [nrmV, if_neg h]
+  rw [nrmV, ite_eq_right h]
 
 theorem nrmV_meas : Measurable nrmV := by
   unfold nrmV
@@ -104,7 +104,7 @@ theorem ball_vol : volume (ball (0:ℍ) 1) = ENNReal.ofReal (π ^ 2 / 2) := by
 
 instance : IsProbabilityMeasure haarS := by
   constructor
-  rw [haarS, Measure.smul_apply, Measure.map_apply nrm_meas MeasurableSet.univ,
+  rw [haarS, smul_apply, Measure.map_apply nrm_meas MeasurableSet.univ,
     Set.preimage_univ, Measure.restrict_apply_univ, ball_vol, smul_eq_mul,
     ← ENNReal.ofReal_mul (by positivity)]
   have hπ : π ≠ 0 := pi_ne_zero
@@ -116,7 +116,7 @@ def rot (L : ℍ ≃ₗᵢ[ℝ] ℍ) (x : SU2) : SU2 :=
   ⟨L x, by rw [mem_sphere_zero_iff_norm, L.norm_map, norm_su2]⟩
 
 theorem rot_meas (L : ℍ ≃ₗᵢ[ℝ] ℍ) : Measurable (rot L) :=
-  (L.continuous.measurable.comp measurable_subtype_coe).subtype_mk
+  (L.continuous.measurable.comp measurable_subtypeVal).subtype_mk
 
 theorem rot_nrm (L : ℍ ≃ₗᵢ[ℝ] ℍ) {q : ℍ} (hq : q ≠ 0) : rot L (nrm q) = nrm (L q) := by
   have hq' : L q ≠ 0 := fun h => hq (L.injective (h.trans L.map_zero.symm))
@@ -136,7 +136,8 @@ theorem haarS_map (L : ℍ ≃ₗᵢ[ℝ] ℍ) : haarS.map (rot L) = haarS := by
   have hae : (rot L ∘ nrm) =ᵐ[volume.restrict (ball (0:ℍ) 1)] (nrm ∘ L) := by
     filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume (0:ℍ))] with q hq
     exact rot_nrm L hq
-  rw [haarS, Measure.map_smul, Measure.map_map (rot_meas L) nrm_meas, Measure.map_congr hae,
+  rw [haarS, Measure.map_smul _ (rot_meas L).aemeasurable, Measure.map_map (rot_meas L) nrm_meas,
+    Measure.map_congr hae,
     ← Measure.map_map nrm_meas L.continuous.measurable, hpres]
 
 theorem integral_rot (L : ℍ ≃ₗᵢ[ℝ] ℍ) (f : SU2 → ℝ) (hf : Continuous f) :
@@ -375,8 +376,8 @@ theorem slice_swap (u : ℝ) :
         rw [mem_ball_zero_iff, norm_smul, norm_inv, Real.norm_of_nonneg hs.le, inv_mul_lt_iff₀ hs,
           mul_one, Real.lt_sqrt (norm_nonneg a)]
       by_cases h : ‖a‖ ^ 2 < u
-      · rw [Ψ, if_pos ⟨h, hu1⟩, Set.indicator_of_mem (key.mp h)]
-      · rw [Ψ, if_neg (fun h' => h h'.1), Set.indicator_of_notMem (fun h' => h (key.mpr h'))]
+      · rw [Ψ, ite_eq_left ⟨h, hu1⟩, Set.indicator_of_mem (key.mp h)]
+      · rw [Ψ, ite_eq_right (fun h' => h h'.1), Set.indicator_of_notMem (fun h' => h (key.mpr h'))]
     simp_rw [e]
     rw [Measure.integral_comp_inv_smul_of_nonneg volume _ (Real.sqrt_nonneg u),
       Complex.finrank_real_complex, Real.sq_sqrt hu0.le, integral_indicator measurableSet_ball,
@@ -384,7 +385,7 @@ theorem slice_swap (u : ℝ) :
   · rw [Set.indicator_of_notMem hu]
     have e : ∀ a : ℂ, Ψ G a u = 0 := by
       intro a
-      rw [Ψ, if_neg]
+      rw [Ψ, ite_eq_right]
       rintro ⟨h1, h2⟩
       exact hu ⟨lt_of_le_of_lt (sq_nonneg _) h1, h2⟩
     simp_rw [e]
@@ -402,8 +403,8 @@ theorem ball_integral :
       rw [mem_ball_zero_iff, ← norm_sq_H, sq_lt_one_iff₀ (norm_nonneg q)]
     rw [pairE_apply, Fp]
     by_cases h : q ∈ ball (0:ℍ) 1
-    · rw [Set.indicator_of_mem h, if_pos (key.mp h), h1]
-    · rw [Set.indicator_of_notMem h, if_neg (fun h' => h (key.mpr h'))]
+    · rw [Set.indicator_of_mem h, ite_eq_left (key.mp h), h1]
+    · rw [Set.indicator_of_notMem h, ite_eq_right (fun h' => h (key.mpr h'))]
   rw [← integral_indicator measurableSet_ball]
   simp_rw [e1]
   rw [pairE_pres.integral_comp' (Fp G)]
@@ -434,7 +435,7 @@ quaternion is uniformly distributed on the unit disk. -/
 theorem disk : ∫ x, G (zc x) ∂haarS = (1 / π) * ∫ w in ball (0:ℂ) 1, G w := by
   have h1 : ∫ x, G (zc x) ∂haarS = 2 / π ^ 2 * ∫ q in ball (0:ℍ) 1, G (zc (nrm q)) := by
     rw [haarS, integral_smul_measure, integral_map (f := fun x : SU2 => G (zc x))
-      nrm_meas.aemeasurable (hG.comp (zc_cont.comp continuous_subtype_val)).aestronglyMeasurable,
+      nrm_meas.aemeasurable (hG.comp (zc_cont.comp continuous_subtypeVal)).aestronglyMeasurable,
       ENNReal.toReal_ofReal (by positivity), smul_eq_mul]
   have h2 : ∫ q in ball (0:ℍ) 1, G (zc (nrm q)) = ∫ q in ball (0:ℍ) 1, G (‖q‖⁻¹ • zc q) := by
     refine setIntegral_congr_ae measurableSet_ball ?_
@@ -465,9 +466,9 @@ theorem disk_slices (g h : ℝ → ℝ) (hg : Continuous g) (hh : Continuous h) 
     rw [Complex.measurableEquivRealProd_apply]
     by_cases h' : w ∈ ball (0:ℂ) 1
     · rw [Set.indicator_of_mem h']
-      simp only [Φ, if_pos (hw.mp h')]
+      simp only [Φ, ite_eq_left (hw.mp h')]
     · rw [Set.indicator_of_notMem h']
-      simp only [Φ, if_neg (fun h'' => h' (hw.mpr h''))]
+      simp only [Φ, ite_eq_right (fun h'' => h' (hw.mpr h''))]
   rw [← integral_indicator measurableSet_ball]
   simp_rw [e1]
   rw [Complex.volume_preserving_equiv_real_prod.integral_comp' Φ]
@@ -505,8 +506,8 @@ theorem disk_slices (g h : ℝ → ℝ) (hg : Continuous g) (hh : Continuous h) 
         (fun y => g x * h y) y := by
       intro y
       by_cases hy : x ^ 2 + y ^ 2 < 1
-      · simp only [Φ, if_pos hy, Set.indicator_of_mem ((key x y).mp hy)]
-      · simp only [Φ, if_neg hy, Set.indicator_of_notMem (fun h' => hy ((key x y).mpr h'))]
+      · simp only [Φ, ite_eq_left hy, Set.indicator_of_mem ((key x y).mp hy)]
+      · simp only [Φ, ite_eq_right hy, Set.indicator_of_notMem (fun h' => hy ((key x y).mpr h'))]
     simp_rw [e3]
     rw [integral_indicator measurableSet_Ioo, integral_const_mul,
       intervalIntegral.integral_of_le (by linarith [Real.sqrt_nonneg (1 - x ^ 2)]),
@@ -618,7 +619,7 @@ def wt (β : ℝ) (x : SU2) : ℝ := exp (β * ((x : ℍ).re - 1))
 
 theorem wt_cont (β : ℝ) : Continuous (wt β) := by
   unfold wt
-  have := Quaternion.continuous_re.comp (continuous_subtype_val (p := (· ∈ sphere (0:ℍ) 1)))
+  have := Quaternion.continuous_re.comp (continuous_subtypeVal (p := (· ∈ sphere (0:ℍ) 1)))
   fun_prop
 
 /-- The eigenvalue of the character `U_j`. -/
@@ -742,7 +743,7 @@ theorem weight_char {β : ℝ} (hβ : 0 < β) (j : ℕ) (X : SU2) :
           wt β (tor θ * x⁻¹) * cheb j (x : ℍ).re) :=
         ((wt_cont β).comp ((tor_cont.comp continuous_fst).mul continuous_snd.inv)).mul
           ((cheb_cont j).comp (Quaternion.continuous_re.comp
-            (continuous_subtype_val.comp continuous_snd)))
+            (continuous_subtypeVal.comp continuous_snd)))
       simpa only [Measure.restrict_univ] using
         continuous_parametric_integral_of_continuous (μ := haarS) hf isCompact_univ
     have hc2 : Continuous fun θ : ℝ => lam β j * cheb j (cos θ) :=
@@ -788,7 +789,7 @@ theorem weight_char {β : ℝ} (hβ : 0 < β) (j : ℕ) (X : SU2) :
     rw [i1, i2]
   have hcontF : Continuous fun x : SU2 => wt β (X * x⁻¹) * cheb j (x : ℍ).re :=
     ((wt_cont β).comp (continuous_const.mul continuous_inv)).mul
-      ((cheb_cont j).comp (Quaternion.continuous_re.comp continuous_subtype_val))
+      ((cheb_cont j).comp (Quaternion.continuous_re.comp continuous_subtypeVal))
   rw [← integral_rot L _ hcontF]
   simp_rw [e]
   rw [hall, hcos]
@@ -818,11 +819,11 @@ theorem sin_sin_integral (j k : ℕ) :
     (continuous_cos.comp (continuous_const.mul continuous_id)).intervalIntegrable _ _
   simp_rw [e]
   rw [intervalIntegral.integral_div, intervalIntegral.integral_sub (hc _) (hc _),
-    cos_int_integral, cos_int_integral, if_neg (show ¬((j : ℤ) + k + 2 = 0) by omega)]
+    cos_int_integral, cos_int_integral, ite_eq_right (show ¬((j : ℤ) + k + 2 = 0) by omega)]
   by_cases h : j = k
-  · rw [if_pos (show (j : ℤ) - k = 0 by omega), if_pos h]
+  · rw [ite_eq_left (show (j : ℤ) - k = 0 by omega), ite_eq_left h]
     ring
-  · rw [if_neg (show ¬((j : ℤ) - k = 0) by omega), if_neg h]
+  · rw [ite_eq_right (show ¬((j : ℤ) - k = 0) by omega), ite_eq_right h]
     ring
 
 /-- **The characters `U_j (Re q)` are orthonormal.** -/

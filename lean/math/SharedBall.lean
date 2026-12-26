@@ -102,7 +102,7 @@ theorem sharedIsBit_of_axioms {G V : Type*}
     ?_, ?_⟩
   · exact hφ.comp (T.symm.injective.comp (ballCoords n).symm.injective)
   · rw [AffineMap.coe_comp, AffineMap.coe_comp, image_comp, image_comp]
-    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_coe, AffineEquiv.coe_toAffineMap]
+    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_toLinearMap, AffineEquiv.coe_toAffineMap]
     rw [h1, h2, hφX]
 
 /-- **Two bits that share a bit live in at most three dimensions, with the shared bit read
@@ -177,7 +177,7 @@ theorem hypotheses_of_sharedIsBit {𝒮 : Set (Pair n)} (h : SharedIsBit 𝒮) :
     Module.finrank ℝ En = n + 1 ∧
     ∃ φ : En →ᵃ[ℝ] Pair n, Function.Injective φ ∧ φ '' closedBall 0 1 = sharedBit 𝒮 := by
   obtain ⟨f, hf, himg⟩ := h
-  refine ⟨fun v => continuous_subtype_val.clm_apply continuous_const,
+  refine ⟨fun v => continuous_subtypeVal.clm_apply continuous_const,
     isCompact_closedBall _ _, convex_closedBall _ _, ⟨0, ?_⟩, ?_, ?_,
     BitAxioms.sureYesIsUnique_of_no_two_best_states _
       fun f hf x hx y hy hxm hym => Ball.closedBall_faces_are_points f hf x hx y hy hxm hym,
@@ -198,7 +198,7 @@ theorem hypotheses_of_sharedIsBit {𝒮 : Set (Pair n)} (h : SharedIsBit 𝒮) :
     rw [Submonoid.coe_subtype, Unitary.coe_symm_linearIsometryEquiv_apply]
     exact Submodule.reflection_sub hab
   · rw [AffineMap.coe_comp, image_comp]
-    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_toLinearMap]
     rw [ballCoords_closedBall, himg]
 
 end Converse
@@ -239,7 +239,7 @@ theorem qubitPairs_meets_shared_ball_hypotheses :
   refine ⟨h1, h2, h3, h4, h5, h6, h7, h8, ?_, ?_, qubitPairs_products, qubitPairs_turn⟩
   · exact sharedPlace_injective.comp (ballCoords 2).injective
   · rw [blochShared, AffineMap.coe_comp, image_comp]
-    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_toAffineMap, LinearEquiv.coe_toLinearMap]
     rw [ballCoords_closedBall, sharedPlace_unitBall, sharedBit_qubitPairs]
 
 /-- `link_needs_three_of_axioms` applied to all states of two qubits. Its conclusion

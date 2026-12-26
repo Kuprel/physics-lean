@@ -166,7 +166,7 @@ theorem normal_data (hg : gᵀ = g) (hi : g * G = 1) (z : Vec (n+1) A) (Y : Mat 
     simp [tr, Fin.sum_univ_succ, hy]
   rw [hf, hr, add_zero]
   cases b using Fin.cases
-  · rw [if_pos rfl, htr, add_sub_cancel_right]
+  · rw [ite_eq_left rfl, htr, add_sub_cancel_right]
   · simp [hy]
 
 theorem initial_velocity (hg : gᵀ = g) (hi : g * G = 1) (Λ : A) (source : Mat (n+1) A)

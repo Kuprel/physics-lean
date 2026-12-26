@@ -32,7 +32,7 @@ theorem flux (u : Line J) {p : ℕ} (hp : p < J) :
   unfold backward forward
   have a : p ≠ J := by omega
   have b : p+1 ≤ J := hp
-  simp only [a,or_false,Nat.succ_ne_zero,false_or,b,if_true,
+  simp only [a,or_false,Nat.succ_ne_zero,false_or,b,ite_true,
     show p+1-2 = p-1 by omega,
     show p+1+1 = p+2 by omega,show 2 ≤ p+1 ↔ 1 ≤ p by omega]
   by_cases h : p = 0
@@ -58,8 +58,8 @@ theorem contact_read (u : Line J) {p : ℕ} (hp : p ≤ J) :
   · subst p
     by_cases b : 0 < J
     · have l := flux u (p := 0) b
-      simp only [backward,Nat.reduceLeDiff,if_false,zero_add] at l ⊢
-      rw [forward,if_pos (by omega),forward,if_pos (by omega)]
+      simp only [backward,Nat.reduceLeDiff,ite_false,zero_add] at l ⊢
+      rw [forward,ite_eq_left (by omega),forward,ite_eq_left (by omega)]
       change read (weighted u) 0 - read (weighted u) 1 = _
       rw [l]
       ring
@@ -69,20 +69,20 @@ theorem contact_read (u : Line J) {p : ℕ} (hp : p ≤ J) :
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero a
   simp only [Nat.succ_eq_add_one] at hp ⊢
   have l := flux u (p := k) hp
-  rw [backward,if_pos (by omega),Nat.add_sub_cancel,backward,if_pos (by omega),
+  rw [backward,ite_eq_left (by omega),Nat.add_sub_cancel,backward,ite_eq_left (by omega),
     Nat.add_sub_cancel]
   by_cases b : k+1 < J
   · have r := flux u b
     have cross : backward 2 u (k+1+1) = -forward 2 u k := by
       simp [backward,forward,show k+2 ≤ J by omega]
     rw [cross] at r
-    rw [forward,if_pos (by omega),forward,if_pos (by omega)]
+    rw [forward,ite_eq_left (by omega),forward,ite_eq_left (by omega)]
     linear_combination r - l
   have e : k+1 = J := by omega
-  have lo : forward 2 u k = 0 := if_neg (by omega)
-  have hi : forward 2 u (k+1) = 0 := if_neg (by omega)
+  have lo : forward 2 u k = 0 := ite_eq_right (by omega)
+  have hi : forward 2 u (k+1) = 0 := ite_eq_right (by omega)
   rw [lo] at l
-  rw [forward,if_neg (by omega),forward,if_neg (by omega),hi]
+  rw [forward,ite_eq_right (by omega),forward,ite_eq_right (by omega),hi]
   linear_combination -l
 
 

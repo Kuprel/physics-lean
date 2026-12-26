@@ -31,10 +31,10 @@ theorem add_single (v : fits N s) (f : ∀ z ∈ s, z.2 ≠ q)
     exact p _
   intro z hz
   rcases Finset.mem_insert.mp hz with rfl|u
-  · simp only [if_true]
+  · simp only [ite_true]
     exact div_mul_cancel₀ _ pb.ne'
   dsimp only
-  rw [if_neg (f z u)]
+  rw [ite_eq_right (f z u)]
   exact e z u
 
 theorem ordered_three (hn : N < 26) (a : allowed N {(k,q),(i,q),(j,q)})

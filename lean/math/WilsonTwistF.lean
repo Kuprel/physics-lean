@@ -85,7 +85,7 @@ variable [Extra] {a c : Axis} {m j : ℕ} {y : Cell → Uni N} {ε : ℤ → ℝ
 theorem frames_mid (hc : c ≠ a) (v : Axis → ℤ) :
     frames a m j y (v,c) = mid (stretch m j) 0 fun s => thins a m j y s (v,c) := by
   change base a m j y v * frame a m j y (wide m ^ j • v) c * (base a m j y (v + unit c))⁻¹ = _
-  rw [frame,if_neg hc,← mid_mul]
+  rw [frame,ite_eq_right hc,← mid_mul]
   refine congrArg _ (funext fun s => ?_)
   have e := knits_cord (others a) m j y (s • unit a) c v
   change _ = lift a m j y s v * knits (others a) m j (shift (s • unit a) y) (v,c) *

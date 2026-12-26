@@ -35,7 +35,7 @@ theorem quality {A : C(X,X)} (fixP : P.comp A = P)
   intro x
   have e := DFunLike.congr_fun fixP x
   simp only [ContinuousMap.comp_apply] at e
-  rw [ContinuousMap.sub_apply,ContinuousMap.comp_apply,← e,← dist_eq_norm]
+  rw [sub_apply,ContinuousMap.comp_apply,← e,← dist_eq_norm]
   exact ContinuousMap.dist_apply_le_dist (A x)
 
 theorem approximate (v : ι → C(X,ℂ))

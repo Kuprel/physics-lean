@@ -24,7 +24,7 @@ theorem raw_expand (N q : ℕ) : expand N (rawTrace N q) = power N q * sea N := 
 
 theorem bare_sum (d : 0 < q) (N : ℕ) : bare N q =
     ∑ j : Fin N with N ≤ j.val+q, ((j.val+1).ascFactorial q:ℝ) := by
-  rw [bare,if_neg d.ne']
+  rw [bare,ite_eq_right d.ne']
   symm
   refine sum_bij (fun j _ => j.val) ?_ ?_ ?_ ?_
   · intro j hj
@@ -61,7 +61,7 @@ theorem bare_norm (N q : ℕ) :
   · subst q
     have s : power N 0 * sea N = (N:ℂ) • sea N := by
       simp [power,Nat.cast_smul_eq_nsmul]
-    rw [s,map_smul,inner_smul_left,inner_smul_right,map_natCast,bare,if_pos rfl,
+    rw [s,map_smul,inner_smul_left,inner_smul_right,map_natCast,bare,ite_eq_left rfl,
       Complex.ofReal_pow,Complex.ofReal_natCast]
     ring
   have d : 0 < q := by omega

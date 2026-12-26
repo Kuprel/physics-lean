@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Why the universal replica factor cannot be an exact trace spectrum
@@ -80,7 +81,7 @@ theorem obstruction (ha : 0 < A) (ρ : ι → ℝ) (hp : ∀ i, 0 ≤ ρ i)
   have e (n : ℕ) : HasSum (fun i => x i^(n+1)) (exp (A/((n:ℝ)+1))) := by
     have h := (moment n).mul_left (exp A ^ (n+1))
     have he : exp A ^ (n+1) * exp (-A * ((n:ℝ)+1 - 1/(n+1))) = exp (A/(n+1)) := by
-      rw [← exp_nat_mul,← exp_add]
+      rw [← exp_natCast_mul,← exp_add]
       congr 1
       push_cast
       ring

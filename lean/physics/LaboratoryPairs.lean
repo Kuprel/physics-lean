@@ -120,10 +120,10 @@ theorem reference (closed : Apart.ClosedCone (F b))
       ext y
       constructor
       · rintro ⟨x,hx,rfl⟩
-        exact ⟨⟨x,hx⟩,by simp only [r,LinearMap.comp_apply,LinearEquiv.coe_coe,
+        exact ⟨⟨x,hx⟩,by simp only [r,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,
           LinearEquiv.symm_apply_apply]; rfl⟩
       · rintro ⟨x,rfl⟩
-        exact ⟨x.val,x.property,by simp only [r,LinearMap.comp_apply,LinearEquiv.coe_coe,
+        exact ⟨x.val,x.property,by simp only [r,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,
           LinearEquiv.symm_apply_apply]; rfl⟩
     exact (same ▸ compact : IsCompact (range (StateFromTests.coords (experiment D u) tests))).isClosed.isSeqClosed
 end

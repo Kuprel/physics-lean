@@ -49,7 +49,7 @@ theorem upper (hN : 0 < N) : K ≤ (estimate N : ℝ) + 12/N := by
   have hc : candidate N W ≤ estimate N :=
     le_max_of_le_right (Finset.le_sup' (candidate N) (Finset.mem_univ W))
   have hc' : (candidate N W : ℝ) ≤ (estimate N : ℝ) := by exact_mod_cast hc
-  rw [candidate,if_pos ht,Rat.cast_div,cast_gram,Rat.cast_add,Rat.cast_div,Rat.cast_one,
+  rw [candidate,ite_eq_left ht,Rat.cast_div,cast_gram,Rat.cast_add,Rat.cast_div,Rat.cast_one,
     Rat.cast_natCast,div_le_iff₀ (by positivity)] at hc'
   have h := (abs_le.mp (hw (realGram N) 3 (gram_small N))).1
   have hd := div_le_div_of_nonneg_right ((lower N).2.trans K_bounds.2) (Nat.cast_nonneg (α := ℝ) N)

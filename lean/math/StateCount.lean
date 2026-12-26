@@ -270,7 +270,8 @@ def classicalTables (a b : ℕ) :
     (productEquiv a b).symm.toLinearMap ∘ₗ (classicalEquiv (a * b)).toLinearMap
   separates := by
     intro x _ y _ h
-    simpa using h
+    exact (classicalEquiv (a * b)).injective ((productEquiv a b).symm.injective
+      ((TensorProduct.congr (classicalEquiv a) (classicalEquiv b)).symm.injective h))
   prepare := by
     intro x hx y hy
     let p := productList a b (classicalEquiv a x ⊗ₜ classicalEquiv b y)
@@ -279,7 +280,7 @@ def classicalTables (a b : ℕ) :
       change 0 ≤ classicalEquiv (a * b) ((classicalEquiv (a * b)).symm p) k
       rw [LinearEquiv.apply_symm_apply]
       exact mul_nonneg (hx _) (hy _)
-    · simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    · simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.apply_symm_apply]
       rw [LinearEquiv.symm_apply_eq, TensorProduct.congr_tmul, LinearEquiv.symm_apply_eq]
       rfl
@@ -298,7 +299,7 @@ theorem padZero_castSucc {n : ℕ} (x : Fin n → ℝ) (i : Fin n) : padZero n x
   simp
 
 theorem padZero_last {n : ℕ} (x : Fin n → ℝ) : padZero n x (Fin.last n) = 0 := by
-  rw [padZero_apply, dif_neg (by simp)]
+  rw [padZero_apply, dite_eq_right (by simp)]
 
 /-- **Classical systems meet the subspace conditions.** The lists of `n` weights sit inside the lists of `n + 1`
 as the ones whose last weight is zero, the zero face of the effect that reads the last
@@ -331,7 +332,7 @@ def classicalFace (n : ℕ) : ProperFace (classicalSystem n) (classicalSystem (n
           ((classicalEquiv n).symm fun i => classicalEquiv (n + 1) z i.castSucc) i
         rw [LinearEquiv.apply_symm_apply]
         exact hz _
-      · simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      · simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
           LinearEquiv.apply_symm_apply]
         rw [LinearEquiv.symm_apply_eq]
         funext k
@@ -372,7 +373,7 @@ def classicalChart : WeightedChart (classicalSystem 2) (Icc (0 : ℝ) 1) where
   faithful := by
     intro x _ y _ h
     apply (classicalEquiv 2).injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, bitCoords_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, bitCoords_apply,
       Prod.mk.injEq] at h
     funext i
     fin_cases i
@@ -385,7 +386,7 @@ def classicalChart : WeightedChart (classicalSystem 2) (Icc (0 : ℝ) 1) where
     · rintro ⟨x, hx, rfl⟩
       have h0 : 0 ≤ classicalEquiv 2 x 0 := hx 0
       have h1 : 0 ≤ classicalEquiv 2 x 1 := hx 1
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, bitCoords_apply]
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, bitCoords_apply]
       set p := classicalEquiv 2 x 0
       set q := classicalEquiv 2 x 1
       rcases eq_or_lt_of_le (add_nonneg h0 h1) with ht | ht
@@ -403,7 +404,7 @@ def classicalChart : WeightedChart (classicalSystem 2) (Icc (0 : ℝ) 1) where
         fin_cases i
         · exact mul_nonneg ht (by linarith [hx.2])
         · exact mul_nonneg ht hx.1
-      · simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      · simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
           LinearEquiv.apply_symm_apply, bitCoords_apply, Prod.smul_mk, smul_eq_mul]
         refine Prod.ext ?_ ?_
         · change t * (1 - x) + t * x = t * 1

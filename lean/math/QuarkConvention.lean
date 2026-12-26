@@ -24,7 +24,7 @@ theorem unit (z : ℂ) : ‖adjust z‖ = 1 := by
 theorem align (z : ℂ) : z * adjust z = (‖z‖ : ℂ) := by
   by_cases h : z = 0
   · simp [h]
-  rw [adjust,if_neg h,← mul_div_assoc,Complex.mul_conj,Complex.normSq_eq_norm_sq,
+  rw [adjust,ite_eq_right h,← mul_div_assoc,Complex.mul_conj,Complex.normSq_eq_norm_sq,
     Complex.ofReal_pow,sq,mul_div_cancel_right₀]
   exact_mod_cast norm_ne_zero_iff.mpr h
 
@@ -48,7 +48,7 @@ theorem convention (V : CKM) :
     · subst i
       rw [show p 0 = 1 by simp [p],one_mul]
       exact align _
-    rw [mul_assoc,mul_comm (p i),show p i = _ from if_neg hi,align,norm_mul,hq 0,mul_one]
+    rw [mul_assoc,mul_comm (p i),show p i = _ from ite_eq_right hi,align,norm_mul,hq 0,mul_one]
 
 theorem select (V : CKM) (hu : Vᴴ * V = 1) :
     ∃ σ τ : Equiv.Perm Index, ∃ p q, Phases p ∧ Phases q ∧

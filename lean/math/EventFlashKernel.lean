@@ -44,12 +44,12 @@ theorem Clear.below (b : Clear G 1 v a) (l : 0 ≤ u) (h : u ≤ v) : Clear G 1 
     (light_pos (b.above.trans_lt p)).le) (b.gap _ p)
 
 theorem Clear.turn (b : Clear G 1 v a) : ContinuousOn (turnRate G v) (Ioi a) := by
-  apply ContinuousOn.div _ b.good.regular (fun _ p => (b.positive p).ne')
+  apply ContinuousOn.div₀ _ b.good.regular (fun _ p => (b.positive p).ne')
   exact continuousOn_const.div (continuousOn_id.pow 2) fun _ p =>
     pow_ne_zero 2 (radial_pos (b.above.trans_lt p)).ne'
 
 theorem Clear.delay (b : Clear G 1 v a) : ContinuousOn (delayRate G v) (Ioi a) := by
-  apply ContinuousOn.div _ b.good.regular (fun _ p => (b.positive p).ne')
+  apply ContinuousOn.div₀ _ b.good.regular (fun _ p => (b.positive p).ne')
   intro x p
   have z := b.above.trans_lt p
   exact (continuousAt_const.div (G.radial_derivatives (inside z).le).1.continuousAt

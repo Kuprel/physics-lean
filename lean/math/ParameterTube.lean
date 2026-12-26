@@ -149,7 +149,7 @@ theorem joint {ι : Type} [Fintype ι] {W : E → (ι → ℂ) → ℂ}
         intro j hj
         by_cases k : j = i
         · exact ⟨s,hs,by simp [path,k]⟩
-        simpa only [path,if_neg k] using q j (by simp [k,hj])
+        simpa only [path,ite_eq_right k] using q j (by simp [k,hj])
       have e : path (z i) = z := by
         funext j
         by_cases k : j = i <;> simp [path,k]
@@ -172,7 +172,7 @@ theorem compact (h : ∀ y, Linear (fun x => G x y))
     have := isCompact_iff_compactSpace.mp k
     have j : Continuous (fun i : K => T i x) := by
       simp only [T,e]
-      exact (c x).comp continuous_subtype_val
+      exact (c x).comp continuous_subtypeVal
     exact (isCompact_range j).isVonNBounded ℝ
   have l : Continuous (fun x => ∫ y in K, G x y) := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
@@ -236,7 +236,7 @@ theorem boundary {M : E → FiniteIdentity.Moments ι} {L : E → FiniteIdentity
   intro x
   refine (t x p).congr' ?_
   filter_upwards [Ioc_mem_nhdsGT zero_lt_one] with y hy
-  rw [if_pos hy]
+  rw [ite_eq_left hy]
 
 end
 end Theory.ParameterTube

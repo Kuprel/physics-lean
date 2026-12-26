@@ -19,11 +19,11 @@ theorem averaged_cos (k : ℤ) (a d : ℝ) :
   unfold mean
   by_cases z : k = 0
   · subst k
-    simp only [Int.cast_zero,zero_mul,zero_add,if_true,intervalIntegral.integral_const,
+    simp only [Int.cast_zero,zero_mul,zero_add,ite_true,intervalIntegral.integral_const,
       smul_eq_mul]
     field_simp
     ring
-  rw [if_neg z,intervalIntegral.integral_const_mul]
+  rw [ite_eq_right z,intervalIntegral.integral_const_mul]
   have h : (∫ σ in -π..π, cos ((k:ℝ)*σ+d)) = 0 := by
     rcases lt_or_gt_of_ne z with h|h
     · have e : k = -(k.natAbs:ℤ) := by omega

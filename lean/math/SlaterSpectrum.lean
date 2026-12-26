@@ -85,7 +85,7 @@ theorem norm_complete {ψ : Tuple ι n → ℂ} (h : Anti ψ) {a : ℝ}
   apply (parseval (remainder h A) _).mpr
   have hf := hasSum_sum_of_ne_finset_zero (s := A) (L := .unconditional _)
     (f := fun t => if t ∈ A then ‖coeff ψ t‖ ^ 2 else 0)
-    (fun t ht => if_neg ht)
+    (fun t ht => ite_eq_right ht)
   simp only [Finset.sum_ite_mem, Finset.inter_self] at hf
   refine (hs.sub hf).congr_fun fun t => ?_
   have e : coeff (fun q => ψ q - projection ψ A q) t =
@@ -108,7 +108,7 @@ theorem eigen (ε : ι → ℝ) (s : Config ι n) (q : Tuple ι n) :
         apply Finset.coe_injective
         rw [Finset.coe_image,Finset.coe_univ,Set.image_univ,label_range]
       rw [energy, ← hq,Finset.sum_image hi.injOn,Complex.ofReal_sum]
-    · rw [label,alternating s,slater,coordinates,if_neg he]
+    · rw [label,alternating s,slater,coordinates,ite_eq_right he]
       simp
   · simp [pauli (alternating s) hi]
 

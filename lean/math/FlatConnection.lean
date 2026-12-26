@@ -43,7 +43,7 @@ theorem torsion (a H : A) : TorsionFree (connection a H) := by
   · by_cases e : c = j
     · rw [e]
     · simp [connection, h, e, Ne.symm e]
-  · simp only [connection, of_apply, if_neg h, or_comm]
+  · simp only [connection, of_apply, ite_eq_right h, or_comm]
 
 variable [Algebra ℝ A] {δ : Fin 4 → Derivation ℝ A A} {a b H K : A}
 
@@ -59,9 +59,9 @@ theorem compatible (ha : TimeDerivative δ a (a*H)) :
   have hz (j : Fin 3) : (0:Fin 4) ≠ j.succ := (Fin.succ_ne_zero j).symm
   unfold TimeDerivative at ha
   cases c using Fin.cases <;> cases i using Fin.cases <;> cases j using Fin.cases <;>
-    simp [metric, isotropic, dMat, diagonal_apply, diagonal_mul, mul_diagonal,
+    simp [Function.swap, metric, isotropic, dMat, diagonal_apply, diagonal_mul, mul_diagonal,
       connection, hz] <;>
-      (try split_ifs) <;> (try subst_vars; contradiction) <;> (try simp [ha,Derivation.leibniz_pow]) <;> ring
+      (try split_ifs) <;> (try subst_vars; contradiction) <;> (try simp [Function.swap, ha,Derivation.leibniz_pow]) <;> ring
 
 theorem connection_eq (hi : a*b = 1) (ha : TimeDerivative δ a (a*H)) :
     connection a H = leviCivita δ (metric a) (metric b) := by

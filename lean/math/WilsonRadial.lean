@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A polynomial tail forced by two radial identities and a positive kernel
@@ -49,7 +50,7 @@ theorem k_pos (p : 0 < r) : 0 ≤ P.K r := by
   exact nonneg_of_mul_nonneg_right (by rw [P.radial r p]; linarith [P.x_pos r p]) p
 
 theorem density_cts : ContinuousOn P.density (Ioi 0) := by
-  exact ContinuousOn.div (fun r p => (P.k_deriv r p).continuousAt.continuousWithinAt)
+  exact ContinuousOn.div₀ (fun r p => (P.k_deriv r p).continuousAt.continuousWithinAt)
     (continuousOn_id.pow 2) (fun r p => pow_ne_zero _ (ne_of_gt p))
 
 theorem tail_deriv (q : 0 < z) (p : 0 < r) : HasDerivAt (P.tail z) (-P.density r) r :=

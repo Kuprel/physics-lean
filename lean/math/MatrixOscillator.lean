@@ -30,7 +30,7 @@ def lap (e : ι → ι) : Module.End ℂ (Poly ι) :=
 
 theorem lap_apply (e : ι → ι) (f : Poly ι) :
     lap e f = ∑ i, pderiv i (pderiv (e i) f) := by
-  simp only [lap, LinearMap.sum_apply, Module.End.mul_apply, fockLower_apply]
+  simp only [lap, LinearMap.sum_apply, mul_apply_eq_comp, fockLower_apply]
 
 theorem lap_d (e : ι → ι) (i : ι) (f : Poly ι) :
     lap e (pderiv i f) = pderiv i (lap e f) := by
@@ -51,7 +51,7 @@ theorem lap_X (e : ι → ι) (he : Function.Involutive e) (i : ι) (f : Poly ι
     ring
   have eq (j : ι) : i = e j ↔ e i = j := by rw [← he.injective.eq_iff (a := i), he j]
   simp only [lap_apply, d, eq, Finset.sum_add_distrib, ← Finset.mul_sum,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true, two_mul]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true, two_mul]
 
 end Laplacian
 
@@ -63,7 +63,7 @@ def generator (i j : Fin n) : Module.End ℂ (Poly (Entry n)) :=
 
 theorem generate (i j : Fin n) (f : Poly (Entry n)) :
     generator i j f = ∑ k, (X (k,i) * pderiv (k,j) f - X (j,k) * pderiv (i,k) f) := by
-  simp only [generator, LinearMap.sum_apply, LinearMap.sub_apply, Module.End.mul_apply,
+  simp only [generator, LinearMap.sum_apply, LinearMap.sub_apply, mul_apply_eq_comp,
     fockRaise_apply, fockLower_apply]
 
 theorem generate_mul (i j : Fin n) (f g : Poly (Entry n)) :
@@ -121,7 +121,7 @@ theorem divided (hf : Invariant f) (i j : Fin n) :
   simp only [generate, map_sum, map_sub, pderiv_mul, map_add, map_mul, restrict_X, pderiv_X,
     Pi.single_apply, Prod.mk.injEq, and_true, true_and, map_zero,
     ite_mul, zero_mul, one_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true, restrict_d] at h
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true, restrict_d] at h
   linear_combination h
 
 end

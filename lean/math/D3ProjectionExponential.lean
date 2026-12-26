@@ -28,7 +28,7 @@ theorem top_exponential (g : Tendsto K atTop atTop) (p : 0 < a)
     rw [← mul_div_assoc,lt_div_iff₀ (by positivity : 0 < (N:ℝ)),mul_comm C] at h
     exact h
   simp only [Function.comp_apply,norm_mul,Real.norm_of_nonneg (Real.exp_pos _).le,
-    mul_pow,← Real.exp_nat_mul,mul_div_assoc]
+    mul_pow,← Real.exp_natCast_mul,mul_div_assoc]
   exact mul_le_mul (Real.exp_le_exp.mpr b.le) (top_bound hn _) (norm_nonneg _) (Real.exp_pos _).le
 
 theorem retained_exponential (h : ∀ᶠ N in atTop, K N ≤ N) (g : Tendsto K atTop atTop)

@@ -107,7 +107,7 @@ theorem exp_neg_pi_le {y : ℝ} (hy : 1 / 2 ≤ y) : Real.exp (-π * y) ≤ 1 / 
     have := Real.quadratic_le_exp_of_nonneg (by positivity : 0 ≤ π / 4)
     nlinarith
   have h2 : Real.exp (π / 4) ^ 2 ≤ Real.exp (π * y) := by
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, Real.exp_le_exp]
     push_cast
     nlinarith
   have h3 : Real.exp (-π * y) * Real.exp (π * y) = 1 := by
@@ -132,7 +132,7 @@ theorem sq_gauss_succ_le {y : ℝ} (hy : 0 < y) (hq : Real.exp (-π * y) ≤ 1 /
   have hn : (n : ℝ) ≤ (n : ℝ) ^ 2 := by exact_mod_cast Nat.le_self_pow (n := 2) (by norm_num) n
   have h2 : Real.exp (-π * y * ((n : ℝ) + 1) ^ 2) ≤
       Real.exp (-π * y) * (Real.exp (-π * y) ^ 3) ^ n := by
-    rw [← pow_mul, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    rw [← pow_mul, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     push_cast
     nlinarith [mul_nonneg (mul_nonneg Real.pi_pos.le hy.le) (sub_nonneg.mpr hn)]
   have h3 : Real.exp (-π * y) ^ 3 ≤ 1 / 64 := by
@@ -210,6 +210,7 @@ theorem slopeTerm_nonneg (x y : ℝ) (p : ℤ × ℤ) : 0 ≤ slopeTerm x y p :=
   rw [slopeTerm, hW]
   nlinarith [mul_le_mul_of_nonneg_left h hE.le]
 
+set_option maxHeartbeats 1000000 in
 theorem summable_weight {y : ℝ} (hy : 0 < y) :
     Summable fun p : ℤ × ℤ => ((p.1 : ℝ) ^ 2 * Real.exp (-π * y * (p.1 : ℝ) ^ 2)) *
       ((p.2 : ℝ) ^ 2 * Real.exp (-π * y * (p.2 : ℝ) ^ 2)) :=
@@ -217,17 +218,23 @@ theorem summable_weight {y : ℝ} (hy : 0 < y) :
     (fun _ => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le)
     (fun _ => mul_nonneg (sq_nonneg _) (Real.exp_pos _).le)
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1000000 in
 theorem tsum_weight {y : ℝ} (hy : 0 < y) :
     ∑' p : ℤ × ℤ, ((p.1 : ℝ) ^ 2 * Real.exp (-π * y * (p.1 : ℝ) ^ 2)) *
       ((p.2 : ℝ) ^ 2 * Real.exp (-π * y * (p.2 : ℝ) ^ 2)) = sqMoment y * sqMoment y :=
   ((summable_sq_gauss hy).tsum_mul_tsum (summable_sq_gauss hy) (summable_weight hy)).symm
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1000000 in
 theorem summable_slopeTerm (x : ℝ) {y : ℝ} (hy : 0 < y) : Summable (slopeTerm x y) := by
   refine (((summable_dual x hy).sub (summable_dual (1 / 2) hy)).add
     ((summable_weight hy).mul_left (1 + Real.cos (2 * π * x)))).congr fun p => ?_
   rw [slopeTerm]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1000000 in
 theorem tsum_slopeTerm (x : ℝ) {y : ℝ} (hy : 0 < y) :
     ∑' p, slopeTerm x y p = dualSum x y - dualSum (1 / 2) y +
       (1 + Real.cos (2 * π * x)) * (sqMoment y * sqMoment y) := by
@@ -288,7 +295,7 @@ theorem dualSum_lt {x y : ℝ} (hy : 1 / 2 ≤ y) (hx0 : 0 ≤ x) (hx1 : x < 1 /
   have hS := (summable_slopeTerm x hy0).sum_le_tsum
     (({1, -1} : Finset ℤ) ×ˢ ({1, -1} : Finset ℤ)) (fun p _ => slopeTerm_nonneg x y p)
   have hexp : Real.exp (-(2 * π * y)) = Real.exp (-π * y) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

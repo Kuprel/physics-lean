@@ -78,9 +78,9 @@ theorem off (a : i ≠ m) (b : j ≠ m) : (∫ r in before i j, c.d m r) = 0 := 
   have e (u : Times n) :
       (∫ x : ℝ, (before i j).indicator (c.d m) (m.insertNth x u)) = 0 := by
     by_cases p : other m i u < other m j u
-    · simpa only [indicator,before,mem_ofPred_eq,fixed a,fixed b,if_pos p] using
+    · simpa only [indicator,before,mem_ofPred_eq,fixed a,fixed b,ite_eq_left p] using
         c.integral_line m u
-    simp only [indicator,before,mem_ofPred_eq,fixed a,fixed b,if_neg p,integral_zero]
+    simp only [indicator,before,mem_ofPred_eq,fixed a,fixed b,ite_eq_right p,integral_zero]
   simp only [e,integral_zero]
 
 variable {X : Type*} {l : Filter X} [l.IsCountablyGenerated] {C : X → Current (n+1)}

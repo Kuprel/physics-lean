@@ -34,7 +34,7 @@ theorem response_error (h : LogError ε p q) (a : 0 ≤ ε) :
   apply Finset.sup_le
   intro i _
   apply NNReal.coe_le_coe.mp
-  simp only [NNReal.coe_sum,coe_nnnorm,Real.norm_eq_abs]
+  simp only [NNReal.coe_sum,coe_nnNorm,Real.norm_eq_abs]
   refine (Finset.sum_le_sum (fun j _ => bound i j)).trans ?_
   simp [Label,r,two_mul]
   exact le_rfl

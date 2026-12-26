@@ -241,7 +241,7 @@ theorem growth_trial [IsProbabilityMeasure P] (c : Cover S S' E Y) (h : Limit R 
       rw [shift_shift,add_comm v,← shift_shift]
       exact reach_gram n (shift v z)
     rw [b] at a
-    rw [ContinuousMap.coe_sum,Finset.sum_apply,lead_apply]
+    rw [FunLike.coe_sum,Finset.sum_apply,lead_apply]
     change (g z * ((gram fun j => Y j (shift v (shift (n • unit 2) z))).det.re / M)) • ofMat 1 =
       ∑ j, ofMat ((W j z)ᴴ * X j z)
     rw [← map_sum,a,map_smul]
@@ -269,7 +269,7 @@ omit [Group G] [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology 
   [MeasurableSpace G] [BorelSpace G] in
 theorem misses_apply (f : C(Cell → G,ℝ)) (L K : ℕ) (z : Cell → G) :
     misses f L K z = ∏ i ∈ Finset.range K, (1 - f (shift ((i*L) • unit 2) z)) :=
-  ContinuousMap.prod_apply _ _ _
+  prod_apply _ _ _
 
 /-- **The growth of the event that one of K trials succeeds.** -/
 theorem growth_trials [IsProbabilityMeasure P] (c : Cover S S' E Y) (h : Limit R ν β P)
@@ -425,7 +425,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.centre_loops [Nonempty J] (h : Limit R 
       exact Finset.prod_nonneg fun i _ => sub_nonneg.mpr (t1 _)
     have m1 (z : Cell → G) : misses t L K z ≤ 1 := by
       rw [misses_apply]
-      exact Finset.prod_le_one (fun i _ => sub_nonneg.mpr (t1 _)) fun i _ => sub_le_self _ (t0 _)
+      exact Finset.prod_le_one₀ (fun i _ => sub_nonneg.mpr (t1 _)) fun i _ => sub_le_self _ (t0 _)
     have eg (z : Cell → G) : g z = 1 - misses t L K z := rfl
     have half : lead whole g ∈ WilsonRail.Half (Frob J) := by
       refine ⟨(Finset.range K).biUnion fun i => B.image (moved ((i*L) • unit 2)),fun e he => ?_,
@@ -444,8 +444,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.centre_loops [Nonempty J] (h : Limit R 
       rw [lead_apply,lead_apply,eg,eg,m]
       rfl
     have b := (growth_trials c h hb inj s0 loops T M L K).uniform Fr (I := 0)
-      (by rw [pow_zero,Module.End.one_apply]; exact half) n
-    rw [Nat.add_zero,pow_zero,Module.End.one_apply,h.pr_lead a f] at b
+      (by rw [pow_zero,one_apply_eq_self]; exact half) n
+    rw [Nat.add_zero,pow_zero,one_apply_eq_self,h.pr_lead a f] at b
     have start : pr P (Frob J) (lead whole g) (lead whole g) ≤ Fintype.card J := by
       rw [pr_apply]
       have cl := (lead (whole (G := G) (J := J)) g).continuous
@@ -497,7 +497,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.centre_loops [Nonempty J] (h : Limit R 
   change ∫ z, coef whole (rails (first S') 0 T) 1 n z ∂P.map axial ≤ _ at last
   rw [whole_mean S' h T n,mul_zero,add_zero,mul_comm] at last
   refine (le_of_mul_le_mul_right last card).trans_eq ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   push_cast
   ring

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Fermi filling for a discrete spin-orbital spectrum

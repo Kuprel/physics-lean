@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The two weights of Nagumo's lemma and their elementary inequalities
@@ -191,7 +192,7 @@ theorem one_add_inv_pow_le_three (n : ℕ) : (1 + 1 / ((n : ℝ) + 1)) ^ (n + 1)
   have h2 : (1 + 1 / ((n : ℝ) + 1)) ^ (n + 1) ≤ Real.exp (1 / ((n : ℝ) + 1)) ^ (n + 1) :=
     pow_le_pow_left₀ (by positivity) h1 (n + 1)
   have h3 : Real.exp (1 / ((n : ℝ) + 1)) ^ (n + 1) = Real.exp 1 := by
-    rw [← Real.exp_nat_mul, Nat.cast_add_one, mul_one_div_cancel hn.ne']
+    rw [← Real.exp_natCast_mul, Nat.cast_add_one, mul_one_div_cancel hn.ne']
   have h4 := Real.exp_one_lt_three
   linarith
 

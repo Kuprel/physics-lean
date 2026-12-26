@@ -104,7 +104,7 @@ def expansion : ℝ := 3^25
 
 theorem exp_budget {s : ℝ} (hv : speed*s ≤ 25) : Real.exp (speed*s) ≤ expansion := by
   apply (Real.exp_le_exp.mpr hv).trans
-  rw [show (25:ℝ)=(↑(25:ℕ):ℝ)*1 by norm_num,Real.exp_nat_mul]
+  rw [show (25:ℝ)=(↑(25:ℕ):ℝ)*1 by norm_num,Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_three.le 25
 
 theorem transported (hN : 2 < N) (hs : s ∈ Icc 0 (1/96)) (hv : speed*s ≤ 25)
@@ -518,7 +518,7 @@ variable {p E l r : A} {a b : ℝ}
 theorem left_bound (hp : IsStarProjection p) (v : Separated p E)
     (h : l*E = a • l) (k : l*p=l) (e : l ≠ 0) : a ≤ gap := by
   have w : 0 < l * star l := lt_of_le_of_ne (mul_star_self_nonneg _) (by
-    intro c;exact e ((CStarRing.mul_star_self_eq_zero_iff _).mp c.symm))
+    intro c;exact e (mul_star_self_eq_zero.mp c.symm))
   have b : p * star l = star l := by simpa only [star_mul,ps hp] using congrArg star k
   have z := star_right_conjugate_le_conjugate v.small l
   rw [← mul_assoc, ← mul_assoc,k,mul_assoc _ p (star l),b,h,smul_mul_assoc,
@@ -528,7 +528,7 @@ theorem left_bound (hp : IsStarProjection p) (v : Separated p E)
 theorem right_bound (hp : IsStarProjection p) (v : Separated p E)
     (h : E*r = b • r) (k : (1-p)*r=r) (e : r ≠ 0) : 11*gap ≤ b := by
   have w : 0 < star r * r := lt_of_le_of_ne (star_mul_self_nonneg _) (by
-    intro c;exact e ((CStarRing.star_mul_self_eq_zero_iff _).mp c.symm))
+    intro c;exact e (star_mul_self_eq_zero.mp c.symm))
   have a : star r * (1-p) = star r := by
     simpa only [star_mul,ps hp.one_sub] using congrArg star k
   have z := star_left_conjugate_le_conjugate v.large r

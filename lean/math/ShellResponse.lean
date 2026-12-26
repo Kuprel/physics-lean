@@ -269,7 +269,7 @@ theorem compare (u : Stable ν A) (v : Stable ν C) (a : Observable ν H)
     (b : ∀ s ∈ Icc (0:ℝ) 1, |GibbsCovariance.covar ν (blend A C s) H C t| ≤ K) :
     |mean ν (fun x => A x + C x) H t - mean ν A H t| ≤ K * t := by
   have h := (convex_Icc (0:ℝ) 1).norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun s hs => (slope u v a ht hs.1).mono Icc_subset_Ici_self)
+    (fun s (hs : s ∈ Icc (0:ℝ) 1) => (slope u v a ht hs.1).mono Icc_subset_Ici_self)
     (fun s hs => by
       rw [Real.norm_eq_abs,abs_mul,abs_neg,abs_of_nonneg ht]
       exact mul_le_mul_of_nonneg_right (b s hs) ht)

@@ -49,7 +49,7 @@ theorem shift (z : ℂ) (t : ℝ) :
   symm
   apply SpectralPhases.localized
   intro w
-  simp only [ContinuousMap.mul_apply,SpectralPhases.continuation_apply]
+  simp only [mul_apply,SpectralPhases.continuation_apply]
   by_cases h : p.f w = 0
   · simp [h]
   have e : (frequency M.toStarSubalgebra a b).f w = p.q w := (p.support w h).2.2.symm
@@ -65,7 +65,7 @@ theorem next (z : ℂ) : C M a b (p.atTime z + p.atTime (z+1)) = p.atTime z := b
   let c := coord M.toStarSubalgebra a b
   have h : c * (j z * p.f + j (z+1) * p.f) = j z * p.f := by
     ext w : 1
-    simp only [ContinuousMap.mul_apply,ContinuousMap.add_apply,j,
+    simp only [mul_apply,add_apply,j,
       SpectralPhases.continuation_apply,c,real_coord]
     by_cases e : p.f w = 0
     · simp [e]
@@ -94,7 +94,7 @@ def compress : Packet M a b (C M a b x) where
     rw [map_mul,mul_apply_eq_comp,p.eq]
     unfold Φ calcOp coord C
     rw [cfcHom_id]
-  support w h := p.support w (fun e => h (by rw [ContinuousMap.mul_apply,e,mul_zero]))
+  support w h := p.support w (fun e => h (by rw [mul_apply,e,mul_zero]))
 
 theorem form (p : Packet M a b u) (r : Packet M a c v)
     (X : H →L[ℂ] H) (z : ℂ) :

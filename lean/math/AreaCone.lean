@@ -89,8 +89,8 @@ theorem of_negative_limits (h : ∀ a ∈ S, 0 ≤ ∑ i, c i * a i)
   let z := fun k i => if c i < 0 then y k i else x i
   have hz (i : ι) : Tendsto (fun k => z k i) atTop (𝓝 (x i)) := by
     by_cases hi : c i < 0
-    · simpa only [z, if_pos hi] using hlim i hi
-    · simpa only [z, if_neg hi] using (tendsto_const_nhds (x := x i) (f := atTop (α := ℕ)))
+    · simpa only [z, ite_eq_left hi] using hlim i hi
+    · simpa only [z, ite_eq_right hi] using (tendsto_const_nhds (x := x i) (f := atTop (α := ℕ)))
   have lim : Tendsto (fun k => ∑ i, c i * z k i) atTop (𝓝 (∑ i, c i * x i)) :=
     tendsto_finsetSum _ fun i _ => tendsto_const_nhds.mul (hz i)
   refine ge_of_tendsto lim (Eventually.of_forall fun k => (nonnegative h (hy k)).trans ?_)

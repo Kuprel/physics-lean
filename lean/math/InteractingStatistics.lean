@@ -58,7 +58,7 @@ theorem separating {z : ℂ} (hl : localAt φ.X φ.sep z) (i : ι) (f : F)
     intro j g hfg v hv
     change φ.X i f v = 0 at hv
     change (φ.X i f * φ.X j g) v = 0
-    rw [hl i j f g hfg,LinearMap.smul_apply,Module.End.mul_apply,hv,map_zero,smul_zero]
+    rw [hl i j f g hfg,LinearMap.smul_apply,mul_apply_eq_comp,hv,map_zero,smul_zero]
   apply LinearMap.ext
   intro v
   have h (u : H) : inner ℂ u (φ.X i f v) = 0 := by

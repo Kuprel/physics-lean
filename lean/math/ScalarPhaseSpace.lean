@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Two-body phase space for equal massive particles
@@ -59,7 +60,7 @@ theorem beta_bounds (hm : 0 < m) (hE : 2*m < E) : 0 < beta m E ∧ beta m E < 1 
 
 theorem radial_cont (hm : 0 < m) : Continuous (radial m) := by
   unfold radial
-  exact Continuous.div (by fun_prop) (by fun_prop) (fun r => by positivity)
+  exact Continuous.div₀ (by fun_prop) (by fun_prop) (fun r => by positivity)
 
 theorem phase_density (hm : 0 < m) (hE : 2*m < E) :
     HasDerivAt (cumulative m) (beta m E / (8*π)) E := by

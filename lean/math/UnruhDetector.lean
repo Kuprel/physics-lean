@@ -13,7 +13,7 @@ theorem spectral_rates (hc : 0 < c) (ha : 0 < a) (hw : 0 < ω) :
     thermal (2*π*c/a) ω = ω * up 1 c a ω ∧
     thermal (2*π*c/a) (-ω) = ω * down 1 c a ω := by
   have h : thermal (2*π*c/a) ω = ω * up 1 c a ω := by
-    rw [up,RindlerThermometer.count hc ha hw,thermal,if_neg hw.ne',one_pow,one_mul,
+    rw [up,RindlerThermometer.count hc ha hw,thermal,ite_eq_right hw.ne',one_pow,one_mul,
       mul_one_div,show 2*π*c/a*ω = 2*π*(c*ω)/a by ring]
   refine ⟨h,?_⟩
   rw [reverse (by positivity) hw,h,spontaneous hc ha hw,up]

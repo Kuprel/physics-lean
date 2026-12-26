@@ -68,8 +68,8 @@ theorem pair_mass (k l : ℕ) {L : Plane → Plane} (e : ∀ z, ‖L z‖ = ‖z
   have u (x : Points (k+l)) :
       pair (W (k := k)) (W (k := l)) L a x ≤ tensor (fun _ => f) x := by
     rw [pair,W,W,tensor,Fin.prod_univ_add]
-    refine mul_le_mul (prod_le_prod (fun i _ => (pos _).le) (fun i _ => ?_))
-      (prod_le_prod (fun i _ => (pos _).le) (fun i _ => ?_))
+    refine mul_le_mul (prod_le_prod₀ (fun i _ => (pos _).le) (fun i _ => ?_))
+      (prod_le_prod₀ (fun i _ => (pos _).le) (fun i _ => ?_))
       (prod_nonneg fun _ _ => (pos _).le) (prod_nonneg fun _ _ => add_nonneg (pos _).le (pos _).le)
     · have eq (z) : ρ (L z) = ρ z := by rw [ρ,e,ρ]
       rw [eq]; exact le_add_of_nonneg_right (pos _).le

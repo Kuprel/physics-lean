@@ -32,7 +32,7 @@ theorem weight (a : Plane) (x : Points k) :
     apply pow_le_pow_left₀ (by positivity)
     linarith only [norm_le_norm_sub_add z a,mul_nonneg (norm_nonneg a) (norm_nonneg (z-a))]
   simpa only [W,prod_mul_distrib,prod_const,card_univ,Fintype.card_fin] using
-    prod_le_prod (s := univ) (f := fun i => ρ (x i-a))
+    prod_le_prod₀ (s := univ) (f := fun i => ρ (x i-a))
       (fun _ _ => (SchwingerBlocks.pos _).le) (fun i _ => b (x i))
 
 end

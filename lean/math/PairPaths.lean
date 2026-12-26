@@ -55,7 +55,7 @@ theorem via_reference {V G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     obtain ⟨_,k,rfl⟩ := h
     exact ⟨k * g⁻¹,map_mul ρ _ _⟩⟩
   have continuous : Continuous R :=
-    (continuous_subtype_val.mul (continuous_const (y := ρ g⁻¹))).subtype_mk _
+    (continuous_subtypeVal.mul (continuous_const (y := ρ g⁻¹))).subtype_mk _
   have start : R ⟨_,g,rfl⟩ = ⟨1,1,map_one ρ⟩ :=
     Subtype.ext (by change ρ g * ρ g⁻¹ = 1; rw [← map_mul,mul_inv_cancel,map_one])
   refine ⟨R v,start ▸ (p.symm.trans q).map continuous,?_⟩
@@ -129,7 +129,7 @@ theorem realize {x y : Pair 2} {G : Type*} [Group G]
       exact available g
     exact h _
   · intro z
-    exact (continuous_subtype_val.comp p.continuous).clm_apply (continuous_const (y := z))
+    exact (continuous_subtypeVal.comp p.continuous).clm_apply (continuous_const (y := z))
   · unfold f
     rw [p.target]
     exact eq
@@ -164,7 +164,7 @@ theorem probe_iff {Q : Set (Pair 2)} (inside : Q ⊆ P) (sp : Submodule.span ℝ
     refine ⟨f,src,mem,?_,tgt⟩
     intro z _
     simp_rw [← h]
-    exact (continuous_subtype_val.comp q.continuous).clm_apply continuous_const
+    exact (continuous_subtypeVal.comp q.continuous).clm_apply continuous_const
   · intro paths x hx y hy
     obtain ⟨f,src,mem,c,tgt⟩ := paths x hx y hy
     exact ⟨f,src,mem,fun z hz => c z (inside hz),tgt⟩

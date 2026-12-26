@@ -33,7 +33,7 @@ theorem single_from_trace {p : Mat ι} (hp : IsIdempotentElem p) (ht : p.trace =
     exact_mod_cast ht'
   obtain ⟨v,hv⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (show
     0 < Module.finrank ℂ (LinearMap.range f) by omega)
-  have all := (finrank_eq_one_iff_of_nonzero' v hv).mp h
+  have all := (finrank_eq_one_iff_of_ne_zero' v hv).mp h
   let g := Matrix.toLinAlgEquiv' x
   obtain ⟨c,hc⟩ := all (f.rangeRestrict (g v))
   refine ⟨c, Matrix.toLinAlgEquiv'.injective ?_⟩

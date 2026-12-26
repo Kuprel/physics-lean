@@ -39,7 +39,7 @@ theorem centered (g : M.changes K) : g.val 0 = 0 := by
 include hk in
 theorem evaluation (g : M.changes K) (x : Pair 2) : linear (M.changes K) g x = g.val x := by
   have eq : g.val.linear (x - 0) = g.val x - g.val 0 :=
-    g.val.toAffineMap.linearMap_vsub x 0
+    g.val.toAffineMap.linear_apply_vsub x 0
   rw [centered M hk g,sub_zero,sub_zero] at eq
   exact eq
 end

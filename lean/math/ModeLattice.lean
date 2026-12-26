@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Periodic box modes as an integral of a step function
@@ -20,7 +21,7 @@ def cell (a : ℝ) (z : Modes d) := {x : Space d | index a x = z}
 def step (a : ℝ) (F : Space d → ℝ) (x : Space d) := F (mode a (index a x))
 
 theorem index_meas (a : ℝ) : Measurable (index (d:=d) a) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro i
   exact ((PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) i).measurable.div_const a).floor
 

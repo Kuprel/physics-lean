@@ -35,7 +35,7 @@ theorem fit (W : Set (Link l)) (f : C(Configuration g l,ℂ)) :
   rw [e]
   refine b.2 ⟨_,?_,rfl⟩
   intro U V s
-  simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,h U V s,u U V s]
+  simp only [sub_apply,smul_apply,h U V s,u U V s]
 
 theorem odd_fit (A : Set (Link l)) (f R : C(Configuration g l,ℂ))
     (r : fitted ν β (commonLinks L A) f R) :
@@ -45,7 +45,7 @@ theorem odd_fit (A : Set (Link l)) (f R : C(Configuration g l,ℂ))
   obtain ⟨p,q⟩ := (reads_common L A R).mp r.1
   have k : Reads A (oddPart L R) := by
     intro U V e
-    simp only [oddPart,ContinuousMap.smul_apply,ContinuousMap.sub_apply,p U V e,q U V e]
+    simp only [oddPart,smul_apply,sub_apply,p U V e,q U V e]
   have normal (a : C(Configuration g l,ℂ)) (h : Reads A a)
       (s : ∀ U, a (middle L g l U) = -a U) :
       moment (wilsonLaw g l β ν) f a = moment (wilsonLaw g l β ν) (oddPart L R) a := by

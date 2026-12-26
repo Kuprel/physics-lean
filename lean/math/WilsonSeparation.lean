@@ -34,7 +34,7 @@ theorem exclusion_induction (P : Finset X → Finset X → Prop)
     fun H T => a _ H T le_rfl
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     have branch (H T : Finset X) (q : Hᶜ.card + Tᶜ.card ≤ k) (m : ¬H ⊆ T) : P H T := by
       obtain ⟨x,y,z⟩ := not_subset.mp m
       apply step H T x y z
@@ -67,9 +67,9 @@ omit [DecidableEq I] in
 theorem live_of_live (l : live S A D T (visit S f x) i ≠ 0) :
     x ∈ S i ∧ live S A D ∅ f i ≠ 0 := by
   by_cases h : Fits S A D T i
-  · rw [live,if_pos h] at l
+  · rw [live,ite_eq_left h] at l
     have e : Fits S A D ∅ i := ⟨disjoint_empty_right _,h.2⟩
-    rw [live,if_pos e]
+    rw [live,ite_eq_left e]
     by_cases m : x ∈ S i
     · exact ⟨m,by simpa [visit,m] using l⟩
     simp [visit,m] at l
@@ -136,8 +136,8 @@ theorem live_eq (m : ∀ y ∈ S i, y ∈ D ↔ y ∈ E) (e : u i = v i) :
     simp [q]
   have b : Fits S A E T i ↔ Fits S A D T i := by simp [Fits,z]
   by_cases a : Fits S A E T i
-  · rw [live,live,if_pos (b.mp a),if_pos a,e]
-  rw [live,live,if_neg (mt b.mpr a),if_neg a]
+  · rw [live,live,ite_eq_left (b.mp a),ite_eq_left a,e]
+  rw [live,live,ite_eq_right (mt b.mpr a),ite_eq_right a]
 
 def signal (S A : I → Finset X) (D : Finset X) (f u : I → ℂ) :=
   (∑' b, inserted S A D f u b) / sector S A D f ∅

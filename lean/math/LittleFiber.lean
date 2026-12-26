@@ -106,7 +106,7 @@ theorem strong (v : Fiber L) : Continuous (fun a : Little k => rep L a v) := by
   obtain ⟨x,hx⟩ := (model L).dense.exists_dist_lt v (show 0 < ε/3 by positivity)
   have c : Continuous (fun b : Little k => rep L b (evaluate L x)) := by
     simp_rw [action]
-    exact (continuous_vector L x).comp continuous_subtype_val
+    exact (continuous_vector L x).comp continuous_subtypeVal
   filter_upwards [Metric.tendsto_nhds.mp (c.tendsto a) (ε/3) (by positivity)] with b q
   let w := evaluate L x
   calc

@@ -105,7 +105,7 @@ theorem reduce (p : A.Space →ₗ[ℝ] V) (sep : InjOn p (base w))
     compact ((base_convex w).linear_image p)
   let r := a.linear.leftInverse.comp (p - w.total.smulRight (a 0))
   have decode {x : A.Space} (hx : x ∈ base w) {v : D} (eq : a v = p x) : r x = v := by
-    have hv : a.linear v = a v - a 0 := by simpa using a.linearMap_vsub v 0
+    have hv : a.linear v = a v - a 0 := by simpa using a.linear_apply_vsub v 0
     change a.linear.leftInverse (p x - w.total x • a 0) = _
     rw [hx.2,one_smul,← eq,← hv]
     exact LinearMap.leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr

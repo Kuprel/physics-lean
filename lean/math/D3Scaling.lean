@@ -79,9 +79,9 @@ def summand (N p r : ℕ) := if r ≤ p then (-1:ℝ)^r * term N p r else 0
 
 theorem series (N p : ℕ) : ∑' r, summand N p r = retained N p := by
   rw [tsum_eq_sum (s := range (p+1))]
-  · exact sum_congr rfl fun r hr => if_pos (Nat.le_of_lt_succ (mem_range.mp hr))
+  · exact sum_congr rfl fun r hr => ite_eq_left (Nat.le_of_lt_succ (mem_range.mp hr))
   intro r hr
-  exact if_neg (fun d => hr (mem_range.mpr (Nat.lt_succ_of_le d)))
+  exact ite_eq_right (fun d => hr (mem_range.mpr (Nat.lt_succ_of_le d)))
 
 theorem growing (h : ∀ᶠ N in atTop, k N ≤ N) (g : Tendsto k atTop atTop)
     (e : Tendsto (fun N => (k N:ℝ)/N) atTop (𝓝 a)) :
@@ -90,7 +90,7 @@ theorem growing (h : ∀ᶠ N in atTop, k N ≤ N) (g : Tendsto k atTop atTop)
       (𝓝 ((a-1)^r/r.factorial)) := by
     have u := (term_limit h e r).const_mul ((-1:ℝ)^r)
     rw [← mul_div_assoc,← mul_pow,neg_one_mul,neg_sub] at u
-    exact u.congr' ((g.eventually (eventually_ge_atTop r)).mono fun N d => (if_pos d).symm)
+    exact u.congr' ((g.eventually (eventually_ge_atTop r)).mono fun N d => (ite_eq_left d).symm)
   have t := tendsto_tsum_of_dominated_convergence
     (f := fun N => summand N (k N)) (g := fun r => (a-1)^r/r.factorial)
     (Real.summable_pow_div_factorial 1) point (by

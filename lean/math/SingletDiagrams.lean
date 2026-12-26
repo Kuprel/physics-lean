@@ -25,11 +25,11 @@ theorem monochrome (D : ℕ) (a : A → Fin D) (b : B → Fin D) :
     (∏ i, if tag a i = tag b (e i) then g i (e i) else 0) =
       if agrees e a b then value g e else 0 := by
   by_cases h : agrees e a b
-  · rw [if_pos h,value]
-    exact Finset.prod_congr rfl fun i _ => if_pos (h i)
-  rw [if_neg h]
+  · rw [ite_eq_left h,value]
+    exact Finset.prod_congr rfl fun i _ => ite_eq_left (h i)
+  rw [ite_eq_right h]
   obtain ⟨i,u⟩ := not_forall.mp h
-  exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg u)
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right u)
 
 theorem lines (D : ℕ) :
     (∑ a : A → Fin D, ∑ b : B → Fin D, if agrees e a b then value g e else 0) =
@@ -38,8 +38,8 @@ theorem lines (D : ℕ) :
   let f := fun z => if P z then value g e else 0
   change (∑ a, ∑ b, f (a,b)) = _
   rw [← Fintype.sum_prod_type,← Fintype.sum_subtype_add_sum_subtype P]
-  have yes (i : {z // P z}) : f i.val = value g e := if_pos i.property
-  have no (i : {z // ¬ P z}) : f i.val = 0 := if_neg i.property
+  have yes (i : {z // P z}) : f i.val = value g e := ite_eq_left i.property
+  have no (i : {z // ¬ P z}) : f i.val = 0 := ite_eq_right i.property
   simp only [yes,no,Finset.sum_const,Finset.card_univ,mul_zero,add_zero,nsmul_eq_mul]
   change (Fintype.card (Paint e D):ℂ) * _ = _
   rw [count,Nat.cast_pow]

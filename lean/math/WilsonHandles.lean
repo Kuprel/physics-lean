@@ -327,7 +327,7 @@ theorem Handle.decay (w : Handle S Q d E W) (h : Limit R ν β P) (hb : 0 < β)
       ring) (Real.exp_pos _).le zero_le_one
     (Eventually.of_forall fun n => by
       refine (loops _ _).trans_eq ?_
-      rw [one_mul,← Real.exp_nat_mul,← Real.exp_nat_mul]
+      rw [one_mul,← Real.exp_natCast_mul,← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring) (2*T+1)
@@ -335,7 +335,7 @@ theorem Handle.decay (w : Handle S Q d E W) (h : Limit R ν β P) (hb : 0 < β)
   refine key.trans ?_
   rw [mul_comm]
   refine mul_le_mul zero ?_ (pow_nonneg (Real.exp_pos _).le _) (sq_nonneg _)
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   refine Real.exp_le_exp.mpr ?_
   push_cast
   have : 0 ≤ σ*(2*T+1) := by positivity
@@ -395,7 +395,7 @@ theorem rails_faces (d1 : d 1 = 0) (T : ℕ) :
     Faces 1 (rails (G := G) Q d T) (rails (G := G) Q d T) := by
   have one (w : Axis → ℤ) (w1 : w 1 = 0) (z : Cell → G) :
       reflectAlong 1 (shift (WilsonRail.ahead 1) z) (w,1) = (z (w,1))⁻¹ := by
-    rw [mirror_apply,if_pos rfl]
+    rw [mirror_apply,ite_eq_left rfl]
     refine congrArg (fun e => (z e)⁻¹) (Prod.ext (funext fun b => ?_) rfl)
     by_cases k : b = 1
     · subst k; simp [facing,unit,w1]
@@ -543,7 +543,7 @@ theorem Handle.halves (w : Handle S Q d E W) (h : Limit R ν β P) (hb : 0 < β)
     ((congrArg (corr P (strung Q d W (2*n))) (show T+T+1 = 2*T+1 by ring)).trans_le (dec (2*n) T))
   refine (mul_le_mul a b b0 (sq_nonneg _)).trans ?_
   have e : Real.exp (-(σ*((2*n : ℕ):ℝ)*(2*T+1))) = (Real.exp (-(σ*(2*T+1)/2))^(2*n))^2 := by
-    rw [← pow_mul,← Real.exp_nat_mul]
+    rw [← pow_mul,← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -564,7 +564,7 @@ theorem hook_sum (cW : Continuous W) (T : ℕ) {X : (Cell → G) → Matrix I J 
         ⟨fun z => (X z i j).im,Complex.continuous_im.comp (cX.matrix_elem i j)⟩) := by
   ext z
   rw [e]
-  simp only [ContinuousMap.coe_sum,Finset.sum_apply,ContinuousMap.add_apply,lead_apply,
+  simp only [FunLike.coe_sum,Finset.sum_apply,add_apply,lead_apply,
     ContinuousMap.coe_mk]
   have k : X z = ∑ i, ∑ j, ((X z i j).re • Matrix.single i j (1:ℂ) +
       (X z i j).im • Matrix.single i j Complex.I) := by

@@ -49,10 +49,10 @@ def diag (d : I → ℝ) (h1 : ∀ i, |d i| ≤ 1) : L2 I →L[ℂ] L2 I :=
     { toFun := fun v => ⟨fun i => (d i : ℂ) * v i, mem_diag d h1 v⟩
       map_add' := fun u v => lp.ext <| funext fun i => by
         show (d i : ℂ) * (u + v) i = (d i : ℂ) * u i + (d i : ℂ) * v i
-        rw [lp.coeFn_add, Pi.add_apply, mul_add]
+        rw [FunLike.coe_add, Pi.add_apply, mul_add]
       map_smul' := fun a v => lp.ext <| funext fun i => by
         show (d i : ℂ) * (a • v) i = a • ((d i : ℂ) * v i)
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
+        rw [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
         ring }
     1 fun v => by
       rw [one_mul]
@@ -93,7 +93,7 @@ theorem diag_pos (d : I → ℝ) (h1 : ∀ i, |d i| ≤ 1) (h0 : ∀ i, 0 ≤ d 
 theorem diag_single [DecidableEq I] (d : I → ℝ) (h1 : ∀ i, |d i| ≤ 1) (i : I) (a : ℂ) :
     diag d h1 (lp.single 2 i a) = (d i : ℂ) • lp.single 2 i a := by
   refine lp.ext (funext fun j => ?_)
-  rw [diag_apply, lp.coeFn_smul, Pi.smul_apply, lp.single_apply, smul_eq_mul]
+  rw [diag_apply, FunLike.coe_smul, Pi.smul_apply, lp.single_apply, smul_eq_mul]
   by_cases h : j = i
   · subst h; simp
   · simp [h]
@@ -131,14 +131,14 @@ def shift : L2 I →L[ℂ] L2 I :=
           Function.extend σ (⇑u) 0 i + Function.extend σ (⇑v) 0 i
         by_cases h : ∃ j, σ j = i
         · obtain ⟨j, rfl⟩ := h
-          rw [hσ.extend_apply, hσ.extend_apply, hσ.extend_apply, lp.coeFn_add, Pi.add_apply]
+          rw [hσ.extend_apply, hσ.extend_apply, hσ.extend_apply, FunLike.coe_add, Pi.add_apply]
         · rw [Function.extend_apply' _ _ _ h, Function.extend_apply' _ _ _ h,
             Function.extend_apply' _ _ _ h, Pi.zero_apply, add_zero]
       map_smul' := fun a v => lp.ext <| funext fun i => by
         show Function.extend σ (⇑(a • v)) 0 i = a • Function.extend σ (⇑v) 0 i
         by_cases h : ∃ j, σ j = i
         · obtain ⟨j, rfl⟩ := h
-          rw [hσ.extend_apply, hσ.extend_apply, lp.coeFn_smul, Pi.smul_apply]
+          rw [hσ.extend_apply, hσ.extend_apply, FunLike.coe_smul, Pi.smul_apply]
         · rw [Function.extend_apply' _ _ _ h, Function.extend_apply' _ _ _ h, Pi.zero_apply,
             smul_zero] }
     1 fun v => by
@@ -162,7 +162,7 @@ theorem shift_single [DecidableEq I] (i : I) (a : ℂ) :
     rw [hσ.extend_apply, lp.single_apply, lp.single_apply, Pi.single_apply, Pi.single_apply]
     simp only [hσ.eq_iff]
   · rw [Function.extend_apply' _ _ _ h, Pi.zero_apply, lp.single_apply, Pi.single_apply,
-      if_neg (fun e => h ⟨i, e.symm⟩)]
+      ite_eq_right (fun e => h ⟨i, e.symm⟩)]
 
 include hσ in
 theorem mem_back (v : L2 I) : Memℓp (fun j => v (σ j)) 2 := by
@@ -198,7 +198,7 @@ theorem back_single_of [DecidableEq I] (j : I) (a : ℂ) :
 theorem back_single_not [DecidableEq I] (i : I) (a : ℂ) (h : ¬∃ j, σ j = i) :
     back σ hσ (lp.single 2 i a) = 0 := by
   refine lp.ext (funext fun k => ?_)
-  rw [back_apply, lp.single_apply, Pi.single_apply, if_neg (fun e => h ⟨k, e⟩), lp.coeFn_zero,
+  rw [back_apply, lp.single_apply, Pi.single_apply, ite_eq_right (fun e => h ⟨k, e⟩), lp.coeFn_zero,
     Pi.zero_apply]
 
 theorem shift_adjoint (v u : L2 I) : ⟪shift σ hσ v, u⟫_ℂ = ⟪v, back σ hσ u⟫_ℂ := by

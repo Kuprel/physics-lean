@@ -80,7 +80,7 @@ theorem local_iff [Nonempty V] : Local (space D.Q) A ↔ D.Split := by
     have eq : h.choose = i := by
       by_contra hne
       exact mul_ne_zero h.choose_spec.2 hi (hs _ i hne h.choose_spec.1 u)
-    rw [hc,show f _ = _ from dif_pos h,eq]
+    rw [hc,show f _ = _ from dite_eq_left h,eq]
 
 theorem loops_of_pattern {P : Pattern V} (h : P.Valid) : Loops (space P.frame) P.a P.b := by
   obtain ⟨i,hi⟩ := h.diff

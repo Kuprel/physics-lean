@@ -42,12 +42,12 @@ def under (e : Cell) : (Axis → ℤ) × Plane :=
 
 theorem under_face {e : Cell} (h : e.2 ≠ 0) (x : Cell → G) :
     (grid unit).face (under e) x = panel e x := by
-  simp only [Sides.face,grid,under,if_neg h,sub_add_cancel,panel,mul_assoc]
+  simp only [Sides.face,grid,under,ite_eq_right h,sub_add_cancel,panel,mul_assoc]
 
 /-- The reflection which exchanges the times 0 and 1 inverts the time links between them. -/
 theorem cross_time (x : Cell → G) {v : Axis → ℤ} (h : v 0 = 0) :
     reflect (shift (Pi.single 0 1) x) (v,0) = (x (v,0))⁻¹ := by
-  simp only [reflect,shift,flip,if_true]
+  simp only [reflect,shift,flip,ite_true]
   refine congrArg (fun w : Axis → ℤ => (x (w,0))⁻¹) (funext fun a => ?_)
   by_cases k : a = 0
   · subst k
@@ -58,7 +58,7 @@ theorem cross_time (x : Cell → G) {v : Axis → ℤ} (h : v 0 = 0) :
 theorem cross_space (x : Cell → G) {v w : Axis → ℤ} {j : Axis} (hj : j ≠ 0)
     (h : v 0 + w 0 = 1) (k : ∀ a, a ≠ 0 → v a = w a) :
     reflect (shift (Pi.single 0 1) x) (v,j) = x (w,j) := by
-  simp only [reflect,shift,flip,if_neg hj]
+  simp only [reflect,shift,flip,ite_eq_right hj]
   refine congrArg (fun w : Axis → ℤ => x (w,j)) (funext fun a => ?_)
   by_cases l : a = 0
   · subst l
@@ -123,7 +123,7 @@ theorem align_unroll (k : ℕ) {S : Finset Cell} (hS : ∀ e ∈ S, e.1 0 = 1 �
   have a := congrArg (fun p : Site (2*k+1+1) × Plane => ((p.1,p.2.val.2) : Link (2*k+1+1))) q
   have b (j : Cell) (hj : j ∈ S) : ((wrapFace (2*k+1+1) (under j)).1,
       (wrapFace (2*k+1+1) (under j)).2.val.2) = wrap (2*k+1+1) (j.1 - unit 0,j.2) :=
-    Prod.ext rfl (if_neg (hS j hj).2)
+    Prod.ext rfl (ite_eq_right (hS j hj).2)
   change ((wrapFace (2*k+1+1) (under e)).1,(wrapFace (2*k+1+1) (under e)).2.val.2) =
     ((wrapFace (2*k+1+1) (under i)).1,(wrapFace (2*k+1+1) (under i)).2.val.2) at a
   rw [b e he,b i hi] at a
@@ -242,7 +242,7 @@ theorem Limit.layer_complex (h : Limit R ν β P) (hb : 0 ≤ β)
   have b := h.layer hb hS n (F := ⟨fun x => (F.1 x).im,by fun_prop⟩) up
     fun x y q => congrArg Complex.im (u x y q)
   have e := split_parts (P := P) F 1
-  simp only [ContinuousMap.one_apply,Complex.ofReal_one,mul_one] at e
+  simp only [one_apply,Complex.ofReal_one,mul_one] at e
   rw [split_parts F (summand R β S n),e,mul_add]
   exact ⟨add_nonneg a.1 b.1,add_le_add a.2 b.2⟩
 

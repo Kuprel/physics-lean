@@ -167,7 +167,7 @@ def rep : SU2 →* Matrix (Fin 2) (Fin 2) ℂ where
 /-- SU(2) as a gauge group for Wilson's action, in its defining representation. -/
 def su2Colour : WilsonTransfer.Colour SU2 (Fin 2) where
   ρ := rep
-  cont := repM_cont.comp continuous_subtype_val
+  cont := repM_cont.comp continuous_subtypeVal
   unitary x := by
     show repM ((x⁻¹ : SU2) : ℍ) = (repM x)ᴴ
     rw [Metric.unitSphere.coe_inv, inv_eq_star, repM_star]
@@ -242,7 +242,7 @@ theorem chain_cont (β : ℝ) (j : ℕ) {n : ℕ} (x : Fin n → SU2) (A B : SU2
       (∏ e, wt β (x e * (y e)⁻¹)) * cheb j ((A * hol y * B : SU2) : ℍ).re :=
   (continuous_finsetProd _ fun e _ => (wt_cont β).comp
       (continuous_const.mul (continuous_apply e).inv)).mul
-    ((cheb_cont j).comp (Quaternion.continuous_re.comp (continuous_subtype_val.comp
+    ((cheb_cont j).comp (Quaternion.continuous_re.comp (continuous_subtypeVal.comp
       ((continuous_const.mul (hol_cont n)).mul continuous_const))))
 
 /-- **The links can be integrated one at a time.** -/
@@ -280,7 +280,7 @@ theorem chain {β : ℝ} (hβ : 0 < β) (j : ℕ) : ∀ (n : ℕ) (x : Fin n →
 def mode (j : ℕ) : C(Fin L → SU2, ℂ) :=
   ⟨fun y => (cheb j ((hol y : SU2) : ℍ).re : ℂ),
     Complex.continuous_ofReal.comp ((cheb_cont j).comp
-      (Quaternion.continuous_re.comp (continuous_subtype_val.comp (hol_cont L))))⟩
+      (Quaternion.continuous_re.comp (continuous_subtypeVal.comp (hol_cont L))))⟩
 
 theorem mode_apply (j : ℕ) (y : Fin L → SU2) :
     mode L j y = (cheb j ((hol y : SU2) : ℍ).re : ℂ) := rfl
@@ -381,7 +381,7 @@ trace, with strength `cos x`. -/
 def wloopMap : C(ℝ × (Fin L → SU2), ℝ) :=
   ⟨fun p => (1 + Real.cos p.1 * ((hol p.2 : SU2) : ℍ).re) / 2,
     (continuous_const.add ((Real.continuous_cos.comp continuous_fst).mul
-      (Quaternion.continuous_re.comp (continuous_subtype_val.comp
+      (Quaternion.continuous_re.comp (continuous_subtypeVal.comp
         ((hol_cont L).comp continuous_snd))))).div_const 2⟩
 
 def wloop (x : ℝ) : C(Fin L → SU2, ℝ) := (wloopMap L).curry x
@@ -407,7 +407,7 @@ theorem wloop_unit (x : ℝ) (y : Fin L → SU2) : 0 ≤ wloop L x y ∧ wloop L
 theorem wloop_mode_zero (x : ℝ) :
     cplx (wloop L x) * mode L 0 = (1/2 : ℂ) • mode L 0 + (strength x / 4) • mode L 1 := by
   ext y
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, mode_apply, cheb_zero, cheb_one, cplx_wloop, strength]
   push_cast
   ring
@@ -419,7 +419,7 @@ theorem wloop_mode_succ (x : ℝ) (k : ℕ) :
   ext y
   have h := congrArg (fun r : ℝ => (r : ℂ)) (cheb_succ k ((hol y : SU2) : ℍ).re)
   push_cast at h
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, mode_apply, cplx_wloop, strength, Complex.conj_ofReal]
   push_cast
   linear_combination (Complex.cos (x : ℂ) / 4) * h
@@ -467,7 +467,7 @@ theorem slice_μ : (slice L ν hβ).μ = links L := rfl
 theorem kfun_mode (j : ℕ) :
     kfun (slice L ν hβ) (ℓ[slice L ν hβ] (mode L j)) = ((lam β j ^ L : ℝ) : ℂ) • mode L j := by
   ext x
-  rw [kfun_vec, ContinuousMap.smul_apply, smul_eq_mul]
+  rw [kfun_vec, smul_apply, smul_eq_mul]
   exact transfer_mode L ν hβ j x
 
 theorem act_one (x : Fin L → SU2) :
@@ -476,10 +476,10 @@ theorem act_one (x : Fin L → SU2) :
     ext y
     simp [cplx, mode_apply, cheb_zero]
   have h := DFunLike.congr_fun (kfun_real (slice L ν hβ) 1) x
-  rw [e, kfun_mode, ContinuousMap.smul_apply, smul_eq_mul, mode_apply, cheb_zero,
+  rw [e, kfun_mode, smul_apply, smul_eq_mul, mode_apply, cheb_zero,
     Complex.ofReal_one, mul_one] at h
   have h3 : lam β 0 ^ L = (slice L ν hβ).act 1 x := Complex.ofReal_injective h
-  rw [ContinuousMap.one_apply, mul_one]
+  rw [one_apply, mul_one]
   exact h3.symm
 
 /-- The constant function is a positive ground state. -/
@@ -513,8 +513,8 @@ theorem mode_orthonormal (hL : 0 < L) :
     intro y
     rw [mode_apply, mode_apply, Complex.conj_ofReal, Complex.ofReal_mul]
   have hc : Continuous fun z : SU2 => cheb j (z : ℍ).re * cheb k (z : ℍ).re :=
-    ((cheb_cont j).comp (Quaternion.continuous_re.comp continuous_subtype_val)).mul
-      ((cheb_cont k).comp (Quaternion.continuous_re.comp continuous_subtype_val))
+    ((cheb_cont j).comp (Quaternion.continuous_re.comp continuous_subtypeVal)).mul
+      ((cheb_cont k).comp (Quaternion.continuous_re.comp continuous_subtypeVal))
   simp_rw [e]
   rw [integral_complex_ofReal,
     hol_integral n (fun z : SU2 => cheb j (z : ℍ).re * cheb k (z : ℍ).re) hc, char_orth]
@@ -578,7 +578,7 @@ theorem U_vac (hL : 0 < L) : chiU L ν hβ hL (su2 β hβ L).Ω = (csample L ν 
   obtain ⟨-, c, hc, hf⟩ := ground_const L ν hβ (gW L ν hβ)
   have e : cplx (gW L ν hβ).f = (c : ℂ) • mode L 0 := by
     ext y
-    rw [ContinuousMap.smul_apply, mode_apply, cheb_zero, Complex.ofReal_one, smul_eq_mul,
+    rw [smul_apply, mode_apply, cheb_zero, Complex.ofReal_one, smul_eq_mul,
       mul_one]
     show ((gW L ν hβ).f y : ℂ) = c
     rw [hf y]

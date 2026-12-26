@@ -258,15 +258,15 @@ theorem _root_.Theory.WilsonVacuum.Limit.lead_seed [IsProbabilityMeasure P] (h :
   let S' := E₀ ∪ E₀.image opp
   have sub : S ⊆ S' := fun e he => by
     by_cases q : e.1 0 = 1
-    · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨e,he,if_pos q⟩)
+    · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨e,he,ite_eq_left q⟩)
     exact Finset.mem_union_right _ (Finset.mem_image.mpr
-      ⟨opp e,Finset.mem_image.mpr ⟨e,he,if_neg q⟩,opp_opp e⟩)
+      ⟨opp e,Finset.mem_image.mpr ⟨e,he,ite_eq_right q⟩,opp_opp e⟩)
   refine h.lead_dense hr a f bs (T := S') (w := wall R β E₀) ?_ (fun z => (Real.exp_pos _).ne')
     (fun p hp => ?_) (hg.mono sub)
   · exact (agree_thru R E₀).map (g := fun t : ℝ => Real.exp (-β * t)) (by fun_prop)
   obtain ⟨k,l,v,w,dv,dw,e⟩ := word_split hp
   refine h.lead_word hb hr a f bs sp hE dv dw fun z => ?_
-  rw [ContinuousMap.mul_apply,e]
+  rw [mul_apply,e]
   rfl
 
 omit [Nonempty N] in
@@ -284,7 +284,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.lead_quiet [IsProbabilityMeasure P] (h 
   refine integral_eq_zero_of_ae ?_
   filter_upwards [axial_quiet P] with z hz
   have q : (φ - ψ) (reflectAlong 1 z) = 0 := by
-    rw [← hz,← quiet_along,ContinuousMap.sub_apply,e,sub_self]
+    rw [← hz,← quiet_along,sub_apply,e,sub_self]
   rw [q,zero_mul,zero_mul]
   rfl
 
@@ -362,7 +362,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.lead_null [IsProbabilityMeasure P] (h :
   have key := h.axial_heat (e := e') he uses
   have zero (z' : Cell → G) : heat R β ν e' (F*H) z' = 0 := by
     have k : heat R β ν e' H z' = 0 := (heat_moved R β ν σ e g z').symm.trans (z _)
-    rw [heat_mul R β ν e' F H still,ContinuousMap.mul_apply,k,mul_zero]
+    rw [heat_mul R β ν e' F H still,mul_apply,k,mul_zero]
   simp only [zero,integral_zero] at key
   rw [key]
   refine integral_congr_ae (Eventually.of_forall fun z => ?_)
@@ -486,7 +486,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.lead_peel [IsProbabilityMeasure P]
       rw [tγ.fiber x y fun i hi => k i (Finset.mem_of_mem_erase hi),fb _ _ (k e he),rst k]⟩
     have s1 := (h.lead_heat (c := c) hr a f bs es far calm tJ.sees).mpr (s J tJ)
     have eq (z : Cell → G) : (W * p) z = heat R β ν e J (quiet z) := by
-      rw [ContinuousMap.mul_apply,ew,heat_apply]
+      rw [mul_apply,ew,heat_apply]
       have i (u : G) : bond R β e (Function.update (quiet z) e u) *
           J (Function.update (quiet z) e u) =
             γ z * Real.exp (-β) * (b u * Real.exp (β * R.trace (u * (z q)⁻¹))) := by

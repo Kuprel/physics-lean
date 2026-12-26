@@ -65,7 +65,7 @@ theorem a_admissible (h : testA k A = true) : Admissible (matrix (k+1) A.fwd) :=
   · ext x y
     rw [Matrix.neg_apply, Matrix.mul_apply, Matrix.mul_apply]
     simp only [entry_toggle x, entry_toggle' _ y, ite_mul, one_mul, zero_mul, mul_ite,
-      mul_one, mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      mul_one, mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [matrix_apply, matrix_apply, idx_toggle, idx_toggle]
     have he := (hs x y).2.2.1
     simpa only [Int.cast_neg, Rows.entry] using congrArg (Int.cast (R := ℂ)) he

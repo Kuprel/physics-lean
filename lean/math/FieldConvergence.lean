@@ -17,8 +17,8 @@ theorem ccr (f g : E) :
       (kernel f g - kernel g f) • 1 := by
   apply on_words
   intro x
-  simp only [LinearMap.sub_apply,Module.End.mul_apply,field_vector,prepend_ket,
-    LinearMap.smul_apply,Module.End.one_apply]
+  simp only [LinearMap.sub_apply,mul_apply_eq_comp,field_vector,prepend_ket,
+    LinearMap.smul_apply,one_apply_eq_self]
   apply Subtype.ext
   apply word_ext D
   intro p
@@ -90,7 +90,7 @@ theorem commutator_limit {f g : ι → E} {p q : E}
     (h : Tendsto f u (𝓝 p)) (k : Tendsto g u (𝓝 q)) (v : domain D) :
     Tendsto (fun i => ((field D (f i) * field D (g i) - field D (g i) * field D (f i)) v).val)
       u (𝓝 ((field D p * field D q - field D q * field D p) v).val) := by
-  simp only [ccr,LinearMap.smul_apply,Module.End.one_apply,Submodule.coe_smul_of_tower]
+  simp only [ccr,LinearMap.smul_apply,one_apply_eq_self,Submodule.coe_smul_of_tower]
   exact ((h.inner k).sub (k.inner h)).smul tendsto_const_nhds
 
 

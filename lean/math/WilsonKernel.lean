@@ -246,16 +246,16 @@ theorem lift_place [TopologicalSpace G] {E : C(Cell → G,ℂ)} (inv : GaugeInva
     have b : (e.1 + unit e.2) 0 ≠ 0 := by
       simp only [Pi.add_apply,unit,Pi.single_apply]
       split_ifs <;> omega
-    simp only [lift,if_pos h,g,if_neg a,if_neg b,one_mul,inv_one,mul_one]
+    simp only [lift,ite_eq_left h,g,ite_eq_right a,ite_eq_right b,one_mul,inv_one,mul_one]
   have l : ¬ 1 ≤ e.1 0 := by omega
   by_cases j : e.2 = 0
   · have b : (e.1 + unit e.2) 0 ≠ 0 := by simp [j,unit,h]
     have c : e = (e.1,0) := Prod.ext rfl j
-    simp only [lift,if_neg l,if_pos j,g,if_pos h,if_neg b,inv_one,mul_one]
+    simp only [lift,ite_eq_right l,ite_eq_left j,g,ite_eq_left h,ite_eq_right b,inv_one,mul_one]
     rw [← c,inv_mul_cancel]
   have m := k.resolve_left j
   have b : (e.1 + unit e.2) 0 = 0 := by simp [unit,Ne.symm j,h]
-  simp only [lift,if_neg l,if_neg j,g,if_pos h,if_pos b,inv_inv]
+  simp only [lift,ite_eq_right l,ite_eq_right j,g,ite_eq_left h,ite_eq_left b,inv_inv]
   have c := place_here (carried S x) x ⟨_,m⟩
   change z (e.1 + unit 0,e.2) = _ at c
   rw [c,carried,add_sub_cancel_right]
@@ -370,10 +370,10 @@ theorem Realizes.orthogonal (r : Realizes P vec T) (h : Limit R ν β P) (hb : 0
       have a := q _ (Finset.mem_image_of_mem _ he)
       simp only [lift]
       split_ifs with b c
-      · rw [if_pos b] at a
+      · rw [ite_eq_left b] at a
         exact a
       · rfl
-      rw [if_neg b] at a
+      rw [ite_eq_right b] at a
       have k : e.1 + WilsonInfinite.unit 0 + Pi.single 0 (-1) = e.1 := by
         simp [WilsonInfinite.unit,add_assoc,← Pi.single_add]
       simp only [shift,k]
@@ -388,7 +388,7 @@ theorem Realizes.orthogonal (r : Realizes P vec T) (h : Limit R ν β P) (hb : 0
       refine congrArg (1 + ·) (Finset.sum_congr rfl fun e he => ?_)
       have m : under e ∈ around WilsonInfinite.unit e := (mem_around _ _ _).mpr (by
         have k : e = ((under e).1 + WilsonInfinite.unit 0,(under e).2.val.2) :=
-          Prod.ext (sub_add_cancel _ _).symm (if_neg (hS e he).2).symm
+          Prod.ext (sub_add_cancel _ _).symm (ite_eq_right (hS e he).2).symm
         rw [Sides.links,Finset.mem_insert,Finset.mem_insert]
         exact .inr (.inl k))
       rw [← under_face (hS e he).2,← under_face (hS e he).2,face_local _ _ fun j hj =>

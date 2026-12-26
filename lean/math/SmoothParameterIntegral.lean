@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Derivatives of a smooth integral over a fixed compact parameter set

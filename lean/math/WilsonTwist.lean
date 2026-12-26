@@ -110,7 +110,7 @@ theorem thins_shear (he : e ≠ a) :
       (lift a m j y s (v + unit e))⁻¹ = _
     rw [r,lift,lift,smul_add,add_comm (s • unit a)]
     group
-  rw [k,k,WilsonBend.dist_mul_right,WilsonBend.dist_mul_left,shear,if_neg he,poles_zero,poles_zero,
+  rw [k,k,WilsonBend.dist_mul_right,WilsonBend.dist_mul_left,shear,ite_eq_right he,poles_zero,poles_zero,
     inv_one,mul_one,one_mul,zero_smul,add_zero,norm_sub_rev]
 
 /-- The factor between the differences and the distances from 1. -/
@@ -352,8 +352,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.twist_step (N : Type) [Fintype N] [Deci
   have W := (D.add q2 T).add q2 (((F 0 (zero_stretch m j)).add q2
     (Small.expect q2 (sq_nonneg _) F)).const_mul (by positivity : 0 ≤ 1100 * bulk m^2))
   refine (W.of_le (cont_int P ?_).aestronglyMeasurable fun x => ?_).mono ?_
-  · exact (continuous_subtype_val.comp ((twist_cont a m (j+1) 0 c).comp (field_cont R))).sub
-      (continuous_subtype_val.comp ((hub_cont m (j+1) 0 c).comp (field_cont R)))
+  · exact (continuous_subtypeVal.comp ((twist_cont a m (j+1) 0 c).comp (field_cont R))).sub
+      (continuous_subtypeVal.comp ((hub_cont m (j+1) 0 c).comp (field_cont R)))
   · have e0 : 0 ≤ 𝔼 s ∈ stretch m j, f s x^2 := expect_nonneg fun _ _ => sq_nonneg _
     have e1 : 0 ≤ f 0 x^2 + 𝔼 s ∈ stretch m j, f s x^2 := add_nonneg (sq_nonneg _) e0
     have e2 := Real.sq_sqrt e1

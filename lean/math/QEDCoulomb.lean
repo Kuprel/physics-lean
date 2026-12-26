@@ -131,42 +131,50 @@ theorem gaussian_factor {t : ℝ} (ht : 0 < t) :
   push_cast
   rfl
 
+/-- The Fourier transform moves from a Schwartz function to a Gaussian. -/
+theorem gaussian_pairing (φ : 𝓢(Space, ℂ)) {b : ℂ} (hb : 0 < b.re) :
+    (∫ k : Space, Complex.exp (-b * ‖k‖ ^ 2) • (𝓕 φ) k) =
+      ∫ x, 𝓕 (fun k : Space => Complex.exp (-b * ‖k‖ ^ 2)) x • φ x := by
+  have hg : Integrable (fun k : Space => Complex.exp (-b * ‖k‖ ^ 2)) := by
+    simpa using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : Space)
+  simpa using! (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ Space)
+    Real.continuous_fourierChar continuous_inner hg φ.integrable).symm
+
+theorem momentum_layer_eq (t : ℝ) (k : Space) :
+    ((momentumLayer t k : ℝ) : ℂ) = ((2 * t : ℝ) : ℂ) * Complex.exp (-((π * t ^ 2 : ℝ) : ℂ) * ‖k‖ ^ 2) := by
+  rw [momentumLayer, Complex.ofReal_mul, Complex.ofReal_exp]
+  push_cast
+  rfl
+
+theorem position_layer_eq {t : ℝ} (ht : 0 < t) (x : Space) :
+    ((positionLayer t x : ℝ) : ℂ) =
+      ((2 * t : ℝ) : ℂ) * 𝓕 (fun k : Space => Complex.exp (-((π * t ^ 2 : ℝ) : ℂ) * ‖k‖ ^ 2)) x := by
+  have hb : 0 < ((π * t ^ 2 : ℝ) : ℂ).re := by
+    rw [Complex.ofReal_re]
+    positivity
+  have hx : -(π : ℂ) ^ 2 * ‖x‖ ^ 2 / ((π * t ^ 2 : ℝ) : ℂ) = ((-(π * ‖x‖ ^ 2) * (t⁻¹) ^ 2 : ℝ) : ℂ) := by
+    push_cast
+    have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+    have hp : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    field_simp
+  have hfactor : (2 * t) * t⁻¹ ^ 3 = 2 * (t ^ 2)⁻¹ := by field_simp
+  rw [fourier_gaussian_innerProductSpace hb x, gaussian_factor ht, hx, positionLayer, ← hfactor, ← Complex.ofReal_exp,
+    ← Complex.ofReal_mul, ← Complex.ofReal_mul, mul_assoc]
+
 /-- The Fourier transform of each Gaussian converts the two integrands. -/
 theorem fourier_layer (φ : 𝓢(Space, ℂ)) (t : ℝ) (ht : 0 < t) :
     (∫ k, momentumLayer t k • (𝓕 φ) k) = ∫ x, positionLayer t x • φ x := by
-  let b : ℂ := ((π * t ^ 2 : ℝ) : ℂ)
-  let g := fun k : Space => Complex.exp (-b * ‖k‖ ^ 2)
-  have hb : 0 < b.re := by
-    rw [show b = ((π * t ^ 2 : ℝ) : ℂ) by rfl, Complex.ofReal_re]
+  have hb : 0 < ((π * t ^ 2 : ℝ) : ℂ).re := by
+    rw [Complex.ofReal_re]
     positivity
-  have hg : Integrable g := by
-    simpa [g] using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : Space)
-  have hF : (∫ k, g k • (𝓕 φ) k) = ∫ x, 𝓕 g x • φ x := by
-    simpa using! (VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ Space)
-      Real.continuous_fourierChar continuous_inner hg φ.integrable).symm
-  calc (∫ k, momentumLayer t k • (𝓕 φ) k)
-      = (2 * t) • ∫ k, g k • (𝓕 φ) k := by
-        rw [← integral_smul]
-        congr with k
-        simp only [momentumLayer, g, b, Complex.real_smul, smul_eq_mul, Complex.ofReal_mul,
-          Complex.ofReal_exp, Complex.ofReal_neg, Complex.ofReal_pow, mul_assoc]
-    _ = ∫ x, positionLayer t x • φ x := by
-        rw [hF, ← integral_smul]
-        congr with x
-        rw [show 𝓕 g x = _ from fourier_gaussian_innerProductSpace hb x,
-          show ((π : ℂ) / b) ^ ((Module.finrank ℝ Space : ℂ) / 2 : ℂ) = _ from
-            gaussian_factor ht]
-        have hx : -(π : ℂ) ^ 2 * ‖x‖ ^ 2 / b =
-            ((-(π * ‖x‖ ^ 2) * (t⁻¹) ^ 2 : ℝ) : ℂ) := by
-          unfold b
-          push_cast
-          have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
-          have hp : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-          field_simp
-        have hfactor : (2 * t) * t⁻¹ ^ 3 = 2 * (t ^ 2)⁻¹ := by field_simp
-        rw [hx, positionLayer, ← hfactor]
-        simp only [Complex.real_smul, smul_eq_mul, Complex.ofReal_exp,
-          Complex.ofReal_mul, mul_assoc]
+  have h1 : ∀ k, momentumLayer t k • (𝓕 φ) k =
+      ((2 * t : ℝ) : ℂ) * (Complex.exp (-((π * t ^ 2 : ℝ) : ℂ) * ‖k‖ ^ 2) • (𝓕 φ) k) := fun k => by
+    rw [Complex.real_smul, momentum_layer_eq, smul_eq_mul, mul_assoc]
+  have h2 : ∀ x, positionLayer t x • φ x =
+      ((2 * t : ℝ) : ℂ) * (𝓕 (fun k : Space => Complex.exp (-((π * t ^ 2 : ℝ) : ℂ) * ‖k‖ ^ 2)) x • φ x) := fun x => by
+    rw [Complex.real_smul, position_layer_eq ht, smul_eq_mul, mul_assoc]
+  simp_rw [h1, h2]
+  rw [integral_const_mul, integral_const_mul, gaussian_pairing φ hb]
 
 /-- A three-dimensional Fourier identity tested against any Schwartz function.
 The 1/|k|² pole and the 1/|x| singularity are both integrated, including at zero. -/

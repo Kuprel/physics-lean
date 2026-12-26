@@ -154,9 +154,9 @@ theorem side_loss {b : ℕ × ℕ} {n : ℕ} (a : ∀ z, |M.response b n z| ≤ 
     M.reading b n - M.response b n (M.oneStep b e) ≤ M.lossReading b n 1 := by
   have j (u : Axis) (r : u ∈ side timeAxis) (s : ℝ) :
       0 ≤ M.reading b n - M.lateral b n u s := by
-    rw [lateral,dif_pos r]
+    rw [lateral,dite_eq_left r]
     exact sub_nonneg.mpr (abs_le.mp (a _)).2
-  have w : M.lateral b n i 1 = M.response b n (M.oneStep b e) := dif_pos e
+  have w : M.lateral b n i 1 = M.response b n (M.oneStep b e) := dite_eq_left e
   rw [← w]
   apply le_trans (le_add_of_nonneg_right (j i e (-1)))
   exact Finset.single_le_sum (f:=fun k => (M.reading b n - M.lateral b n k 1) +

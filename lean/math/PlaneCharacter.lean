@@ -68,7 +68,7 @@ theorem functional (s : Set B) (comm : ∀ a ∈ s, ∀ b ∈ s, a*b = b*a) :
   let ψ := WeakDual.CharacterSpace.toAlgHom χ
   obtain ⟨φ,e,n⟩ := exists_extension_norm_eq A.toSubmodule ψ.toContinuousLinearMap
   have h (x : A) : φ x.val = ψ x := e x
-  refine ⟨φ,n.trans ψ.toContinuousLinearMap_norm,(h 1).trans (map_one ψ),?_⟩
+  refine ⟨φ,n.trans ψ.norm_toStrongDual_toNonUnitalAlgHom,(h 1).trans (map_one ψ),?_⟩
   intro a ha b hb
   let x : A := ⟨a,sub ha⟩
   let y : A := ⟨b,sub hb⟩

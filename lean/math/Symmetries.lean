@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A compact family of reversible changes
@@ -106,8 +107,8 @@ theorem symm_apply_sub (e : V ≃ᵃ[ℝ] V) (x : V) :
     e.symm x = e.linear.symm (x - e 0) := by
   apply e.linear.injective
   rw [LinearEquiv.apply_symm_apply]
-  have h := (e : V →ᵃ[ℝ] V).linearMap_vsub (e.symm x) (0 : V)
-  rw [AffineEquiv.coe_linear, vsub_eq_sub, sub_zero, AffineEquiv.coe_coe,
+  have h := (e : V →ᵃ[ℝ] V).linear_apply_vsub (e.symm x) (0 : V)
+  rw [AffineEquiv.coe_linear, vsub_eq_sub, sub_zero, AffineEquiv.coe_toAffineMap,
     AffineEquiv.apply_symm_apply] at h
   exact h
 

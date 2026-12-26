@@ -104,11 +104,11 @@ theorem select {α : ℝ} (h : 0 < α) :
     (div_lt_iff₀ j).mp (Nat.lt_floor_add_one _)
   have z : exp (-log 2) = 1/2 := by rw [exp_neg,exp_log (by norm_num),one_div]
   refine ⟨n,L/256/n,by positivity,mul_div_cancel₀ _ m.ne',?_,?_⟩
-  · rw [show (1/32:ℝ) = (1/2:ℝ)^5 by norm_num,← z,← pow_mul,← exp_nat_mul,exp_le_exp]
+  · rw [show (1/32:ℝ) = (1/2:ℝ)^5 by norm_num,← z,← pow_mul,← exp_natCast_mul,exp_le_exp]
     push_cast
     unfold rate at b
     linarith only [b]
-  rw [← z,← exp_nat_mul]
+  rw [← z,← exp_natCast_mul]
   have y : 2 * exp (-rate α * L) = exp (log 2 - rate α * L) := by
     rw [sub_eq_add_neg,exp_add,exp_log (by norm_num),neg_mul]
   rw [y,exp_le_exp]

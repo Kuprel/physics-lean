@@ -40,7 +40,7 @@ theorem phase_limit (hm : 0 < m) (hw : 0 < w) (hc : c^2 ≤ 1) :
     have h (v : ℝ) : 0 < energy m w c v := Real.sqrt_pos.mpr (energy_pos hm hc w v)
     have h' : Continuous (energy m w c) := by unfold energy; fun_prop
     unfold radial PacketScattering.one
-    exact Continuous.mul (by fun_prop) (Continuous.div (by fun_prop) (by fun_prop)
+    exact Continuous.mul (by fun_prop) (Continuous.div₀ (by fun_prop) (by fun_prop)
       (fun v => by have := h v; positivity))
   have ht := intervalIntegral.integral_hasDerivAt_right
     (hr.intervalIntegrable 0 (root m w c (m+w))) (hr.stronglyMeasurableAtFilter _ _) hr.continuousAt

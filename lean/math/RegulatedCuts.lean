@@ -44,7 +44,7 @@ theorem aggregate (μ : Measure (V × V)) [IsFiniteMeasure μ] (p : V → Bits)
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   by_cases h : i = j
   · simp [g,diff,h]
-  simp only [masses,if_neg h,smul_eq_mul]
+  simp only [masses,ite_eq_right h,smul_eq_mul]
   rfl
 
 def isolate (i j : Bits) : Bool := decide (j = i)

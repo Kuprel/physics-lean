@@ -104,7 +104,7 @@ theorem exchange_marked {Z : Set X}
   unfold inserted ordinary
   by_cases h : Covers S A D b ∧ Covers S A E c
   · have j := (exchange_iff r s e).mp h
-    rw [if_pos h.1,if_pos h.2,if_pos j.1,if_pos j.2]
+    rw [ite_eq_left h.1,ite_eq_left h.2,ite_eq_left j.1,ite_eq_left j.2]
     exact exchange_product a z
   · have j := mt (exchange_iff r s e).mpr h
     rcases not_and_or.mp h with h|h <;> rcases not_and_or.mp j with j|j <;> simp [h,j]

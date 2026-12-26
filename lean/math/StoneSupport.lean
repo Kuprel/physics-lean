@@ -159,7 +159,7 @@ theorem away_bound (h : Represents F P) {u T : ℝ} (ht : 0 < T) (hu : 2 ≤ u*T
     rw [← h.mass]
     apply measureReal_congr
     filter_upwards [support_ae P x.val] with p hp
-    exact propext ⟨fun _ => trivial, fun _ => a _ hp⟩
+    exact ⟨fun _ => trivial, fun _ => a _ hp⟩
   have lo := WilsonTime.high (μ := μ) m ht.le hu
   rw [z] at lo
   let f := fun s : ℝ => ∫ p, 1 - Real.cos (e p * (T*s)) ∂μ

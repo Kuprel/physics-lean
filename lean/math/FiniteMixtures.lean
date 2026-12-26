@@ -111,7 +111,7 @@ theorem induction (hc : ClosedCone B) (P : B.Space → Prop)
     (z : B.Space) (hz : z ∈ B.cone) : P z := by
   generalize hn : Module.finrank ℝ (ideal z) = n
   induction n using Nat.strong_induction_on generalizing z with
-  | h n ih =>
+  | ind n ih =>
     by_cases h0 : z = 0
     · rw [h0]; exact zero
     obtain ⟨x,hx,he⟩ := normalize v hz h0

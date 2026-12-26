@@ -67,7 +67,7 @@ theorem plane_bound (t : ∀ i, u i ≠ 0) (r : ∀ i, MeasurePreserving (Functi
   have d := tilt_bound μ (fun x => {(x,b.val.1)}) (fun x => k _) p
     (F := planeFactor u b F) (fun _ _ => l _) (fun _ _ => h _) z (plane_dependence u b F)
     e (plane_average u b ν μ t r F) (by simpa using v) s
-  simpa only [tilted,ContinuousMap.mul_apply,ContinuousMap.prod_apply,Nat.cast_ofNat] using d
+  simpa only [tilted,mul_apply,prod_apply,Nat.cast_ofNat] using d
 
 
 end

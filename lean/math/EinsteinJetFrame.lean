@@ -35,7 +35,7 @@ def weight (a b : Idx) : ℝ :=
 theorem weight_id (a b : Idx) : sign a * weight a b + sign b * weight b a = 1 := by
   rcases lt_trichotomy a b with h | rfl | h
   · simp [weight,h,h.ne,h.ne',h.not_gt,sign_sq]
-  · simp only [weight,if_true,← mul_div_assoc,sign_sq]
+  · simp only [weight,ite_true,← mul_div_assoc,sign_sq]
     norm_num
   · simp [weight,h,h.ne,h.ne',h.not_gt,sign_sq]
 
@@ -56,7 +56,7 @@ theorem basis_unit : IsUnit (basis q r) := by
     isUnit_iff_exists_inv]
   refine ⟨∏ i, exponential (-entry q r i i),?_⟩
   rw [← Finset.prod_mul_distrib]
-  simp only [basis,of_apply,if_true,exponential_unit,Finset.prod_const_one]
+  simp only [basis,of_apply,ite_true,exponential_unit,Finset.prod_const_one]
 
 theorem entry_zero (a b : Idx) : atZero (entry q r a b) = 0 := by
   rw [entry,map_smul,zero_jet,smul_zero]

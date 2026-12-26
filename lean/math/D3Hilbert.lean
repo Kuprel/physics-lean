@@ -32,12 +32,12 @@ def realize (v : Index P → ℂ) : Wave := fun m => symmetrize (row v m)
 
 theorem row_hit (v : Index P → ℂ) (m : ℕ) (p : Band P m) :
     row v m p.val = v ⟨m,p⟩ := by
-  rw [row,dif_pos p.property]
+  rw [row,dite_eq_left p.property]
 
 theorem selected (v : Index P → ℂ) (m : ℕ) : Selected P (realize v m) := by
   refine ⟨regular_synthesis _,symmetric _,(selection _ _).mpr ?_⟩
   intro p h
-  exact of_not_not fun e => h (dif_neg e)
+  exact of_not_not fun e => h (dite_eq_right e)
 
 theorem realize_injective : Function.Injective (realize (P := P)) := by
   intro v w e
@@ -56,7 +56,7 @@ theorem realize_range (P : Slot N → Prop) (f : Wave) :
     funext p
     by_cases d : Meets P p
     · exact row_hit v m ⟨p,d⟩
-    rw [row,dif_neg d]
+    rw [row,dite_eq_right d]
     exact (of_not_not fun e => d ((ha m).2 p e)).symm
   rintro ⟨v,rfl⟩
   exact selected v
@@ -100,7 +100,7 @@ theorem hilbert (P : Slot N → Prop) (f : Wave) :
     obtain ⟨v,rfl⟩ := (realize_range P f).mp h
     exact ⟨⟨v,(summable v).mpr k⟩,rfl,fun _ e => lp.ext (realize_injective e)⟩
   rintro ⟨v,rfl,_⟩
-  exact ⟨selected (P := P) v,(summable (P := P) v).mp v.property⟩
+  exact ⟨selected (P := P) v,(summable (P := P) v).mp (lp.memℓp v)⟩
 
 theorem physical_inner (v w : States P) :
     HasSum (fun m => productGram N (wave v m) (wave w m)) ⟪v,w⟫_ℂ := by

@@ -30,8 +30,10 @@ theorem contraction (v : V) : -twist (curvature v) = potential v := by
   conv_lhs => rw [form v]
   norm_num [twist,Fin.sum_univ_four,curvature,gauge_entries,vertical,γ,QEDLoop.factor,
     Soft.gam,Soft.g0,Soft.g1,Soft.g2,Soft.g3,Matrix.smul_mul,Matrix.mul_smul]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> ring_nf <;> simp [Complex.I_sq] <;> ring
+  repeat' apply And.intro
+  all_goals first
+    | exact Subsingleton.elim _ _
+    | (ring_nf <;> simp [Complex.I_sq] <;> ring)
 
 def symbol (z : I₄ → ℂ) : V := ∑ i, γ i * (z i • seed)
 
@@ -41,8 +43,7 @@ theorem symbol_entries (z : I₄ → ℂ) : symbol z =
        z 1+Complex.I*z 2,-Complex.I*z 0-z 3] := by
   norm_num [symbol,Fin.sum_univ_four,γ,QEDLoop.factor,seed,Soft.gam,Soft.g0,Soft.g1,
     Soft.g2,Soft.g3,Matrix.smul_mul,Matrix.mul_smul]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> ring
+  constructor <;> ring
 
 theorem symbol_injective {z : I₄ → ℂ} (h : symbol z = 0) : ∀ i, z i = 0 := by
   rw [symbol_entries] at h

@@ -35,7 +35,7 @@ theorem line_ket (i j k : V) (a b : E → ℤ) :
     line D i j b (ket D k a) = if j = k then ket D i (a+b) else 0 := by
   classical
   funext c
-  simp only [line, dress_apply, Modes.move, Module.End.mul_apply, ket, sub_eq_iff_eq_add]
+  simp only [line, dress_apply, Modes.move, mul_apply_eq_comp, ket, sub_eq_iff_eq_add]
   by_cases hc : c = a+b <;> by_cases hj : j = k <;> simp [hc,hj,D.pair,ket]
 
 theorem density_ket (x i : V) (a : E → ℤ) :

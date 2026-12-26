@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Orbitals of a Hamiltonian with compact resolvent

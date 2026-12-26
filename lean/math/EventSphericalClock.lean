@@ -46,7 +46,7 @@ theorem projection_eq :
     projection S.generator S.tides = last (S.a*(S.a-S.radial)) := by
   rw [projection,S.small_eq,S.large_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [generator,tides,last,mul_apply,Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [generator,tides,last,Matrix.mul_apply,Fin.sum_univ_three]
   all_goals first | ring1 | linear_combination (S.a-S.radial)*S.spin_sq
 
 theorem drift_axes :

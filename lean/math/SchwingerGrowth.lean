@@ -79,7 +79,7 @@ theorem comparison (x : Points k) : 1 ≤ (1 + ‖x‖)^(4*k) * majorant x := by
     · exact b.1
     · exact b.2
   simpa only [majorant,prod_mul_distrib,prod_const,card_univ,Fintype.card_fin,← pow_mul] using
-    (Finset.one_le_prod (s := univ) (fun i _ => a i))
+    (Finset.one_le_prod₀ (s := univ) (fun i _ => a i))
 
 theorem decay (F : Joint k) (x : Points k) :
     |F x| ≤ (2^(4*k)*seminorm F) * majorant x := by

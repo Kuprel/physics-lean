@@ -235,7 +235,7 @@ theorem gradient (r : Site n → ℝ) (i : Site n) : Along (e i) (P.V r) (force 
   have k (j : Site n) : (e i) j = if j = i then 1 else 0 := f j
   convert b using 1 <;> try rfl
   rw [cubic,sum_eq_single i,sum_eq_single i]
-  · rw [v,k,f,if_pos rfl]
+  · rw [v,k,f,ite_eq_left rfl]
     change (2*r i - 4*P.t*P.w i*(3*green P.m i i))*y i +
       4*P.t*P.w i*(y i*(y i*y i)) = P.t*(4*P.w i*1*(y i^3-3*green P.m i i*y i)) +
       r i * (1*y i + y i*1)
@@ -268,7 +268,7 @@ theorem parts (hr : 0 ≤ r) (i : Site n)
     ring
   change P.E r (fun x => X x * F x) / P.Z r = P.E r
     (fun x => G x - 1*F x*force P r i x) / P.Z r at t
-  have h := (div_left_inj' (P.pos hr).ne').mp t
+  have h := (div_left_inj₀ (P.pos hr).ne').mp t
   simp_rw [l,q] at h
   have u := (Observable.const _ B).mul (b i)
   have v := (Observable.const _ (a P i)).mul w

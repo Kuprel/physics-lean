@@ -59,7 +59,7 @@ theorem ceiling_mono (p : 0 < a) (q : a < b) : MonotoneOn (ceiling a b) (Ioc 0 1
 
 theorem ceiling_cont (a b : ℝ) : ContinuousOn (ceiling a b) (Ioc 0 1) := by
   have h : ContinuousOn (fun y : ℝ => √(1/y)) (Ioc 0 1) :=
-    (continuousOn_const.div continuousOn_id (fun _ hy => hy.1.ne')).sqrt
+    (continuousOn_const.div continuousOn_id (fun y (hy : y ∈ Ioc (0:ℝ) 1) => hy.1.ne')).sqrt
   have r : ContinuousOn (radius b) (Ioc 0 1) :=
     (continuousOn_arcosh.comp h
       (fun _ hy => one_le_sqrt.mpr ((one_le_div hy.1).mpr hy.2))).div_const b

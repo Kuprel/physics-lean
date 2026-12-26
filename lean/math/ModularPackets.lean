@@ -85,8 +85,8 @@ theorem cut_zero (M : VonNeumannAlgebra H) (a b : H) :
     have p := mul_nonneg (bounds z).1 (sub_nonneg.mpr (bounds z).2)
     unfold c
     simp only [cut,ContinuousMap.coe_mk,sub_zero,max_eq_left p,Complex.ofReal_mul,
-      Complex.ofReal_sub,Complex.ofReal_one,ContinuousMap.mul_apply,ContinuousMap.sub_apply,
-      ContinuousMap.one_apply,real_coord]
+      Complex.ofReal_sub,Complex.ofReal_one,mul_apply,sub_apply,
+      one_apply,real_coord]
   rw [h,map_mul,map_sub,map_one]
   unfold c Φ calcOp coord C
   rw [cfcHom_id]
@@ -100,7 +100,7 @@ theorem cut_limit (M : VonNeumannAlgebra H) (a b : H) :
   apply lt_of_le_of_lt _ hd
   apply (ContinuousMap.norm_le _ dist_nonneg).mpr
   intro z
-  rw [ContinuousMap.sub_apply,dist_zero_right]
+  rw [sub_apply,dist_zero_right]
   have p := mul_nonneg (bounds z).1 (sub_nonneg.mpr (bounds z).2)
   simp only [cut,ContinuousMap.coe_mk,sub_zero,max_eq_left p,← Complex.ofReal_sub,
     Complex.norm_real,Real.norm_eq_abs]

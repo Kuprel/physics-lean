@@ -43,14 +43,14 @@ theorem site_test (h : l.val = 2*T) (s : i ≠ timeAxis) (b : n ≤ T) (d : m �
   have v : Uses (front l T ∪ walls l T) f := by
     intro U V e
     simp only [f,ContinuousMap.coe_mk,arch_reads (r:=r) s q b e,arch_reads (r:=r) s q d e]
-  simp only [ContinuousMap.one_apply,one_mul]
+  simp only [one_apply,one_mul]
   exact site_positive ν β h f v
 
 theorem site_cross (l : ℕ+) (s : i ≠ timeAxis) (r n m : ℕ) :
     (∫ U, (1 : C(Configuration g l,ℝ)) U *
       (colour g).trace (archMap g l i r n U * (((archMap g l i r m).comp (reversal g l)) U)⁻¹)
         ∂wilsonLaw g l β ν) = W ν β l i r (m+n) := by
-  simp only [ContinuousMap.one_apply,one_mul,ContinuousMap.comp_apply,archMap,
+  simp only [one_apply,one_mul,ContinuousMap.comp_apply,archMap,
     ContinuousMap.coe_mk,reversal,site_stitch _ _ _ _ s]
   exact at_origin _ _ _ _ _ _
 

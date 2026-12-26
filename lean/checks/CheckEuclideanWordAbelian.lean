@@ -17,9 +17,9 @@ example (β : ℝ) (hb : 0 ≤ β) (θ φ : ℝ) :
 /-- The flux form of the transfer matrix: the Fourier mode `m` is multiplied by the Bessel
 ratio `I_m(β)/I_0(β)`. -/
 example (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
-    (wsample β hb).T (ContinuousMap.toLp (E := ℂ) 2 (wstep β hb).μ ℂ (fourier m)) =
+    (wsample β hb).T (ContinuousMap.toLp (E := ℂ) 2 (wstep β hb).μ ℂ (AddCircle.fourier m)) =
       (Theory.EuclideanWord.Bessel.r β m.natAbs : ℂ) •
-        ContinuousMap.toLp (E := ℂ) 2 (wstep β hb).μ ℂ (fourier m) :=
+        ContinuousMap.toLp (E := ℂ) 2 (wstep β hb).μ ℂ (AddCircle.fourier m) :=
   T_fourier β hb m
 
 /-- An exact dictionary: the Fourier series matches the vacua and intertwines every letter. -/

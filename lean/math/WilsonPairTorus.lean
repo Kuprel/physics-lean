@@ -287,11 +287,11 @@ theorem eight_links (h : 5 ≤ L) {H : Edges G × Edges G → ℝ} (hH : Continu
   have i1 (z : Link L → G) (i : Fin 4 ⊕ Fin 4) :
       unroll L (mask (held L) z * x) (ends i) = z (wrap L (ends i)) * x (wrap L (ends i)) := by
     change mask (held L) z (wrap L (ends i)) * x (wrap L (ends i)) = _
-    rw [mask,if_pos ⟨i,rfl⟩]
+    rw [mask,ite_eq_left ⟨i,rfl⟩]
   have i2 (z : Link L → G) (v : Axis → ℤ) :
       unroll L (mask (held L) z * x) (v,0) = unroll L x (v,0) := by
     change mask (held L) z (wrap L (v,0)) * x (wrap L (v,0)) = x (wrap L (v,0))
-    rw [mask,if_neg,one_mul]
+    rw [mask,ite_eq_right,one_mul]
     rintro ⟨i,e⟩
     exact ends_space i (congrArg (fun r : Link L => r.2) e)
   have e (z : Link L → G) : ((fun i => unroll L (mask (held L) z * x) (bottom i)),
@@ -337,7 +337,7 @@ theorem torus_tube (h : 5 ≤ L) (f g : C(G,ℝ)) (hg : ∀ u a, g (u * a * u⁻
     exact eight_links ν h hH x
   have e : ∫ x, (K * outer R β L) x ∂μ = tube R ν β f g * ∫ x, outer R β L x ∂μ := by
     rw [← prior_integral μ (held L),prior_product μ (held L) (outer_uses R β),p]
-    simp only [ContinuousMap.mul_apply,ContinuousMap.const_apply]
+    simp only [mul_apply,ContinuousMap.const_apply]
     exact integral_const_mul _ _
   have w := WilsonAreaLaw.law_mean (L := L) R ν β
     ((lower R β f * upper R β g).comp (unrollMap L))

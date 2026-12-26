@@ -52,7 +52,7 @@ def transition (g : ℝ) (m n : ℕ) :=
 theorem entry {m n M : ℕ} (hm : m ≤ M) (hn : n ≤ M) (g : ℝ) :
     element M g (pair m) (pair n) = transition g m n := by
   rw [ordering,dot,pair_sum hm,dot,dot,pair_sum hn,pair_sum hn]
-  simp only [coeff,add_neg_cancel,neg_add_cancel,if_true]
+  simp only [coeff,add_neg_cancel,neg_add_cancel,ite_true]
   have a : coupling g (-(m:ℤ),n) (m,-(n:ℤ)) = channel g m (-n) := by
     rw [channel,neg_neg,coupling_swap]
   have b : coupling g (-(m:ℤ),-(n:ℤ)) (m,n) = channel g m n :=

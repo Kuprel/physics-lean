@@ -111,8 +111,8 @@ omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Spac
 theorem stir_cont (J : ℕ) (e : Cell) (S : Finset E) : Continuous (stir R A m J e S) := by
   have cy : Continuous fun ω : (E → Uni N) × (Cell → G) => field R ω.2 :=
     (field_cont R).comp continuous_snd
-  exact (continuous_subtype_val.comp ((continuous_apply e).comp (follow_cont A m (part_cont S) cy J))).sub
-    (continuous_subtype_val.comp ((continuous_apply e).comp ((knits_cont A m J).comp cy)))
+  exact (continuous_subtypeVal.comp ((continuous_apply e).comp (follow_cont A m (part_cont S) cy J))).sub
+    (continuous_subtypeVal.comp ((continuous_apply e).comp ((knits_cont A m J).comp cy)))
 
 omit [IsTopologicalGroup G] [CompactSpace G] [SecondCountableTopology G] [T2Space G]
   [MeasurableSpace G] [BorelSpace G] in

@@ -615,7 +615,7 @@ theorem share_pos (j : ℕ) (x : ℝ) : 0 < share j x := by
   positivity
 
 theorem share_continuous (j : ℕ) : Continuous (share j) :=
-  continuous_const.div (continuous_const.add continuous_id.abs) (fun _ => by positivity)
+  continuous_const.div (continuous_const.add continuous_id.abs) (fun x => (by positivity : 1 + |x| ≠ 0))
 
 theorem total_zero (f : ℕ → ℕ → ℝ) (M : ℕ) : total f M 0 ≤ 1 := by
   have a : total f M 0 ≤ 1 - (1/2:ℝ)^M := by

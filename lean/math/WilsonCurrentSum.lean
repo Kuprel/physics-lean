@@ -118,9 +118,9 @@ theorem Odd.cocycle [TopologicalSpace G] (o : Odd a u v m) :
     Cocycle a (fun x => conj (u x) (v x)) m where
   contA := by
     have cu : Continuous fun p : (Cell → G) × Matrix N N ℂ => (u p.1 : Matrix N N ℂ) :=
-      continuous_subtype_val.comp (o.contu.comp continuous_fst)
+      continuous_subtypeVal.comp (o.contu.comp continuous_fst)
     have cv : Continuous fun p : (Cell → G) × Matrix N N ℂ => (v p.1 : Matrix N N ℂ) :=
-      continuous_subtype_val.comp (o.contv.comp continuous_fst)
+      continuous_subtypeVal.comp (o.contv.comp continuous_fst)
     exact (cu.matrix_conjTranspose.mul continuous_snd).mul cv
   contm := o.contm
   slabA := needs_two o.slabu o.slabv conj

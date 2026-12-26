@@ -51,7 +51,7 @@ theorem slot_eval (D : WilsonData B C) (L R : Raw C) (x : Spacetime) (d : ℕ)
   · intro v w
     apply ContinuousMap.ext
     intro U
-    rw [ContinuousMap.add_apply]
+    rw [add_apply]
     have h := (D.raw.linear N m d a U).map_add v w
     simp only [slot,shift_append,observable,ContinuousMap.coe_mk,value_append]
     simp only [shift,move,value,List.map_cons,List.prod_cons]
@@ -60,7 +60,7 @@ theorem slot_eval (D : WilsonData B C) (L R : Raw C) (x : Spacetime) (d : ℕ)
   · intro z v
     apply ContinuousMap.ext
     intro U
-    rw [ContinuousMap.smul_apply,smul_eq_mul]
+    rw [smul_apply,smul_eq_mul]
     have h := (D.raw.linear N m d a U).map_smul z v
     simp only [slot,shift_append,observable,ContinuousMap.coe_mk,value_append]
     simp only [shift,move,value,List.map_cons,List.prod_cons]
@@ -82,7 +82,7 @@ def Basic (D : WilsonData B C) (w : Raw C) := ∀ u ∈ w, BasisToken D u.2
 theorem slot_future (D : WilsonData B C) (L R : Raw C) (x : Spacetime) (d : ℕ)
     {u : C.Token} (h : L ++ (x,u)::R ∈ Future C) (v : RawSpace (D.raw.width d)) :
     slot D L R x d v ∈ Future C := by
-  simpa only [Future,mem_setOf_eq,Good,slot,List.map_append,List.map_cons] using h
+  simpa only [Future,mem_ofPred_eq,Good,slot,List.map_append,List.map_cons] using h
 
 def Response (D : WilsonData B C) (T : Hierarchy C) (k : ℕ) (w : Raw C) (i : ℕ) :=
   (16:ℝ)^i * stride (kernel D T) (fun t => shift t w) ((k:ℝ)*i) k
@@ -269,9 +269,9 @@ theorem flip_cont : Continuous (flip : Spacetime → Spacetime) := by
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi ?_)
   intro j
   by_cases a : j = timeAxis
-  · simp only [if_pos a]
+  · simp only [ite_eq_left a]
     exact (PiLp.continuous_apply 2 _ j).neg
-  · simp only [if_neg a]
+  · simp only [ite_eq_right a]
     exact PiLp.continuous_apply 2 _ j
 
 theorem movePair_word (D : WilsonData B C) {w : Raw C} (a : w ∈ Future C)
@@ -288,11 +288,11 @@ theorem movePair_word (D : WilsonData B C) {w : Raw C} (a : w ∈ Future C)
     apply List.map_congr_left
     intro x hx
     change (movePair t f (flip x.1), D.starToken x.2) = (flip (f x.1),D.starToken x.2)
-    simp only [movePair,if_neg (n x hx),flip_twice]
+    simp only [movePair,ite_eq_right (n x hx),flip_twice]
   · simp only [shift,relabel,move,List.map_map,Function.comp_def]
     apply List.map_congr_left
     intro x hx
-    simp only [movePair,if_pos (a.2 x.1 (List.mem_map_of_mem hx))]
+    simp only [movePair,ite_eq_left (a.2 x.1 (List.mem_map_of_mem hx))]
 
 theorem relabel_id (w : Raw C) : relabel id w = w := by
   simp [relabel]
@@ -303,9 +303,9 @@ theorem trace_limit (D : WilsonData B C) (h : T.Reconstructed)
     Tendsto (fun N => tracePair D T (relabel (f N) w) t) atTop (𝓝 (tracePair D T w t)) := by
   have p (x : Spacetime) : Tendsto (fun N => movePair t (f N) x) atTop (𝓝 (movePair t id x)) := by
     by_cases e : 0 < time x
-    · simp only [movePair,if_pos e,id_eq]
+    · simp only [movePair,ite_eq_left e,id_eq]
       exact (b x).add tendsto_const_nhds
-    · simp only [movePair,if_neg e,id_eq]
+    · simp only [movePair,ite_eq_right e,id_eq]
       exact (flip_cont.tendsto (flip x)).comp (b (flip x))
   have u : Good (relabel (movePair t id) (reflected D w ++ w)) := by
     rw [movePair_word D a,relabel_id]
@@ -396,7 +396,7 @@ theorem trial_exists (D : WilsonData B C) (N : ℕ) {w : Raw C} (u : Basic D w)
       exact ⟨(symmetric C N x.1,⟨d,i⟩)::l,congrArg₂ List.cons (Prod.ext rfl e) h⟩
   obtain ⟨l,h⟩ := r
   refine ⟨Encodable.encode ((N,l) : Script D),?_⟩
-  simp only [trial,Encodable.encodek,Option.getD_some,h,if_pos v]
+  simp only [trial,Encodable.encodek,Option.getD_some,h,ite_eq_left v]
 
 theorem countable_test (D : WilsonData B C) (c : WilsonTrajectory B C) (hp : StrictMono p)
     (s : Samples T p) (h : T.Reconstructed) (k : ℕ) :

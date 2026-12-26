@@ -12,7 +12,7 @@ unchanged.
 namespace Theory.VacuumAlgebra
 noncomputable section
 open DoubleCommutant ModularGraph TomitaGraph Submodule Set Complex
-open scoped InnerProductSpace ComplexConjugate
+open scoped InnerProductSpace ComplexConjugate Pointwise
 
 variable {E J : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     {W : J → E →L[ℂ] E} (h : Family W) (Ω : E)

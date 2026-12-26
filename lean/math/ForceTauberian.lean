@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From the static potential to the force at integer distances

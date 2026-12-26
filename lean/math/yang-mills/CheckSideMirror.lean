@@ -72,8 +72,8 @@ theorem face_cost (U : Configuration g l) (p : Mirror.Face l) :
   rcases p with ⟨x,⟨⟨i,j⟩,h⟩⟩
   simp only [cost,face_eq,Equiv.prodCongr_apply,Prod.map_apply,directions,Equiv.coe_fn_mk,directionsMap]
   by_cases e : σ i < σ j
-  · simp only [dif_pos e]
-  rw [dif_neg e]
+  · simp only [dite_eq_left e]
+  rw [dite_eq_right e]
   simp only [face_swap U _ (σ i) (σ j),(colour g).inverse]
 
 theorem energy_eq (U : Configuration g l) :

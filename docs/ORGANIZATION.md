@@ -14,6 +14,12 @@ there too. A mixed module can keep its general part in math and import
 that part from its physics counterpart. Ordinary numerals in a formula,
 local proof steps and functions of parameters can stay in math.
 
+Two files in `lean/math/` prove nothing. `AxiomScan.lean` is a tool for the audits in
+`lean/checks/`, and checks of pure mathematics may not import physics.
+`Irreducible.lean` stops Lean from unfolding the real numbers and other basic
+definitions while it searches for a proof. A file that imports Mathlib directly
+should import it too.
+
 The result registry keeps existing IDs when declarations move. Look up
 the current file in `lean/results.tsv`. Open questions with fixed values
 live in `lean/physics/UnsolvedTargets.lean`. The two layers share the

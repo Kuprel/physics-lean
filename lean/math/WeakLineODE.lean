@@ -38,10 +38,10 @@ theorem slope_of_graph {s : ℝ} {f p : H} (hs : s ≠ 0) (hp : (f,p) ∈ (P s (
   have e := hd u
   rw [L2.inner_def,L2.inner_def] at e
   refine Eq.trans (integral_congr_ae ?_) (e.trans (congrArg Neg.neg (integral_congr_ae ?_)))
-  · filter_upwards [(∂_{(1:ℝ)} u).coeFn_toLp 2 volume] with x hx
+  · filter_upwards [(∂_{(1:ℝ)} u).coeFn_toLp two_ne_zero volume] with x hx
     change _ = ⟪((∂_{(1:ℝ)} u).toLp 2 volume) x,f x⟫_ℂ
     rw [hx,du,RCLike.inner_apply,← Complex.star_def,star_star,mul_comm]
-  · filter_upwards [u.coeFn_toLp 2 volume,Lp.coeFn_smul c p] with x hx hy
+  · filter_upwards [u.coeFn_toLp two_ne_zero volume,Lp.coeFn_smul c p] with x hx hy
     change ⟪(u.toLp 2 volume) x,(c • p) x⟫_ℂ = _
     rw [hx,hy,RCLike.inner_apply,← Complex.star_def,show u x = star (φ x) from rfl,star_star,
       Pi.smul_apply,smul_eq_mul,mul_comm]

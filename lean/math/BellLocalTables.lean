@@ -42,12 +42,12 @@ theorem response_marginal (f : X → A → ℝ) (hf : Distribution f) (x : X) (a
   let w (i : X) (b : A) := if i = x then (if b = a then f i b else 0) else f i b
   have e (g : X → A) : (∏ i, w i (g i)) = if g x = a then ∏ i, f i (g i) else 0 := by
     by_cases h : g x = a
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       refine prod_congr rfl fun i _ => ?_
       by_cases hi : i = x
       · subst i; simp [w,h]
       · simp [w,hi]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact prod_eq_zero (mem_univ x) (by simp [w,h])
   simp_rw [← e]
   rw [← Fintype.prod_sum]
@@ -294,7 +294,7 @@ theorem twirl {R : Matrix (I × J) (I × J) ℂ} (h : R.trace = 1) :
   · by_cases hy : x.2 = y.2
     · have eq : x = y := Prod.ext hx hy
       subst y
-      simp only [if_true,Complex.ofReal_one,one_mul,mul_one]
+      simp only [ite_true,Complex.ofReal_one,one_mul,mul_one]
       rw [expect_eq_sum_div_card]
       have hh : (∑ a : I × J, R (x.1+a.1,x.2+a.2) (x.1+a.1,x.2+a.2)) = 1 := by
         exact (Equiv.sum_comp (Equiv.addLeft x) (fun z => R z z)).trans h

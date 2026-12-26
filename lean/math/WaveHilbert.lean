@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Unitary descent from functions to square-integrable states
@@ -51,7 +52,9 @@ theorem apply_ae (g : G) (f : Lp V 2 μ) : ⇑(a.act g f) =ᵐ[μ] a.U g f :=
 
 theorem norm (g : G) (f : Lp V 2 μ) : ‖a.act g f‖ = ‖f‖ := by
   have e : eLpNorm (a.U g f) 2 μ = eLpNorm (⇑f ∘ a.back g) 2 μ :=
-    eLpNorm_congr_norm_ae (Eventually.of_forall (a.length g f))
+    eLpNorm_congr_norm_ae (a.mem g f).aestronglyMeasurable
+      ((Lp.aestronglyMeasurable f).comp_measurePreserving (a.preserves g))
+      (Eventually.of_forall (a.length g f))
   rw [act,Lp.norm_toLp,e,eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable f)
     (a.preserves g),Lp.norm_def]
 
@@ -72,12 +75,12 @@ def linear (g : G) : Module.End ℂ (Lp V 2 μ) where
 
 theorem one (f : Lp V 2 μ) : a.act 1 f = f := by
   apply Lp.ext
-  simpa only [map_one,Module.End.one_apply] using a.apply_ae 1 f
+  simpa only [map_one,one_apply_eq_self] using a.apply_ae 1 f
 
 theorem mul (g h : G) (f : Lp V 2 μ) : a.act (g*h) f = a.act g (a.act h f) := by
   apply Lp.ext
   refine (a.apply_ae _ f).trans ?_
-  rw [map_mul,Module.End.mul_apply]
+  rw [map_mul,mul_apply_eq_comp]
   exact ((a.apply_ae g _).trans (a.respects g (a.apply_ae h _))).symm
 
 /-- Each group element acts by a surjective complex linear isometry. -/
@@ -98,7 +101,7 @@ theorem orbit_distance [SFinite μ] (f h : Lp V 2 μ) :
   let F (g : G) (x : X) := ‖a.U g f x - h x‖ₑ ^ (2 : ℝ≥0∞).toReal
   have mf : Measurable (Function.uncurry F) :=
     ((a.joint _ (Lp.stronglyMeasurable f).measurable).sub
-      ((Lp.stronglyMeasurable h).measurable.comp measurable_snd)).enorm.pow_const _
+      ((Lp.stronglyMeasurable h).measurable.comp measurable_snd)).eNorm.pow_const _
   have md : Measurable (fun g => ((∫⁻ x, F g x ∂μ) ^ (1 / (2:ℝ≥0∞).toReal)).toReal) :=
     (mf.lintegral_prod_right.pow_const _).ennreal_toReal
   convert md using 1
@@ -106,8 +109,10 @@ theorem orbit_distance [SFinite μ] (f h : Lp V 2 μ) :
   change dist (a.act g f) h = _
   have e : ⇑(a.act g f) - ⇑h =ᵐ[μ] a.U g f - ⇑h :=
     (a.apply_ae g f).sub (EventuallyEq.refl _ _)
+  have m : AEStronglyMeasurable (a.U g f - ⇑h) μ :=
+    ((Lp.aestronglyMeasurable (a.act g f)).sub (Lp.aestronglyMeasurable h)).congr e
   rw [Lp.dist_def, eLpNorm_congr_ae e,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) m]
   rfl
 
 end Action

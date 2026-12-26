@@ -40,7 +40,7 @@ theorem small (F : Tests k) (h : axis s ∈ tube k) :
     apply Finset.prod_ne_zero_iff.mpr
     intro i _
     have a := b i
-    rw [focus,dif_pos hr.1,SliceApprox.smooth_apply] at a
+    rw [focus,dite_eq_left hr.1,SliceApprox.smooth_apply] at a
     exact left_ne_zero_of_mul a
   have c : axis u ∈ tube k := d ((SignalLimit.nearby m).trans_lt hr.2)
   exact ⟨SharpWard.positive c,order c⟩
@@ -50,13 +50,13 @@ theorem compact (F : Tests k) (a : ∀ i, HasCompactSupport ⇑(F i)) (hr : 0 < 
   intro i
   refine PlaneFocus.Part.compact ?_ (a i)
   intro x b
-  rw [focus,dif_pos hr,SliceApprox.smooth_apply] at b
+  rw [focus,dite_eq_left hr,SliceApprox.smooth_apply] at b
   exact right_ne_zero_of_mul b
 
 theorem slab (F : Tests k) (h : axis s ∈ tube k) (hr : 0 < r) :
     ∀ i, Slab (focus s F r i) := by
   intro i
-  rw [focus,dif_pos hr]
+  rw [focus,dite_eq_left hr]
   exact SliceApprox.slab _ (SharpWard.positive h i).le _
 
 theorem pure_source (F : Tests k) (a : ∀ i, HasCompactSupport ⇑(F i))

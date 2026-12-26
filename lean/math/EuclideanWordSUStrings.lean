@@ -52,7 +52,7 @@ def casimirSUseq (N : ℕ) (v : ℕ → ℤ) : ℝ :=
 theorem sum_entry (N : ℕ) (w : Fin N → ℤ) : ∑ i, w i = ∑ i ∈ range N, entry w i := by
   rw [← Fin.sum_univ_eq_sum_range (entry w) N]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [entry, dif_pos i.isLt]
+  rw [entry, dite_eq_left i.isLt]
 
 theorem casimirSU_entry (N : ℕ) (w : Fin N → ℤ) : casimirSU N w = casimirSUseq N (entry w) := by
   rw [casimirSU, casimirSUseq, casimir_entry, sum_entry]
@@ -201,16 +201,16 @@ def summandSU (N : ℕ) (t : ℝ) (d : Diagram × Diagram) : ℝ :=
 theorem summandSU_of_fits {N : ℕ} {t : ℝ} {δ δ' : Diagram} (h1 : Fits (up N) δ)
     (h2 : Fits (down N) δ') : summandSU N t (δ, δ') =
       Real.exp (-(t / (2 * N) * casimirSUseq N (assemble (up N) (down N) (0, δ, δ')))) :=
-  if_pos ⟨h1, h2⟩
+  ite_eq_left ⟨h1, h2⟩
 
 theorem summandSU_of_fits' {N : ℕ} {t : ℝ} {d : Diagram × Diagram} (h1 : Fits (up N) d.1)
     (h2 : Fits (down N) d.2) : summandSU N t d =
       Real.exp (-(t / (2 * N) * casimirSUseq N (assemble (up N) (down N) (0, d.1, d.2)))) :=
-  if_pos ⟨h1, h2⟩
+  ite_eq_left ⟨h1, h2⟩
 
 theorem summandSU_of_not_fits {N : ℕ} {t : ℝ} {d : Diagram × Diagram}
     (h : ¬ (Fits (up N) d.1 ∧ Fits (down N) d.2)) : summandSU N t d = 0 :=
-  if_neg h
+  ite_eq_right h
 
 /-- The two diagrams of an SU(N) highest weight, read relative to its middle row. -/
 def diagMap (N : ℕ) (w : {w : Weight N // entry w.1 (N - 1) = 0}) : Diagram × Diagram :=
@@ -241,7 +241,7 @@ theorem summandSU_support {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
   have hNe := up_down hN
   obtain ⟨c, hc⟩ : ∃ c : ℤ, c = -assemble (up N) (down N) (0, d.1, d.2) (N - 1) := ⟨_, rfl⟩
   have hu : entry (fun i : Fin N => assemble (up N) (down N) (c, d.1, d.2) i) (N - 1) = 0 := by
-    rw [entry, dif_pos (show N - 1 < N by omega)]
+    rw [entry, dite_eq_left (show N - 1 < N by omega)]
     show assemble (up N) (down N) (c, d.1, d.2) (N - 1) = 0
     rw [assemble_charge, hc]
     ring
@@ -251,7 +251,7 @@ theorem summandSU_support {N : ℕ} (hN : 1 ≤ N) (t : ℝ) :
       entry (fun i : Fin N => assemble (up N) (down N) (c, d.1, d.2) i) i =
         assemble (up N) (down N) (c, d.1, d.2) i := by
     intro i hi
-    rw [entry, dif_pos (show i < N by omega)]
+    rw [entry, dite_eq_left (show i < N by omega)]
   have hs := (sectorOf_congr e).trans (sectorOf_assemble _ _ (c, d.1, d.2) hfit.1 hfit.2)
   show (sectorOf (up N) (down N)
     (entry (fun i : Fin N => assemble (up N) (down N) (c, d.1, d.2) i))).2 = d
@@ -301,7 +301,7 @@ theorem summandSU_le {N : ℕ} (hN : 1 ≤ N) {t : ℝ} (ht : 0 < t) (d : Diagra
   have hmaj : majorantSU t (δ, δ') = Real.exp (-(t / 4 * ((size δ : ℝ) + size δ'))) := by
     rw [majorantSU]
     dsimp only
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   by_cases h : Fits (up N) δ ∧ Fits (down N) δ'
@@ -385,7 +385,7 @@ theorem summandSU_tendsto (t : ℝ) (d : Diagram × Diagram) :
   have hlim : limitSU t (δ, δ') = Real.exp (-(t / 2 * ((size δ : ℝ) + size δ'))) := by
     rw [limitSU]
     dsimp only
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   rw [hlim]

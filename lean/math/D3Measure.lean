@@ -37,7 +37,7 @@ theorem metric_size (N : ℕ) (h : x ∈ Ioo (0:ℝ) 1) (t : ℝ) :
     metric N (coordinate x t) = (1-x)^N := by
   have a := sub_pos.mpr h.2
   have e : 1+modulus x = (1-x)⁻¹ := by unfold modulus; field_simp; ring
-  rw [metric,kahler,coordinate_sq h,e,Real.log_inv,mul_neg,neg_neg,Real.exp_nat_mul,
+  rw [metric,kahler,coordinate_sq h,e,Real.log_inv,mul_neg,neg_neg,Real.exp_natCast_mul,
     Real.exp_log a]
 
 theorem density_power {N k : ℕ} (hk : k ≤ N) (h : x ∈ Ioo (0:ℝ) 1) (t : ℝ) :

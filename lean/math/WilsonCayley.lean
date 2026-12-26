@@ -367,7 +367,7 @@ theorem mid_cont {X : Type*} [TopologicalSpace X] {f : X → ι → Uni N}
   refine (hf o).mul (cay_cont.comp ?_)
   simp only [expect]
   refine Continuous.const_smul (M := ℚ≥0) (α := Matrix N N ℂ) (continuous_finsetSum _ fun i _ => ?_) _
-  exact continuous_subtype_val.comp ((hf o).inv.mul (hf i))
+  exact continuous_subtypeVal.comp ((hf o).inv.mul (hf i))
 
 theorem norm_mean (f : ι → Matrix N N ℂ) : ‖𝔼 i ∈ s, f i‖ ≤ 𝔼 i ∈ s, ‖f i‖ := by
   refine le_expect_of_subadditive norm_zero norm_add_le fun n A => ?_

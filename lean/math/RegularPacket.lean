@@ -129,7 +129,7 @@ theorem regular {x : H} (b : O.Bounded x) {f : K} (hf : HasCompactSupport (⇑f)
   have e : R U A (average U f x) - average U f x = average U (shift A f - f) x := by
     rw [moved h A hf,average,average,average,← integral_sub
       (integrable h (shifted A hf) x) (integrable h hf x)]
-    simp only [ContinuousMap.sub_apply, sub_smul]
+    simp only [sub_apply, sub_smul]
   rw [e]
   intro s hs fin
   have sup : HasCompactSupport (⇑(shift A f - f)) := (shifted A hf).sub hf
@@ -160,7 +160,7 @@ theorem nonvanishing (h : Eligible U) {x : H} (n : x ≠ 0) :
     exact mul_nonneg (b g).1 (le_of_not_ge l)
   have atOne : f 1 = 1 := one (Set.mem_singleton _)
   have pos : 0 < ∫ g, f g * z g ∂haar :=
-    integral_pos_of_integrable_nonneg_nonzero (x := 1) cp
+    integral_pos_of_integrable_nonneg_ne_zero (x := 1) cp
       (cp.integrable_of_hasCompactSupport hf.mul_right) nn (by rw [atOne,one_mul]; exact p.ne')
   refine ⟨f,hf,fun eq => pos.ne' ?_⟩
   let T := Complex.reCLM.comp ((innerSL ℂ x).restrictScalars ℝ)

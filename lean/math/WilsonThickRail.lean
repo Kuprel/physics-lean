@@ -39,8 +39,8 @@ theorem duet_mul (a b u v : Uni N) : duet (a * u * b) (a * v * b) = duet u v := 
 
 theorem duet_cont {X : Type*} [TopologicalSpace X] {f g : X → Uni N} (hf : Continuous f)
     (hg : Continuous g) : Continuous fun x => duet (f x) (g x) :=
-  (ofMat_cont.comp (continuous_subtype_val.comp hf)).inner
-    (ofMat_cont.comp (continuous_subtype_val.comp hg))
+  (ofMat_cont.comp (continuous_subtypeVal.comp hf)).inner
+    (ofMat_cont.comp (continuous_subtypeVal.comp hg))
 
 theorem norm_ofMat (u : Uni N) : ‖ofMat (u : Matrix N N ℂ)‖ = √(Fintype.card N) := norm_uni u
 
@@ -79,9 +79,9 @@ theorem reflect_regauge (k : (Axis → ℤ) → G) (x : Cell → G) : reflect (r
     rw [← a,← b]
     group
   have f : WilsonVacuum.flip e = (Function.update e.1 0 (-(e.1 0)),e.2) := by
-    simp only [WilsonVacuum.flip,if_neg h]
+    simp only [WilsonVacuum.flip,ite_eq_right h]
   rw [regauge_apply]
-  simp only [reflect,if_neg h]
+  simp only [reflect,ite_eq_right h]
   rw [regauge_apply,f]
   dsimp only
   rw [s _ h]
@@ -171,15 +171,15 @@ theorem quiet_fold (z : Cell → G) :
   · rw [quiet_time _ h]
     change (if e.2 = 0 then (quiet z (WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)))⁻¹
       else quiet z (WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2))) = 1
-    rw [if_pos h,quiet_time z (e := WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)) h,inv_one]
+    rw [ite_eq_left h,quiet_time z (e := WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)) h,inv_one]
   rw [quiet_space _ h]
   change (if e.2 = 0 then (quiet z (WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)))⁻¹
     else quiet z (WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2))) = z (opp e)
-  rw [if_neg h,quiet_space z (e := WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)) h]
+  rw [ite_eq_right h,quiet_space z (e := WilsonVacuum.flip (e.1 + Pi.single 0 (-1),e.2)) h]
   refine congrArg z (Prod.ext (funext fun b => ?_) rfl)
   by_cases k : b = 0
   · subst k
-    simp only [WilsonVacuum.flip,opp,if_neg h,Function.update_self,Pi.add_apply,Pi.single_eq_same]
+    simp only [WilsonVacuum.flip,opp,ite_eq_right h,Function.update_self,Pi.add_apply,Pi.single_eq_same]
     ring
   simp [WilsonVacuum.flip,opp,k]
 
@@ -278,7 +278,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.track_bound (h : Limit R ν β P) (hb :
   have ct := turn_cont (A := ℤ) (G := G) (swap 1)
   let W : C(Cell → G,Frob N) :=
     ⟨fun z => ofMat (D (turn (swap 1) (quiet z)) : Matrix N N ℂ),
-      ofMat_cont.comp (continuous_subtype_val.comp (cD.comp (ct.comp quiet_cont)))⟩
+      ofMat_cont.comp (continuous_subtypeVal.comp (cD.comp (ct.comp quiet_cont)))⟩
   let j (e : Cell) : Cell := ((e.1 + a) ∘ swap 1,(swap 1).symm e.2)
   let S : Finset Cell := (s.filter (·.2 ≠ 1)).image j
   have hS : ∀ i ∈ S, i.2 ≠ 0 ∧ 0 ≤ i.1 1 ∧ 0 ≤ i.1 0 ∧ i.1 0 ≤ T+1 := by
@@ -340,7 +340,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.track_stack (h : Limit R ν β P) (hb :
   have a := h.track_bound hb small (Nat.mul_pos (by omega) hr) q0 q1 (k.tower (2*n))
   simp only [tower_quiet]
   refine a.trans_eq ?_
-  rw [← Real.exp_nat_mul,← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul]
   congr 2
   push_cast
   ring

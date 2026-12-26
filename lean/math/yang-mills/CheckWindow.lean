@@ -38,18 +38,18 @@ theorem time_index (u : Site l) : atTime u = index l (height u) :=
 theorem project_space (p : Batch g l) (u : Site l) {j : Axis} (d : j ≠ timeAxis) :
     project g l p (u,j) = p.1 (index l (height u)) (originAt u,j) := by
   change build p.1 p.2 (u,j) = _
-  rw [build_apply,if_neg d,time_index]
+  rw [build_apply,ite_eq_right d,time_index]
 
 theorem project_link (p : Batch g l) (u : Site l) :
     project g l p (u,timeAxis) = p.2 (index l (height u)) (originAt u,timeAxis) := by
   change build p.1 p.2 (u,timeAxis) = _
-  rw [build_apply,if_pos rfl,time_index]
+  rw [build_apply,ite_eq_left rfl,time_index]
 
 theorem origin_jump (u : Site l) (a : ℕ) :
     originAt (u + jump l a) = originAt u := by
   funext j
   by_cases d : j = timeAxis
-  · simp only [originAt,base,if_pos d]
+  · simp only [originAt,base,ite_eq_left d]
     rfl
   have e : (u + jump l a) j = u j := by simp [jump,Pi.single_eq_of_ne d]
   simp only [originAt,base,e]
@@ -143,12 +143,12 @@ theorem piece_sub (ν : Measure g.image) [IsProbabilityMeasure ν] (β : ℝ)
     (a : ℕ) (f j : C(Configuration g l,ℂ)) :
     piece ν β a (f-j) = piece ν β a f - piece ν β a j := by
   unfold piece amplitude
-  rw [← average_sub]
+  rw [← WilsonPath.average_sub]
   congr 1
   apply ContinuousMap.ext
   intro p
   simp only [WilsonPath.weighted,ContinuousMap.coe_mk,ContinuousMap.comp_apply,
-    ContinuousMap.sub_apply,mul_sub]
+    sub_apply,mul_sub]
 
 theorem bill_eq (h : l.val = 4*L) (p : Batch g l) :
     bill (oneCost g l) L p = slabEnergy L (project g l p) := by
@@ -232,7 +232,7 @@ theorem opposed (h : l.val = 4*L) (ν : Measure g.image) [IsProbabilityMeasure �
   dsimp only at e ⊢
   rw [cycle,glue_piece h ν β i d,glue_piece h ν β d v,empty_piece ν β (by omega : L < l.val) t] at e
   rw [cycle,e]
-  simp only [close,ContinuousMap.coe_mk,ContinuousMap.one_apply,map_one,mul_one]
+  simp only [close,ContinuousMap.coe_mk,one_apply,map_one,mul_one]
 
 /-- The public cube with the time length replaced by twice n. -/
 def periodicAt (l : ℕ+) (ν : Measure g.image) (β : ℝ) (n : ℕ) :=
@@ -241,7 +241,7 @@ def periodicAt (l : ℕ+) (ν : Measure g.image) (β : ℝ) (n : ℕ) :=
 
 theorem periodicAt_pos (l : ℕ+) (ν : Measure g.image) [IsProbabilityMeasure ν] (β : ℝ)
     (n : ℕ) (d : 0 < n) : 0 < periodicAt l ν β n := by
-  rw [periodicAt,dif_pos d]
+  rw [periodicAt,dite_eq_left d]
   exact positive _ _ _
 
 theorem periodicAt_moment (l : ℕ+) (ν : Measure g.image) [IsProbabilityMeasure ν]
@@ -253,7 +253,7 @@ theorem periodicAt_moment (l : ℕ+) (ν : Measure g.image) [IsProbabilityMeasur
     exact congrArg PNat.val (Function.update_self (β := fun _ : Axis => ℕ+)
       timeAxis (⟨2*n,by omega⟩ : ℕ+) (cube l))
   apply Complex.ofReal_injective
-  rw [periodicAt,dif_pos d]
+  rw [periodicAt,dite_eq_left d]
   refine (periodic h ν β).trans ?_
   rw [q]
   exact even_formula _ (sheet_adj _ _ _ _) d

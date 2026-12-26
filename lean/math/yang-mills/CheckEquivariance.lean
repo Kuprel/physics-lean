@@ -79,7 +79,7 @@ theorem average_pull (b : m < N) (s : Signed) (y : YM.Lattice.Site (A.S.side m p
   let W := weight h N p (m+1) b
   have e : (W*F).comp (motion G s t) = W * F.comp (motion G s t) := by
     ext U
-    simp only [ContinuousMap.comp_apply,ContinuousMap.mul_apply,motion,ContinuousMap.coe_mk,
+    simp only [ContinuousMap.comp_apply,mul_apply,motion,ContinuousMap.coe_mk,
       W,weight_pull]
   ext V
   change _ = average h N p m b F (pull s y V)

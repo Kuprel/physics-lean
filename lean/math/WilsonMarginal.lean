@@ -43,7 +43,7 @@ theorem marginal (d : ∀ i, A i ⊆ S i) (p : ∀ i, (A i).Nonempty)
   let G (i : I) (b : Finset I) := F i (turn i b)
   have sum (b : Finset I) : derivative S A D T f u b = ∑' i, G i b := by
     have z (i) (h : i ∉ b) : G i b = 0 := by
-      have e : turn i b = insert i b := if_neg h
+      have e : turn i b = insert i b := ite_eq_right h
       have k : ¬Outside S A D (T ∪ S i) (insert i b) :=
         fun m => absent p d m (mem_insert_self ..)
       simp [G,F,e,entry,k]
@@ -51,7 +51,7 @@ theorem marginal (d : ∀ i, A i ⊆ S i) (p : ∀ i, (A i).Nonempty)
     have y (i) (h : i ∈ b) : G i b =
         if Outside S A D T b then u i * ∏ j ∈ b.erase i, f j else 0 := by
       rw [active d h]
-      have e : turn i b = b.erase i := if_pos h
+      have e : turn i b = b.erase i := ite_eq_left h
       rw [show G i b = F i (turn i b) from rfl,e]
     rw [sum_congr rfl y]
     by_cases h : Outside S A D T b <;> simp [derivative,marked,h]

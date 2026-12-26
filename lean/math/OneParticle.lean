@@ -31,7 +31,7 @@ def boson (M : Type*) [DecidableEq M] : Modes M (Fock M) where
   remove := fockLower
   pair i j := by
     have h := congrArg (fun A : Module.End ℂ (Fock M) => A 1) (fock_commutator i j)
-    split_ifs at h ⊢ <;> simpa [Module.End.mul_apply, fockLower_one] using h
+    split_ifs at h ⊢ <;> simpa [mul_apply_eq_comp, fockLower_one] using h
 
 def fermion (M : Type*) [DecidableEq M] : Modes M (FermiSpace M) where
   vacuum := 1
@@ -40,7 +40,7 @@ def fermion (M : Type*) [DecidableEq M] : Modes M (FermiSpace M) where
   remove := fermiLower
   pair i j := by
     have h := congrArg (fun A : Module.End ℂ (FermiSpace M) => A 1) (fermi_mixed i j)
-    split_ifs at h ⊢ <;> simpa [Module.End.mul_apply, fermiLower_one] using h
+    split_ifs at h ⊢ <;> simpa [mul_apply_eq_comp, fermiLower_one] using h
 
 namespace Modes
 
@@ -84,7 +84,7 @@ def hamiltonian (ω : M → ℝ) : Module.End ℂ V := fermiEnergy ω D.remove D
 theorem restrict_energy (ω : M → ℝ) (c : M → ℂ) :
     D.hamiltonian ω (D.one c) = D.one (fun i => (ω i : ℂ) * c i) := by
   unfold hamiltonian fermiEnergy
-  simp only [LinearMap.sum_apply, LinearMap.smul_apply, Module.End.mul_apply, lower,
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, mul_apply_eq_comp, lower,
     map_smul, smul_smul]
   rfl
 

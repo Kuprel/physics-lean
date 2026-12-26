@@ -28,13 +28,14 @@ theorem limit {F : ι → P → H} {f : P → H} {b : P → ℝ}
     filter_upwards [Lp.coeFn_sub (V i) v, rep i, target] with p e h k
     rw [e, Pi.sub_apply, h, k]
   have mg (i : ι) : AEStronglyMeasurable (g i) μ :=
-    ((((Lp.memLp _).ae_eq (rep i)).1.sub ((Lp.memLp _).ae_eq target).1).norm.pow 2)
+    ((((Lp.memLp _).ae_eq (rep i)).aestronglyMeasurable.sub
+      ((Lp.memLp _).ae_eq target).aestronglyMeasurable).norm.pow 2)
   have hs : Tendsto (fun i => ‖V i - v‖^2) l (𝓝 0) := by
     simp_rw [eq]
     rw [← integral_zero P ℝ (μ := μ)]
     refine tendsto_integral_filter_of_dominated_convergence (f := fun _ => (0 : ℝ))
       (fun p => ‖b p‖^2) (Eventually.of_forall mg) (Eventually.of_forall fun i => ?_)
-      ((memLp_two_iff_integrable_sq_norm hb.1).mp hb) ?_
+      ((memLp_two_iff_integrable_sq_norm hb.aestronglyMeasurable).mp hb) ?_
     · filter_upwards [bound i] with p hp
       unfold g
       rw [Real.norm_of_nonneg (sq_nonneg _)]

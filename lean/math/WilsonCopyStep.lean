@@ -49,7 +49,7 @@ theorem slot_trace (J : Slot N I) (Y : Matrix N N ℂ) :
     conv_lhs => rw [Matrix.matrix_eq_sum_single Y]
     have e (i j : N) : Matrix.single i j (Y i j) = Y i j • Matrix.single i j (1:ℂ) := by simp
     simp only [map_sum,e,map_smul,s,smul_eq_mul,mul_ite,mul_zero,Finset.sum_ite_eq,
-      Finset.mem_univ,if_true,Matrix.trace,Matrix.diag_apply]
+      Finset.mem_univ,ite_true,Matrix.trace,Matrix.diag_apply]
     rw [← Finset.sum_mul,mul_comm]
   have one : (Fintype.card I : ℂ) = c * Fintype.card N := by
     have a := key 1

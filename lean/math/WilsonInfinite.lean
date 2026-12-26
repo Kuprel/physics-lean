@@ -32,8 +32,8 @@ def trunc [One G] (s : Finset Cell) (x : Cell → G) : Cell → G := fun e => if
 theorem trunc_cont [One G] (s : Finset Cell) : Continuous (trunc (G := G) s) := by
   refine continuous_pi fun e => ?_
   by_cases h : e ∈ s
-  · simpa only [trunc,h,if_true] using continuous_apply e
-  simpa only [trunc,h,if_false] using continuous_const
+  · simpa only [trunc,h,ite_true] using continuous_apply e
+  simpa only [trunc,h,ite_false] using continuous_const
 
 theorem uses_dense [Group G] [CompactSpace G] (f : C(Cell → G,ℝ)) {ε : ℝ} (hε : 0 < ε) :
     ∃ (s : Finset Cell) (g : C(Cell → G,ℝ)), Uses s g ∧ ∀ x, |f x - g x| ≤ ε := by
@@ -50,7 +50,7 @@ theorem uses_dense [Group G] [CompactSpace G] (f : C(Cell → G,ℝ)) {ε : ℝ}
       (hu a ha).1).mem_nhds (fun a ha => (hu a ha).2),fun x hx s hs => ?_⟩
     have a : |f x - f x₀| < ε/2 := sub hx
     have b : |f (trunc s x) - f x₀| < ε/2 := sub fun e he => by
-      have h : trunc s x e = x e := if_pos (hs he)
+      have h : trunc s x e = x e := ite_eq_left (hs he)
       rw [h]
       exact hx e he
     rw [abs_sub_comm] at b
@@ -185,7 +185,7 @@ theorem torus_heat (hL : 2 ≤ L) {B : Finset Cell} (inj : Set.InjOn (wrap L) (B
   rw [integral_law R ν hb hs,integral_law R ν hb hs]
   unfold WilsonLocal.wilson Sides.moment
   congr 1
-  simpa only [Action.pair,ContinuousMap.one_apply,mul_one,A,S.weight R (six _) hb hs] using k
+  simpa only [Action.pair,one_apply,mul_one,A,S.weight R (six _) hb hs] using k
 
 end
 
@@ -264,7 +264,8 @@ def torus [Extra] (n : ℕ) : Measure (Cell → G) := (law R ν (n+1) β).map (u
 omit [T2Space G] [Nonempty N] in
 theorem torus_prob [Extra] (n : ℕ) : IsProbabilityMeasure (torus R ν β n) := by
   have := probability R ν (n+1) β
-  exact Measure.isProbabilityMeasure_map (unroll_cont (n+1)).measurable.aemeasurable
+  unfold torus
+  infer_instance
 
 omit [CompactSpace G] [T2Space G] [Nonempty N] [IsTopologicalGroup G]
   [IsProbabilityMeasure ν] in
@@ -299,7 +300,7 @@ theorem exists_state : ∃ P : Measure (Cell → G), IsProbabilityMeasure P ∧
     exact hm _ _ (torus_prob R ν _) (torus_prob R ν _) (torus_local R ν hb hs hn)
       (torus_local R ν hb hs le_rfl)
   have v : Continuous fun Q : ProbabilityMeasure (Cell → G) => ∫ x, f x ∂(Q : Measure (Cell → G)) :=
-    ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+    ProbabilityMeasure.continuous_integral
       (BoundedContinuousFunction.mkOfCompact f)
   have t := le_nhds_of_cauchy_adhp c (hP.continuousAt_comp v.continuousAt)
   simpa only [torus_integral] using (show Tendsto _ atTop _ from t)
@@ -314,7 +315,7 @@ include hb hs in
 theorem state_spec : IsProbabilityMeasure (state R ν β) ∧
     ∀ f : C(Cell → G,ℝ), Tendsto (fun n : ℕ => ∫ x, f (unroll (n+1) x) ∂law R ν (n+1) β)
       atTop (𝓝 (∫ x, f x ∂state R ν β)) := by
-  rw [state,dif_pos ⟨hb,hs⟩]
+  rw [state,dite_eq_left ⟨hb,hs⟩]
   exact (exists_state R ν hb hs).choose_spec
 
 include hb hs in
@@ -410,7 +411,7 @@ theorem shift_state (a : Axis → ℤ) (f : C(Cell → G,ℝ)) :
     ∫ x, f (shift a x) ∂state R ν β = ∫ x, f x ∂state R ν β := by
   have p := state_prob R ν hb hs
   have m : AEMeasurable (shift (G := G) a) (state R ν β) := (shift_cont a).measurable.aemeasurable
-  have := Measure.isProbabilityMeasure_map m
+  have : IsProbabilityMeasure ((state R ν β).map (shift (G := G) a)) := inferInstance
   have i (g : C(Cell → G,ℝ)) : ∫ x, g x ∂(state R ν β).map (shift a) =
       ∫ x, g (shift a x) ∂state R ν β := integral_map m g.continuous.aestronglyMeasurable
   have q : Gibbs R ν β ((state R ν β).map (shift a)) := by
@@ -480,7 +481,7 @@ theorem cluster_rate {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (hr : 576*β ≤ q) 
     (fun c => by simp [L,integral_mul_const]) (fun g h D q => by
       have x : |∫ x, (F*g) x ∂P - ∫ x, (F*h) x ∂P| ≤ ‖F‖ * D := by
         refine integral_close P fun x => ?_
-        rw [ContinuousMap.mul_apply,ContinuousMap.mul_apply,← mul_sub,abs_mul]
+        rw [mul_apply,mul_apply,← mul_sub,abs_mul]
         exact mul_le_mul (bF x) (q x) (abs_nonneg _) (norm_nonneg _)
       have y : |(∫ x, F x ∂P) * ∫ x, g x ∂P - (∫ x, F x ∂P) * ∫ x, h x ∂P| ≤ ‖F‖ * D := by
         rw [← mul_sub,abs_mul]

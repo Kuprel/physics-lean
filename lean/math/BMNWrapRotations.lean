@@ -20,7 +20,7 @@ theorem row_1 (β δ η z w r : ℝ) :
   simp only [rotations,density,subtracted,around,ch,permute,Pi.sub_apply,swap_apply_def,
     s.ab,s.ac,s.ad,s.bc,s.bd,s.cd,s.ab.symm,s.ac.symm,s.ad.symm,s.bc.symm,s.bd.symm,s.cd.symm,
     s.same b a,s.same c a,s.same d a,s.same c b,s.same d b,s.same d c,s.first,s.next,s.last,
-    s.back,s.diag,s.other,if_true,if_false,coefficient]
+    s.back,s.diag,s.other,ite_true,ite_false,coefficient]
   ring
 
 theorem row_2 (β δ η z w r : ℝ) :
@@ -28,7 +28,7 @@ theorem row_2 (β δ η z w r : ℝ) :
   simp only [rotations,density,subtracted,around,ch,permute,Pi.sub_apply,swap_apply_def,
     s.ab,s.ac,s.ad,s.bc,s.bd,s.cd,s.ab.symm,s.ac.symm,s.ad.symm,s.bc.symm,s.bd.symm,s.cd.symm,
     s.same b a,s.same c a,s.same d a,s.same c b,s.same d b,s.same d c,s.first,s.next,s.last,
-    s.back,s.diag,s.other,if_true,if_false,coefficient]
+    s.back,s.diag,s.other,ite_true,ite_false,coefficient]
   ring
 
 theorem row_3 (β δ η z w r : ℝ) :
@@ -36,7 +36,7 @@ theorem row_3 (β δ η z w r : ℝ) :
   simp only [rotations,density,subtracted,around,ch,permute,Pi.sub_apply,swap_apply_def,
     s.ab,s.ac,s.ad,s.bc,s.bd,s.cd,s.ab.symm,s.ac.symm,s.ad.symm,s.bc.symm,s.bd.symm,s.cd.symm,
     s.same b a,s.same c a,s.same d a,s.same c b,s.same d b,s.same d c,s.first,s.next,s.last,
-    s.back,s.diag,s.other,if_true,if_false,coefficient]
+    s.back,s.diag,s.other,ite_true,ite_false,coefficient]
   ring
 
 end Square

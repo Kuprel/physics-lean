@@ -46,7 +46,7 @@ theorem first_order_bound (h : k ≤ N) (u : 2 ≤ k) :
   have a := falls_norm h (by omega : 1 ≤ k)
   have b := falls_norm h u
   simp only [pow_one,Nat.ascFactorial_succ,Nat.ascFactorial_zero,mul_one,add_zero] at a
-  rw [sq (fall N 1),Module.End.mul_apply,Nat.ascFactorial_succ,Nat.ascFactorial_succ,
+  rw [sq (fall N 1),mul_apply_eq_comp,Nat.ascFactorial_succ,Nat.ascFactorial_succ,
     Nat.ascFactorial_zero,mul_one,add_zero,Nat.cast_mul] at b
   apply le_of_sq_le_sq _ (by positivity)
   rw [rise_norm,a,b,mul_pow,mul_pow]

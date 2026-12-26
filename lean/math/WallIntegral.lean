@@ -59,7 +59,7 @@ theorem average [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] (A : Set I) (f 
   have u := resample_outside μ D hd A f
   have h : Uses Aᶜ (R*R) := by
     intro x y e
-    simp only [ContinuousMap.mul_apply,R,u _ _ e]
+    simp only [mul_apply,R,u _ _ e]
   change (∫ x, (prior μ A D * (R*R)) x ∂μ) =
     (∫ x, D x ∂μ)*((∫ x, (D*(R*R)) x ∂μ) / (∫ x, D x ∂μ))
   rw [← prior_product μ A h,prior_integral,mul_div_cancel₀ _ (partition_pos μ D hd).ne']

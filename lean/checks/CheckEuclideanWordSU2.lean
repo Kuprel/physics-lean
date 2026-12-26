@@ -17,7 +17,7 @@ open scoped Quaternion
 the uniform measure on the 3-sphere: this is the orthonormality of the spin-1/2 character. -/
 example : ∫ x, (x : ℍ).re ^ 2 ∂haarS = 1 / 4 := by
   have h := char_orth 1 1
-  rw [if_pos rfl] at h
+  rw [ite_eq_left rfl] at h
   have e : ∀ x : SU2, cheb 1 (x : ℍ).re * cheb 1 (x : ℍ).re = 4 * (x : ℍ).re ^ 2 := fun x => by
     rw [cheb_one]
     ring

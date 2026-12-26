@@ -41,14 +41,14 @@ theorem ax_one : ax 1 = 1 := rfl
 def low (n : ℕ) (x : Axis → ℕ) : Axis → ℕ := fun a => if a.val ≤ n then x a else 0
 
 theorem low_next {n : ℕ} (h : n + 1 < Extra.D + 3) (x : Axis → ℕ) : low n x (ax (n+1)) = 0 := by
-  rw [low,ax_val h,if_neg (by omega)]
+  rw [low,ax_val h,ite_eq_right (by omega)]
 
 theorem low_succ {n : ℕ} (h : n + 1 < Extra.D + 3) (x : Axis → ℕ) :
     low (n+1) x = Function.update (low n x) (ax (n+1)) (x (ax (n+1))) := by
   funext b
   by_cases k : b = ax (n+1)
   · subst k
-    rw [Function.update_self,low,ax_val h,if_pos le_rfl]
+    rw [Function.update_self,low,ax_val h,ite_eq_left le_rfl]
   have k' : b.val ≠ n+1 := fun e => k (by rw [← e,ax_self])
   rw [Function.update_of_ne k,low,low]
   exact if_congr (by omega) rfl rfl
@@ -58,7 +58,7 @@ theorem low_update {n : ℕ} (x : Axis → ℕ) {a : Axis} (h : a.val ≤ n) (t 
   funext b
   by_cases k : b = a
   · subst k
-    rw [Function.update_self,low,if_pos h,Function.update_self]
+    rw [Function.update_self,low,ite_eq_left h,Function.update_self]
   rw [Function.update_of_ne k,low,low,Function.update_of_ne k]
 
 theorem low_above {n : ℕ} (x : Axis → ℕ) {a : Axis} (h : n < a.val) (t : ℕ) :
@@ -70,7 +70,7 @@ theorem low_above {n : ℕ} (x : Axis → ℕ) {a : Axis} (h : n < a.val) (t : �
   rfl
 
 theorem low_full (x : Axis → ℕ) : low (Extra.D+2) x = x :=
-  funext fun a => if_pos (by have := a.isLt; omega)
+  funext fun a => ite_eq_left (by have := a.isLt; omega)
 
 /-- The standard route to the site x along the axes 1, …, n. -/
 def rods : ℕ → (Axis → ℕ) → List Step
@@ -112,10 +112,10 @@ theorem mem_rods {n : ℕ} (h : n < Extra.D + 3) {x : Axis → ℕ} {e : Cell}
     have k1 (b : Axis) (hb : b ≠ ax (n+1)) : e.1 b = low n x b := by
       rw [k]
       change (pos (low n x) + i • unit (ax (n+1))) b = _
-      rw [Pi.add_apply,WilsonStaircase.unit_steps,if_neg hb,add_zero,pos]
+      rw [Pi.add_apply,WilsonStaircase.unit_steps,ite_eq_right hb,add_zero,pos]
     refine ⟨by rw [k2,v]; omega,by rw [k2]; omega,?_,fun x1 => ?_⟩
     · rw [k1 0 fun e => by rw [← e] at v; exact absurd v (by simp),low,
-        if_pos (show (0 : Axis).val ≤ n from Nat.zero_le _)]
+        ite_eq_left (show (0 : Axis).val ≤ n from Nat.zero_le _)]
     have k3 : (1 : Axis) ≠ ax (n+1) := fun e => by rw [← e,x1] at hi; omega
     rw [k1 1 k3,low]
     split_ifs
@@ -152,7 +152,7 @@ theorem square_far (h : Limit R ν β P) (hb : 0 ≤ β) {a c : Axis} (n : a ≠
     refine (far_loop h (a := c) (j := a) n (pos u) (t - u a) s fun x => ⟨1,?_⟩).trans_le
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (lack_mono h hb (by omega) hs))
         (Real.sqrt_nonneg _))
-    rw [hol_leg,hol_leg,Function.update_of_ne n,if_pos q,if_pos q,sh,st,loop]
+    rw [hol_leg,hol_leg,Function.update_of_ne n,ite_eq_left q,ite_eq_left q,sh,st,loop]
     group
   obtain ⟨v,hv⟩ : ∃ v, v = pos (Function.update u a t) := ⟨_,rfl⟩
   have sv : pos u = v + (u a - t) • unit a := by
@@ -164,7 +164,7 @@ theorem square_far (h : Limit R ν β P) (hb : 0 ≤ β) {a c : Axis} (n : a ≠
   refine (far_loop h (a := a) (j := c) n.symm v s (u a - t) fun x =>
     ⟨(path a v (u a - t) x)⁻¹,?_⟩).trans_le (mul_le_mul_of_nonneg_left
       (Real.sqrt_le_sqrt (lack_mono h hb hs (by omega))) (Real.sqrt_nonneg _))
-  rw [hol_leg,hol_leg,Function.update_of_ne n,if_neg q,if_neg q,sw,loop,sv,← hv]
+  rw [hol_leg,hol_leg,Function.update_of_ne n,ite_eq_right q,ite_eq_right q,sw,loop,sv,← hv]
   group
 
 /-! ## The standard route and one more leg -/
@@ -207,7 +207,7 @@ theorem rods_far (h : Limit R ν β P) (hb : 0 ≤ β) {r n : ℕ} (hn : n < Ext
       rw [rods,hol_append,hol_lift,low_update x an',Function.update_of_ne (Ne.symm k)]
     have ux : u a ≤ r := by
       change (if a.val ≤ n then x a else 0) ≤ r
-      rw [if_pos an']
+      rw [ite_eq_left an']
       exact hx a
     have s1 := square_far h hb k u (hx c) ht ux
     have s2 := ih (by omega) an'

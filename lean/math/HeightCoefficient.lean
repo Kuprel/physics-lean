@@ -42,7 +42,7 @@ theorem moment_sum (N k q : ℕ) :
   have e : ((q:ℂ)+1) * (-(N:ℂ)⁻¹)^q * (baseline N+N+1) =
       ∑ r ∈ range (q+1), if r = q then
         ((q+1).choose r:ℂ) * (-(N:ℂ)⁻¹)^r * (baseline N+N+1) else 0 := by
-    rw [sum_ite_eq',if_pos (by simp),Nat.choose_succ_self_right,Nat.cast_succ]
+    rw [sum_ite_eq',ite_eq_left (by simp),Nat.choose_succ_self_right,Nat.cast_succ]
   rw [e,← sum_add_distrib]
   apply sum_congr rfl
   intro r hr

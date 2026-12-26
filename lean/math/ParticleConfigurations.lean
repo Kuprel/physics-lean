@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The covering by ordered configurations
@@ -42,7 +43,7 @@ variable [TopologicalSpace E]
 instance relabel_continuous : ContinuousConstSMul (Perm (Fin n)) (Ordered n E) where
   continuous_const_smul σ := by
     apply continuous_induced_rng.mpr
-    exact continuous_pi fun i => (continuous_apply (σ.symm i)).comp continuous_subtype_val
+    exact continuous_pi fun i => (continuous_apply (σ.symm i)).comp continuous_subtypeVal
 
 variable [T2Space E]
 

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Approximating a continuous kernel from a finite cover of its sections

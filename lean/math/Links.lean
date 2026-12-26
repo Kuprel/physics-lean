@@ -135,7 +135,7 @@ theorem spin_one_ladder_in_spacetime_vectors_has_three_rungs :
   -- two steps down from `ε₊` give `(0, -2, 2 i, 0)`, which is not zero
   intro h0
   have h1 := congrFun h0 1
-  rw [pow_two, Module.End.mul_apply] at h1
+  rw [pow_two, mul_apply_eq_comp] at h1
   simp [Matrix.toLinAlgEquiv'_apply, Spin.Vec.J1, Spin.Vec.J2, Gauge.pol, dotProduct,
     Fin.sum_univ_four] at h1
   norm_num at h1
@@ -928,7 +928,7 @@ theorem wave_equation_fixes_free_hamiltonian {n : ℕ} (m : ℝ) (k : Fin n → 
         = ∑ l, H l j * QuantumField.phase (k l * x)
           - ((k j ^ 2 / (2 * m) : ℝ) : ℂ) * QuantumField.phase (k j * x) := by
       simp only [hD, sub_mul, Finset.sum_sub_distrib, Matrix.diagonal_apply, ite_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [e1] at h
     rw [e2]
     push_cast
@@ -968,7 +968,7 @@ theorem free_packet_meets_wave_assumptions {n : ℕ} (m : ℝ) (k : Fin n → �
         = QuantumField.wave (k j) (k j ^ 2 / (2 * m)) := by
       funext u y
       simp only [U, Matrix.diagonal_apply, ite_mul, zero_mul, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true, QuantumField.wave, ← QuantumField.phase_add]
+        Finset.mem_univ, ite_true, QuantumField.wave, ← QuantumField.phase_add]
       congr 1
       ring
     rw [e, QuantumField.wave_residual, sub_self]
@@ -2270,6 +2270,8 @@ theorem horizon_in_every_frame (F : Relativity.Frames) (h : F.Relativity)
 
 /-! ### The cosmological constant fixes the entropy of an interval -/
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 open Filter Topology in
 /-- **The entropy of an interval from the cosmological constant.** Suppose the anti-de Sitter
 metric of radius `L` in three dimensions solves Einstein's vacuum equation with cosmological

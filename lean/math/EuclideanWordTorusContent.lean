@@ -196,8 +196,8 @@ theorem sum_colLen_swap {M : Type*} [AddCommMonoid M] {K : ℕ} {δ : Diagram} (
     _ = ∑ i ∈ range K, ∑ j ∈ range K, (if i < row K δ j then f i j else 0) := by
         refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
         by_cases h : i < row K δ j
-        · rw [if_pos h, if_pos (lt_colLen_iff.mpr h)]
-        · rw [if_neg h, if_neg (fun h' => h (lt_colLen_iff.mp h'))]
+        · rw [ite_eq_left h, ite_eq_left (lt_colLen_iff.mpr h)]
+        · rw [ite_eq_right h, ite_eq_right (fun h' => h (lt_colLen_iff.mp h'))]
     _ = ∑ j ∈ range K, ∑ i ∈ range K, (if i < row K δ j then f i j else 0) :=
         Finset.sum_comm
     _ = ∑ j ∈ range K, ∑ i ∈ range (row K δ j), f i j :=

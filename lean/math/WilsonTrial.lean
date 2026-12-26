@@ -201,7 +201,7 @@ theorem mast_mirror (flat : Upright mast) (h : Λ) (z : Cell → G) :
     hol (mast h) (reflectAlong 1 z) = hol (mast h) z := by
   refine hol_congr fun a ha => ?_
   obtain ⟨_,_,b,c⟩ := flat h a ha
-  rw [mirror_apply,if_neg b]
+  rw [mirror_apply,ite_eq_right b]
   refine congrArg z (Prod.ext (funext fun i => ?_) rfl)
   by_cases q : i = 1
   · subst q

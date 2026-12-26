@@ -52,7 +52,7 @@ theorem domain (b : Bool) (x : Space ι) :
   constructor
   · rintro ⟨y,hy⟩
     simp_rw [← show ∀ i, y i = ⟪S.out (!b) i,x⟫_ℂ from hy]
-    exact (FockSlices.square _).mp y.property
+    exact (FockSlices.square _).mp (lp.memℓp y)
   · intro h
     exact ⟨⟨_,(FockSlices.square _).mpr h⟩,fun _ => rfl⟩
 

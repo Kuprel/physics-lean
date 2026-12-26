@@ -40,7 +40,7 @@ theorem plaq_self (x : Cell → Uni N) (v : Axis → ℤ) (c : Axis) : plaq x v 
 
 theorem plaq_cont (v : Axis → ℤ) (c c' : Axis) : Continuous fun x : Cell → Uni N => plaq x v c c' := by
   have k (e f : Cell) : Continuous fun x : Cell → Uni N => ((x e * x f : Uni N) : Matrix N N ℂ) :=
-    continuous_subtype_val.comp ((continuous_apply e).mul (continuous_apply f))
+    continuous_subtypeVal.comp ((continuous_apply e).mul (continuous_apply f))
   exact (k _ _).sub (k _ _)
 
 /-- The difference of a line of type a and the line at the height s, carried back by the poles. -/
@@ -50,7 +50,7 @@ def dragged (a c : Axis) (m j : ℕ) (y : Cell → Uni N) (X : Axis → ℤ) (s 
 
 theorem dragged_cont (a c : Axis) (m j : ℕ) (X : Axis → ℤ) (s : ℤ) :
     Continuous fun y : Cell → Uni N => dragged a c m j y X s :=
-  (continuous_subtype_val.comp (cord_cont _ _ _ _ _)).sub (continuous_subtype_val.comp
+  (continuous_subtypeVal.comp (cord_cont _ _ _ _ _)).sub (continuous_subtypeVal.comp
     (((poles_cont _ _ _ _ _).mul (cord_cont _ _ _ _ _)).mul (poles_cont _ _ _ _ _).inv))
 
 /-- The difference of a line of type a, in the gauge of the symmetric lines, and the symmetric line. -/
@@ -58,8 +58,8 @@ def skewed (a c : Axis) (m j : ℕ) (y : Cell → Uni N) (X : Axis → ℤ) : Ma
   (twist a m j c y X : Matrix N N ℂ) - (hub m j c y X : Matrix N N ℂ)
 
 theorem skewed_cont (a c : Axis) (m j : ℕ) (X : Axis → ℤ) : Continuous fun y : Cell → Uni N => skewed a c m j y X :=
-  (continuous_subtype_val.comp (WilsonTwistStep.twist_cont a m j X c)).sub
-    (continuous_subtype_val.comp (WilsonTwistStep.hub_cont m j X c))
+  (continuous_subtypeVal.comp (WilsonTwistStep.twist_cont a m j X c)).sub
+    (continuous_subtypeVal.comp (WilsonTwistStep.hub_cont m j X c))
 
 end
 

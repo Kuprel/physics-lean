@@ -26,7 +26,7 @@ theorem integrable_power (p q : relative n) (k : ℕ) (b : Bool) :
   have h := Husimi.mixed_integrable (orbital p) (orbital q) 0 k
   simp only [pow_zero,one_mul] at h
   have e : Continuous (fun z : ℂ => orient b (z^k)) := by
-    cases b <;> simp only [orient,Bool.false_eq_true,if_false,if_true] <;> fun_prop
+    cases b <;> simp only [orient,Bool.false_eq_true,ite_false,ite_true] <;> fun_prop
   refine h.norm.mono' (e.mul (Husimi.symbol_continuous _ _)).aestronglyMeasurable
     (ae_of_all _ fun z => ?_)
   simp only [norm_mul,orient_norm,particleSymbol,le_refl]
@@ -36,7 +36,7 @@ theorem integrable_window (p q : relative n) (k : ℕ) (b : Bool) (hy : 0 < y) :
   have h := integrable_power p q k b
   have t := window_continuous k hy
   have e : Continuous (fun z => orient b (window k y z)) := by
-    cases b <;> simp only [orient,Bool.false_eq_true,if_false,if_true] <;> fun_prop
+    cases b <;> simp only [orient,Bool.false_eq_true,ite_false,ite_true] <;> fun_prop
   refine h.norm.mono' (e.mul (Husimi.symbol_continuous _ _)).aestronglyMeasurable
     (ae_of_all _ fun z => ?_)
   obtain ⟨a,c⟩ := damping_bounds k hy z

@@ -45,7 +45,7 @@ theorem erased (b : Fin (k+1) → V) (z : V) (i : Fin (k+1)) :
   have h : (∏ j ∈ univ.erase i, f j) = ∏ j, g j := by
     rw [← mul_prod_erase _ g (mem_univ i)]
     simp [g,Finset.prod_congr rfl (show ∀ j ∈ univ.erase i, f j = g j from
-      fun _ hm => (if_neg (mem_erase.mp hm).1).symm)]
+      fun _ hm => (ite_eq_right (mem_erase.mp hm).1).symm)]
   rw [h,← Equiv.prod_comp (Equiv.swap 0 i),Fin.prod_univ_succ]
   have ne (j : Fin k) : Equiv.swap 0 i j.succ ≠ i := by
     intro he

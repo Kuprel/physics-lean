@@ -62,7 +62,7 @@ theorem reduce_four {a b c d x y : G} (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ 
     first
     | exact (xy rfl).elim
     | simp only [localThree,reduced,bond,contact,hit,permute,swap_apply_def,
-        *,true_and,false_and,and_false,if_false,if_true]
+        *,true_and,false_and,and_false,ite_false,ite_true]
       ring
 
 end

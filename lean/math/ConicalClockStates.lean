@@ -26,9 +26,9 @@ theorem two_solutions (hn : 0 < n) (hL : 0 < L) :
   have p : (n:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
   constructor
   · rintro ⟨a,b⟩
-    rw [massDatum,massDatum,div_left_inj' p] at a
+    rw [massDatum,massDatum,div_left_inj₀ p] at a
     rw [fluxDatum,fluxDatum,sq_eq_sq_iff_eq_or_eq_neg,← neg_div,
-      div_left_inj' p,div_left_inj' p,← mul_neg] at b
+      div_left_inj₀ p,div_left_inj₀ p,← mul_neg] at b
     rcases b with c|c
     · have d := mul_left_cancel₀ (by positivity : 12*L ≠ 0) c
       left

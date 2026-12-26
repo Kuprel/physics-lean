@@ -83,7 +83,7 @@ theorem trek_level {b : Axis → ℤ} {M : ℕ} (hb : ∀ i, |b i| ≤ M) (ε0 :
       · exact a' i
     have one := leg_level_int (hb c) ε0 h a a' t t'
     have two := ih nd t t' fun i hi => by
-      rw [e,if_neg (show ¬i = c from fun j => hc (j ▸ hi))]
+      rw [e,ite_eq_right (show ¬i = c from fun j => hc (j ▸ hi))]
       exact k i (List.mem_cons_of_mem c hi)
     rw [trek,List.length_cons]
     rw [Nat.cast_add,Nat.cast_one,add_mul,one_mul]
@@ -330,10 +330,10 @@ theorem start_lump {u v w τ : Cell → Uni N} {g : Uni N} {l : Cell} (hl : l.2 
     rw [inv_inv,← smul_neg,neg_sub]
   · intro e he k
     have el : e ≠ l := fun j => k (j ▸ hn)
-    exact ⟨(off e el).1,(off e el).2,if_neg el⟩
+    exact ⟨(off e el).1,(off e el).2,ite_eq_right el⟩
   · intro q
-    rw [sum_eq_single_of_mem l hn fun e _ he => by rw [if_neg he,abs_zero,zero_mul]]
-    rw [if_pos rfl,abs_one,one_mul]
+    rw [sum_eq_single_of_mem l hn fun e _ he => by rw [ite_eq_right he,abs_zero,zero_mul]]
+    rw [ite_eq_left rfl,abs_one,one_mul]
     have y := level_smul q ((g' : Matrix N N ℂ) - ((g'⁻¹ : Uni N) : Matrix N N ℂ)) (1/2)
     rw [abs_of_pos (by norm_num : (0:ℝ) < 1/2)] at y
     have x := level_sub q ((g' : Matrix N N ℂ) - 1) (((g'⁻¹ : Uni N) : Matrix N N ℂ) - 1)
@@ -341,15 +341,15 @@ theorem start_lump {u v w τ : Cell → Uni N} {g : Uni N} {l : Cell} (hl : l.2 
     linarith only [x,y]
   · intro q
     rw [sum_eq_single_of_mem l hn fun e _ he => by
-      rw [if_neg he,(off e he).1,(off e he).2,zero_smul,sub_self,sub_zero,add_zero,level_zero,add_zero]]
-    rw [if_pos rfl,one_smul,eu,ev,ew,Submonoid.coe_one,half_turn,half_turn_inv]
+      rw [ite_eq_right he,(off e he).1,(off e he).2,zero_smul,sub_self,sub_zero,add_zero,level_zero,add_zero]]
+    rw [ite_eq_left rfl,one_smul,eu,ev,ew,Submonoid.coe_one,half_turn,half_turn_inv]
     have x := turn_square_level (q := q) g'
     rw [a] at x
     linarith only [x]
   · intro q
     rw [sum_eq_single_of_mem l hn fun e _ he => by
-      rw [if_neg he,(off e he).1,(off e he).2,zero_smul,mul_zero,sub_zero,two_smul,sub_self,level_zero]]
-    rw [if_pos rfl,one_smul,eu,ev,ew,Submonoid.coe_one,turn_second,level_neg]
+      rw [ite_eq_right he,(off e he).1,(off e he).2,zero_smul,mul_zero,sub_zero,two_smul,sub_self,level_zero]]
+    rw [ite_eq_left rfl,one_smul,eu,ev,ew,Submonoid.coe_one,turn_second,level_neg]
     have x := turn_square_level (q := q+1) g'
     rw [a] at x
     have y := level_mul_le _ _ x x

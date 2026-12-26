@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Static two-graviton cut between massive scalars
@@ -60,7 +61,7 @@ theorem helicities {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
 def cut (a b : ℝ) := (∫ x in (-1:ℝ)..1, sumPol a b x)/2 / (h a * h b)
 
 theorem cont_kernel {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : Continuous (kernel a b) :=
-  Continuous.div (by unfold numerator; fun_prop) (by unfold den; fun_prop)
+  Continuous.div₀ (by unfold numerator; fun_prop) (by unfold den; fun_prop)
     (fun x => (mul_pos (positive ha x) (positive hb x)).ne')
 
 theorem reduce {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :

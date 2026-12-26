@@ -64,8 +64,8 @@ theorem weighted_norm (d x : ℝ) : ‖weighted ha d x‖ =
 
 theorem exponential_mem (d : ℝ) :
     MemLp (fun x => Real.exp (d*|x|) * ‖hermite ha 0 x‖) 2 volume := by
-  refine (((weighted ha d).memLp 2 volume).norm.add
-    ((weighted ha (-d)).memLp 2 volume).norm).of_le (by fun_prop) ?_
+  refine (((weighted ha d).memLp 2 two_ne_zero volume).norm.add
+    ((weighted ha (-d)).memLp 2 two_ne_zero volume).norm).of_le (by fun_prop) ?_
   filter_upwards with x
   rw [Pi.add_apply,Real.norm_of_nonneg (by positivity),Real.norm_of_nonneg (by positivity)]
   by_cases hx : 0 ≤ x
@@ -105,7 +105,7 @@ theorem total : CyclicIsometry.Total (vector ha) := by
   intro f hf
   let g (x : ℝ) := f x * conj (hermite ha 0 x)
   have hi : Integrable g := (L2.integrable_inner (𝕜 := ℂ) (vector ha 0) f).congr (by
-    filter_upwards [(hermite ha 0).coeFn_toLp 2 volume] with x hx
+    filter_upwards [(hermite ha 0).coeFn_toLp two_ne_zero volume] with x hx
     change ⟪((hermite ha 0).toLp 2 volume) x,f x⟫_ℂ = _
     rw [hx,RCLike.inner_apply])
   have hb (d : ℝ) : Integrable (fun x : ℝ => Real.exp (d*|x|) * ‖g x‖) := by
@@ -120,7 +120,7 @@ theorem total : CyclicIsometry.Total (vector ha) := by
     rw [L2.inner_def] at h
     refine (integral_congr_ae ?_).trans h
     let v := (X^r) (hermite ha 0)
-    filter_upwards [v.coeFn_toLp 2 volume] with x hx
+    filter_upwards [v.coeFn_toLp two_ne_zero volume] with x hx
     change _ = ⟪(v.toLp 2 volume) x,f x⟫_ℂ
     rw [hx,RCLike.inner_apply]
     unfold v g

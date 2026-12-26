@@ -25,7 +25,7 @@ theorem decay (n : ℕ) : ‖G.term x n‖ ≤ (1/2 : ℝ)^n * ‖G.inverse x‖
 
 theorem converges (hz : z ∈ Set.Icc (0:ℝ) 1) :
     Summable fun n : ℕ => z^n • G.term x n := by
-  let := FiniteDimensional.complete ℝ E
+  let := FiniteDimensional.completeSpace ℝ E
   refine Summable.of_norm_bounded
     ((summable_geometric_of_lt_one (show (0:ℝ) ≤ 1/2 by norm_num)
       (by norm_num)).mul_right ‖G.inverse x‖) fun n => ?_

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # The Wallis contribution to the linearized BCS gap integral
 
@@ -43,7 +44,7 @@ theorem frullani {a : ℝ} (ha : 0 < a) :
 theorem pair_eq (n : ℕ) (x : ℝ) :
     pair n x = base x * exp (-x) * (1-exp (-x)) * (exp (-x)^2)^n := by
   have h : exp (-((2*(n:ℝ)+1)*x)) = exp (-x) * (exp (-x)^2)^n := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← exp_add]
     push_cast
     ring_nf
   rw [pair,step_eq,step_eq,show -((2*(n:ℝ)+1+1)*x) = -((2*n+1)*x) + -x by ring,

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Relative state counts from quantum transitions
@@ -30,13 +31,13 @@ def emit := (∑ i : Fin m, ∑ j : Fin n, U.chance (.inl j) (.inr i)) / (m:ℝ)
 theorem row (i : Sectors n m) : ∑ j, U.chance i j = 1 := by
   have h : U.mat.val * star U.mat.val = 1 := Unitary.coe_mul_star_self U.mat
   have a := congr_fun (congr_fun h i) i
-  simpa [chance,mul_apply,star_apply,Complex.star_def,Complex.mul_conj] using
+  simpa [chance,Matrix.mul_apply,star_apply,Complex.star_def,Complex.mul_conj] using
     congrArg Complex.re a
 
 theorem col (j : Sectors n m) : ∑ i, U.chance i j = 1 := by
   have h : star U.mat.val * U.mat.val = 1 := Unitary.coe_star_mul_self U.mat
   have a := congr_fun (congr_fun h j) j
-  simpa [chance,mul_apply,star_apply,Complex.star_def,← Complex.normSq_eq_conj_mul_self] using
+  simpa [chance,Matrix.mul_apply,star_apply,Complex.star_def,← Complex.normSq_eq_conj_mul_self] using
     congrArg Complex.re a
 
 theorem equal_weight :

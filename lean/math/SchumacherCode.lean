@@ -105,7 +105,7 @@ theorem copies_star (A : Matrix D D ℂ) (n : ℕ) :
 omit [Fintype D] in
 theorem copies_one (n : ℕ) : copies (1 : Matrix D D ℂ) n = 1 := by
   ext w v
-  simp [copies,one_apply,Finset.prod_ite_zero,funext_iff]
+  simp [copies,Matrix.one_apply,Finset.prod_ite_zero,funext_iff]
 
 omit [Fintype D] in
 theorem copies_diag (p : D → ℝ) (n : ℕ) :

@@ -41,7 +41,7 @@ theorem midpoint_second {D V : ℝ → ℝ} {k : ℝ}
     intro t ht
     rcases ht.eq_or_lt with e|e
     · simp [← e]
-    simp only [F,W,G,le_refl,if_true,if_neg e.not_ge,neg_zero,neg_add_cancel,mul_zero,add_zero]
+    simp only [F,W,G,le_refl,ite_true,ite_eq_right e.not_ge,neg_zero,neg_add_cancel,mul_zero,add_zero]
     rw [← two_mul]
     exact le_max_left _ _
   linarith

@@ -64,9 +64,9 @@ theorem gap_expectation {ν : Measure ℝ} [IsFiniteMeasure ν]
     Integrable (fun r : Param => ∫ p, gap p r ∂ν) spectralMeasure ∧
     (∫ r : Param, (∫ p, gap p r ∂ν) ∂spectralMeasure) = ∫ p, p ∂ν := by
   let : SigmaFinite spectralMeasure := by
-    apply SigmaFinite.of_map _ (show Measurable (Subtype.val : Param → ℝ) from measurable_subtype_coe).aemeasurable
+    apply SigmaFinite.of_map _ (show Measurable (Subtype.val : Param → ℝ) from measurable_subtypeVal).aemeasurable
     unfold spectralMeasure
-    rw [map_comap_subtype_coe measurableSet_Ioi]
+    rw [map_comap_subtypeVal measurableSet_Ioi]
     infer_instance
   have m : Measurable (fun z : ℝ × Param => gap z.1 z.2) := by unfold gap; fun_prop
   have h : Integrable (fun z : ℝ × Param => gap z.1 z.2) (ν.prod spectralMeasure) :=

@@ -69,13 +69,14 @@ theorem coefficients {C : ℂ} (h : ∀ r : ℝ, 0 < r → response x S r = C*r)
     rw [spectrum_eval x S hr, h r hr, Polynomial.eval_monomial]
     ring
   have hc := congrArg (fun p : Polynomial ℂ => p.coeff j) e
-  simpa only [spectrum, Polynomial.finsetSum_coeff,Polynomial.coeff_monomial] using hc
+  simpa only [spectrum, Polynomial.finsetSum_coeff,Polynomial.coeff_monomial_apply,
+    @eq_comm _ j] using hc
 
 theorem finite_selection {C : ℂ} (hc : C ≠ 0)
     (h : ∀ r : ℝ, 0 < r → response x S r = C*r) :
     ∃ k, (S k).mode.mass = 0 ∧ (S k).spin = 2 ∧ strength x S k ≠ 0 := by
   have e := coefficients x S h 2
-  rw [if_pos rfl] at e
+  rw [ite_eq_left rfl] at e
   by_contra! hn
   apply hc
   rw [← e]

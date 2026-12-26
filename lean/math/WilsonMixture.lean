@@ -48,7 +48,7 @@ theorem resample_prior (a : Uses Sᶜ D) (f : C(I → G,ℝ)) :
     resample μ D p S f = prior μ S f := by
   ext x
   rw [resample_apply,mul_comm D f,prior_product _ _ a,prior_const _ _ a,
-    ContinuousMap.mul_apply,mul_div_cancel_right₀ _ (p x).ne']
+    mul_apply,mul_div_cancel_right₀ _ (p x).ne']
 
 theorem LocalCost.haar_le_cost (h : LocalCost D S K) (f : C(I → G,ℝ)) :
     exp (-K) * mean μ D (haarLoss μ S f) ≤ costOfUpdate μ D p S f := by

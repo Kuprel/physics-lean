@@ -59,6 +59,14 @@ theorem column_smooth (i : Axis) : WilsonLaplace.Regular timeAxis (E.column i) :
   exact Complex.reCLM.contDiff.contDiffAt.comp y
     ((E.pair_smooth i (nonzero_above q)).comp y placeFirst.contDiff.contDiffAt)
 
+/-- The chain rule for general normed spaces. Lean needs too long for it directly on `Points 2`. -/
+theorem real_chain {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (P : X →L[ℝ] Y) (f : Y → ℂ) (y : X)
+    (h : DifferentiableAt ℝ f (P y)) (v : X) :
+    fderiv ℝ (Complex.reCLM ∘ f ∘ P) y v = (fderiv ℝ f (P y) (P v)).re := by
+  rw [(Complex.reCLM.hasFDerivAt.comp y (h.hasFDerivAt.comp y P.hasFDerivAt)).fderiv]
+  rfl
+
 theorem column_derivative (p : x ≠ 0) (i : Axis) :
     WilsonLaplace.D i (E.column i) x =
       (T.correlation none (first ⟨5,E.stress.derivative 4 i (T.stress i timeAxis)⟩
@@ -66,11 +74,7 @@ theorem column_derivative (p : x ≠ 0) (i : Axis) :
   have a := E.stress.derivativeInsertion none 4 i (T.stress i timeAxis)
     (placeFirst x) (placeFirst_separated p) (marks T [(0,E.energy)])
   have b := (E.pair_smooth i p).differentiableAt (by simp)
-  have u := Complex.reCLM.hasFDerivAt.comp x (b.hasFDerivAt.comp x placeFirst.hasFDerivAt)
-  rw [column_read,WilsonLaplace.D,WilsonJet.dir,u.fderiv]
-  change (fderiv ℝ (T.correlation none (E.tags i)) (placeFirst x)
-    (placeFirst (axis i))).re = _
-  rw [placeFirst_eq (axis i)]
+  rw [column_read,WilsonLaplace.D,WilsonJet.dir,real_chain placeFirst _ x b,placeFirst_eq (axis i)]
   exact congrArg Complex.re a.symm
 
 theorem conserved (p : x ≠ 0) :

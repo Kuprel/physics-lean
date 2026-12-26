@@ -50,7 +50,8 @@ def phaseMap (h : Measurable d) : Lp ℂ 2 μ →ₗᵢ[ℂ] Lp ℂ 2 μ where
     change ‖(unit_mem h f).toLp _‖ = ‖f‖
     rw [Lp.norm_toLp,Lp.norm_def]
     congr 1
-    exact eLpNorm_congr_norm_ae (ae_of_all _ fun _ => by rw [norm_mul,unit_norm,one_mul])
+    exact eLpNorm_congr_norm_ae (unit_mem h f).aestronglyMeasurable (Lp.aestronglyMeasurable f)
+      (ae_of_all _ fun _ => by rw [norm_mul,unit_norm,one_mul])
 
 theorem phaseMap_ae (h : Measurable d) (f : Lp ℂ 2 μ) :
     ⇑(phaseMap h f) =ᵐ[μ] fun x => unit (d x) * f x := (unit_mem h f).coeFn_toLp

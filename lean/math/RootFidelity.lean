@@ -39,7 +39,7 @@ def pairMass (P Q : Matrix E n ℂ) := ∑ x : n × E, ‖P x.2 x.1‖ * ‖Q x.
 omit [DecidableEq E] [DecidableEq n] in
 theorem length (P : Matrix E n ℂ) :
     ∑ x : n × E, ‖P x.2 x.1‖ ^ 2 = (Pᴴ * P).trace.re := by
-  simp only [trace,diag_apply,mul_apply,conjTranspose_apply,Fintype.sum_prod_type,
+  simp only [trace,diag_apply,Matrix.mul_apply,conjTranspose_apply,Fintype.sum_prod_type,
     Complex.star_def,Complex.conj_mul',← Complex.ofReal_pow,Complex.re_sum,Complex.ofReal_re]
 
 omit [DecidableEq E] [DecidableEq n] in
@@ -55,7 +55,7 @@ theorem trace_bound (P Q : Matrix E n ℂ) :
   apply le_trans _ (schwarz P Q)
   apply pow_le_pow_left₀ (norm_nonneg _)
   have e : (Pᴴ * Q).trace = ∑ x : n × E, star (P x.2 x.1) * Q x.2 x.1 := by
-    simp [trace,mul_apply,Fintype.sum_prod_type]
+    simp [trace,Matrix.mul_apply,Fintype.sum_prod_type]
   rw [e]
   exact (norm_sum_le _ _).trans_eq (by simp only [norm_mul,norm_star,pairMass])
 
@@ -123,12 +123,12 @@ omit [DecidableEq E] [DecidableEq n] [Fintype n] in
 theorem coeff_gram (ψ : n × E → ℂ) :
     (coeff ψ)ᴴ * coeff ψ = ptraceB (ketbra ψ ψ) := by
   ext i j
-  simp [coeff, mul_apply, ptraceB_apply, ketbra_apply]
+  simp [coeff, Matrix.mul_apply, ptraceB_apply, ketbra_apply]
 
 omit [DecidableEq E] [DecidableEq n] in
 theorem coeff_trace (ψ φ : n × E → ℂ) :
     ((coeff ψ)ᴴ * coeff φ).trace = star φ ⬝ᵥ ψ := by
-  simp [trace,coeff,mul_apply,dotProduct,Fintype.sum_prod_type,mul_comm]
+  simp [trace,coeff,Matrix.mul_apply,dotProduct,Fintype.sum_prod_type,mul_comm]
 
 theorem uhlmann (hp : ρ.PosSemidef) (hq : σ.PosSemidef) (ha : ρ.trace = 1)
     (hb : σ.trace = 1) :
@@ -160,7 +160,7 @@ theorem through_gram (K : J → Matrix m n ℂ) (P Q : Matrix E n ℂ) :
   calc
     _ = ∑ i, (P * (K i)ᴴ)ᴴ * (Q * (K i)ᴴ) := by
       ext i j
-      simp only [through,mul_apply,Matrix.sum_apply,Fintype.sum_prod_type,conjTranspose_apply,
+      simp only [through,Matrix.mul_apply,Matrix.sum_apply,Fintype.sum_prod_type,conjTranspose_apply,
         of_apply]
     _ = _ := by simp only [evolve,conjTranspose_mul,conjTranspose_conjTranspose,Matrix.mul_assoc]
 
@@ -223,7 +223,7 @@ theorem upper (hp : ρ.PosSemidef) (hq : σ.PosSemidef) (ha : ρ.trace = 1)
       have eq : star U.val * (Zᴴ * Z) * U.val = (Z*U.val)ᴴ * (Z*U.val) := by
         simp only [conjTranspose_mul,Matrix.mul_assoc]
         rfl
-      rw [readIn,eq,mul_apply,Complex.re_sum]
+      rw [readIn,eq,Matrix.mul_apply,Complex.re_sum]
       rfl
     rw [← hP,← hQ]
     refine Finset.sum_le_sum fun i _ => ?_

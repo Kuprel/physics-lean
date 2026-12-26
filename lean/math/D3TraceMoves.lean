@@ -41,14 +41,14 @@ theorem repeated (d : ℕ) (x : Table N) :
   induction d with
   | zero => simp
   | succ d ih =>
-    rw [pow_succ',Module.End.mul_apply,rise_formula,ih,← mul_assoc,← pow_succ']
+    rw [pow_succ',mul_apply_eq_comp,rise_formula,ih,← mul_assoc,← pow_succ']
 
 theorem create_formula (k : ℕ) (x : Table N) :
     expand N (create N k x) = particlePower N k * expand N x := by
   rw [create,LinearMap.sum_apply,map_sum,binomial,sum_mul]
   apply sum_congr rfl
   intro j _
-  rw [LinearMap.smul_apply,map_smul,Module.End.mul_apply,repeated,rise_formula,smul_mul_assoc,mul_assoc]
+  rw [LinearMap.smul_apply,map_smul,mul_apply_eq_comp,repeated,rise_formula,smul_mul_assoc,mul_assoc]
 
 theorem reverse_many (d : ℕ) (x y : Table N) :
     ⟪embed (expand N ((rise N 1 ^ d) x)),embed (expand N y)⟫_ℂ =
@@ -56,8 +56,8 @@ theorem reverse_many (d : ℕ) (x y : Table N) :
   induction d generalizing y with
   | zero => simp
   | succ d ih =>
-    rw [pow_succ',Module.End.mul_apply,rise_formula,Slater.adjoint,← fall_formula,ih,
-      pow_succ,Module.End.mul_apply]
+    rw [pow_succ',mul_apply_eq_comp,rise_formula,Slater.adjoint,← fall_formula,ih,
+      pow_succ,mul_apply_eq_comp]
 
 theorem reverse_pair (k : ℕ) (x y : Table N) :
     ⟪embed (expand N (create N k x)),embed (expand N y)⟫_ℂ =
@@ -66,7 +66,7 @@ theorem reverse_pair (k : ℕ) (x y : Table N) :
     map_sum,map_sum,map_sum,map_sum,sum_inner,inner_sum]
   apply sum_congr rfl
   intro j _
-  simp only [LinearMap.smul_apply,Module.End.mul_apply,map_smul,inner_smul_left,inner_smul_right,
+  simp only [LinearMap.smul_apply,mul_apply_eq_comp,map_smul,inner_smul_left,inner_smul_right,
     reverse_many,rise_formula,Slater.adjoint,fall_formula]
   simp [coef]
 

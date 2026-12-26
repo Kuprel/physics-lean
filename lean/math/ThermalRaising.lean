@@ -80,7 +80,7 @@ theorem unboost (hx : Valid x) (hy : Valid y) (h : boost j d x = boost j d y) : 
   funext i
   have a := congrFun h i
   by_cases hi : i = j
-  · exact undo (d := d) (hx i).1 (hy i).1 (by simpa only [boost,if_pos hi] using a)
+  · exact undo (d := d) (hx i).1 (hy i).1 (by simpa only [boost,ite_eq_left hi] using a)
   simpa [boost,hi] using a
 
 end

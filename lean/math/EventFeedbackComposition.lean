@@ -35,13 +35,13 @@ theorem unfringeOn_fringe {p z : ℝ} {n : ℕ} (h : p ∈ Ioo (0:ℝ) 1) (z₀ 
   · have e : fringe p z = fringe p (z-j*(2*π)) := by
       rw [fringe,fringe,cos_sub_nat_mul_two_pi]
     push_cast at z₀ z₁
-    rw [unfringeOn,if_pos (even_two_mul j),e,unfringe_fringe h (by linarith) (by linarith)]
+    rw [unfringeOn,ite_eq_left (even_two_mul j),e,unfringe_fringe h (by linarith) (by linarith)]
     push_cast
     ring
   · have e : fringe p z = fringe p ((j+1:ℕ)*(2*π)-z) := by
       rw [fringe,fringe,cos_nat_mul_two_pi_sub]
     push_cast at z₀ z₁ e
-    rw [unfringeOn,if_neg (Nat.not_even_two_mul_add_one j),e,
+    rw [unfringeOn,ite_eq_right (Nat.not_even_two_mul_add_one j),e,
       unfringe_fringe h (by linarith) (by linarith)]
     push_cast
     ring

@@ -39,7 +39,7 @@ theorem colored_bound (f : β → Letter) (w : β → ℤ) (hw : ∀ i, 0 ≤ w 
     refine sum_le_sum fun i _ => ?_
     by_cases hi : f i = 0
     · simp [e,hi]
-    rw [if_pos hi]
+    rw [ite_eq_left hi]
     unfold e
     rw [← sum_filter,sum_const,nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hn i) (sq_nonneg _)
@@ -57,11 +57,11 @@ theorem collision_square (s : Finset α) (g : α → β) (p : β → Prop) [Deci
   rw [← sum_fiberwise_of_maps_to maps]
   refine sum_congr rfl fun b _ => ?_
   by_cases pb : p b
-  · rw [if_pos pb,sq,← nsmul_eq_mul,← sum_const]
+  · rw [ite_eq_left pb,sq,← nsmul_eq_mul,← sum_const]
     refine sum_congr rfl fun i hi => ?_
     simp only [(mem_filter.mp hi).2, pb, true_and, eq_comm (a:=b),← sum_filter]
     simp
-  · rw [if_neg pb]
+  · rw [ite_eq_right pb]
     exact sum_eq_zero fun i hi => by simp [(mem_filter.mp hi).2,pb]
 
 theorem phase_collision (s : Finset α) (g : α → β) (f : β → Letter)

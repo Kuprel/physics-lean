@@ -45,7 +45,7 @@ theorem Split.move (h : Split R ψ q)
     · simp [pin, hv, a, paste]
     · simp [pin, hv, paste, agree v hv]
   rw [Fintype.sum_prod_type, Finset.sum_eq_single a]
-  · simp only [if_pos ha, if_pos hb]
+  · simp only [ite_eq_left ha, ite_eq_left hb]
     rw [← hf, ← hp]
   · intro b _ hne
     apply Finset.sum_eq_zero

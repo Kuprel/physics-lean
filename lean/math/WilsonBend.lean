@@ -146,8 +146,8 @@ theorem brick_mid {v : Axis → ℤ} (hv : v ∈ brick A r) {c : Axis} (hc : c �
   rw [e]
   by_cases j : i = c
   · subst j
-    rw [if_pos hc] at a ⊢
-    rw [if_pos rfl]
+    rw [ite_eq_left hc] at a ⊢
+    rw [ite_eq_left rfl]
     have b := abs_le.mp h
     rcases le_total 0 n with z | z
     · rw [min_eq_left z] at t0
@@ -156,7 +156,7 @@ theorem brick_mid {v : Axis → ℤ} (hv : v ∈ brick A r) {c : Axis} (hc : c �
     · rw [min_eq_right z] at t0
       rw [max_eq_left z] at t1
       omega
-  · rwa [if_neg j]
+  · rwa [ite_eq_right j]
 
 theorem brick_abs {v : Axis → ℤ} (hv : v ∈ brick A r) (c : Axis) : |v c| ≤ r := by
   have a := mem_brick.mp hv c
@@ -275,7 +275,7 @@ theorem comb_flat {η : ℝ} (η0 : 0 ≤ η) (flat : Flat x A r η) {b : Axis �
   have a := lengthen η0 flat hc (List.finRange _) (List.nodup_finRange _) (List.mem_finRange c)
     (v := 0) (b := b) (fun i _ => ⟨by rw [Pi.zero_apply,zero_add]; exact brick_abs hb i,fun k => by
       have := mem_brick.mp hb i
-      rwa [if_neg k] at this⟩) z
+      rwa [ite_eq_right k] at this⟩) z
   rw [total_all,zero_add,List.length_finRange] at a
   have e : ‖((regauge (way x 0) x (b,c) : Uni N) : Matrix N N ℂ) - (1 : Uni N)‖ =
       ‖((way x 0 b * x (b,c) : Uni N) : Matrix N N ℂ) - (way x 0 (b + unit c) : Uni N)‖ := by
@@ -289,7 +289,7 @@ theorem lane_brick {c : Axis} (hc : c ∈ A) {n : ℤ} (h : |n| ≤ r) : n • u
   have b := abs_le.mp h
   by_cases j : i = c
   · subst j
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     simpa [unit] using b
   · have z : (n • unit c : Axis → ℤ) i = 0 := by simp [unit,j]
     rw [z]
@@ -310,7 +310,7 @@ theorem slide_leg_far {η : ℝ} (η0 : 0 ≤ η) (flat : Flat x A r η) {m : �
     have st : Stays A r ((n:ℤ) • unit c) b (List.finRange _) := fun i _ => by
       have e := brick_abs hb i
       have e0 := mem_brick.mp hb i
-      refine ⟨?_,fun k => by rwa [if_neg k] at e0⟩
+      refine ⟨?_,fun k => by rwa [ite_eq_right k] at e0⟩
       have z : |((n:ℤ) • unit c : Axis → ℤ) i| ≤ n := by
         by_cases j : i = c
         · subst j; simp [unit]

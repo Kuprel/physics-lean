@@ -35,7 +35,7 @@ private theorem numerical : 391 < exp (1.9*π) := by
   have x := pow_le_pow_left₀ (by norm_num) exp_one_gt_d9.le 6
   have y := pow_le_pow_left₀ (by norm_num) d 4
   have m := mul_le_mul x y (by positivity) (by positivity)
-  rw [← exp_nat_mul,← exp_nat_mul,← exp_add,show
+  rw [← exp_natCast_mul,← exp_natCast_mul,← exp_add,show
     (↑(6:ℕ):ℝ)*1+(↑(4:ℕ):ℝ)*t = 1.9*π by unfold t; norm_num; ring] at m
   exact lt_of_lt_of_le (by norm_num) m
 

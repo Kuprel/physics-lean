@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Finite differences and rapidly decreasing tails
@@ -97,7 +98,7 @@ theorem first_terms (a : 0 ≤ B) (b : 0 ≤ r) (m : n*r ≤ 1)
   refine p.trans (mul_le_mul_of_nonneg_left ?_ a)
   have w := pow_le_pow_left₀ (by positivity : 0 ≤ 1+r)
     (show 1+r ≤ exp r by linarith only [add_one_le_exp r]) n
-  rw [← exp_nat_mul] at w
+  rw [← exp_natCast_mul] at w
   exact w.trans (exp_le_exp.mpr m)
 
 end

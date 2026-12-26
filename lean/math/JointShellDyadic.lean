@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # An inverse fourth moment from shrinking interval bounds

@@ -59,7 +59,7 @@ theorem shifts (s : Finset (Fin n)) (hs : s.card ≤ m) (y : View s F) :
   have he : f.val.eval (x i) = y i / x i := by
     change eval (x i) (Lagrange.interpolate s x r) = _
     rw [Lagrange.eval_interpolate_at_node r x.injective.injOn i.property]
-    exact dif_pos i.property
+    exact dite_eq_left i.property
   have hn : noise (u + degreeLTEquiv F m f) = noise u + f := by simp [noise]
   rw [share, share, hn, Submodule.coe_add, eval_add, he, mul_add, mul_div_cancel₀ _ (hx i),
     add_assoc]

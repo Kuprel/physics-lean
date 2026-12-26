@@ -33,9 +33,9 @@ theorem coupling_square (g : GaugeGroup) (T : ℕ) (p : Face l) :
     Squares (coupling (g:=g) T p) := by
   unfold coupling
   by_cases a : acrossEdge T p
-  · simp only [if_pos a]
+  · simp only [ite_eq_left a]
     exact (colour g).squares (continuous_apply _)
-  simp only [if_neg a]
+  simp only [ite_eq_right a]
   exact Squares.constant le_rfl
 
 theorem spatial_pair (h : l.val = 2*T) (s : i ≠ timeAxis) (e : edge T x) :
@@ -61,7 +61,7 @@ theorem spatial_pair (h : l.val = 2*T) (s : i ≠ timeAxis) (e : edge T x) :
 
 theorem crossing_price (h : l.val = 2*T) {p : Face l} (a : acrossEdge T p) :
     cost (paste T U V) p + coupling T p U V = 1 := by
-  rw [coupling,if_pos a]
+  rw [coupling,ite_eq_left a]
   rcases p with ⟨z,⟨⟨d,k⟩,b⟩⟩
   obtain ⟨rfl,e⟩ := (show k = timeAxis ∧ edge T z from a)
   have s := lower_spatial b
@@ -112,7 +112,7 @@ theorem glue_balance (h : l.val = 2*T) :
   refine Finset.sum_congr rfl fun p _ => ?_
   by_cases e : acrossEdge T p
   · simp only [crossing_price _ _ h e]
-  simp only [noncrossing _ _ h e,coupling,if_neg e]
+  simp only [noncrossing _ _ h e,coupling,ite_eq_right e]
   split <;> ring
 
 theorem square_total (g : GaugeGroup) (l : ℕ+) (T : ℕ) :

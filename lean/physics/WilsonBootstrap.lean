@@ -38,7 +38,7 @@ theorem Transfer.exponential {Z : Shape → ℝ} (t : Transfer Z) {n m : ℕ+}
   have g : (299/300:ℝ) = Real.exp (-exponent) := by
     rw [Real.exp_neg,exponent,Real.exp_log (by norm_num : (0:ℝ) < 300/299)]
     norm_num
-  rw [g,← Real.exp_nat_mul,Real.exp_le_exp,Nat.cast_pow,Nat.cast_ofNat]
+  rw [g,← Real.exp_natCast_mul,Real.exp_le_exp,Nat.cast_pow,Nat.cast_ofNat]
   have p : (0:ℝ) < n.val := by exact_mod_cast n.pos
   apply (le_div_iff₀ (by positivity : (0:ℝ) < 2*n.val)).mpr
   linarith only [mul_le_mul_of_nonneg_left u.le exponent_pos.le]

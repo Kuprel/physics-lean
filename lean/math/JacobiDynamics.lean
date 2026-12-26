@@ -51,7 +51,7 @@ theorem stationary (h : E 0 = 0) (t : ℝ) (n : ℕ) :
   rw [evolve_apply]
   by_cases e : i.val = 0
   · simp [e,h,phase]
-  have z : vac n i = 0 := if_neg e
+  have z : vac n i = 0 := ite_eq_right e
   rw [z,mul_zero]
 
 def letter (a b : ℕ → ℝ) (_ : Unit) (x : Space n) := step a b x
@@ -133,7 +133,7 @@ theorem energies (h : Prefix a b c d k) (hb : Positive b n) (hk : k ≤ n)
     ∀ j, j ≤ k → E j = F j := by
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     intro hj
     have f : ∀ i, i < j → E i = F i := fun i lt => ih i lt (by omega)
     have p : Prefix a b c d j := fun i lt => h i (by omega)

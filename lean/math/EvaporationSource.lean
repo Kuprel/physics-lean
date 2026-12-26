@@ -62,7 +62,7 @@ theorem extend {g : I → H} (hd : (Submodule.span ℂ (Set.range g)).topologica
         rw [lipschitzWith_iff_dist_le_mul]
         intro y y'
         rw [dist_eq_norm,← inner_sub_right,← map_sub,dist_eq_norm]
-        simpa only [LinearIsometry.norm_map,coe_nnnorm] using
+        simpa only [LinearIsometry.norm_map,coe_nnNorm] using
           norm_inner_le_norm (𝕜 := ℂ) (P z x) (Q z (y - y')))
     have hc : Continuous (fun y => ⟪V x,A (V y)⟫_ℂ) :=
       continuous_const.inner (A.continuous.comp V.continuous)
@@ -73,7 +73,7 @@ theorem extend {g : I → H} (hd : (Submodule.span ℂ (Set.range g)).topologica
       rw [lipschitzWith_iff_dist_le_mul]
       intro x x'
       rw [dist_eq_norm,← inner_sub_left,← map_sub,dist_eq_norm,mul_comm]
-      simpa only [LinearIsometry.norm_map,coe_nnnorm] using
+      simpa only [LinearIsometry.norm_map,coe_nnNorm] using
           norm_inner_le_norm (𝕜 := ℂ) (P z (x - x')) (Q z χ))
   have hc : Continuous (fun x => ⟪V x,A (V χ)⟫_ℂ) := V.continuous.inner continuous_const
   exact (he.equicontinuous ψ).tendsto_of_mem_closure hc.continuousWithinAt hx (hD ψ)

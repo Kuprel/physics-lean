@@ -126,7 +126,7 @@ theorem tube_left (f : C(G,ℝ)) : tube R ν β f 1 =
   unfold tube
   rw [integral_prod _ (kernel_int _ (by fun_prop)),← integral_mul_const]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [ContinuousMap.one_apply,mul_one]
+  simp only [one_apply,mul_one]
   rw [integral_const_mul,kernel_mass]
 
 omit [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [BorelSpace G] [Nonempty N]

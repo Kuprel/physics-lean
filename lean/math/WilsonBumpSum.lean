@@ -46,8 +46,8 @@ theorem reach {y : Axis → ℤ} (hy : y ∈ brick A 2) {c : Axis} (hc : c ∈ A
     have b := within_high h i
     have q := mem_brick.mp hy i
     have ic : i ≠ c := fun k => hi (k ▸ hc)
-    rw [if_neg hi] at a b q
-    rw [q,if_neg ic] at b
+    rw [ite_eq_right hi] at a b q
+    rw [q,ite_eq_right ic] at b
     rw [q] at a
     split_ifs at b with k
     · omega
@@ -59,7 +59,7 @@ theorem reach {y : Axis → ℤ} (hy : y ∈ brick A 2) {c : Axis} (hc : c ∈ A
     · have a := within_low h i
       have b := within_high h i
       have q := mem_brick.mp hy i
-      rw [if_pos hi] at a b q
+      rw [ite_eq_left hi] at a b q
       unfold wide at a b
       push_cast at q ⊢
       have m0 : (0:ℤ) ≤ m := Nat.cast_nonneg m
@@ -86,7 +86,7 @@ theorem near_reach (hm : 1 ≤ m) {p : Axis → ℤ} (hp : p ∈ brick A m) {y :
   rw [Pi.sub_apply] at t
   have m1 : (1:ℤ) ≤ m := by exact_mod_cast hm
   split_ifs with hi
-  · rw [if_pos hi] at a b q t
+  · rw [ite_eq_left hi] at a b q t
     unfold wide at a b
     push_cast at t ⊢
     constructor
@@ -98,8 +98,8 @@ theorem near_reach (hm : 1 ≤ m) {p : Axis → ℤ} (hp : p ∈ brick A m) {y :
       have l := mul_le_mul_of_nonneg_left (by omega : 3 ≤ y i) (by omega : (0:ℤ) ≤ 2*(m:ℤ)+1)
       omega
   · have ic : i ≠ c := fun k => hi (k ▸ hc)
-    rw [if_neg hi] at a b q t
-    rw [if_neg ic] at b
+    rw [ite_eq_right hi] at a b q t
+    rw [ite_eq_right ic] at b
     simp only [add_zero] at b
     have w := wide_pos m
     have e0 : e.1 i = 0 := by omega
@@ -120,16 +120,16 @@ theorem lane_within {y b : Axis → ℤ} (hb : b ∈ brick A m) {c : Axis} (hc :
     simp only [rad,Pi.add_apply,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,unit_apply]
     by_cases j : i = c
   · subst j
-    simp only [if_true] at q1 q2 ⊢
+    simp only [ite_true] at q1 q2 ⊢
     omega
-  · simp only [if_neg j,add_zero,mul_zero]
+  · simp only [ite_eq_right j,add_zero,mul_zero]
     omega
   · subst j
-    simp only [if_true] at q1 q2 ⊢
+    simp only [ite_true] at q1 q2 ⊢
     unfold wide
     have hk' : (k:ℤ) < 2*m+1 := by exact_mod_cast hk
     nlinarith only [q1,q2,hk']
-  · simp only [if_neg j,add_zero,mul_zero]
+  · simp only [ite_eq_right j,add_zero,mul_zero]
     omega
 
 /-- The blocks do not overlap. -/

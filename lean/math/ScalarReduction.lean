@@ -98,7 +98,7 @@ theorem one_leg (F : Fields D) {l : α} {used : List α} (hn : l ∉ used)
   filter_upwards [F.order l ls ts] with t he
   change _ = matrix D used (F.product ((l,amputate (F.w l) t) :: tests F.w ls ts))
   rw [amputate,(F.linear l (tests F.w ls ts)).map_sub,he.1,he.2]
-  simp [matrix]
+  simp [matrix,inner_sub_right]
 
 /-- A successive limit, with the first listed variable taken first. -/
 def Restricts : ℕ → (List ℝ → ℂ) → ℂ → Prop

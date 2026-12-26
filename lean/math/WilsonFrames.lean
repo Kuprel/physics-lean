@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Rates of a symmetric operator on a semidefinite form
@@ -50,24 +51,24 @@ theorem iterate_keep {x : V} (hx : x ∈ W) (n : ℕ) : (Z^n) x ∈ W := by
   induction n with
   | zero => simpa using hx
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply]
+    rw [pow_succ',mul_apply_eq_comp]
     exact h.keep _ ih
 
 theorem iterate_adj (n : ℕ) (x y : V) : B ((Z^n) x) y = B x ((Z^n) y) := by
   induction n generalizing y with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,h.adj,ih,← Module.End.mul_apply,← pow_succ,pow_succ']
+    rw [pow_succ',mul_apply_eq_comp,h.adj,ih,← mul_apply_eq_comp,← pow_succ,pow_succ']
 
 /-- The square of the seminorm after n steps. -/
 theorem double (n : ℕ) (x : V) : B ((Z^n) x) ((Z^n) x) = B x ((Z^(2*n)) x) := by
-  rw [h.iterate_adj,← Module.End.mul_apply,← pow_add,two_mul]
+  rw [h.iterate_adj,← mul_apply_eq_comp,← pow_add,two_mul]
 
 theorem log_convex {x : V} (hx : x ∈ W) (n : ℕ) : B ((Z^(n+1)) x) ((Z^(n+1)) x) ^ 2 ≤
     B ((Z^n) x) ((Z^n) x) * B ((Z^(n+2)) x) ((Z^(n+2)) x) := by
   have a := schwarz (h.symm _ _) h.pos (h.iterate_keep hx n) (h.iterate_keep hx (n+2))
   have e : B ((Z^n) x) ((Z^(n+2)) x) = B ((Z^(n+1)) x) ((Z^(n+1)) x) := by
-    rw [h.iterate_adj,h.iterate_adj,← Module.End.mul_apply,← Module.End.mul_apply,← pow_add,
+    rw [h.iterate_adj,h.iterate_adj,← mul_apply_eq_comp,← mul_apply_eq_comp,← pow_add,
       ← pow_add]
     congr 3
     omega
@@ -136,7 +137,7 @@ theorem Frame.eventually_mem (h : Frame B W Z) (hx : ∃ I : ℕ, (Z^I) x ∈ W)
   obtain ⟨I,hI⟩ := hx
   filter_upwards [eventually_ge_atTop I] with n hn
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hn
-  rw [add_comm,pow_add,Module.End.mul_apply]
+  rw [add_comm,pow_add,mul_apply_eq_comp]
   exact h.iterate_keep hI k
 
 theorem Frame.mem_add (h : Frame B W Z) (hx : ∃ I : ℕ, (Z^I) x ∈ W) (hy : ∃ I : ℕ, (Z^I) y ∈ W) :
@@ -201,10 +202,10 @@ theorem Slow.uniform (h : Frame B W Z) (s : Slow B W Z c x) {I : ℕ} (hI : (Z^I
   have a (n : ℕ) : Slow B W Z c ((Z^n) x) := by
     obtain ⟨⟨J,hJ⟩,K,hK⟩ := s
     refine ⟨⟨J,?_⟩,K*c^(2*n),?_⟩
-    · rw [← Module.End.mul_apply,← pow_add,add_comm,pow_add,Module.End.mul_apply]
+    · rw [← mul_apply_eq_comp,← pow_add,add_comm,pow_add,mul_apply_eq_comp]
       exact h.iterate_keep hJ n
     filter_upwards [(tendsto_add_atTop_nat n).eventually hK] with m hm
-    rw [← Module.End.mul_apply,← pow_add]
+    rw [← mul_apply_eq_comp,← pow_add]
     refine hm.trans_eq ?_
     rw [mul_add,pow_add]
     ring
@@ -212,10 +213,10 @@ theorem Slow.uniform (h : Frame B W Z) (s : Slow B W Z c x) {I : ℕ} (hI : (Z^I
   | zero => simp
   | succ n ih =>
     have m : (Z^(n+I)) x ∈ W := by
-      rw [pow_add,Module.End.mul_apply]
+      rw [pow_add,mul_apply_eq_comp]
       exact h.iterate_keep hI n
     have b := (a (n+I)).bound h m
-    rw [← Module.End.mul_apply,← pow_succ'] at b
+    rw [← mul_apply_eq_comp,← pow_succ'] at b
     rw [show n+1+I = n+I+1 by ring]
     refine b.trans ((mul_le_mul_of_nonneg_left ih (sq_nonneg c)).trans_eq ?_)
     ring

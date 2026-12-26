@@ -53,7 +53,7 @@ theorem transition_diag {g : ℝ} (hg : 0 ≤ g) (n : ℕ) :
     ← sq (size n),size_sq,square_frequency hg]
   by_cases h : n = 0
   · simp [h]
-  rw [multiplicity,if_neg h]
+  rw [multiplicity,ite_eq_right h]
   field_simp
   ring
 

@@ -119,7 +119,7 @@ theorem approximate (F : Joint k) (d : ℕ) {ε : ℝ} (p : 0 < ε) :
   obtain ⟨b,c,q,u,v⟩ := window a
   let B : Points k → ℝ := tensor (fun _ => b)
   have pos (x) : 0 ≤ B x := prod_nonneg fun _ _ => (q _).1
-  have le (x) : B x ≤ 1 := prod_le_one (fun _ _ => (q _).1) (fun _ _ => (q _).2)
+  have le (x) : B x ≤ 1 := prod_le_one₀ (fun _ _ => (q _).1) (fun _ _ => (q _).2)
   have inside (x : Points k) (hx : ‖x‖ ≤ r) : B x = 1 :=
     prod_eq_one fun i _ => u _ ((norm_le_pi_norm x i).trans hx)
   have outside (x : Points k) (hx : r+1 < ‖x‖) : B x = 0 := by

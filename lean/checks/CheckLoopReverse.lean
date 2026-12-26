@@ -26,12 +26,12 @@ def flip (c : ℕ) (g : GaugeGroup) (l : ℕ+) :=
 
 theorem flip_space (h : i ≠ timeAxis) :
     flip c g l U (x,i) = U (lower c x,i) := by
-  simp only [flip,ContinuousMap.comp_apply,reversal,ContinuousMap.coe_mk,timeMirrorLinks,if_neg h,
+  simp only [flip,ContinuousMap.comp_apply,reversal,ContinuousMap.coe_mk,timeMirrorLinks,ite_eq_right h,
     shifted,slide,Equiv.coe_fn_mk,lower,sub_eq_add_neg]
 
 theorem flip_time :
     flip c g l U (x,timeAxis) = (U (lower c x - unitStep l timeAxis,timeAxis))⁻¹ := by
-  simp only [flip,ContinuousMap.comp_apply,reversal,ContinuousMap.coe_mk,timeMirrorLinks,if_true,
+  simp only [flip,ContinuousMap.comp_apply,reversal,ContinuousMap.coe_mk,timeMirrorLinks,ite_true,
     shifted,slide,Equiv.coe_fn_mk,lower,single_site]
   rw [← sub_eq_add_neg,sub_right_comm]
 

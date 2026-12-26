@@ -5,6 +5,7 @@ import math.EinsteinFrame
 import physics.LeadingOperators
 import math.DiracVariation
 import physics.HeavySector
+import math.AxiomScan
 
 /-!
 # Proof-term checks for the thirteen citation arrows
@@ -61,9 +62,10 @@ run_cmd do
     ("leading-gravity-matter-action>collider-gravity-bound",
       ``CoupledAction.combine, ``HeavySector.collider)]
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let audit := fun (target : Name) => do
     unless (env.find? target).any (·.isTheorem) do throwError "Expected a theorem at {target}"
-    for a in ← collectAxioms target do
+    for a in ← axiomsOf target do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "Unexpected axiom {a} in {target}"
   let mut subjects : NameSet := {}

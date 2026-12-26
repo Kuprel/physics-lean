@@ -94,11 +94,11 @@ def box (G : Type) [Group G] (w : ℕ) : Loom G (Deck w) (Fin w × Bool) (w+1) w
     rw [flip_side] at c d f
     refine ⟨p,q,?_⟩
     by_cases j : a.1.2 = 1
-    · rw [if_pos j] at c d
+    · rw [ite_eq_left j] at c d
       push_cast at c d ⊢
       omega
     have f' := f j
-    rw [if_neg j] at c d f'
+    rw [ite_eq_right j] at c d f'
     push_cast at c d f' ⊢
     omega
   mirror h k := by
@@ -140,7 +140,7 @@ theorem thread_count (e : Cell) : (∑ h : Deck w, ∑ k : Deck w, ∑ s : Fin w
     dsimp only at r1 r2
     subst r2
     by_cases t : e.1 1 < s.val+1
-    · rw [if_pos t,if_pos t] at r1
+    · rw [ite_eq_left t,ite_eq_left t] at r1
       subst r1
       obtain ⟨_,⟨_,_,_,u⟩ | ⟨i,a,_⟩ | ⟨_,a,_⟩⟩ := mem_thread (m hq)
       · obtain ⟨_,⟨_,_,_,u'⟩ | ⟨i,a,_⟩ | ⟨_,a,_⟩⟩ := mem_thread (m hq')
@@ -150,7 +150,7 @@ theorem thread_count (e : Cell) : (∑ h : Deck w, ∑ k : Deck w, ∑ s : Fin w
         omega
       · exact absurd a (n i)
       omega
-    rw [if_neg t,if_neg t] at r1
+    rw [ite_eq_right t,ite_eq_right t] at r1
     subst r1
     obtain ⟨_,⟨_,_,a,_⟩ | ⟨i,a,_⟩ | ⟨_,_,_,u⟩⟩ := mem_thread (m hq)
     · omega
@@ -183,7 +183,7 @@ theorem thread_count (e : Cell) : (∑ h : Deck w, ∑ k : Deck w, ∑ s : Fin w
     by_cases t : l ≤ i
     · have := congrFun r1 l
       dsimp only at this
-      rwa [if_pos t,if_pos t] at this
+      rwa [ite_eq_left t,ite_eq_left t] at this
     exact Fin.ext (by have := (b2 l (not_le.mp t)).symm.trans (b2' l (not_le.mp t)); omega)
   have ek : k = k' := funext fun l => by
     rcases lt_trichotomy l i with t | t | t
@@ -191,7 +191,7 @@ theorem thread_count (e : Cell) : (∑ h : Deck w, ∑ k : Deck w, ∑ s : Fin w
     · rw [t,r2]
     have := congrFun r1 l
     dsimp only at this
-    rwa [if_neg (not_le.mpr t),if_neg (not_le.mpr t)] at this
+    rwa [ite_eq_right (not_le.mpr t),ite_eq_right (not_le.mpr t)] at this
   rw [es,eh,ek]
 
 /-- A link lies on at most n |Ω| routes of the box. -/
@@ -225,7 +225,7 @@ theorem pow_excess {x : ℝ} (hx : 0 ≤ x) {c L : ℕ} (h : c ≤ L) :
   have h' : (c : ℝ) ≤ L := Nat.cast_le.mpr h
   have c0 : (0:ℝ) ≤ c := Nat.cast_nonneg c
   have a : (1 + x)^c ≤ Real.exp (c*x) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by linarith only [hx]) (by linarith only [Real.add_one_le_exp x]) c
   have b : Real.exp (c*x) - 1 ≤ c * x * Real.exp (c*x) := by
     have k := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-(c*x))) (Real.exp_pos (c*x)).le

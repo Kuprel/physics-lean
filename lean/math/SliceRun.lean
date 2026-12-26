@@ -67,7 +67,7 @@ theorem common (u v : Row) (p : Regular u) (q : Regular v) :
       exact Prod.ext h.symm rfl
     have k : mirror a.1 ∈ S := Finset.mem_filter.mpr ⟨List.mem_toFinset.mpr
       (List.mem_append_left _ (List.mem_map.mpr ⟨a,ha,rfl⟩)),by rwa [mirror_im]⟩
-    simp only [lab,dif_pos k,fill]
+    simp only [lab,dite_eq_left k,fill]
     exact Prod.ext (mirror_mirror _) rfl
   rw [decode,List.map_map]
   refine (List.map_congr_left (g := id) (fun a ha => ?_)).trans (List.map_id _)

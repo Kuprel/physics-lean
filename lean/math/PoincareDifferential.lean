@@ -80,7 +80,7 @@ theorem Represents.commutator (h : Represents U x f) (X Y : Path) :
     d U X (d U Y x) - d U Y (d U X x) =
       fderiv ℝ f (point 1) (cross X.tangent Y.tangent - cross Y.tangent X.tangent) := by
   have he := h.smooth.contDiffAt (x := point 1) |>.isSymmSndFDerivAt
-    (by simp; exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))
+    (by simp)
   rw [h.second,h.second,map_sub,add_sub_add_comm]
   have hz := sub_eq_zero.mpr (he.eq X.tangent Y.tangent)
   exact (congrArg (fun a => a + _) hz).trans (zero_add _)

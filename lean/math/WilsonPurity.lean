@@ -108,7 +108,7 @@ def realForm : WilsonChebyshev.Form C(X,ℝ) where
         { toFun := fun g => ∫ x, f x * g x ∂μ
           map_add' := by
             intro u v
-            simp only [ContinuousMap.add_apply,mul_add]
+            simp only [add_apply,mul_add]
             exact integral_add
               ((f.continuous.mul u.continuous).integrable_of_hasCompactSupport
                 (HasCompactSupport.of_compactSpace _))
@@ -116,12 +116,12 @@ def realForm : WilsonChebyshev.Form C(X,ℝ) where
                 (HasCompactSupport.of_compactSpace _))
           map_smul' := by
             intro r g
-            simp only [ContinuousMap.smul_apply,smul_eq_mul,mul_left_comm (f _) r,
+            simp only [smul_apply,smul_eq_mul,mul_left_comm (f _) r,
               integral_const_mul,RingHom.id_apply] }
       map_add' := by
         intro f g
         ext u
-        simp only [ContinuousMap.add_apply,add_mul,LinearMap.coe_mk,AddHom.coe_mk,
+        simp only [add_apply,add_mul,LinearMap.coe_mk,AddHom.coe_mk,
           LinearMap.add_apply]
         exact integral_add
           ((f.continuous.mul u.continuous).integrable_of_hasCompactSupport
@@ -131,7 +131,7 @@ def realForm : WilsonChebyshev.Form C(X,ℝ) where
       map_smul' := by
         intro r f
         ext u
-        simp only [ContinuousMap.smul_apply,smul_eq_mul,mul_assoc,integral_const_mul,
+        simp only [smul_apply,smul_eq_mul,mul_assoc,integral_const_mul,
           LinearMap.coe_mk,AddHom.coe_mk,LinearMap.smul_apply,RingHom.id_apply] }
   symm := by
     intro a b
@@ -256,14 +256,14 @@ theorem glue_sub_left (a b c : Sheet X) :
     glue μ (a-b) c = glue μ a c - glue μ b c := by
   apply ContinuousMap.ext
   rintro ⟨x,y⟩
-  simp only [glue_apply,ContinuousMap.sub_apply,sub_mul]
+  simp only [glue_apply,sub_apply,sub_mul]
   exact integral_sub (glue_integrable μ a c x y) (glue_integrable μ b c x y)
 
 theorem glue_sub_right (a b c : Sheet X) :
     glue μ a (b-c) = glue μ a b - glue μ a c := by
   apply ContinuousMap.ext
   rintro ⟨x,y⟩
-  simp only [glue_apply,ContinuousMap.sub_apply,map_sub,mul_sub]
+  simp only [glue_apply,sub_apply,map_sub,mul_sub]
   exact integral_sub (glue_integrable μ a b x y) (glue_integrable μ a c x y)
 
 theorem overlap_integrable (a b : Sheet X) :
@@ -273,12 +273,12 @@ theorem overlap_integrable (a b : Sheet X) :
 
 theorem overlap_sub_left (a b c : Sheet X) :
     overlap μ (a-b) c = overlap μ a c - overlap μ b c := by
-  simp only [overlap,ContinuousMap.sub_apply,sub_mul]
+  simp only [overlap,sub_apply,sub_mul]
   exact integral_sub (overlap_integrable μ a c) (overlap_integrable μ b c)
 
 theorem overlap_sub_right (a b c : Sheet X) :
     overlap μ a (b-c) = overlap μ a b - overlap μ a c := by
-  simp only [overlap,ContinuousMap.sub_apply,map_sub,mul_sub]
+  simp only [overlap,sub_apply,map_sub,mul_sub]
   exact integral_sub (overlap_integrable μ a b) (overlap_integrable μ a c)
 
 theorem overlap_swap (a b : Sheet X) : overlap μ b a = conj (overlap μ a b) := by
@@ -350,7 +350,7 @@ theorem square_twice (a : Sheet X) :
   rw [e,← integral_const_mul]
   apply integral_congr_ae
   filter_upwards with x
-  rw [ContinuousMap.smul_apply,norm_smul,Complex.norm_ofNat]
+  rw [smul_apply,norm_smul,Complex.norm_ofNat]
   ring
 
 /-- The fourth power of the two-copy determinant is exactly eight

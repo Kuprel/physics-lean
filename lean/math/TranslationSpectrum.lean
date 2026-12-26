@@ -92,7 +92,7 @@ theorem parallelogram (x y : H) (s : Set X) :
       inner_sub_left,inner_sub_right]
     ring
   have d := congrArg (fun ν : Measure X => ν.real s) e
-  simp only [Measure.real_def, Measure.add_apply,
+  simp only [Measure.real_def, add_apply,
     ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)] at d
   rw [two_mul]
   rw [ENNReal.toReal_add (a := D.μ x s + D.μ y s) (by finiteness) (by finiteness),
@@ -102,7 +102,7 @@ theorem parallelogram (x y : H) (s : Set X) :
 theorem scale (c : ℂ) (x : H) :
     D.μ (c • x) = ENNReal.ofReal (‖c‖^2) • D.μ x := by
   let : IsFiniteMeasure (ENNReal.ofReal (‖c‖^2) • D.μ x) :=
-    ⟨by simp only [Measure.smul_apply, smul_eq_mul]; finiteness⟩
+    ⟨by simp only [smul_apply, smul_eq_mul]; finiteness⟩
   apply Measure.ext_of_charFunDual
   funext L
   rw [D.spectral, map_smul, inner_smul_left, inner_smul_right, charFunDual_apply,
@@ -130,7 +130,7 @@ def nullSpace (s : Set X) : Submodule ℂ H where
     linarith [show 0 ≤ (D.μ (x-y)).real s from measureReal_nonneg,
       show 0 ≤ (D.μ (x+y)).real s from measureReal_nonneg]
   smul_mem' c x hx := by
-    rw [Set.mem_ofPred,D.null_iff,D.scale,Measure.smul_apply,(D.null_iff x s).mp hx,smul_zero]
+    rw [Set.mem_ofPred,D.null_iff,D.scale,smul_apply,(D.null_iff x s).mp hx,smul_zero]
 
 theorem closed (s : Set X) : IsClosed (D.nullSpace s : Set H) := by
   rw [← closure_subset_iff_isClosed]

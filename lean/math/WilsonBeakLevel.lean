@@ -96,8 +96,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.beak_fine [Extra] (m : ℕ) : ∃ C : �
   have := h.prob
   have cont (j : ℕ) : Continuous fun y : Cell → G => (beak A m c j (field R y) X : Matrix N N ℂ) -
       (cord A m j (field R y) X c : Matrix N N ℂ) :=
-    (continuous_subtype_val.comp ((beak_cont A m c j X).comp (field_cont R))).sub
-      (continuous_subtype_val.comp ((cord_cont A c m j X).comp (field_cont R)))
+    (continuous_subtypeVal.comp ((beak_cont A m c j X).comp (field_cont R))).sub
+      (continuous_subtypeVal.comp ((cord_cont A c m j X).comp (field_cont R)))
   induction j with
   | zero =>
     rw [range_zero,sum_empty,mul_zero]

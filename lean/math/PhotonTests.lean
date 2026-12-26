@@ -25,8 +25,8 @@ theorem inverse_bound (g : Lifted) : AntilipschitzWith ‖frameMap g‖₊ (even
   intro x y
   have aux (p q : Four) : dist (event g p) (event g q) ≤ ‖frameMap g‖ * dist p q := by
     rw [event,event,dist_add_left]
-    exact (frameMap g).lipschitz.dist_le_mul p q
-  simpa only [← event_mul,mul_inv_cancel,event_one,coe_nnnorm] using aux (event g⁻¹ x) (event g⁻¹ y)
+    exact (frameMap g).lipschitzWith.dist_le_mul p q
+  simpa only [← event_mul,mul_inv_cancel,event_one,coe_nnNorm] using aux (event g⁻¹ x) (event g⁻¹ y)
 
 def pull (g : Lifted) : 𝓢(Four, ℂ) →L[ℂ] 𝓢(Four, ℂ) :=
   SchwartzMap.compCLMOfAntilipschitz ℂ (event_temperate g⁻¹) (inverse_bound g)

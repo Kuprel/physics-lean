@@ -91,7 +91,7 @@ theorem criterion {V : Matrix (A × B) K ℂ} (hv : Vᴴ * V = 1) :
     ext a b
     have e := congrArg (fun N : Matrix K K ℂ => N q b) (comm (single q a 1))
     by_cases hab : a = b <;>
-      simpa [Matrix.mul_apply, single_apply, one_apply, hab, Ne.symm, eq_comm] using e
+      simpa [Matrix.mul_apply, single_apply, Matrix.one_apply, hab, Ne.symm, eq_comm] using e
 
 section Boundary
 open Locc

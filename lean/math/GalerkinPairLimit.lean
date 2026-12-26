@@ -26,7 +26,7 @@ theorem dense_test {u : J → H} (m : 0 ≤ M) (b : ∀ i, ‖u i‖ ≤ M)
   constructor
   · exact fun _ k => Eventually.of_forall fun _ => k.trans_le (norm_nonneg _)
   intro ε e
-  obtain ⟨y,p⟩ := d.denseRange_val.exists_dist_lt w
+  obtain ⟨y,p⟩ := d.denseRange_subtypeVal.exists_dist_lt w
     (by positivity : 0 < (ε/2)/(M+1))
   have q : Tendsto (fun i => ‖⟪u i,y.val⟫_ℂ‖) l (𝓝 0) := by simpa using (h y).norm
   change dist w y.val < _ at p

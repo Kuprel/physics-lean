@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Bose integrals, including the lower critical dimension
 
@@ -22,7 +23,7 @@ theorem series (s : ℝ) (ha : 0 < a) {x : ℝ} (hx : 0 < x) :
     (exp_lt_one_iff.mpr (neg_neg_of_pos hp))).mul_left (x ^ (s-1) * exp (-(a*x)))
   convert! h using 1
   · funext n
-    rw [term, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
+    rw [term, ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]
     congr 2
     push_cast
     ring

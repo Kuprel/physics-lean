@@ -81,7 +81,7 @@ private theorem rotate_sum (Q : Matrix V V ℝ) (i j : V) (hij : i ≠ j)
     have hki := (mem_erase.mp (mem_erase.mp hk).2).1
     have hkj := (mem_erase.mp hk).1
     simp [rotate, hki, hkj]
-  · simp only [rotate, of_apply, if_neg (Ne.symm hij), ↓reduceIte, hf]
+  · simp only [rotate, of_apply, ite_eq_right (Ne.symm hij), ↓reduceIte, hf]
     linear_combination (Q u i * f j * Q v i + Q u j * f j * Q v j) * hcs
 
 private def turn (D : Modes A) (i j : V) (hij : i ≠ j) (he : D.energy i = D.energy j)

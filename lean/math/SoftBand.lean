@@ -45,7 +45,7 @@ theorem angular_cont (hm : 0 < m) (p e : ℝ) :
   unfold angular
   apply ContinuousOn.div_const
   apply ContinuousOn.pow
-  exact ContinuousOn.div (by fun_prop) (by fun_prop) (fun _ h => (denominator hm _ h).ne')
+  exact ContinuousOn.div₀ (by fun_prop) (by fun_prop) (fun _ h => (denominator hm _ h).ne')
 
 theorem finite (hm : 0 < m) (ha : 0 < a) (p e b : ℝ) :
     MemLp (profile m p e a b) 2 volume := by

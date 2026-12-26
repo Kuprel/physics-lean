@@ -147,7 +147,7 @@ theorem sum_pair_orderPoly (t : ℝ) (j n m : ℕ) :
 /-- `e^{-(t/2) k} = (e^{-t/2})^k`. -/
 private theorem exp_weight (t : ℝ) (k : ℕ) :
     Real.exp (-(t / 2 * (k : ℝ))) = Real.exp (-(t / 2)) ^ k := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   congr 1
   ring
 

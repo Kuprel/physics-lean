@@ -28,7 +28,7 @@ theorem fiber {X : Type*} (a : X → ℂ) (d : X → ℕ)
     have point (n : X) : Tendsto (fun t => F j t n) (𝓝[>] (0:ℝ)) (𝓝 (F j 0 n)) := by
       apply Continuous.continuousWithinAt
       unfold F
-      by_cases hn : j ≤ d n <;> simp only [hn,if_true,if_false] <;> fun_prop
+      by_cases hn : j ≤ d n <;> simp only [hn,ite_true,ite_false] <;> fun_prop
     have ht := tendsto_tsum_of_dominated_convergence (f := F j) sa.norm point (by
       filter_upwards [self_mem_nhdsWithin,eventually_le_nhds (show (0:ℝ) < 1 by norm_num) |>.filter_mono
         nhdsWithin_le_nhds] with t hp hu
@@ -43,7 +43,7 @@ theorem fiber {X : Type*} (a : X → ℂ) (d : X → ℕ)
     rcases lt_trichotomy (d n) j with hn|hn|hn
     · simp [F,not_le.mpr hn,show ¬ j+1 ≤ d n by omega]
     · simp [F,hn]
-    simp only [F,if_pos hn.le,if_pos (by omega : j+1 ≤ d n),ofReal_zero,
+    simp only [F,ite_eq_left hn.le,ite_eq_left (by omega : j+1 ≤ d n),ofReal_zero,
       zero_pow (by omega : d n - j ≠ 0),mul_zero,sub_zero]
     rw [show d n - j = (d n - (j+1))+1 by omega,pow_succ]
     ring
@@ -94,7 +94,7 @@ theorem unique_coeff (a : Counts ι → ℂ) (h : ∀ z : ι → ℂ,
   rw [tsum_eq_single m] at r
   · simpa [mono] using r
   intro n hn
-  exact if_neg ((he n).not.mpr hn)
+  exact ite_eq_right ((he n).not.mpr hn)
 
 /-- Expanding against an exponential vector evaluates the entire
 generating function of the coordinates. -/

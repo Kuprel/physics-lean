@@ -49,7 +49,7 @@ omit [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] in
 theorem relative_support (a : LocalRatio D S S) : Uses S (relative μ p S) := by
   intro x y e
   have b := dual_support μ p a (show Uses S (1 : C(I → G,ℝ)) from fun _ _ _ => rfl) x y e
-  simp only [dual,ContinuousMap.coe_mk,ContinuousMap.one_apply,mul_one] at b
+  simp only [dual,ContinuousMap.coe_mk,one_apply,mul_one] at b
   simpa only [relative,ContinuousMap.coe_mk,inv_div] using congrArg Inv.inv b
 
 
@@ -61,7 +61,7 @@ theorem relative_resample (S : Set I) (f : C(I → G,ℝ)) :
     change f x * (D x / prior μ S D x) * prior μ S D x = D x * f x
     rw [mul_assoc,div_mul_cancel₀ _ (prior_pos μ S p x).ne',mul_comm]
   ext x
-  rw [resample_apply,div_eq_iff (prior_pos μ S p x).ne',← ContinuousMap.mul_apply,
+  rw [resample_apply,div_eq_iff (prior_pos μ S p x).ne',← mul_apply,
     ← prior_product μ S (prior_outside μ S D),b]
 
 omit [μ.IsMulLeftInvariant] in

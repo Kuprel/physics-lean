@@ -61,7 +61,7 @@ theorem box_coord (h : Regular t F) (p : x ∈ above t) (j : Index) :
       simp only [ite_true,d_add _ ((coord j).contDiffAt.mul (h.d j _ p)) (h _ p),
         d_coord _ _ (h.d j _ p)]
       ring
-    simp only [if_neg u,if_neg (Ne.symm u),add_zero,d_coord _ _ (h.d i _ p)]
+    simp only [ite_eq_right u,ite_eq_right (Ne.symm u),add_zero,d_coord _ _ (h.d i _ p)]
   simp [box,e,Finset.sum_add_distrib,Finset.mul_sum]
 
 theorem box_sum (u : Finset Index) (h : ∀ j ∈ u, Regular t (P j)) (p : x ∈ above t) :

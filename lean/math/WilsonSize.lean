@@ -30,13 +30,15 @@ structure Small (μ : Measure Ω) (q : ℕ) (f : Ω → E) (A : ℝ) : Prop wher
 namespace Small
 variable {p q : ℕ} {f g : Ω → E} {A B : ℝ}
 
-theorem mem (h : Small μ q f A) : MemLp f q μ := ⟨h.meas,h.le.trans_lt ENNReal.ofReal_lt_top⟩
+theorem mem (hq : 1 ≤ q) (h : Small μ q f A) : MemLp f q μ :=
+  (memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast (by omega : q ≠ 0))).mpr
+    (h.le.trans_lt ENNReal.ofReal_lt_top)
 
 theorem mono (h : Small μ q f A) (k : A ≤ B) : Small μ q f B :=
   ⟨h.nonneg.trans k,h.meas,h.le.trans (ENNReal.ofReal_le_ofReal k)⟩
 
 theorem of_norm_le {g : Ω → F} (h : Small μ q g A) (m : AEStronglyMeasurable f μ)
-    (k : ∀ x, ‖f x‖ ≤ ‖g x‖) : Small μ q f A := ⟨h.nonneg,m,(eLpNorm_mono k).trans h.le⟩
+    (k : ∀ x, ‖f x‖ ≤ ‖g x‖) : Small μ q f A := ⟨h.nonneg,m,(eLpNorm_mono m k).trans h.le⟩
 
 theorem of_le {g : Ω → ℝ} (h : Small μ q g A) (m : AEStronglyMeasurable f μ)
     (k : ∀ x, ‖f x‖ ≤ g x) : Small μ q f A :=
@@ -56,7 +58,7 @@ theorem zero : Small μ q (fun _ => (0:E)) 0 := ⟨le_rfl,aestronglyMeasurable_c
 theorem add (hq : 1 ≤ q) (h : Small μ q f A) (k : Small μ q g B) :
     Small μ q (fun x => f x + g x) (A+B) := by
   refine ⟨add_nonneg h.nonneg k.nonneg,h.meas.add k.meas,?_⟩
-  have a := eLpNorm_add_le (p := q) h.meas k.meas (by exact_mod_cast hq)
+  have a := eLpNorm_add_le (f := f) (g := g) (μ := μ) (p := q) (by exact_mod_cast hq)
   rw [ENNReal.ofReal_add h.nonneg k.nonneg]
   exact a.trans (add_le_add h.le k.le)
 
@@ -79,12 +81,12 @@ theorem sum {ι : Type*} (hq : 1 ≤ q) {s : Finset ι} {f : ι → Ω → E} {A
 
 theorem lower [IsProbabilityMeasure μ] (h : Small μ q f A) (k : p ≤ q) : Small μ p f A :=
   ⟨h.nonneg,h.meas,
-    (eLpNorm_le_eLpNorm_of_exponent_le (by exact_mod_cast k) h.meas).trans h.le⟩
+    (eLpNorm_le_eLpNorm_of_exponent_le (by exact_mod_cast k)).trans h.le⟩
 
 theorem bounded [IsProbabilityMeasure μ] (hA : 0 ≤ A) (m : AEStronglyMeasurable f μ)
     (k : ∀ x, ‖f x‖ ≤ A) : Small μ q f A := by
   refine ⟨hA,m,?_⟩
-  have a := eLpNorm_le_of_ae_bound (p := q) (Filter.Eventually.of_forall k : ∀ᵐ x ∂μ, _)
+  have a := eLpNorm_le_of_ae_bound (p := q) m (Filter.Eventually.of_forall k)
   simpa using a
 
 theorem comp {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'} {T : Ω' → Ω}
@@ -97,7 +99,7 @@ theorem smul [NormedSpace ℝ E] (h : Small μ q f A) (c : ℝ) :
   refine ⟨mul_nonneg (abs_nonneg c) h.nonneg,h.meas.const_smul c,?_⟩
   have a := eLpNorm_const_smul c f (q : ℝ≥0∞) μ
   change eLpNorm (c • f) q μ ≤ _
-  rw [a,ENNReal.ofReal_mul (abs_nonneg c),← Real.enorm_eq_ofReal_abs]
+  rw [a,ENNReal.ofReal_mul (abs_nonneg c),← Real.eNorm_eq_ofReal_abs]
   exact mul_le_mul_right h.le _
 
 theorem const_mul {f : Ω → ℝ} (h : Small μ q f A) {c : ℝ} (hc : 0 ≤ c) :
@@ -130,7 +132,7 @@ theorem mul {f g : Ω → ℝ} (h : Small μ (2*q) f A) (k : Small μ (2*q) g B)
   have := triple q
   refine ⟨mul_nonneg h.nonneg k.nonneg,h.meas.mul k.meas,?_⟩
   have a := eLpNorm_smul_le_mul_eLpNorm (p := ((2*q : ℕ) : ℝ≥0∞)) (q := ((2*q : ℕ) : ℝ≥0∞))
-    (r := (q : ℝ≥0∞)) k.meas h.meas
+    (r := (q : ℝ≥0∞)) h.meas k.meas
   rw [ENNReal.ofReal_mul h.nonneg]
   exact a.trans (mul_le_mul' h.le k.le)
 
@@ -149,9 +151,9 @@ theorem iff_integral (hq : 1 ≤ q) : Small μ q f A ↔ 0 ≤ A ∧ AEStronglyM
   have i0 : 0 ≤ ∫ x, ‖f x‖^q ∂μ := integral_nonneg fun x => pow_nonneg (norm_nonneg _) q
   constructor
   · intro h
-    refine ⟨h.nonneg,h.meas,h.mem.integrable_norm_pow (by omega),?_⟩
+    refine ⟨h.nonneg,h.meas,(h.mem hq).integrable_norm_pow (by omega),?_⟩
     have a := h.le
-    rw [key h.mem,ENNReal.ofReal_le_ofReal_iff h.nonneg] at a
+    rw [key (h.mem hq),ENNReal.ofReal_le_ofReal_iff h.nonneg] at a
     have b := pow_le_pow_left₀ (Real.rpow_nonneg i0 _) a q
     rwa [← Real.rpow_natCast,← Real.rpow_mul i0,inv_mul_cancel₀ q1,Real.rpow_one] at b
   · rintro ⟨hA,m,i,b⟩
@@ -193,7 +195,7 @@ theorem step {T : Ω → Ω} (hT : MeasurePreserving T μ μ) {X h : Ω → E} (
     Real.norm_of_nonneg (by positivity)
   simp only [pS] at iS bS
   have H : Small μ (2*k) (fun x => X x + h x) (a+b+c) := (hY.add k2 hu).of_eq eh
-  have iH := H.mem.integrable_norm_pow (by omega)
+  have iH := (H.mem k2).integrable_norm_pow (by omega)
   have i : ∫ x, ‖X (T x) + h (T x)‖^(2*k) ∂μ = ∫ x, ‖X x + h x‖^(2*k) ∂μ := by
     have m : AEStronglyMeasurable (fun x => ‖X x + h x‖^(2*k)) (μ.map T) := by
       rw [hT.map_eq]
@@ -202,7 +204,7 @@ theorem step {T : Ω → Ω} (hT : MeasurePreserving T μ μ) {X h : Ω → E} (
     rw [hT.map_eq] at e
     exact e.symm
   have iT : Integrable (fun x => ‖X (T x) + h (T x)‖^(2*k)) μ :=
-    (H.comp hT).mem.integrable_norm_pow (by omega)
+    ((H.comp hT).mem k2).integrable_norm_pow (by omega)
   refine (iff_integral k2).mpr ⟨Real.sqrt_nonneg _,H.meas,iH,?_⟩
   calc ∫ x, ‖X x + h x‖^(2*k) ∂μ
       = ∫ x, (‖X x + h x‖^(2*k) + ‖X (T x) + h (T x)‖^(2*k)) / 2 ∂μ := by

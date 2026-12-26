@@ -78,9 +78,9 @@ theorem admissible (a : Four) : Admissible (test a) := by
   · intro b i j
     unfold smooth
     by_cases e : i = 0 ∧ j = 0
-    · simp only [if_pos e]
+    · simp only [ite_eq_left e]
       exact Complex.ofRealCLM.contDiff.comp (window a).contDiff
-    · simp only [if_neg e]
+    · simp only [ite_eq_right e]
       exact contDiff_const
   · intro b i j
     apply HasCompactSupport.intro (window a).hasCompactSupport.isCompact

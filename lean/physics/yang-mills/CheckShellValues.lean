@@ -49,7 +49,7 @@ theorem sliding {i : Sector} {n : ℕ} {d : ℝ}
     let z := u ++ move (t • i.step) (shift L w)
     Placed c (v++b) z ∧ Below i.normal R z := by
   have k : 0 ≤ t := by linarith [m.positive]
-  have l := (o.above i.unit_step).move (L • up)
+  have l := (o.above i.unit_step).move (L • WilsonShell.up)
   dsimp only
   rw [← move_time]
   constructor

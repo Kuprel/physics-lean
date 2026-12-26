@@ -83,7 +83,7 @@ theorem compare (h : k ≤ N) (w : List ℕ) (hy : 0 < y) :
 
 theorem single (h : k ≤ N) (j : ℕ) (hy : 0 < y) :
     bulk h [j] y = scan N k j y := by
-  rw [scan,dif_pos ⟨NeZero.pos N,h⟩]
+  rw [scan,dite_eq_left ⟨NeZero.pos N,h⟩]
   dsimp only
   rw [measured_eq h j hy,bulk,scale]
   simp only [List.sum_cons,List.sum_nil,add_zero,List.map_cons,List.map_nil,

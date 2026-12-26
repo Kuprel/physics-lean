@@ -35,7 +35,7 @@ theorem commute (v w : V) (h : ContDiffAt ℝ ∞ F x) :
     simpa using k.fderiv
   change fderiv ℝ (dir w F) x v = fderiv ℝ (dir v F) x w
   rw [a,a]
-  exact h.isSymmSndFDerivAt (by simp; exact WithTop.coe_le_coe.mpr le_top) v w
+  exact h.isSymmSndFDerivAt (by simp) v w
 
 theorem line (v : V) (x : V) (t : ℝ) :
     HasDerivAt (fun r : ℝ => x + r • v) v t := by
@@ -172,7 +172,7 @@ theorem step_eq (o : IsOpen U) (x : U) (v : V) :
   have h := (line v x.val 0).continuousAt
   have u := h.eventually (o.eventually_mem (by simp))
   filter_upwards [u.filter_mono nhdsWithin_le_nhds] with t b
-  rw [step,dif_pos b]
+  rw [step,dite_eq_left b]
 
 def approx (t : ℝ) (x : (I × Option V) × U) : Combo (I × U) :=
   match x.1.2 with

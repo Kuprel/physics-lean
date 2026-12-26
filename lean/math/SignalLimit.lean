@@ -69,7 +69,7 @@ theorem extract (s u : Times k) (F : Tests k) (hr : 0 < r) :
   funext i
   apply Subtype.ext
   ext x
-  simp only [q,focus,dif_pos hr]
+  simp only [q,focus,dite_eq_left hr]
   change SliceSections.sectionAt (u i) (smooth (F i) (s i) hr) x =
     ρ (s i) hr (u i) * SliceSections.sectionAt (u i) (F i) x
   rw [SliceSections.apply,SliceSections.apply,SliceApprox.smooth_apply]

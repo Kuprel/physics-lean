@@ -37,7 +37,7 @@ theorem rows {L : Mat} (h : Frame L) (i j : Fin 4) :
     by_cases hi : i = j
     · subst j
       fin_cases i <;> simp [sign]
-    simp [hi,one_apply]
+    simp [hi,Matrix.one_apply]
   have eq : L * metric * Lᵀ = metric := by
     have u : (metric * Lᵀ * metric) * L = 1 := by
       rw [Matrix.mul_assoc metric,Matrix.mul_assoc metric,h.metric_eq,hM]

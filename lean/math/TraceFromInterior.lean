@@ -20,7 +20,7 @@ theorem Reads.on_word (h : Reads D) (a : Letter n) (w : List (Letter n)) :
       (𝓝 (particleState (a::w))) := by
   apply (Droplet.Multipole.word a w).congr'
   filter_upwards [eventually_gt_atTop 0] with y hy
-  rw [h.ext (calibrated n),channel,measurements,if_pos hy]
+  rw [h.ext (calibrated n),channel,measurements,ite_eq_left hy]
   rfl
 
 theorem Reads.projections (h : Reads D) (a : Letter n) :

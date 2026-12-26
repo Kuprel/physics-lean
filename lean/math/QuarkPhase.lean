@@ -30,7 +30,7 @@ theorem block (hu : Vᴴ * V = 1) (hf : Front V) :
   have h₂ := congrArg (fun M : CKM => M 2 0) (mul_eq_one_comm.mp hu)
   simp only [Matrix.mul_apply,Fin.sum_univ_three,conjTranspose_apply,hf.top_real,
     Matrix.one_apply,show (1 : Index) ≠ 0 by decide,show (2 : Index) ≠ 0 by decide,
-    if_false] at h₁ h₂
+    ite_false] at h₁ h₂
   have h₃ := congrArg (fun M : CKM => M 0 2) (minors hu)
   have h₄ := congrArg (fun M : CKM => M 0 1) (minors hu)
   simp [adjugate_fin_three,hf.side_real] at h₃ h₄
@@ -147,7 +147,7 @@ theorem physical : exampleMatrixᴴ * exampleMatrix = 1 ∧
   refine ⟨?_,h,fun c => ?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [exampleMatrix,Matrix.mul_apply,Fin.sum_univ_three,one_apply] <;>
+      simp [exampleMatrix,Matrix.mul_apply,Fin.sum_univ_three,Matrix.one_apply] <;>
       ring_nf <;> norm_num [Complex.I_sq,map_ofNat]
   · have he := congrArg Complex.im (cp_real c)
     simp [h] at he

@@ -23,7 +23,7 @@ variable {ι : Type} {k : ℕ} {t : ℝ} {ht : Weak t}
 variable [Fintype ι] (A : Model ht)
 
 def multi (b : Fin k → Option ι) {z : ι → ℂ} (p : z ∈ domain ι) :
-    MultilinearMap ℝ (fun _ : Fin k => Spatial) (K A) where
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => Spatial) (K A) where
   toFun f := V A (word b f) z
   map_update_add' := by
     intro _ f i x y

@@ -57,7 +57,7 @@ theorem locally_compact_target : LocallyCompactSpace (↥Helicity.properFrames) 
   let : LocallyCompactSpace Frameˣ :=
     (Units.isClosedEmbedding_embedProduct (α := Frame)).locallyCompactSpace
   let : LocallyCompactSpace (↥timeKeeping) := closed_future.locallyCompactSpace
-  have c : Continuous toMatrix := Units.continuous_val.comp continuous_subtype_val
+  have c : Continuous toMatrix := Units.continuous_val.comp continuous_subtypeVal
   have h : IsClosed (Helicity.properFrames : Set timeKeeping) :=
     isClosed_eq c.matrix_det continuous_const
   exact h.locallyCompactSpace

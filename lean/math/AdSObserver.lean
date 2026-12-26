@@ -34,7 +34,7 @@ include h u p
 
 theorem radial_null : radialMetric s t y 1 (-s.speed (t,y)) = 0 := by
   have a := pos h u (Ioo_subset_Icc_self p)
-  rw [radialMetric,Evolution.speed,neg_sq,mul_pow,← exp_nat_mul]
+  rw [radialMetric,Evolution.speed,neg_sq,mul_pow,← exp_natCast_mul]
   push_cast
   rw [show 2 * -s.δ (t,y) = -2*s.δ (t,y) by ring]
   rw [div_eq_zero_iff]
@@ -44,7 +44,7 @@ theorem radial_null : radialMetric s t y 1 (-s.speed (t,y)) = 0 := by
 
 theorem observer_square : radialMetric s t y 1 0 = -(lapseAt s y t)^2 := by
   have a := pos h u (Ioo_subset_Icc_self p)
-  rw [radialMetric,lapseAt,div_pow,mul_pow,sq_sqrt a.le,← exp_nat_mul]
+  rw [radialMetric,lapseAt,div_pow,mul_pow,sq_sqrt a.le,← exp_natCast_mul]
   push_cast
   rw [show 2 * -s.δ (t,y) = -2*s.δ (t,y) by ring,zero_pow (by decide : 2 ≠ 0),zero_div]
   ring

@@ -55,7 +55,7 @@ theorem selfadjoint (M J : ℕ) (g : ℝ) :
   by_cases e : i = j
   · subst i
     rfl
-  rw [if_neg (Ne.symm e),if_neg e]
+  rw [ite_eq_right (Ne.symm e),ite_eq_right e]
 
 def W (M J : ℕ) (g : ℝ) := extend (rotate (generator M g) (J:ℝ)⁻¹)
 

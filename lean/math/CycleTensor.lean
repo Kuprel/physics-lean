@@ -25,10 +25,10 @@ def second (N : ℕ) : Ring N →ₐ[ℂ] Twin N := Algebra.TensorProduct.includ
 
 def both (f g : Ring N) : Twin N →ₗ[ℂ] ℂ :=
   TensorProduct.lift (LinearMap.mk₂ ℂ (fun p q => pair f p * pair g q)
-    (by intros; simp [pair,add_mul])
-    (by intros; simp [pair,mul_assoc])
-    (by intros; simp [pair,mul_add])
-    (by intros; simp [pair,mul_left_comm]))
+    (by intros; simp [inner_add_right, pair,add_mul])
+    (by intros; simp [inner_smul_right, pair,mul_assoc])
+    (by intros; simp [inner_add_right, pair,mul_add])
+    (by intros; simp [inner_smul_right, pair,mul_left_comm]))
 
 def duplicate (N : ℕ) : Ring N →ₐ[ℂ] Twin N :=
   aeval (fun a => first N (X a) + second N (X a))

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Integration against normalized Euclidean solid angle in dimension three -/
 namespace Theory.SolidAngle
@@ -23,9 +24,9 @@ theorem integrable (f : A) : Integrable f σ :=
 def average : A →ₗ[ℝ] ℝ where
   toFun f := (∫ x, f x ∂σ) / (4*π)
   map_add' f g := by
-    simp only [ContinuousMap.add_apply,integral_add (integrable f) (integrable g),add_div]
+    simp only [add_apply,integral_add (integrable f) (integrable g),add_div]
   map_smul' c f := by
-    simp only [ContinuousMap.smul_apply,integral_const_mul,RingHom.id_apply,smul_eq_mul,mul_div_assoc]
+    simp only [smul_apply,integral_const_mul,RingHom.id_apply,smul_eq_mul,mul_div_assoc]
 
 @[simp] theorem unit : average 1 = 1 := by
   change (∫ _ : S, (1:ℝ) ∂σ) / (4*π) = 1
@@ -37,7 +38,7 @@ def rotate (R : V ≃ₗᵢ[ℝ] V) (x : S) : S :=
   ⟨R x.val,by rw [mem_sphere,dist_zero_right,R.norm_map,norm]⟩
 
 theorem measurable (R : V ≃ₗᵢ[ℝ] V) : Measurable (rotate R) :=
-  (R.continuous.measurable.comp measurable_subtype_coe).subtype_mk
+  (R.continuous.measurable.comp measurable_subtypeVal).subtype_mk
 
 theorem invariant (R : V ≃ₗᵢ[ℝ] V) : σ.map (rotate R) = σ := by
   have cone (s : Set S) :
@@ -76,7 +77,7 @@ theorem length : ∑ i, n i ^ 2 = 1 := by
   ext x
   have h := EuclideanSpace.real_norm_sq_eq x.val
   rw [norm,one_pow] at h
-  simpa [ContinuousMap.sum_apply,n_apply] using h.symm
+  simpa [sum_apply,n_apply] using h.symm
 
 theorem equal_moment (k : ℕ) (v w : V) (he : ‖v‖ = ‖w‖) :
     average (lin v ^ k) = average (lin w ^ k) := by
@@ -89,7 +90,7 @@ theorem equal_moment (k : ℕ) (v w : V) (he : ‖v‖ = ‖w‖) :
   apply congrArg (fun z : ℝ => z / (4*π))
   rw [h]
   refine integral_congr_ae (ae_of_all _ fun x => ?_)
-  simp only [ContinuousMap.pow_apply]
+  simp only [pow_apply]
   change ⟪v,x.val⟫^k = ⟪w,R x.val⟫^k
   rw [← hr, R.inner_map_map]
 

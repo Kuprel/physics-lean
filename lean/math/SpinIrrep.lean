@@ -89,11 +89,11 @@ theorem cyclic {D : Little k →* Module.End ℂ V} (simple : Simple D) : Cyclic
         rw [map_smul,inner_smul_right,hx,mul_zero] }
   have stable : ∀ g, ∀ x ∈ T, D g x ∈ T := by
     intro g x hx h
-    simpa only [map_mul,Module.End.mul_apply] using hx (h*g)
+    simpa only [map_mul,mul_apply_eq_comp] using hx (h*g)
   have top := (simple T stable).resolve_left (T.ne_bot_iff.mpr ⟨w,orth,hw⟩)
   have mem : v ∈ T := top.symm ▸ Submodule.mem_top
   have e := mem (1 : Little k)
-  rw [map_one,Module.End.one_apply] at e
+  rw [map_one,one_apply_eq_self] at e
   exact inner_self_eq_zero.mp e
 
 theorem scalar_simple {D : Little k →* Module.End ℂ ℂ} : Simple D := by

@@ -22,7 +22,7 @@ variable {G : YM.Gauge} {g : GaugeGroup}
 variable {x : YM.Points 2}
 
 def singletonMap (G : Gauge) :
-    MultilinearMap ℂ (fun _ : Fin 1 => WickPol G) ℂ →ₗ[ℂ] (WickPol G →ₗ[ℂ] ℂ) where
+    MultilinearMap (RingHom.id ℂ) (fun _ : Fin 1 => WickPol G) ℂ →ₗ[ℂ] (WickPol G →ₗ[ℂ] ℂ) where
   toFun f := f.toLinearMap 0 0
   map_add' _ _ := by ext; rfl
   map_smul' _ _ := by ext; rfl
@@ -94,20 +94,20 @@ theorem curl_square :
   by_cases h : a=i
   · subst i
     simp [mul_comm (_ : ℝ)]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   by_cases d : a=b
   · subst b
     by_cases e : j=i
     · subst j
-      simp only [if_true,if_neg h,if_neg (Ne.symm h)]
+      simp only [ite_true,ite_eq_right h,ite_eq_right (Ne.symm h)]
       split_ifs <;> norm_num
     simp [Ne.symm h,Ne.symm e,e]
-  rw [if_neg d]
+  rw [ite_eq_right d]
   by_cases e : i=b
   · subst b
     by_cases f : j=a
     · subst j
-      simp only [if_true,if_neg h,if_neg (Ne.symm h),and_self]
+      simp only [ite_true,ite_eq_right h,ite_eq_right (Ne.symm h),and_self]
       split_ifs <;> norm_num
     simp [f,Ne.symm f,h]
   simp [e,d]
@@ -134,7 +134,7 @@ theorem joint_sheet (h : x ∈ conf _) (e : x 0 - x 1 = basis k) :
     simp only [ite_true,f,Finset.sum_sub_distrib]
     simp [YM.Axis]
     norm_num
-  simp only [if_neg p, ite_and]
+  simp only [ite_eq_right p, ite_and]
   have g (i : YM.Axis) : (∑ j : YM.Axis, if a=i then (0:ℂ) else
       if i=b then (if j=a then 1 else 0) else 0) = if i=b then 1 else 0 := by
     by_cases d : i=b

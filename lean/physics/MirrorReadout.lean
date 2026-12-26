@@ -24,7 +24,7 @@ theorem match_wave (v : W) (n : ℤ)
   constructor
   · apply outputs same records gap trials compare
     intro u x
-    rw [MeasuredFrames.turn,map_mul,Module.End.mul_apply,massless_sign,map_smul]
+    rw [MeasuredFrames.turn,map_mul,mul_apply_eq_comp,massless_sign,map_smul]
     rw [show -(2*n) = 2*(-n) by ring,_root_.zpow_mul]
     simp
   · intro t

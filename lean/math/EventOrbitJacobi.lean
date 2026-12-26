@@ -42,7 +42,7 @@ theorem contract_pair (t : ℝ) (p q : V) (c d : Fin 4) :
   have e (b : Fin 4) : (∑ a, C.lower p a * C.rm t c d a b) =
       sectional C.m C.r⁻¹ c d * (C.lower p c * C.g d b - C.lower p d * C.g c b) := by
     simp only [C.rm_eq,← mul_assoc,mul_sub,mul_ite,mul_zero,Finset.sum_sub_distrib,
-      Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      Finset.sum_ite_eq',Finset.mem_univ,ite_true]
     ring
   simp only [e]
   simp only [lower,Matrix.mulVec,dotProduct,Finset.mul_sum,Finset.sum_sub_distrib,mul_sub]

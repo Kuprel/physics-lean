@@ -26,9 +26,9 @@ variable {N q m : ℕ}
 
 theorem state_apply (h : m ≤ N) (v : Orbital N) :
     state N m v = (-1:ℂ)^m * m.factorial * v ⟨m,Nat.lt_succ_of_le h⟩ := by
-  rw [state,dif_pos h,LinearMap.smul_apply,cofactor_one,smul_eq_mul]
+  rw [state,dite_eq_left h,LinearMap.smul_apply,cofactor_one,smul_eq_mul]
 
-theorem outside (h : N < m) : state N m = 0 := by rw [state,dif_neg h.not_ge]
+theorem outside (h : N < m) : state N m = 0 := by rw [state,dite_eq_right h.not_ge]
 
 theorem lower_apply (q : ℕ) (v : Orbital N) (i : Level N) :
     (lower N q *ᵥ v) i = if h : i.val+q ≤ N then
@@ -58,7 +58,7 @@ theorem pull (N m q : ℕ) (v : Orbital N) :
   by_cases h : m ≤ N
   · rw [state_apply h,lower_apply]
     by_cases b : m+q ≤ N
-    · rw [dif_pos b,state_apply b,pow_add]
+    · rw [dite_eq_left b,state_apply b,pow_add]
       have e : (m.factorial:ℂ) * (m+q).descFactorial q = (↑(m+q).factorial:ℂ) := by
         exact_mod_cast (show m.factorial * (m+q).descFactorial q = (m+q).factorial by
           simpa using Nat.factorial_mul_descFactorial (show q ≤ m+q by omega))
@@ -66,7 +66,7 @@ theorem pull (N m q : ℕ) (v : Orbital N) :
       have t : (-1:ℂ)^q * (-1)^q = 1 := by rw [← mul_pow]; simp
       linear_combination -((-1:ℂ)^m * m.factorial * (m+q).descFactorial q *
         v ⟨m+q,Nat.lt_succ_of_le b⟩) * t
-    rw [dif_neg b,outside (by omega : N < m+q)]
+    rw [dite_eq_right b,outside (by omega : N < m+q)]
     simp
   rw [outside (not_le.mp h),outside (by omega : N < m+q)]
   simp
@@ -94,7 +94,7 @@ theorem jump_zero (N : ℕ) (v : Hole N) : jump N 0 v = (N:ℂ) • v := by
 theorem shift_state (N m r : ℕ) : (jump N 1 ^ r) (state N m) = state N (m+r) := by
   induction r with
   | zero => simp
-  | succ r ih => rw [pow_succ',Module.End.mul_apply,ih,jump_one,Nat.add_assoc]
+  | succ r ih => rw [pow_succ',mul_apply_eq_comp,ih,jump_one,Nat.add_assoc]
 
 end
 end Theory.Droplet.Vacancy

@@ -150,10 +150,9 @@ theorem sum_sectors {f : Configuration X → ℝ≥0∞} (h : Measurable f) :
 theorem square_sum {f : Configuration X → ℂ} (h : Measurable f) :
     MemLp f 2 (space μ) ↔
       (∑' n : ℕ, ∫⁻ x, ‖f (pack n x)‖ₑ ^ 2 ∂sector μ n) < ∞ := by
-  rw [MemLp,and_iff_right h.aestronglyMeasurable,
-    eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num)]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) h.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofNat,ENNReal.rpow_two]
-  rw [sum_sectors μ (h.enorm.pow_const (2 : ℕ))]
+  rw [sum_sectors μ (h.eNorm.pow_const (2 : ℕ))]
 
 def empty (X : Type*) : Set (Configuration X) := {z | number z = 0}
 

@@ -174,8 +174,8 @@ theorem path_mirror (v : Axis → ℤ) (n : ℕ) (x : Cell → G) :
   | succ n ih =>
     have s : facing (v + n • unit 1,1) = (turned (v + (n+1) • unit 1),1) := by
       refine Prod.ext ?_ rfl
-      rw [facing_site,if_pos rfl,succ_nsmul,add_assoc]
-    rw [path,ih,mirror_apply,if_pos rfl,s,path_head,mul_inv_rev,succ_nsmul,← add_assoc,
+      rw [facing_site,ite_eq_left rfl,succ_nsmul,add_assoc]
+    rw [path,ih,mirror_apply,ite_eq_left rfl,s,path_head,mul_inv_rev,succ_nsmul,← add_assoc,
       turned_step]
 
 /-- The reflection of a loop is a loop with the opposite orientation. -/
@@ -262,8 +262,8 @@ theorem Handle.flat {Q : Colour (G × G) J} {d : Axis → ℤ} {E : Finset Cell}
     fun z => by rw [eu,one]
   have half : u ∈ WilsonRail.Half (Frob J) :=
     ⟨∅,fun e he => absurd he (Finset.notMem_empty e),fun x y _ => (eu x).trans (eu y).symm⟩
-  have b := g.uniform Fr (I := 0) (by rw [pow_zero,Module.End.one_apply]; exact half) n
-  rw [Nat.add_zero,pow_zero,Module.End.one_apply,h.pr_lead a f] at b
+  have b := g.uniform Fr (I := 0) (by rw [pow_zero,one_apply_eq_self]; exact half) n
+  rw [Nat.add_zero,pow_zero,one_apply_eq_self,h.pr_lead a f] at b
   have start : pr P (Frob J) u u ≤ Fintype.card J := by
     rw [pr_apply]
     refine (integral_mono (g := fun _ => (Fintype.card J : ℝ)) (whole_int _
@@ -274,7 +274,7 @@ theorem Handle.flat {Q : Colour (G × G) J} {d : Axis → ℤ} {E : Finset Cell}
     simp [toMat_ofMat]
   have b' := b.trans (mul_le_mul_of_nonneg_left start (pow_nonneg (Real.exp_pos _).le _))
   have e : Real.exp (-(σ*(2*T+1)/2))^(2*n) = Real.exp (-(σ*(2*T+1)*n)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -391,7 +391,7 @@ theorem clusters_ergodic {P : Measure (Cell → G)} [IsProbabilityMeasure P]
   have mean : c = ∫ x, g x ∂P := by
     have a := weak 1
     rw [value] at a
-    simp only [ContinuousMap.one_apply,one_mul,integral_const,smul_eq_mul,mul_one,
+    simp only [one_apply,one_mul,integral_const,smul_eq_mul,mul_one,
       probReal_univ] at a
     refine tendsto_nhds_unique a (tendsto_const_nhds.congr' ?_)
     filter_upwards [eventually_ge_atTop 1] with n hn

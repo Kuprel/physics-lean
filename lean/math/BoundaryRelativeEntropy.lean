@@ -63,7 +63,7 @@ theorem tests_complete [Nonempty K] (W : J → Matrix K K ℂ)
     next hn =>
       apply QuantumCode.sum_sq (f := fun l => W l i j) _ k
       have t := congrArg (fun R : Matrix K K ℂ => R i i) (h (some j))
-      simpa [probe,evolve,Matrix.sum_apply,mul_apply,single_apply,ite_and,hn,
+      simpa [probe,evolve,Matrix.sum_apply,Matrix.mul_apply,single_apply,ite_and,hn,
         Ne.symm hn,eq_comm] using t
   have e (ρ : Matrix K K ℂ) (i j : K) :
       evolve W ρ i j = (∑ k, W k i i * star (W k j j)) * ρ i j := by

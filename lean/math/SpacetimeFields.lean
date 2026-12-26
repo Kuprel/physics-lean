@@ -124,7 +124,7 @@ theorem sign (involution : ∀ i, φ.adj (φ.adj i) = i)
       inner ℂ (φ.X (φ.adj j) f φ.Ω) (φ.X k g φ.Ω) =
         z * inner ℂ (φ.X (φ.adj k) g φ.Ω) (φ.X j f φ.Ω) := by
     have hx := congrArg (fun A : Module.End ℂ H => inner ℂ φ.Ω (A φ.Ω)) (hl j k f g h)
-    simpa only [Module.End.mul_apply,LinearMap.smul_apply,inner_smul_right,
+    simpa only [mul_apply_eq_comp,LinearMap.smul_apply,inner_smul_right,
       φ.adjoint,hf,hg] using hx
   have hz := SpacelikeBoundary.exchange P.J (φ.S i) T (signal φ hl i v hv) z
     (tendsto_nhds_unique h₁ ((h₂.const_mul z).congr' (Eventually.of_forall fun k => by

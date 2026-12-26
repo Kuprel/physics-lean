@@ -24,9 +24,9 @@ variable [Extra] {G : Type} [Group G]
 /-- The configuration with the time links replaced by 1. -/
 def quiet (z : Cell → G) (e : Cell) : G := if e.2 = 0 then 1 else z e
 
-theorem quiet_time (z : Cell → G) {e : Cell} (h : e.2 = 0) : quiet z e = 1 := if_pos h
+theorem quiet_time (z : Cell → G) {e : Cell} (h : e.2 = 0) : quiet z e = 1 := ite_eq_left h
 
-theorem quiet_space (z : Cell → G) {e : Cell} (h : e.2 ≠ 0) : quiet z e = z e := if_neg h
+theorem quiet_space (z : Cell → G) {e : Cell} (h : e.2 ≠ 0) : quiet z e = z e := ite_eq_right h
 
 theorem quiet_quiet (z : Cell → G) : quiet (quiet z) = quiet z := by
   funext e
@@ -181,7 +181,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.quiet_congr [IsProbabilityMeasure P] (h
   refine integral_eq_zero_of_ae ?_
   filter_upwards [axial_quiet P] with z hz
   have q : (φ - ψ) (reflectAlong 1 z) = 0 := by
-    rw [← hz,← quiet_along,ContinuousMap.sub_apply,e,sub_self]
+    rw [← hz,← quiet_along,sub_apply,e,sub_self]
   rw [q,zero_mul,zero_mul]
   rfl
 
@@ -194,7 +194,7 @@ theorem heat_heat (e : Cell) (φ : C(Cell → G,ℝ)) (z : Cell → G) :
   have j := heat_int R β ν e z (f := fun _ => 1) continuous_const
   simp only [mul_one] at j
   rw [heat_apply]
-  simp only [ContinuousMap.sub_apply,k,mul_sub]
+  simp only [sub_apply,k,mul_sub]
   rw [integral_sub i (j.mul_const _),integral_mul_const,sub_div,
     mul_div_cancel_left₀ _ (heat_mass R β ν e z).ne',heat_apply,sub_self]
 
@@ -250,7 +250,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.heat_null [IsProbabilityMeasure P] (h :
   have key := h.axial_heat (e := e') he uses
   have zero (z' : Cell → G) : heat R β ν e' (F*H) z' = 0 := by
     have k : heat R β ν e' H z' = 0 := (heat_moved R β ν σ e g z').symm.trans (z _)
-    rw [heat_mul R β ν e' F H still,ContinuousMap.mul_apply,k,mul_zero]
+    rw [heat_mul R β ν e' F H still,mul_apply,k,mul_zero]
   simp only [zero,integral_zero] at key
   rw [key]
   refine integral_congr_ae (Eventually.of_forall fun z => ?_)

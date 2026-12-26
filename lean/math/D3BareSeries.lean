@@ -53,7 +53,7 @@ theorem bare_origin (q : ℕ) : bareSeries q 0 = q := by
 
 theorem bare_eq (d : 0 < q) (h : q ≤ N) :
     bare N q / (N:ℝ)^q = bareSeries q (N:ℝ)⁻¹ := by
-  rw [bare,if_neg d.ne',sum_Ico_eq_sum_range,Nat.sub_sub_self h,sum_div,bareSeries]
+  rw [bare,ite_eq_right d.ne',sum_Ico_eq_sum_range,Nat.sub_sub_self h,sum_div,bareSeries]
   apply sum_congr rfl
   intro i hi
   have v := mem_range.mp hi

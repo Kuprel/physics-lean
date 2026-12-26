@@ -60,9 +60,7 @@ theorem commute (h : Smooth f) : dt (dx f) = dx (dt f) := by
     fderiv_clm_apply hd (differentiableAt_const _),fderiv_const_apply]
   simp only [add_apply,ContinuousLinearMap.comp_apply,
     zero_apply,map_zero,zero_add,ContinuousLinearMap.flip_apply]
-  exact (h.contDiffAt.isSymmSndFDerivAt (by
-    simp
-    exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))).eq _ _
+  exact (h.contDiffAt.isSymmSndFDerivAt (by simp)).eq _ _
 
 variable (s : Evolution)
 

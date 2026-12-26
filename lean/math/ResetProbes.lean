@@ -20,7 +20,7 @@ def asVec (k : ℝ → ℂ) : H :=
 
 theorem asVec_ae {k : ℝ → ℂ} (hk : MemLp k 2 volume) :
     ⇑(asVec k) =ᵐ[volume] k := by
-  rw [asVec,dif_pos hk]
+  rw [asVec,dite_eq_left hk]
   exact hk.coeFn_toLp
 
 def coeff (a s : ℝ) : ℂ := ((2*π:ℝ):ℂ) * (a + s * Complex.I)

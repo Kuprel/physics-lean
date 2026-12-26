@@ -28,6 +28,7 @@ import physics.SliceReadings
 import physics.SurfaceReadings
 import physics.WeakReadings
 import physics.WedgeReadings
+import math.AxiomScan
 
 /-!
 # Audit the experiment-based derivations together
@@ -163,6 +164,7 @@ run_cmd do
       ``Theory.ArrayReadings.detector_family])]
   unless groups.size == 22 do throwError "Expected 22 experiment groups"
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut keys : Array String := #[]
   let mut seen : NameSet := {}
   let mut modules : NameSet := {}
@@ -182,7 +184,7 @@ run_cmd do
       if (env.getModuleIdx? other).isSome then modules := modules.insert other
       unless (env.find? n).any (fun info => info.isTheorem) do
         throwError "{key} has no theorem named {n}"
-      for a in ← collectAxioms n do
+      for a in ← axiomsOf n do
         unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
           throwError "{key} uses unexpected axiom {a} via {n}"
       count := count + 1
@@ -234,7 +236,7 @@ run_cmd do
     | .axiomInfo _ => throwError "Unexpected axiom declaration {name}"
     | _ => pure ()
   for n in extra do
-    for a in ← collectAxioms n do
+    for a in ← axiomsOf n do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "Unexpected axiom {a} via {n}"
   logInfo m!"Checked {extra.size} additional theorem declarations"

@@ -50,7 +50,7 @@ theorem test (n : ℕ) (i : Fin (size n)) : diagonal L b n i ∈ (O₀ (size n))
       intro z hz
       refine (step D X b read n a c z).trans ?_
       rw [value z hz]
-      simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
       exact (JointOutcomes.diagonal L _ _ _ _ z (true,true)).symm
     rw [eq]
     exact hp
@@ -80,7 +80,7 @@ theorem last_test (n : ℕ) :
     (fun k => if k = (true,true) then 1 else 0) (by intro; split <;> simp)
   refine ⟨p,hp,fun z hz => ?_⟩
   refine (value _ hz).trans ?_
-  simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   exact (JointOutcomes.diagonal L _ _ _ _ z (true,true)).trans
     (block_trace D X b read (fun k => (available (size k) (Nat.one_le_pow _ _ (by decide))).1)
       n 0 z).symm

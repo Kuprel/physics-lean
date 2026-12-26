@@ -54,7 +54,7 @@ theorem resolved : Resolved := by
     exists_contDiff_tsupport_subset (n := 1) (Ioo_mem_nhds haz hzb)
   have hn : 0 ≤ g := fun x => (hr (Set.mem_range_self x)).1
   let I := ∫ x : ℝ, g x
-  have hi : 0 < I := hd.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  have hi : 0 < I := hd.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
     hc hn (show g z ≠ 0 by rw [hz]; exact one_ne_zero)
   let f : ℝ → ℂ := fun x => (Real.sqrt (g x / I) : ℂ)
   have hs : tsupport f ⊆ tsupport g := by
@@ -66,8 +66,8 @@ theorem resolved : Resolved := by
     exact hx (by simp [f, he])
   have hp : tsupport f ⊆ Set.Ioo a b := hs.trans hg
   let u : Packet := fun m => if m = q then f else 0
-  have hq : u q = f := if_pos rfl
-  have hm : ∀ m, m ≠ q → u m = 0 := fun m h => if_neg h
+  have hq : u q = f := ite_eq_left rfl
+  have hm : ∀ m, m ≠ q → u m = 0 := fun m h => ite_eq_right h
   refine ⟨u, ⟨(Set.finite_singleton q).subset ?_, ?_⟩, hm, hq.symm ▸ hp, ?_⟩
   · intro m h
     by_contra hne
@@ -393,10 +393,10 @@ theorem Scattering.matches (h : O.Scattering D ψ u r ε B error size N)
   · let q : Mode := ⟨s,l,hl,⟨0, by omega⟩⟩
     obtain ⟨hv,ht,hc⟩ := h q ω hw hx
     have hs := creation_limit (B.wave s l (r * ω) ⟨hl,hx⟩) hv hx O.late
-    rw [B.stationary_eq, Bath.Γ, dif_pos (And.intro hl hx)]
+    rw [B.stationary_eq, Bath.Γ, dite_eq_left (And.intro hl hx)]
     exact hc.counts ht hs
   · have hz : ¬ (s.minimum ≤ l ∧ 0 < r * ω) := fun hh => hl hh.1
-    rw [hf.excluded s l (lt_of_not_ge hl) ω hw, Bath.stationary, dif_neg hz,
+    rw [hf.excluded s l (lt_of_not_ge hl) ω hw, Bath.stationary, dite_eq_right hz,
       sub_zero, abs_zero]
     exact mul_nonneg he (ha.positive s l _ hx)
 

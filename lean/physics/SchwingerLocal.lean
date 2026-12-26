@@ -170,7 +170,7 @@ theorem probes : Probes ht := by
   have g : ∀ᶠ r : ℝ in 𝓝[>] 0, Quantitative ht x γ r (b r) := by
     filter_upwards [q] with r hr
     unfold b
-    rw [dif_pos hr]
+    rw [dite_eq_left hr]
     exact hr.choose_spec
   exact ⟨x,h,s,γ,v,b,g,fun _ c => concentration ht g c⟩
 

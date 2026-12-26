@@ -124,8 +124,8 @@ This applies at every capacity of at least two levels. -/
 theorem extra_obstruction (hk : 2 ≤ k) (Q : Complete (family (k+1)) (k+1))
     (face : A16 (extraAt k k) (extraAt k (k+1)) (Q.p 0) j) :
     ¬ A18 (extraAt k k) (extraAt k (k+1)) j ∧ A19 (extraAt k k) (extraAt k (k+1)) j := by
-  have big : extraAt k (k+1) = family (k+1) := if_neg (Nat.succ_ne_self k)
-  have atK : extraAt k k = unrestricted k := if_pos rfl
+  have big : extraAt k (k+1) = family (k+1) := ite_eq_right (Nat.succ_ne_self k)
+  have atK : extraAt k k = unrestricted k := ite_eq_left rfl
   rw [big,atK] at face ⊢
   have model := of_readout (by omega) Q face
   let _ : Nontrivial (Fin k) := Fin.nontrivial_iff_two_le.mpr hk

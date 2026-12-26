@@ -61,7 +61,7 @@ theorem covariance {p : D → ℝ} (hs : ∑ x, p x = 1) {n : ℕ} (i j : Fin n)
       by_cases ha : i = a <;> simp [f,ha,spread,sq,hs]
     simp_rw [h₁]
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.prod_eq_zero (Finset.mem_univ i)
     simp [f,Ne.symm h,mean_zero hs]
 

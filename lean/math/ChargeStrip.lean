@@ -36,7 +36,7 @@ theorem response_bound (h : ∀ᵐ p ∂ν, future p) (q : 0 ≤ r) (t : ℝ) (u
 theorem response_analytic (h : ∀ᵐ p ∂ν, future p) (q : 0 ≤ r) (t : ℝ)
     (u : z.im ∈ Ioo 0 π) : DifferentiableAt ℂ (response ν r t) z := by
   let F (w : ℂ) (p : V) := if future p then wave r t w p else 0
-  have g (w : ℂ) : F w =ᵐ[ν] wave r t w := h.mono fun _ e => if_pos e
+  have g (w : ℂ) : F w =ᵐ[ν] wave r t w := h.mono fun _ e => ite_eq_left e
   have y : response ν r t = fun w => ∫ p, F w p ∂ν :=
     funext fun w => integral_congr_ae (g w).symm
   rw [y]
@@ -47,9 +47,9 @@ theorem response_analytic (h : ∀ᵐ p ∂ν, future p) (q : 0 ≤ r) (t : ℝ)
       (integrable_const (2:ℝ)) ?_
   · intro p w _
     by_cases e : future p
-    · simp only [F,if_pos e]
+    · simp only [F,ite_eq_left e]
       exact (wave_derivative _ _ _ _).differentiableAt
-    simp only [F,if_neg e]
+    simp only [F,ite_eq_right e]
     exact differentiableAt_const _
   intro p w a
   unfold F

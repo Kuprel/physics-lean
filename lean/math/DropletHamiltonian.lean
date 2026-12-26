@@ -46,7 +46,7 @@ theorem mode_square (hq : 0 < q) (x y : ℝ) :
   have b : Continuous (fun t => wave q x y t*wave q x y t) := c.mul c
   rw [funext e,integral_add (g := fun t => 2*wave q x y t + wave q x y t*wave q x y t) intervalIntegrable_const
     (Continuous.intervalIntegrable (d.add b) _ _),integral_add (d.intervalIntegrable _ _)
-    (b.intervalIntegrable _ _),integral_const_mul,wave_mean hq,orthogonal hq,if_pos rfl,
+    (b.intervalIntegrable _ _),integral_const_mul,wave_mean hq,orthogonal hq,ite_eq_left rfl,
     intervalIntegral.integral_const,smul_eq_mul]
   ring
 

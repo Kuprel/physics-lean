@@ -54,7 +54,7 @@ theorem frame_exists [Nonempty N] : ∃ (o : N × N) (Q : Matrix (N × N) (N × 
       split_ifs <;> simp [mul_comm]
     simp only [e]
     rw [← Finset.mul_sum,Fintype.sum_prod_type]
-    simp only [Finset.sum_ite_eq,Finset.mem_univ,if_true,Finset.sum_const,Finset.card_univ,
+    simp only [Finset.sum_ite_eq,Finset.mem_univ,ite_true,Finset.sum_const,Finset.card_univ,
       nsmul_eq_mul,mul_one,cc]
     push_cast
     exact inv_mul_cancel₀ (by exact_mod_cast n0.ne')
@@ -200,7 +200,7 @@ def adjoint [IsTopologicalGroup G] : Colour G (Gluon N) where
       map_mul' := fun g h => by
         ext i j
         rw [spun_mul,Matrix.submatrix_apply,Matrix.mul_apply,Matrix.mul_apply,
-          Fintype.sum_eq_add_sum_subtype_ne _ (unitIndex N),spun_column,if_neg i.2,zero_mul,
+          Fintype.sum_eq_add_sum_subtype_ne _ (unitIndex N),spun_column,ite_eq_right i.2,zero_mul,
           zero_add]
         rfl }
   cont := by
@@ -225,7 +225,7 @@ theorem adjoint_trace [IsTopologicalGroup G] (g : G) :
     rw [spun,Matrix.trace_mul_comm,← Matrix.mul_assoc,basis_unitary',Matrix.one_mul,spin_trace]
   have b : (spun R g).trace = 1 + ((adjoint R).ρ g).trace := by
     rw [Matrix.trace,Fintype.sum_eq_add_sum_subtype_ne _ (unitIndex N),Matrix.diag_apply,
-      spun_column,if_pos rfl]
+      spun_column,ite_eq_left rfl]
     rfl
   rw [b] at a
   have c := congrArg Complex.re a
@@ -247,7 +247,7 @@ theorem tint_turn [IsTopologicalGroup G] (h g : G) :
   ext i j
   change ((basisMatrix N)ᴴ *ᵥ flat (R.ρ (h*g*h⁻¹))) i.1 = _
   rw [a,Matrix.mul_apply,Matrix.mulVec,dotProduct,
-    Fintype.sum_eq_add_sum_subtype_ne _ (unitIndex N),spun_column,if_neg i.2,zero_mul,zero_add]
+    Fintype.sum_eq_add_sum_subtype_ne _ (unitIndex N),spun_column,ite_eq_right i.2,zero_mul,zero_add]
   rfl
 
 theorem tint_live [Nontrivial N] {g : G} (hg : ∀ c : ℂ, R.ρ g ≠ c • 1) : tint R g ≠ 0 := by

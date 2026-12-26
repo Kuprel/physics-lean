@@ -73,7 +73,7 @@ theorem support (hρ : ρ.PosSemidef) : Supported ρ (evolve P ρ) := by
   rw [supported_iff_kernel hρ (evolve_pos P hρ)]
   intro v hv
   have z (i : I) : ρ *ᵥ (P i *ᵥ v) = 0 := by
-    apply (hρ.dotProduct_mulVec_zero_iff _).mp
+    apply hρ.dotProduct_mulVec_zero_iff.mp
     rw [star_mulVec,(h.hermitian i).eq,← dotProduct_mulVec,mulVec_mulVec,mulVec_mulVec,
       ← block h,← mulVec_mulVec,hv,mulVec_zero,dotProduct_zero]
   have a := congrArg (fun A : Matrix N N ℂ => ρ *ᵥ (A *ᵥ v)) h.complete

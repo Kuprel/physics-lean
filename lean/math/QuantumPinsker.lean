@@ -42,7 +42,7 @@ theorem scan_eq (U : Matrix.unitaryGroup N ℂ) (hp : ρ.PosSemidef) :
   rw [Finset.sum_eq_single i]
   · by_cases h : i = j
     · subst j
-      rw [mul_single_apply_same,single_mul_apply_same,if_pos rfl,one_mul,mul_one]
+      rw [mul_single_apply_same,single_mul_apply_same,ite_eq_left rfl,one_mul,mul_one]
     · simp [Matrix.mul_apply,single_apply,h]
   · intro k _ hk
     simp [Matrix.mul_apply,single_apply,hk]

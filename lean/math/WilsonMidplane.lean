@@ -42,10 +42,10 @@ def midway (x : Link L → G) : Link L → G := fun e =>
   if e.2 = 0 then (x (back e.1,0))⁻¹ else x (back e.1 + side L 0,e.2)
 
 theorem midway_time (x : Link L → G) (s : Site L) : midway x (s,0) = (x (back s,0))⁻¹ :=
-  if_pos rfl
+  ite_eq_left rfl
 
 theorem midway_space (x : Link L → G) (s : Site L) {i : Axis} (h : i ≠ 0) :
-    midway x (s,i) = x (back s + side L 0,i) := if_neg h
+    midway x (s,i) = x (back s + side L 0,i) := ite_eq_right h
 
 /-- This is the reflection in a plane of sites followed by one step in time. -/
 theorem midway_mirror (x : Link L → G) :
@@ -88,10 +88,10 @@ def glue (H : ℕ) (x y : Link L → G) : Link L → G := fun e =>
 
 theorem glue_time (H : ℕ) (x y : Link L → G) (s : Site L) : glue H x y (s,0) =
     if height s = 0 then y (s,0) * x (s,0) else if height s < H then x (s,0)
-      else if height s = H then x (s,0) * y (s,0) else y (s,0) := if_pos rfl
+      else if height s = H then x (s,0) * y (s,0) else y (s,0) := ite_eq_left rfl
 
 theorem glue_space (H : ℕ) (x y : Link L → G) (s : Site L) {i : Axis} (h : i ≠ 0) :
-    glue H x y (s,i) = if 1 ≤ height s ∧ height s ≤ H then x (s,i) else y (s,i) := if_neg h
+    glue H x y (s,i) = if 1 ≤ height s ∧ height s ≤ H then x (s,i) else y (s,i) := ite_eq_right h
 
 /-- The first configuration is seen on the upper side. -/
 theorem glue_upper {H : ℕ} (x y : Link L → G) {e : Link L} (h : Upper H e) :
@@ -99,10 +99,10 @@ theorem glue_upper {H : ℕ} (x y : Link L → G) {e : Link L} (h : Upper H e) :
   obtain ⟨s,i⟩ := e
   by_cases k : i = 0
   · subst k
-    simp only [Upper,if_true] at h
-    rw [glue_time,if_neg (by omega),if_pos h.2]
-  simp only [Upper,if_neg k] at h
-  rw [glue_space _ _ _ _ k,if_pos h]
+    simp only [Upper,ite_true] at h
+    rw [glue_time,ite_eq_right (by omega),ite_eq_left h.2]
+  simp only [Upper,ite_eq_right k] at h
+  rw [glue_space _ _ _ _ k,ite_eq_left h]
 
 variable [NeZero L] {H : ℕ}
 
@@ -119,14 +119,14 @@ theorem glue_midway (hL : L = 2*H) (x y : Link L → G) {e : Link L} (h : Upper 
   have b := height_back s
   by_cases k : i = 0
   · subst k
-    simp only [Upper,if_true] at h
-    rw [if_neg (by omega)] at b
-    rw [midway_time,glue_time,if_neg (by omega),if_neg (by omega),if_neg (by omega),
+    simp only [Upper,ite_true] at h
+    rw [ite_eq_right (by omega)] at b
+    rw [midway_time,glue_time,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
       midway_time,back,back,turn_turn,inv_inv]
-  simp only [Upper,if_neg k] at h
-  rw [if_neg (by omega)] at b
+  simp only [Upper,ite_eq_right k] at h
+  rw [ite_eq_right (by omega)] at b
   have c := height_step hL (back s)
-  rw [midway_space _ _ k,glue_space _ _ _ _ k,if_neg (by omega),midway_space _ _ k,back_step,
+  rw [midway_space _ _ k,glue_space _ _ _ _ k,ite_eq_right (by omega),midway_space _ _ k,back_step,
     back,back,turn_turn]
 
 /-! ## Plaquettes -/
@@ -164,14 +164,14 @@ def opposite (L : ℕ) : Site L × Plane ≃ Site L × Plane where
   left_inv p := by
     refine Prod.ext ?_ rfl
     by_cases h : p.2.val.1 = 0
-    · simp only [if_pos h,back,turn_turn]
-    simp only [if_neg h,back_step]
+    · simp only [ite_eq_left h,back,turn_turn]
+    simp only [ite_eq_right h,back_step]
     exact turn_turn 1 p.1
   right_inv p := by
     refine Prod.ext ?_ rfl
     by_cases h : p.2.val.1 = 0
-    · simp only [if_pos h,back,turn_turn]
-    simp only [if_neg h,back_step]
+    · simp only [ite_eq_left h,back,turn_turn]
+    simp only [ite_eq_right h,back_step]
     exact turn_turn 1 p.1
 
 theorem below_opposite (hL : L = 2*H) (p : Site L × Plane) :
@@ -180,9 +180,9 @@ theorem below_opposite (hL : L = 2*H) (p : Site L × Plane) :
   have b := height_back p.1
   have c := height_step hL (back p.1)
   by_cases h : p.2.val.1 = 0
-  · simp only [Below,Above,opposite,Equiv.coe_fn_mk,if_pos h]
+  · simp only [Below,Above,opposite,Equiv.coe_fn_mk,ite_eq_left h]
     split_ifs at b <;> omega
-  simp only [Below,Above,opposite,Equiv.coe_fn_mk,if_neg h]
+  simp only [Below,Above,opposite,Equiv.coe_fn_mk,ite_eq_right h]
   split_ifs at b <;> omega
 
 end
@@ -207,7 +207,7 @@ theorem midway_face (x : Link L → G) (p : Site L × Plane) :
       back,back,turn_side 1 s hj]
     exact trace_rotate R _ _ _ _
   have e : opposite L (s,⟨(i,j),h⟩) = (back s + side L 0,⟨(i,j),h⟩) :=
-    Prod.ext (if_neg hi) rfl
+    Prod.ext (ite_eq_right hi) rfl
   rw [e]
   change R.trace (midway x (s,i) * (midway x (s + side L i,j) *
       ((midway x (s + side L j,i))⁻¹ * (midway x (s,j))⁻¹))) =
@@ -264,39 +264,39 @@ theorem glue_face (hL : L = 2*H) (x y : Link L → G) (p : Site L × Plane) :
         fixed_site hL _ (Or.inl (sj.trans z)) apart
       have w (v : Link L → G) : wing H v (s,⟨(0,j),h⟩) =
           v (s,0) * v (s + side L 0,j) * (v (s + side L j,0))⁻¹ :=
-        (if_pos rfl).trans (if_pos z)
-      rw [if_pos z,if_pos z,if_pos (by omega),if_neg (by omega),if_neg (by omega),
-        if_neg (by omega),w,w,midway_time,midway_time,midway_space _ _ hj,f,f',zero_add,zero_add,
+        (ite_eq_left rfl).trans (ite_eq_left z)
+      rw [ite_eq_left z,ite_eq_left z,ite_eq_left (by omega),ite_eq_right (by omega),ite_eq_right (by omega),
+        ite_eq_right (by omega),w,w,midway_time,midway_time,midway_space _ _ hj,f,f',zero_add,zero_add,
         low_trace]
     rcases lt_trichotomy (height s) H with q|q|q
     · -- between the planes, on the upper side
       have w (v : Link L → G) : wing H v (s,⟨(0,j),h⟩) = 1 :=
-        (if_pos rfl).trans ((if_neg z.ne').trans (if_neg q.ne))
-      rw [if_neg z.ne',if_pos q,if_neg z.ne',if_pos q,if_pos (by omega),if_pos (by omega),
-        if_pos (by omega),if_neg (by omega),w,w,one,sub_self,add_zero,add_zero]
+        (ite_eq_left rfl).trans ((ite_eq_right z.ne').trans (ite_eq_right q.ne))
+      rw [ite_eq_right z.ne',ite_eq_left q,ite_eq_right z.ne',ite_eq_left q,ite_eq_left (by omega),ite_eq_left (by omega),
+        ite_eq_left (by omega),ite_eq_right (by omega),w,w,one,sub_self,add_zero,add_zero]
     · -- cut between the times H and H+1
       have f : back s = s := fixed_site hL s (Or.inr q) apart
       have f' : back (s + side L j) = s + side L j :=
         fixed_site hL _ (Or.inr (sj.trans q)) apart
       have w (v : Link L → G) : wing H v (s,⟨(0,j),h⟩) =
           (v (s + side L j,0))⁻¹ * (v (s,j))⁻¹ * v (s,0) :=
-        (if_pos rfl).trans ((if_neg z.ne').trans (if_pos q))
-      rw [if_neg z.ne',if_neg (by omega),if_pos q,if_neg z.ne',if_neg (by omega),if_pos q,
-        if_neg (by omega),if_pos (by omega),if_neg (by omega),if_neg (by omega),w,w,midway_time,
+        (ite_eq_left rfl).trans ((ite_eq_right z.ne').trans (ite_eq_left q))
+      rw [ite_eq_right z.ne',ite_eq_right (by omega),ite_eq_left q,ite_eq_right z.ne',ite_eq_right (by omega),ite_eq_left q,
+        ite_eq_right (by omega),ite_eq_left (by omega),ite_eq_right (by omega),ite_eq_right (by omega),w,w,midway_time,
         midway_time,midway_space _ _ hj,back_step,f,f',zero_add,zero_add,high_trace]
     · -- on the lower side
       have w (v : Link L → G) : wing H v (s,⟨(0,j),h⟩) = 1 :=
-        (if_pos rfl).trans ((if_neg z.ne').trans (if_neg q.ne'))
-      rw [if_neg z.ne',if_neg (by omega),if_neg q.ne',if_neg z.ne',if_neg (by omega),
-        if_neg q.ne',if_neg (by omega),if_neg (by omega),if_neg (by omega),if_pos q,w,w,one,
+        (ite_eq_left rfl).trans ((ite_eq_right z.ne').trans (ite_eq_right q.ne'))
+      rw [ite_eq_right z.ne',ite_eq_right (by omega),ite_eq_right q.ne',ite_eq_right z.ne',ite_eq_right (by omega),
+        ite_eq_right q.ne',ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_left q,w,w,one,
         sub_self,add_zero,zero_add]
   have si : height (s + side L i) = height s := height_side s hi
   have sj : height (s + side L j) = height s := height_side s hj
-  have w (v : Link L → G) : wing H v (s,⟨(i,j),h⟩) = 1 := if_neg hi
+  have w (v : Link L → G) : wing H v (s,⟨(i,j),h⟩) = 1 := ite_eq_right hi
   have a : Above H (s,⟨(i,j),h⟩) ↔ 1 ≤ height s ∧ height s ≤ H := by
-    simp only [Above,if_neg hi]
+    simp only [Above,ite_eq_right hi]
   have b : Below H (s,⟨(i,j),h⟩) ↔ ¬ (1 ≤ height s ∧ height s ≤ H) := by
-    simp only [Below,if_neg hi]
+    simp only [Below,ite_eq_right hi]
     omega
   rw [w,w,one,sub_self,add_zero]
   change 1 - R.trace (glue H x (midway y) (s,i) * (glue H x (midway y) (s + side L i,j) *
@@ -304,9 +304,9 @@ theorem glue_face (hL : L = 2*H) (x y : Link L → G) (p : Site L × Plane) :
   rw [glue_space _ _ _ _ hi,glue_space _ _ _ _ hi,glue_space _ _ _ _ hj,glue_space _ _ _ _ hj,
     si,sj]
   by_cases q : 1 ≤ height s ∧ height s ≤ H
-  · rw [if_pos q,if_pos q,if_pos q,if_pos q,if_pos (a.mpr q),if_neg (fun k => b.mp k q),add_zero]
+  · rw [ite_eq_left q,ite_eq_left q,ite_eq_left q,ite_eq_left q,ite_eq_left (a.mpr q),ite_eq_right (fun k => b.mp k q),add_zero]
     rfl
-  rw [if_neg q,if_neg q,if_neg q,if_neg q,if_neg (fun k => q (a.mp k)),if_pos (b.mpr q),zero_add]
+  rw [ite_eq_right q,ite_eq_right q,ite_eq_right q,ite_eq_right q,ite_eq_right (fun k => q (a.mp k)),ite_eq_left (b.mpr q),zero_add]
   rfl
 
 /-- The action of one side. -/

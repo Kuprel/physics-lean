@@ -29,10 +29,10 @@ theorem total (n : ℕ) : ∑ i, f n i ≤ 9 := by
   apply sum_le_sum
   intro i _
   by_cases hi : i ∈ region n
-  · rw [mark,if_pos hi,mul_one]; exact le i
+  · rw [mark,ite_eq_left hi,mul_one]; exact le i
   have x := SmoothProbe.compare SmoothProbe.lipschitz.choose_spec i
   rw [outside i hi,abs_zero,mul_zero] at x
-  rw [f,mark,if_neg hi,abs_nonpos_iff.mp x]
+  rw [f,mark,ite_eq_right hi,abs_nonpos_iff.mp x]
 
 theorem pairing (n : ℕ) : 1 ≤ f n ⬝ᵥ shape n := by
   have a (i : Site n) : 0 ≤ shape n i := mul_nonneg (interval _).1 (interval _).1

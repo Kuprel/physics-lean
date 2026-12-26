@@ -84,7 +84,7 @@ theorem endpoints (n : ℕ) :
 
 theorem deficit_eq (n : ℕ) :
     deficit n = ((n:ℝ) / exp 1)^n / n.factorial := by
-  rw [deficit, level, div_pow, ← Real.exp_nat_mul, mul_one, Real.exp_neg]
+  rw [deficit, level, div_pow, ← Real.exp_natCast_mul, mul_one, Real.exp_neg]
   ring
 
 theorem deficit_bound {n : ℕ} (hn : n ≠ 0) :

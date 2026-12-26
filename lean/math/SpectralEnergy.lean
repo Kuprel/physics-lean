@@ -79,7 +79,7 @@ def weight : C(Spectrum T, ℂ) := star (r T L) * b T L
 
 theorem weight_sign (u : Spectrum T) (hr : r T L u ≠ 0) :
     0 ≤ (weight T L u).re ↔ 0 ≤ frequency T L u := by
-  rw [weight, ContinuousMap.mul_apply, ContinuousMap.star_apply, star_def,
+  rw [weight, mul_apply, ContinuousMap.star_apply, star_def,
     frequency, div_re, ← add_div, le_div_iff₀ (normSq_pos.mpr hr), zero_mul, mul_re,
     conj_re, conj_im, neg_mul, sub_neg_eq_add, mul_comm (r T L u).re, mul_comm (r T L u).im]
 

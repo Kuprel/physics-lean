@@ -13,10 +13,10 @@ open EnergyMultiplicities Module
 
 theorem rank_two (p : ℕ) : count 2 p = if p % 2 = 0 then 1 else 0 := by
   induction p using Nat.strong_induction_on with
-  | h p ih =>
+  | ind p ih =>
     by_cases hp : 2 ≤ p
     · rw [count_split (n := 0) hp,count_one,ih (p-2) (by omega)]
-      rw [show (p-2)%2 = p%2 by omega,if_neg (show p ≠ 0 by omega),zero_add]
+      rw [show (p-2)%2 = p%2 by omega,ite_eq_right (show p ≠ 0 by omega),zero_add]
     · interval_cases p
       · exact count_zero _
       · rw [count_stable (n := 0) (by decide),count_one]

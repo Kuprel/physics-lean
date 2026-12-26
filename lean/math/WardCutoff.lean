@@ -16,7 +16,7 @@ noncomputable section
 open Set MeasureTheory Topology QEDScattering
 open Soft (dot gam slash)
 open scoped Matrix.Norms.Elementwise
-local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toContinuousENorm
+local instance : ContinuousENorm SpinMatrix := SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm
 
 variable {p q : Four} {m : ℝ}
 

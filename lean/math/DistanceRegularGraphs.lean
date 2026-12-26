@@ -46,10 +46,10 @@ theorem diagonal_zero {z : V → ℝ} (hz : D.Relation z)
       rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, D.rows, one_mul,
         Matrix.mul_assoc, D.rows, Matrix.mul_one]
     conv_lhs => rw [← he, Matrix.mul_assoc]
-    simp only [mul_apply, transpose_apply, Fintype.sum_prod_type, Finset.mul_sum]
+    simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, Finset.mul_sum]
     refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
     by_cases h : D.energy i = D.energy j
-    · simp only [feature, of_apply, if_pos h]
+    · simp only [feature, of_apply, ite_eq_left h]
       ring
     · have e := congrArg (fun T : Matrix V V ℝ => T i j) hB
       simp only [diagonal_mul, mul_diagonal] at e
@@ -72,7 +72,7 @@ theorem full_of_no_relation (h : ∀ z, D.Relation z → z = 0) :
     D.mixing.rank = Fintype.card V := by
   have hi : Function.Injective D.featureᵀ.mulVecLin :=
     LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr h)
-  rw [D.mixing_rank, ← Matrix.rank_transpose, Matrix.rank,
+  rw [D.mixing_rank, ← Matrix.rank_transpose, ← Matrix.finrank_range_mulVecLin,
     LinearMap.finrank_range_of_inj hi, Module.finrank_pi]
 end Theory.SpectralMixing.Modes
 end
@@ -188,7 +188,7 @@ theorem zero_size (hp : Intersections G p) (hc : G.Connected) : size p 0 = 1 := 
   rw [sum_eq_single_of_mem x (mem_univ x)]
   · simp [shell]
   · intro y _ h
-    exact if_neg (mt hc.dist_eq_zero_iff.mp (Ne.symm h))
+    exact ite_eq_right (mt hc.dist_eq_zero_iff.mp (Ne.symm h))
 
 theorem le_diam (hc : G.Connected) (x y : V) : G.dist x y ≤ G.diam :=
   have := hc.nonempty
@@ -390,7 +390,7 @@ variable [DecidableRel G.Adj]
 
 theorem lap_column (hp : Intersections G p) (K : Matrix V V ℝ) (u v : V) :
     lap G (fun a => K a v) u = size p 1 * K u v - (G.adjMatrix ℝ * K) u v := by
-  simp only [lap, mul_sub, sum_sub_distrib, ← sum_mul, hp.volume, mul_apply]
+  simp only [lap, mul_sub, sum_sub_distrib, ← sum_mul, hp.volume, Matrix.mul_apply]
   simp [SimpleGraph.adjMatrix_apply,shell]
 
 theorem commutes (hp : Intersections G p) (hc : G.Connected) (x : V) :
@@ -403,7 +403,7 @@ theorem commutes (hp : Intersections G p) (hc : G.Connected) (x : V) :
   ext u v
   change (G.adjMatrix ℝ * K) u v = (K * G.adjMatrix ℝ) u v
   have htrans : (K * G.adjMatrix ℝ) u v = (G.adjMatrix ℝ * K) v u := by
-    rw [mul_apply,mul_apply]
+    rw [Matrix.mul_apply,Matrix.mul_apply]
     refine sum_congr rfl fun i _ => ?_
     rw [hs u i,mul_comm]
     exact congrArg (fun t => t * K i u) (G.isSymm_adjMatrix.apply v i)
@@ -414,7 +414,7 @@ theorem commutes (hp : Intersections G p) (hc : G.Connected) (x : V) :
   by_cases hd : G.dist x u = G.dist x v
   · rw [hd] at h h'
     exact sub_right_inj.mp (h.trans h'.symm)
-  · simp only [shell, if_neg hd, if_neg (Ne.symm hd), zero_div] at h h'
+  · simp only [shell, ite_eq_right hd, ite_eq_right (Ne.symm hd), zero_div] at h h'
     exact sub_right_inj.mp (h.trans h'.symm)
 
 end Theory.SpectralMixing.Intersections
@@ -563,7 +563,7 @@ theorem order_two (hc : G.Connected) (hn : Fintype.card V = 2) :
     apply (D.swap_iff a b).mp
     refine ⟨fun k => if k = 1 then 1 else 0, ?_, ?_⟩ <;> intro v <;>
       rcases all_ab v with rfl|rfl <;>
-      simp [hn,SimpleGraph.adjMatrix_apply,one_apply,hab, Ne.symm hab, e,e.symm]
+      simp [hn,SimpleGraph.adjMatrix_apply,Matrix.one_apply,hab, Ne.symm hab, e,e.symm]
   have hr : Set.range D.feature.row = {D.feature.row a} := by
     ext y
     constructor

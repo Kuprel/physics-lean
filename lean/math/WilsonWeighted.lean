@@ -70,7 +70,7 @@ theorem many_steps (hS : ∀ x y, ⟪S x,y⟫_ℝ = ⟪x,S y⟫_ℝ) (hA : ∀ x
   have X0 := norm_nonneg x
   induction T using Nat.twoStepInduction with
   | zero =>
-    simp only [pow_zero,Module.End.one_apply,Nat.zero_div,mul_one]
+    simp only [pow_zero,one_apply_eq_self,Nat.zero_div,mul_one]
     nlinarith only [s1,a0,X0]
   | one =>
     simp only [pow_one,show 1/2 = 0 from rfl,pow_zero,mul_one,LinearMap.add_apply]
@@ -78,7 +78,7 @@ theorem many_steps (hS : ∀ x y, ⟪S x,y⟫_ℝ = ⟪x,S y⟫_ℝ) (hA : ∀ x
     linarith only [bS x,bA x]
   | more T ih _ =>
     have h := two_steps hS hA s0 a0 bS bA (((S+A)^T) x)
-    rw [show (T+2)/2 = T/2+1 by omega,pow_succ',pow_succ',Module.End.mul_apply,Module.End.mul_apply]
+    rw [show (T+2)/2 = T/2+1 by omega,pow_succ',pow_succ',mul_apply_eq_comp,mul_apply_eq_comp]
     refine h.trans ((mul_le_mul_of_nonneg_left ih (by positivity)).trans_eq ?_)
     ring
 
@@ -93,7 +93,7 @@ theorem skew_rate (symm : ∀ x y, B x y = B y x) (pos : ∀ x, 0 ≤ B x x)
     (hA : ∀ x y, B (A x) y = -B x (A y)) {x : V} {L : ℝ}
     (g : ∀ n : ℕ, B ((A^n) x) ((A^n) x) ≤ L * a^(2*n)) : B (A x) (A x) ≤ a^2 * B x x := by
   have f : Frame B ⊤ (A^2) := ⟨symm,fun x _ => pos x,fun _ _ => trivial,fun x y => by
-    simp only [pow_two,Module.End.mul_apply]
+    simp only [pow_two,mul_apply_eq_comp]
     rw [hA,hA,neg_neg]⟩
   have r := f.rate (x := x) trivial (c := a^2) (K := L) (Eventually.of_forall fun n => by
     have h := g (2*n)
@@ -102,7 +102,7 @@ theorem skew_rate (symm : ∀ x y, B x y = B y x) (pos : ∀ x, 0 ≤ B x x)
     rw [← pow_mul,mul_left_comm])
   have c := schwarz (W := ⊤) (symm x ((A^2) x)) (fun x _ => pos x) trivial trivial
   have e : B (A x) (A x) = -B x ((A^2) x) := by
-    rw [hA,pow_two,Module.End.mul_apply]
+    rw [hA,pow_two,mul_apply_eq_comp]
   rw [e]
   refine (neg_le_abs _).trans (abs_le_of_sq_le_sq ?_ (mul_nonneg (sq_nonneg a) (pos x)))
   nlinarith only [c,mul_le_mul_of_nonneg_left r (pos x)]

@@ -57,11 +57,11 @@ theorem step_int [NeZero d] (ha : 0 < a) (ht : 0 < T) (hb : 0 ≤ b) :
   refine hi.mono' (step_meas _ _).aestronglyMeasurable (Eventually.of_forall fun x => ?_)
   rw [step,Real.norm_of_nonneg (nonnegative ht hb _),norm_smul,Real.norm_of_nonneg hp.le]
   by_cases he : mode a (index a x) = 0
-  · rw [excited,if_pos he,envelope]
+  · rw [excited,ite_eq_left he,envelope]
     have e : 0 < 1-exp (-(1/T)*a^2) :=
       sub_pos.mpr (exp_lt_one_iff.mpr (mul_neg_of_neg_of_pos (by simp; positivity) (by positivity)))
     positivity
-  rw [excited,if_neg he]
+  rw [excited,ite_eq_right he]
   exact majorant ha ht hb (first ha _ he) (by positivity) (radius ha x he)
 
 theorem box_integral [NeZero d] (ha : 0 < a) (ht : 0 < T) (hb : 0 ≤ b) :

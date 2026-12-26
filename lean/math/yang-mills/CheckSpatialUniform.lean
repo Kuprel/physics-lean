@@ -44,10 +44,10 @@ theorem odd_error (C : WilsonFamily g) (N : ℕ) (x : Spacetime) (j : Axis) :
   by_cases h : x j < 0
   · have a := snapped_error C N (-x j)
     rw [Real.dist_eq] at a
-    rw [symmetric,if_pos h,Int.cast_neg,mul_neg,← abs_neg,neg_sub,sub_neg_eq_add,add_comm]
+    rw [symmetric,ite_eq_left h,Int.cast_neg,mul_neg,← abs_neg,neg_sub,sub_neg_eq_add,add_comm]
     rw [sub_neg_eq_add] at a
     exact a
-  rw [symmetric,if_neg h,← Real.dist_eq]
+  rw [symmetric,ite_eq_right h,← Real.dist_eq]
   exact snapped_error C N _
 
 theorem coord_error (m N : ℕ) {x : Spacetime} {j : Axis}

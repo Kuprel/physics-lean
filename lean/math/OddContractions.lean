@@ -102,8 +102,7 @@ theorem pontryagin_only (h : EulerPair.MetricFamily D G q g v)
   simp only [oriented,cross,hs,hk,pontryagin,fourForm,paired,tracePair,Matrix.smul_mul,
     Matrix.mul_smul,Matrix.trace_smul,smul_eq_mul]
   norm_num
-  rw [show (2 : J).succ = 3 from rfl,show (3 : J).succ = 4 from rfl,
-    trace_mul_comm (field D G 3 4),trace_mul_comm (field D G 2 4),
+  rw [trace_mul_comm (field D G 3 4),trace_mul_comm (field D G 2 4),
     trace_mul_comm (field D G 2 3) (field D G 1 4)]
   ring
 

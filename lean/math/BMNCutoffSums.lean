@@ -38,7 +38,7 @@ theorem moment_reconstruct (hn : n ≤ M) (g e z y P Q : ℝ) (f : ℕ → ℝ) 
     moment f (reconstruct M g n e z y P Q) = f n*y +
       z*(total M g n e f (heavy g)*Q - total M g n e f (light g)*P) := by
   have l : f n*y = ∑ i ∈ range (M+1), if i = n then f i*y else 0 := by
-    rw [sum_ite_eq',if_pos (mem_range.mpr (by omega))]
+    rw [sum_ite_eq',ite_eq_left (mem_range.mpr (by omega))]
   unfold total moment
   rw [l,sum_mul,sum_mul,← sum_sub_distrib,mul_sum,← sum_add_distrib,
     ← Fin.sum_univ_eq_sum_range]
@@ -46,7 +46,7 @@ theorem moment_reconstruct (hn : n ≤ M) (g e z y P Q : ℝ) (f : ℕ → ℝ) 
   intro i _
   by_cases h : i.val = n
   · simp [reconstruct,term,h]
-  simp only [reconstruct,term,if_neg h]
+  simp only [reconstruct,term,ite_eq_right h]
   ring
 
 theorem reconstruct_eigen (hg : 0 ≤ g) (reg : Regular g n e) {v : Line M}
@@ -55,8 +55,8 @@ theorem reconstruct_eigen (hg : 0 ≤ g) (reg : Regular g n e) {v : Line M}
   funext j
   unfold reconstruct
   by_cases h : j.val = n
-  · rw [if_pos h,show j = i from Fin.ext (h.trans hi.symm)]
-  rw [if_neg h,eq_div_iff (reg _ h),mul_comm]
+  · rw [ite_eq_left h,show j = i from Fin.ext (h.trans hi.symm)]
+  rw [ite_eq_right h,eq_div_iff (reg _ h),mul_comm]
   exact (eigen_iff hg z e v).mp hv j
 
 theorem compatible (hn : n ≤ M) (g e z y P Q : ℝ) :

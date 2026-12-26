@@ -39,7 +39,7 @@ omit [Fintype D] in
 theorem tensor_one (x : Word X n) :
     tensor (fun _ => (1:Op)) x = 1 := by
   ext y z
-  simp [tensor,one_apply,Finset.prod_ite_zero,funext_iff]
+  simp [tensor,Matrix.one_apply,Finset.prod_ite_zero,funext_iff]
 
 omit [Fintype D] in
 theorem tensor_diag (q : X → D → ℝ) (x : Word X n) :

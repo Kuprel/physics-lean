@@ -69,7 +69,7 @@ theorem count_samples (δ : ℕ → ℝ) (c : S.Countable) : Countable (Sample D
 
 theorem raw_form {q : Points n} (hq : q ∈ WilsonFamily.separated n)
     (a : D.AdjointOn T) (m : TableLaws T) (d : Fin n → ℕ) :
-    ∃ f : MultilinearMap ℂ (fun i => RawSpace (D.raw.width (d i))) ℂ,
+    ∃ f : MultilinearMap (RingHom.id ℂ) (fun i => RawSpace (D.raw.width (d i))) ℂ,
       ∀ v, T.correlation none (fun i => T.project (D.raw.token ⟨d i,v i⟩)) q = f v := by
   choose π hπ using a.quotient
   obtain ⟨p,hp⟩ := m.multilinear none n q hq

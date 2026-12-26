@@ -61,7 +61,7 @@ theorem packed_frame (g : Lifted) (b : Bool) {p : Point} (hp : p ∈ chart) :
       momentum (mat g.linear *ᵥ PhotonPolarization.spinor p) :=
     MaxwellModes.transport g.linear (PhotonPolarization.shell (chart_region hp))
   cases b
-  · simp only [packed,sheet,spin,Bool.false_eq_true,if_false,e,conjugate_momentum,conjugate_spin]
+  · simp only [packed,sheet,spin,Bool.false_eq_true,ite_false,e,conjugate_momentum,conjugate_spin]
   · exact e
 
 theorem kernel_cone (f k : Test) (b : Bool) {p : Point} (hp : p ∈ chart) :

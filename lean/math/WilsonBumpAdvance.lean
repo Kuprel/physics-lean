@@ -34,7 +34,7 @@ theorem reach_three {p' : Axis → ℤ} {e f : Cell} (h : Within (p' - rad A 3) 
   have out (i : Axis) (k : i ∉ A) : e.1 i = p' i ∧ i ≠ e.2 := by
     have a := lo i
     have b := hi i
-    rw [if_neg k] at a b
+    rw [ite_eq_right k] at a b
     split_ifs at b with j
     · omega
     · exact ⟨by omega,j⟩
@@ -42,8 +42,8 @@ theorem reach_three {p' : Axis → ℤ} {e f : Cell} (h : Within (p' - rad A 3) 
     have a := within_low hf i
     have b := within_high hf i
     obtain ⟨q,j⟩ := out i k
-    rw [if_neg k,q] at a b
-    rw [if_neg j] at b
+    rw [ite_eq_right k,q] at a b
+    rw [ite_eq_right j] at b
     simp only [add_zero] at b
     split_ifs at b with l
     · omega
@@ -57,7 +57,7 @@ theorem reach_three {p' : Axis → ℤ} {e f : Cell} (h : Within (p' - rad A 3) 
       have b := within_high hf i
       have a' := lo i
       have b' := hi i
-      rw [if_pos k] at a b a' b'
+      rw [ite_eq_left k] at a b a' b'
       unfold wide at a b ⊢
       push_cast
       have m0 : (0:ℤ) ≤ 2*(m:ℤ)+1 := by omega

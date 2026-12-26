@@ -67,7 +67,7 @@ theorem recovered (g : SL) :
     linear_combination -g.val 0 0 * d
 
 theorem entry_cont (i j : Fin 2) : Continuous (fun g : SL => g.val i j) :=
-  (continuous_subtype_val : Continuous (fun g : SL => g.val)).matrix_elem i j
+  (continuous_subtypeVal : Continuous (fun g : SL => g.val)).matrix_elem i j
 
 theorem first_cont : Continuous first := by
   apply ((Complex.continuous_ofReal.comp (entry_cont 0 0)).add

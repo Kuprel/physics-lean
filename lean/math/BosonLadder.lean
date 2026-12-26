@@ -81,7 +81,7 @@ theorem weight_inc (i : ι) (n : Counts ι) :
         = (↑(Real.sqrt (n j).factorial) : ℂ)⁻¹ := by
     by_cases hj : j = i
     · subst j
-      rw [inc_self,if_pos rfl,Nat.factorial_succ,Nat.cast_mul,Real.sqrt_mul (by positivity),
+      rw [inc_self,ite_eq_left rfl,Nat.factorial_succ,Nat.cast_mul,Real.sqrt_mul (by positivity),
         ofReal_mul,mul_inv_rev,root,mul_assoc,inv_mul_cancel₀ (ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (Nat.cast_pos.mpr (Nat.succ_pos _))).ne'),mul_one]
     simp [inc,hj]
   have eq := Finset.prod_congr (s₁ := Finset.univ) rfl (fun j _ => e j)

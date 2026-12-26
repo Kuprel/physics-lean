@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A logarithmic cutoff on the square lattice
@@ -170,12 +171,12 @@ theorem cone_first (h : 1 ≤ K) : ∑ u ∈ Icc (-(K:ℤ)) K, ∑ v ∈ Icc (-(
   have a (n : ℕ) : inner n = n := by unfold inner; omega
   have b (n : ℕ) : inner (-(n:ℤ) - 1) = n := by unfold inner; omega
   simp only [a,b]
-  rw [sum_range_succ,if_neg (lt_irrefl K),add_zero]
+  rw [sum_range_succ,ite_eq_right (lt_irrefl K),add_zero]
   have c : ∑ n ∈ range K, (if n < K then 2 / (((n:ℝ) + 1) * level K^2) else 0) =
       2 / level K := by
     have e (n : ℕ) (hn : n ∈ range K) : (if n < K then 2 / (((n:ℝ) + 1) * level K^2) else 0) =
         2 / level K^2 * (level (n+1) - level n) := by
-      rw [if_pos (mem_range.mp hn),level_succ]
+      rw [ite_eq_left (mem_range.mp hn),level_succ]
       field_simp
       ring
     rw [sum_congr rfl e,← mul_sum,sum_range_sub,level_zero,sub_zero]

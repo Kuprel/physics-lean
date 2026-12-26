@@ -76,7 +76,7 @@ theorem correction_eq (j : ℕ) (hj : C.ref d ≤ j) (t : j < N) :
   let Q := (coarse u.wilson N p (j+1) t).op
   let T := channel u.wilson N p j t
   unfold correction residue MarkovAverage.layer
-  rw [dif_pos t]
+  rw [dite_eq_left t]
   change T.error.pair (Q F) (Q (F.comp (reflectMap g.core _))) = _
   unfold Q F
   rw [coarse_reflected N p u t,coarse_delta N p i u v L (hj.trans j.le_succ) t]

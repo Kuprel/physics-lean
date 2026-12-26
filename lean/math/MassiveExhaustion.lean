@@ -25,7 +25,7 @@ def coeff (x : H) : C(↥(Massive hm),ℂ) :=
 theorem continuous_coeff : Continuous (coeff strong v) := by
   have c := continuous_prod_of_continuous_lipschitzWith
     (fun z : H × ↥(Massive hm) => V z.2⁻¹ z.1) 1
-    (fun x => (strong x).comp continuous_inv) (fun g => (V g⁻¹).isometry.lipschitz)
+    (fun x => (strong x).comp continuous_inv) (fun g => (V g⁻¹).isometry.lipschitzWith)
   let f : C(H × ↥(Massive hm),ℂ) :=
     ⟨fun z => inner ℂ v (V z.2⁻¹ z.1),continuous_const.inner c⟩
   exact f.curry.continuous
@@ -45,7 +45,7 @@ def column (a b : Bits n) : H →L[ℂ] ℂ where
     unfold moment
     rw [← integral_const_mul]
     apply integral_congr_ae
-    exact ae_of_all _ fun g => by simp [coeff,mul_left_comm]
+    exact ae_of_all _ fun g => by simp [coeff,inner_smul_right,mul_left_comm]
   cont := (integrate (μ hm)).continuous.comp
     (continuous_const.mul (continuous_coeff strong v) (f := fun _ => monomial hm ⟨n,a,b⟩))
 

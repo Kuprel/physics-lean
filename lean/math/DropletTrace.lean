@@ -30,7 +30,7 @@ theorem oriented_pair (p q : relative n) (f : ℂ → ℂ) (b : Bool) :
       if b then ∫ z, f z * particleSymbol p q z
       else conj (∫ z, f z * particleSymbol q p z) := by
   cases b
-  · simp only [orient,Bool.false_eq_true,if_false,← integral_conj,map_mul,particleSymbol,Husimi.reverse]
+  · simp only [orient,Bool.false_eq_true,ite_false,← integral_conj,map_mul,particleSymbol,Husimi.reverse]
   · rfl
 
 theorem mode_pair (p q : relative n) (k : ℕ) (b : Bool) {y : ℝ} (hy : 0 < y) :
@@ -41,7 +41,7 @@ theorem mode_pair (p q : relative n) (k : ℕ) (b : Bool) {y : ℝ} (hy : 0 < y)
   simp only [particle_read] at t
   rw [oriented_pair p q (window k y)]
   cases b
-  · simp only [mode,Bool.false_eq_true,if_false,ContinuousLinearMap.adjoint_inner_right]
+  · simp only [mode,Bool.false_eq_true,ite_false,ContinuousLinearMap.adjoint_inner_right]
     rw [← inner_conj_symm,← t,map_mul,Complex.conj_ofReal]
   · exact t _ _
 
@@ -80,7 +80,7 @@ theorem move_pair (p q : relative n) (k : ℕ) (b : Bool) :
   simp only [← insert_orbital,orbital_embed] at t
   rw [oriented_pair p q (fun z => z^k)]
   cases b
-  · simp only [move,Bool.false_eq_true,if_false,particleSymbol,t,map_mul,Complex.conj_ofReal,
+  · simp only [move,Bool.false_eq_true,ite_false,particleSymbol,t,map_mul,Complex.conj_ofReal,
       inner_conj_symm,← insert_adjoint]
     rfl
   · exact (t _ _).symm

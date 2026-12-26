@@ -144,12 +144,12 @@ theorem step_node (C : WilsonFamily g) (N m k : ℕ) (x : Spacetime)
     have a : (x + WilsonTime.along k) timeAxis = x timeAxis + k := shift_time _ _
     change 0 ≤ x timeAxis at h
     have b : 0 ≤ x timeAxis + k := by positivity
-    simp only [node,symmetric,delta,Pi.add_apply,if_true,a,not_lt.mpr h,
-      not_lt.mpr b,if_false,mul_add]
+    simp only [node,symmetric,delta,Pi.add_apply,ite_true,a,not_lt.mpr h,
+      not_lt.mpr b,ite_false,mul_add]
     rw [← Nat.cast_mul,round_add_natCast,Int.cast_add,Int.cast_natCast]
   · have a : (x + WilsonTime.along k) i = x i := by
       simp [WilsonTime.along,show i ≠ 3 from e]
-    simp only [node,symmetric,delta,Pi.add_apply,if_neg e,a,add_zero]
+    simp only [node,symmetric,delta,Pi.add_apply,ite_eq_right e,a,add_zero]
 
 theorem step_value (D : WilsonData B C) (N m k : ℕ) {w : Raw C} (a : w ∈ Future C)
     (U : Configuration g (C.period m * C.denominator N)) :
@@ -186,8 +186,8 @@ theorem slide_reverse (C : WilsonFamily g) (N m k : ℕ)
     funext i
     by_cases hi : i = timeAxis
     · subst i
-      simp only [timeMirror,Pi.add_apply,Pi.sub_apply,if_true,sub_eq_add_neg,neg_add_rev,add_comm]
-    · simp only [timeMirror,hi,d,delta,Pi.add_apply,Pi.sub_apply,if_false,add_zero,sub_zero]
+      simp only [timeMirror,Pi.add_apply,Pi.sub_apply,ite_true,sub_eq_add_neg,neg_add_rev,add_comm]
+    · simp only [timeMirror,hi,d,delta,Pi.add_apply,Pi.sub_apply,ite_false,add_zero,sub_zero]
   have j (x : Site (C.period m * C.denominator N)) (i : Axis) :
       timeMirror (x+d) - Pi.single i 1 + d = timeMirror x - Pi.single i 1 := by
     rw [e]; abel

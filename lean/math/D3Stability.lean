@@ -17,7 +17,7 @@ variable {N : ℕ} {P : Slot N → Prop} (h : ¬ P 0) (m : ℕ)
 
 def readFinite (h : ¬ P 0) (m : ℕ) (x : States P) : FiniteSpace P m :=
   ⟨fun b => x (strip h m b),(FockSlices.square _).mpr
-    (((FockSlices.square _).mp x.property).comp_injective (strip h m).injective)⟩
+    (((FockSlices.square _).mp (lp.memℓp x)).comp_injective (strip h m).injective)⟩
 
 def truncate (h : ¬ P 0) (m : ℕ) (x : States P) := regulated h m (readFinite h m x)
 
@@ -40,7 +40,7 @@ theorem truncate_limit (x : States P) :
   have bound (k : ℕ) (a : Index P) : ‖f k a‖ ≤ ‖x a‖^2 := by
     by_cases d : a.1 ≤ k <;> simp [f,truncate_value,d]
   have t := tendsto_tsum_of_dominated_convergence (f := f) (g := fun _ => 0)
-    ((FockSlices.square _).mp x.property) point (.of_forall bound)
+    ((FockSlices.square _).mp (lp.memℓp x)) point (.of_forall bound)
   rw [tendsto_iff_norm_sub_tendsto_zero]
   simpa only [f,FockSlices.mass,tsum_zero,Real.sqrt_sq (norm_nonneg _),Real.sqrt_zero] using t.sqrt
 

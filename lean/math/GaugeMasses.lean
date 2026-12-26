@@ -73,10 +73,10 @@ theorem photon_only (hg : 0 < g) (g' : ℝ) {v : ℝ} (hv : 0 < v) (x y z a : �
   rw [mass_terms hg]
   have hw : 0 < mW g v := by unfold mW; positivity
   have hz : 0 < mZ g g' v := by unfold mZ; have := pos hg g'; positivity
-  rw [div_eq_zero_iff,or_iff_left (by norm_num),add_eq_zero_iff_of_nonneg
+  rw [div_eq_zero_iff,or_iff_left (by norm_num),add_eq_zero_iff_of_nonneg_left
     (by positivity) (by positivity),mul_eq_zero,mul_eq_zero,
     or_iff_right (pow_ne_zero _ hw.ne'),or_iff_right (pow_ne_zero _ hz.ne'),
-    add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)]
+    add_eq_zero_iff_of_nonneg_left (sq_nonneg _) (sq_nonneg _)]
   simp [and_assoc]
 
 def electric (g g' : ℝ) := g*g'/neutral g g'

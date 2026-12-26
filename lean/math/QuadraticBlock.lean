@@ -61,11 +61,11 @@ def prescribe (a : Shell n (p+2)) : Level n (p+2) :=
 
 theorem prescribed_raised (a : Shell n p) : prescribe b (advance h a) = raised b a := by
   have e : advance h a ∈ Set.range (advance (p := p) h) := ⟨_,rfl⟩
-  rw [prescribe,dif_pos e,(advance_injective h) e.choose_spec]
+  rw [prescribe,dite_eq_left e,(advance_injective h) e.choose_spec]
 
 theorem prescribed_special (a : Shell n (p+2)) (ha : a ∈ marked n (p+2)) (ne : p+2 ≠ 2) :
     prescribe b a = special n (p+2) := by
-  rw [prescribe,dif_neg (by rw [has_parent,marked_empty h ha ne]; simp)]
+  rw [prescribe,dite_eq_right (by rw [has_parent,marked_empty h ha ne]; simp)]
 
 theorem prescribed_orthonormal : Orthonormal ℂ ((assigned h p).domRestrict (prescribe b)) := by
   constructor

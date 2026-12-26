@@ -49,7 +49,7 @@ theorem heat_open (e : Cell) {f : C(Cell → G,ℝ)} (f0 : ∀ x, 0 ≤ f x) {y 
   refine div_pos ?_ (heat_mass R β ν e y)
   have cs := (set_cont (G := G) e).comp ((continuous_const (y := y)).prodMk continuous_id)
   have b (g : G) : 0 < bond R β e (Function.update y e g) := Real.exp_pos _
-  exact Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := g)
+  exact Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := g)
     (((bond_cont R β e).comp cs).mul (f.continuous.comp cs)) (HasCompactSupport.of_compactSpace _)
     (fun g => mul_nonneg (b g).le (f0 _)) (mul_pos (b g) p).ne'
 
@@ -61,8 +61,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.mean_open (h : Limit R ν β P) {s : Fi
   have hp := h.prob
   suffices k : ∀ (B s : Finset Cell) (f : C(Cell → G,ℝ)), Uses s f → (∀ x, 0 ≤ f x) →
       (∀ x : Cell → G, ∃ x', (∀ e ∉ B, x' e = x e) ∧ 0 < f x') → 0 < ∫ x, f x ∂P by
-    refine k s s f u f0 fun x => ⟨fun e => if e ∈ s then x₀ e else x e,fun e he => if_neg he,?_⟩
-    rwa [u _ x₀ fun e he => if_pos he]
+    refine k s s f u f0 fun x => ⟨fun e => if e ∈ s then x₀ e else x e,fun e he => ite_eq_right he,?_⟩
+    rwa [u _ x₀ fun e he => ite_eq_left he]
   intro B
   induction B using Finset.induction_on with
   | empty =>

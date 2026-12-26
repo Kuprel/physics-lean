@@ -19,7 +19,7 @@ theorem deficit_succ_lt {n : ℕ} (hn : n ≠ 0) : deficit (n+1) < deficit n := 
   have e : ((n:ℝ)+1)^n < exp 1 * (n:ℝ)^n := by
     have a := pow_lt_pow_left₀ (Real.add_one_lt_exp (by positivity : (n:ℝ)⁻¹ ≠ 0))
       (by positivity) hn
-    rw [← Real.exp_nat_mul, mul_inv_cancel₀ h.ne', show (n:ℝ)⁻¹ + 1 = (n+1)/n by field_simp; ring,
+    rw [← Real.exp_natCast_mul, mul_inv_cancel₀ h.ne', show (n:ℝ)⁻¹ + 1 = (n+1)/n by field_simp; ring,
       div_pow, div_lt_iff₀ (by positivity)] at a
     exact a
   rw [deficit_eq, deficit_eq, Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one,

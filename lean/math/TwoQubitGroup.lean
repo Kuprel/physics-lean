@@ -200,7 +200,7 @@ theorem exists_log_of_special_unitary {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
     · rw [Matrix.trace_smul, hS'def, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hV2,
         Matrix.one_mul, trace_diagonal, smul_eq_mul]
       simp only [hcast]
-      rw [Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ j₀, if_pos (Finset.mem_univ _),
+      rw [Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ j₀, ite_eq_left (Finset.mem_univ _),
         ← htrS, mul_sub, hk]
       ring
     · rw [hS'def, smul_conj_diagonal, exp_conj_diagonal hV1, hUV]
@@ -208,10 +208,10 @@ theorem exists_log_of_special_unitary {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
       funext j
       rw [hcast]
       by_cases hj : j = j₀
-      · rw [if_pos hj, show I * ((d j : ℂ) - 2 * (Real.pi : ℂ) * k)
+      · rw [ite_eq_left hj, show I * ((d j : ℂ) - 2 * (Real.pi : ℂ) * k)
             = I * d j - k * (2 * Real.pi * I) by ring, Complex.exp_sub,
           Complex.exp_int_mul_two_pi_mul_I, div_one]
-      · rw [if_neg hj, sub_zero]
+      · rw [ite_eq_right hj, sub_zero]
 
 /-- Conversely, the exponential of an anti-Hermitian matrix of trace zero is unitary with
 determinant one. -/
@@ -275,7 +275,7 @@ theorem exp_involution {Q : Matrix n n ℂ} (hQ : Q.IsHermitian) (hQQ : Q * Q = 
   have hdiag2 : diagonal (fun j => (Real.cos t : ℂ) * 1 + ((Real.sin t : ℂ) * I) * (d j : ℂ))
       = (Real.cos t : ℂ) • (1 : Matrix n n ℂ) + ((Real.sin t : ℂ) * I) • D := by
     ext i j
-    by_cases hij : i = j <;> simp [hDdef, one_apply, hij]
+    by_cases hij : i = j <;> simp [hDdef, Matrix.one_apply, hij]
   rw [smul_smul, exp_smul_hermitian hQ, hdiag, hdiag2, Matrix.mul_add, Matrix.add_mul,
     Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hV1, Matrix.mul_smul, Matrix.smul_mul,
     ← hQV, smul_smul]
@@ -716,7 +716,7 @@ theorem exists_nhds_one :
       exact h
     have hP00h : (P (0, 0)).IsHermitian := P_conjTranspose (0, 0)
     have hexp4 : Complex.exp (z (0, 0) * I * 4) = 1 := by
-      rw [smul_smul, det_exp_smul_hermitian hP00h, P_trace, if_pos rfl] at hdetfirst
+      rw [smul_smul, det_exp_smul_hermitian hP00h, P_trace, ite_eq_left rfl] at hdetfirst
       exact hdetfirst
     obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.mp hexp4
     set x := (z (0, 0)).re with hx
@@ -813,7 +813,7 @@ theorem unitary_eq_phase_smul_reachable {U : M4} (hU : Uᴴ * U = 1) :
     exact zero_ne_one hnorm
   set c := Complex.exp (Complex.log U.det / 4) with hc
   have hc4 : c ^ 4 = U.det := by
-    rw [hc, ← Complex.exp_nat_mul]
+    rw [hc, ← Complex.exp_natCast_mul]
     have h4 : ((4 : ℕ) : ℂ) * (Complex.log U.det / 4) = Complex.log U.det := by
       push_cast
       ring

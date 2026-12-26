@@ -48,7 +48,7 @@ theorem orderings (hm : 0 < m) (he : 0 < ε) (κ lam : ℂ) (r : ℝ) (i : Fin 2
       ((‖lam‖^2 : ℝ) : ℂ) * (-(m:ℂ) * LocalSpin.W (spectrum m) ε r) := by
   have h₁ := overlap hm he 0 r false i
   have h₂ := overlap hm he r 0 true i
-  simp only [first,second,Bool.false_eq_true,if_false,if_true,zero_sub,sub_zero] at h₁ h₂
+  simp only [first,second,Bool.false_eq_true,ite_false,ite_true,zero_sub,sub_zero] at h₁ h₂
   unfold field fieldStar psi adjoint
   rw [two_point,two_point]
   change κ * bra _ (conj κ • packet hm he r false (.inr i)) = _ ∧

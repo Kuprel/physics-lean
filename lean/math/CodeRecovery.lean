@@ -82,7 +82,7 @@ def append (q : k) : Matrix (n × k) n ℂ :=
 theorem append_isometry (q : k) :
     (append q : Matrix (n × k) n ℂ)ᴴ * append (n := n) q = 1 := by
   ext i j
-  simp [mul_apply,append,one_apply,eq_comm]
+  simp [Matrix.mul_apply,append,Matrix.one_apply,eq_comm]
 
 /-- Split the isometry into Kraus operators, indexed by syndrome. -/
 def block (D : Matrix (m × k) n ℂ) (j : m) : Matrix k n ℂ :=
@@ -93,7 +93,7 @@ theorem complete {D : Matrix (m × k) n ℂ} (h : Dᴴ * D = 1) :
     ∑ j, (block D j)ᴴ * block D j = 1 := by
   rw [← h]
   ext a b
-  simp [Matrix.sum_apply,mul_apply,block,Fintype.sum_prod_type]
+  simp [Matrix.sum_apply,Matrix.mul_apply,block,Fintype.sum_prod_type]
 
 def pack (A : ι → Matrix n k ℂ) : Matrix n (ι × k) ℂ :=
   Matrix.of fun a b => A b.1 a b.2
@@ -153,7 +153,7 @@ theorem scalar_kraus [Nonempty k] (W : ι → Matrix k k ℂ) {c : ℂ}
   have he (a b x y : k) :
       ∑ j, W j a x * star (W j b y) = if x = a ∧ y = b then c else 0 := by
     have hh := congrArg (fun M : Matrix k k ℂ => M a b) (h (single x y 1))
-    simpa [evolve,Matrix.sum_apply,mul_apply,single_apply,ite_and,eq_comm] using hh
+    simpa [evolve,Matrix.sum_apply,Matrix.mul_apply,single_apply,ite_and,eq_comm] using hh
   obtain ⟨q⟩ := ‹Nonempty k›
   refine ⟨W i q q,?_⟩
   ext a b
@@ -162,10 +162,10 @@ theorem scalar_kraus [Nonempty k] (W : ι → Matrix k k ℂ) {c : ℂ}
     simp only [Matrix.smul_apply,one_apply_eq,smul_eq_mul,mul_one]
     apply sub_eq_zero.mp
     apply sum_sq (f := fun j => W j a a - W j q q) _ i
-    simp only [star_sub,sub_mul,mul_sub,Finset.sum_sub_distrib,he,if_true,and_self,sub_self]
+    simp only [star_sub,sub_mul,mul_sub,Finset.sum_sub_distrib,he,ite_true,and_self,sub_self]
   · simp only [Matrix.smul_apply,one_apply_ne hab,smul_zero]
     apply sum_sq (f := fun j => W j a b) _ i
-    rw [he,if_neg (by simp [Ne.symm hab])]
+    rw [he,ite_eq_right (by simp [Ne.symm hab])]
 
 theorem scalar_evolve {W : ι → Matrix k k ℂ} (h : ∀ i, ∃ z : ℂ, W i = z • (1 : Matrix k k ℂ)) :
     ∃ c : ℂ, ∀ ρ, evolve W ρ = c • ρ := by
@@ -190,7 +190,7 @@ theorem amplified (K : ι → Matrix m n ℂ) {r : Type*} [Fintype r] [Decidable
     amplify (operation K) X = evolve (fun i => (1 : Matrix r r ℂ) ⊗ₖ K i) X := by
   ext ⟨a,b⟩ ⟨c,d⟩
   change evolve K _ b d = _
-  simp [evolve,Matrix.sum_apply,Matrix.mul_apply,Fintype.sum_prod_type,one_apply,
+  simp [evolve,Matrix.sum_apply,Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,
     conjTranspose_apply,apply_ite]
 
 omit [DecidableEq m] in

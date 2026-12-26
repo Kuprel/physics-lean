@@ -70,10 +70,10 @@ theorem update [DecidableEq (Fin k)] (b : Fin k → Option ι) (f : Fin k → Sp
     by_cases p : i.val = j
     · subst j
       simp [word]
-    rw [if_neg p]
+    rw [ite_eq_right p]
     have q (a : j < k) : (⟨j,a⟩ : Fin k) ≠ i := fun e => p (congrArg Fin.val e.symm)
     simp [word, Function.update_of_ne (q _)]
-  rw [h,List.set_eq_take_append_cons_drop,if_pos (by rw [length]; exact i.isLt)]
+  rw [h,List.set_eq_take_append_cons_drop,ite_eq_left (by rw [length]; exact i.isLt)]
 
 end
 end Theory.SliceMaps

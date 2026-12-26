@@ -86,9 +86,9 @@ theorem constant_of_modes (hp : 0 < p) (hz : IsPrimitiveRoot z p) (f : ℕ → �
       rw [← pow_mul, mul_comm k i, pow_mul]
     _ = _ := by
       rw [Finset.sum_eq_single_of_mem j (mem_range.mpr hj)]
-      · rw [delta hp hz hj hj, if_pos rfl]
+      · rw [delta hp hz hj hj, ite_eq_left rfl]
       · intro i hi hne
-        rw [delta hp hz (mem_range.mp hi) hj, if_neg hne, mul_zero]
+        rw [delta hp hz (mem_range.mp hi) hj, ite_eq_right hne, mul_zero]
 
 theorem slice_iff (hp : p.Prime) (hm : 0 < m) (hcop : p.Coprime m)
     (hz : IsPrimitiveRoot z (p*m)) (P : ℕ → ℤ[X]) :

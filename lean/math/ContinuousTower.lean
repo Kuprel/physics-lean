@@ -21,7 +21,7 @@ theorem character (s : Bool) (k : ℤ) (t : ℝ) :
     mode (index s k) (root (move 0 0 t)) = Multiplier.phase (weight s k) t := by
   rw [mode_apply]
   change entry (move 0 0 t) ^ index s k = _
-  rw [entry_move,← Complex.exp_int_mul,Multiplier.phase]
+  rw [entry_move,← Complex.exp_intCast_mul,Multiplier.phase]
   congr 1
   cases s <;> simp [weight,index] <;> ring
 

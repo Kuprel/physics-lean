@@ -60,7 +60,7 @@ theorem state_eigen (e : Bool → ℝ) (m : Occupation) : Eigen e (state m) (lev
   refine (energy_ket (level e) m 1).trans ?_
   apply lp.ext
   funext i
-  rw [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul]
+  rw [FunLike.coe_smul,Pi.smul_apply,smul_eq_mul]
   by_cases h : i = m <;> simp [ket,lp.single_apply,h]
 
 theorem state_norm (m : Occupation) : ‖state m‖ = 1 := by

@@ -14,6 +14,7 @@ theorem cov_smooth (hA : ∀ i, Differentiable ℝ (A i)) (hu : ContDiff ℝ 2 u
     Differentiable ℝ (cov A i u) :=
   ((dx_diff hu i).differentiable one_ne_zero).add ((hA i).smul (hu.differentiable (by norm_num)))
 
+set_option backward.isDefEq.respectTransparency false in
 theorem cov_add (A : Connection) (hu : Differentiable ℝ u) (hv : Differentiable ℝ v)
     (i : Index) :
     cov A i (fun y => u y + v y) = fun x => cov A i u x + cov A i v x := by

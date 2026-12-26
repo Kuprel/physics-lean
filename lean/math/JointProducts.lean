@@ -22,7 +22,6 @@ theorem read_swap (t : A.Space ⊗[ℝ] B.Space) (e : Module.Dual ℝ A.Space)
     (f : Module.Dual ℝ B.Space) :
     f (slice t e) = e (slice (TensorProduct.comm ℝ A.Space B.Space t) f) := by
   induction t with
-  | zero => simp [slice]
   | tmul x y => simp [slice_product,mul_comm]
   | add x y hx hy => simp [slice] at hx hy ⊢; rw [hx,hy]
 
@@ -42,7 +41,6 @@ theorem slice_map (p : A.Space →ₗ[ℝ] A.Space) (q : B.Space →ₗ[ℝ] B.S
     (t : A.Space ⊗[ℝ] B.Space) (e : Module.Dual ℝ A.Space) :
     slice (TensorProduct.map p q t) e = q (slice t (e ∘ₗ p)) := by
   induction t with
-  | zero => simp [slice]
   | tmul x y => simp [slice_product]
   | add x y hx hy => simp [slice] at hx hy ⊢; rw [hx,hy]
 
@@ -63,7 +61,6 @@ theorem vanish_on_table {a : A.Space} {b : B.Space} (ha : a ∈ A.cone) (hb : b 
     (h0 : L (a ⊗ₜ[ℝ] b) = 0) (t : A.Space ⊗[ℝ] B.Space) :
     L (TensorProduct.map (proj a) (proj b) t) = 0 := by
   induction t with
-  | zero => simp
   | add x y hx hy => rw [map_add,map_add,hx,hy,add_zero]
   | tmul x y =>
     rw [TensorProduct.map_tmul]

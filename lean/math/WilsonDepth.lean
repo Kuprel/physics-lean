@@ -25,13 +25,13 @@ def depth (K R V U c : ℕ) : ℕ :=
 variable {K R : ℕ}
 
 theorem depth_zero (V U : ℕ) : depth K R V U 0 = 0 := by
-  refine sum_eq_zero fun k _ => if_neg fun h => ?_
+  refine sum_eq_zero fun k _ => ite_eq_right fun h => ?_
   have := place_ge U (2*k)
   have : 0 < 2^(2*k) := by positivity
   omega
 
 theorem depth_end (V U : ℕ) : depth K R V U R = 0 :=
-  sum_eq_zero fun k _ => if_neg fun h => by omega
+  sum_eq_zero fun k _ => ite_eq_right fun h => by omega
 
 /-- The digits with number less than m are visible in the depth. -/
 theorem depth_mod {m c : ℕ} (hm : m ≤ K)
@@ -42,7 +42,7 @@ theorem depth_mod {m c : ℕ} (hm : m ≤ K)
   have a : ∑ k ∈ range m, (if place U (2*k) ≤ c ∧ place U (2*k) + c < R then digit V k else 0) =
       V % 2^m := by
     rw [← digit_sum]
-    refine sum_congr rfl fun k hk => if_pos ?_
+    refine sum_congr rfl fun k hk => ite_eq_left ?_
     have := h k (mem_range.mp hk)
     have := place_lt U (2*k)
     omega
@@ -146,7 +146,7 @@ theorem depth_jump (hR : 4 * 2^(2*K) ≤ R) {i c : ℕ} (hi : i < 2*K) (V U : �
     have hk := mem_range.mp hk
     have d := digit_le V k
     by_cases ne : k = i/2
-    · rw [if_pos ne,← ne]
+    · rw [ite_eq_left ne,← ne]
       split_ifs <;> omega
     rw [if_congr (key k hk ne) rfl rfl]
     exact Nat.le_add_right _ _
@@ -156,7 +156,7 @@ theorem depth_jump (hR : 4 * 2^(2*K) ≤ R) {i c : ℕ} (hi : i < 2*K) (V U : �
   have hk := mem_range.mp hk
   have d := digit_le V k
   by_cases ne : k = i/2
-  · rw [if_pos ne,← ne]
+  · rw [ite_eq_left ne,← ne]
     split_ifs <;> omega
   rw [if_congr (key k hk ne) rfl rfl]
   exact Nat.le_add_right _ _
@@ -196,13 +196,13 @@ theorem steps_once (R U i : ℕ) : ∑ c ∈ range R, (if Steps R U i c then 1 e
       (if c = place U i - 1 then 1 else 0) + (if c = R - place U i - 1 then 1 else 0) := by
     intro c _
     by_cases h : Steps R U i c
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rcases h with h | h
-      · rw [if_pos (show c = place U i - 1 by omega)]
+      · rw [ite_eq_left (show c = place U i - 1 by omega)]
         exact Nat.le_add_right _ _
-      rw [if_pos (show c = R - place U i - 1 by omega)]
+      rw [ite_eq_left (show c = R - place U i - 1 by omega)]
       exact Nat.le_add_left _ _
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact Nat.zero_le _
   refine (sum_le_sum a).trans ?_
   rw [sum_add_distrib,sum_ite_eq',sum_ite_eq']
@@ -330,9 +330,9 @@ theorem free_sum (K R : ℕ) :
       omega
     have p : min c (R-1-c) + 1 < 2^(2*K) := Nat.lt_pow_of_log_lt one_lt_two h
     rcases min_choice c (R-1-c) with q | q <;> rw [q] at p ⊢
-    · have : r c = free K (Nat.log 2 (c+1)) := if_pos p
+    · have : r c = free K (Nat.log 2 (c+1)) := ite_eq_left p
       omega
-    have : r (R-1-c) = free K (Nat.log 2 (R-1-c+1)) := if_pos p
+    have : r (R-1-c) = free K (Nat.log 2 (R-1-c+1)) := ite_eq_left p
     omega
   refine (sum_le_sum a).trans ?_
   rw [sum_add_distrib,sum_add_distrib,sum_range_reflect r R]
@@ -425,15 +425,15 @@ theorem across_sum (hR : 4 * 2^(2*K) ≤ R) (S U V S' : ℕ) :
     rw [sum_congr rfl fun U' _ => sum_comm,sum_comm]
     refine sum_le_sum fun c _ => ?_
     by_cases m : Moves y z c
-    · simp only [m,true_and,if_true,f,A]
+    · simp only [m,true_and,ite_true,f,A]
       rw [sum_filter]
       refine sum_le_sum fun U' _ => ?_
       by_cases q : ∃ k < 2*K, Steps R U' k c
-      · rw [if_pos q]
+      · rw [ite_eq_left q]
         refine sum_le_sum fun V' _ => ?_
         split_ifs <;> omega
-      rw [if_neg q]
-      refine (sum_eq_zero fun V' _ => if_neg fun w => q (moves_at w)).le
+      rw [ite_eq_right q]
+      refine (sum_eq_zero fun V' _ => ite_eq_right fun w => q (moves_at w)).le
     simp [m]
   refine e.trans ((moves_sum (g := fun i => 13 * (2^(2*K) * 2^(K-(i+1)/2))) ?_).trans ?_)
   · intro i hi c s

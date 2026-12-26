@@ -36,7 +36,7 @@ example (n : ℕ) (σ τ : Equiv.Perm (Fin n)) : cycleSum 1 σ = cycleSum 1 τ :
   refine Finset.sum_congr rfl fun f _ => ?_
   have hσ : ∀ k, f (σ k) = f k := fun k => Subsingleton.elim _ _
   have hτ : ∀ k, f (τ k) = f k := fun k => Subsingleton.elim _ _
-  rw [if_pos hσ, if_pos hτ]
+  rw [ite_eq_left hσ, ite_eq_left hτ]
 
 /-- Independence as injectivity on the functions that are constant on conjugacy classes. -/
 example (n : ℕ) (φ ψ : Equiv.Perm (Fin n) → ℚ) (hφ : φ ∈ classSpace n) (hψ : ψ ∈ classSpace n)
@@ -47,7 +47,7 @@ example (n : ℕ) (φ ψ : Equiv.Perm (Fin n) → ℚ) (hφ : φ ∈ classSpace 
 /-- The coefficient of a monomial in `cycleSum N σ` counts colourings, for any number of
 colours. -/
 example (n N : ℕ) (σ : Equiv.Perm (Fin n)) (m : Fin N →₀ ℕ) :
-    MvPolynomial.coeff m (cycleSum N σ) =
+    (cycleSum N σ).coeff m =
       ((Finset.univ.filter fun g : Fin n → Fin N =>
         (∀ k, g (σ k) = g k) ∧ colourCounts g = m).card : ℚ) :=
   coeff_cycleSum_eq_card σ m

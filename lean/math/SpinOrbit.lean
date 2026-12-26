@@ -139,7 +139,7 @@ def lift (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) : 
 
 theorem lift_mat (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (hk : Axial k) (p : Shell m) :
     mat (lift k h p) = chart k p := by
-  rw [lift,dif_pos hk]
+  rw [lift,dite_eq_left hk]
   exact (chart_spec k p hk).choose_spec.2
 
 theorem lift_spec (k : Shell m) (h : ∀ p, ∃ A : Spinor, A • k = p) (p : Shell m) :

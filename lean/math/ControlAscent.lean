@@ -157,7 +157,7 @@ theorem one_face (hk : 2 ≤ k) (i : Fin (k+1)) :
   let Q := basisReadout (k+1)
   have hj : Q.x j ∈ face 1 i := by
     rw [face_eq]
-    exact ⟨Q.state j,by rw [Q.exact_on,if_neg ne.symm]⟩
+    exact ⟨Q.state j,by rw [Q.exact_on,ite_eq_right ne.symm]⟩
   have h : ⇑(turn (p⁻¹.permMatrix ℂ)) '' face 1 i = face 1 i :=
     (all (show turn (p⁻¹.permMatrix ℂ) ∈ (family (k+1)).changes from ⟨_,a.unitary,rfl⟩)).2
   have to_i : turn (p⁻¹.permMatrix ℂ) (Q.x j) = Q.x i :=

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # What compact window tests say about an integrable signal

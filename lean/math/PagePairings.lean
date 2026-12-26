@@ -21,7 +21,7 @@ theorem paths (A : Matrix M M ℂ) (k : ℕ) (a b : M) :
   induction k generalizing a with
   | zero => simp [Fin.snoc]
   | succ k ih =>
-    rw [pow_succ' A (k+1),mul_apply,← Equiv.sum_comp (Fin.consEquiv (fun _ : Fin (k+1) => M)),
+    rw [pow_succ' A (k+1),Matrix.mul_apply,← Equiv.sum_comp (Fin.consEquiv (fun _ : Fin (k+1) => M)),
       Fintype.sum_prod_type]
     refine sum_congr rfl fun c _ => ?_
     rw [ih,mul_sum]

@@ -48,7 +48,7 @@ theorem repeats_sum {x y : ι → Letter} (wx : weight x = 6) (wy : weight y = 6
   have he : agree x y = supp x \ supp (x+y) := by ext; simp [plus_zero]
   have ht := card_inter_add_card_sdiff (supp x) (supp (x+y))
   rw [show (supp x).card = 6 from wx] at ht
-  rw [repeats,e,if_pos wy,he,overlap,show 6 - #(supp x ∩ supp (x+y)) =
+  rw [repeats,e,ite_eq_left wy,he,overlap,show 6 - #(supp x ∩ supp (x+y)) =
     #(supp x \ supp (x+y)) by omega]
 
 theorem Isotropic.six_row (h : Isotropic C) (h2 : count C 2 = 0)

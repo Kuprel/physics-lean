@@ -34,7 +34,7 @@ theorem square_integrable (a : Lp Spinor 2 μ) :
     MemLp (fun q => project q (a q)) 2 μ := by
   let _ := (BorelFrames.embedding m).metrizableSpace
   have hs : AEStronglyMeasurable (fun q => (q, a q)) μ :=
-    continuous_id.aestronglyMeasurable.prodMk (Lp.memLp a).1
+    continuous_id.aestronglyMeasurable.prodMk (Lp.memLp a).aestronglyMeasurable
   have hp := (@continuous m).comp_aestronglyMeasurable hs
   exact (Lp.memLp a).of_le_mul (c := C) hp
     (Filter.Eventually.of_forall fun q => uniform q (a q))

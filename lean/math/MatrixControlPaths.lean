@@ -25,7 +25,7 @@ theorem continuous : Continuous (controls n) := by
   apply continuous_clm_apply.mpr
   intro x
   change Continuous (fun u : G => u.val * x * u.valᴴ)
-  exact (continuous_subtype_val.mul continuous_const).mul continuous_subtype_val.matrix_conjTranspose
+  exact (continuous_subtypeVal.mul continuous_const).mul continuous_subtypeVal.matrix_conjTranspose
 
 /-- The action seen on matrices is exactly the available change on
 the weighted span, including its action on all normalized states. -/
@@ -63,7 +63,7 @@ theorem joined_on_extreme {x y : M}
     Subtype.ext ((congrArg (controls n) (show f 0 = 1 from Subtype.ext start)).trans (map_one _))
   refine ⟨p 1,?_,?_⟩
   · rw [← initial]
-    exact ⟨⟨⟨fun t => p t,cont.comp continuous_subtype_val⟩,rfl,rfl⟩⟩
+    exact ⟨⟨⟨fun t => p t,cont.comp continuous_subtypeVal⟩,rfl,rfl⟩⟩
   · change conjN (U 1) (Universal.ketbra u u) = Universal.ketbra v v
     rw [conjN_ketbra,move]
 

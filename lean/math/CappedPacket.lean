@@ -34,7 +34,7 @@ theorem retained_at {n : ℕ} (j : Mode n) (z : ℂ) :
     (finitePacket n z).val (oneIndex j.val) = component n z j.val := by
   rw [← read_basis,finitePacket,Submodule.coe_sum,inner_sum,Finset.sum_eq_single j]
   · rw [Submodule.coe_smul,retained_value,inner_smul_right,
-      orthonormal_iff_ite.mp BosonLevels.orthonormal,if_pos rfl,mul_one]
+      orthonormal_iff_ite.mp BosonLevels.orthonormal,ite_eq_left rfl,mul_one]
   · intro i _ h
     have ne : oneIndex j.val ≠ oneIndex i.val := fun a => h (Fin.ext (oneIndex.injective a.symm))
     rw [Submodule.coe_smul,retained_value,inner_smul_right,BosonLevels.orthonormal.2 ne,mul_zero]

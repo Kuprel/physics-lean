@@ -62,7 +62,7 @@ theorem square_sub (a b : Sheet X) (r : ℝ) :
   linarith only [d]
 
 theorem square_reverse (a b : Sheet X) : squareSize μ (a-b) = squareSize μ (b-a) := by
-  simp only [squareSize,ContinuousMap.sub_apply,norm_sub_rev (a _) (b _)]
+  simp only [squareSize,sub_apply,norm_sub_rev (a _) (b _)]
 
 theorem split_error (w a v : Sheet X) (p : 0 < squareSize μ a)
     (e : squareSize μ a ^ 2 ≤ (overlap μ w a).re * (overlap μ a v).re) :

@@ -47,7 +47,7 @@ theorem cross (p q : Four) :
       congr 1
       rw [Finset.sum_comm]
     _ = _ := by
-      simp only [h,Finset.sum_ite_eq,Finset.mem_univ,if_true,← Finset.sum_smul,pair,
+      simp only [h,Finset.sum_ite_eq,Finset.mem_univ,ite_true,← Finset.sum_smul,pair,
         Complex.ofReal_sum,Complex.ofReal_mul,Finset.mul_sum,mul_assoc]
 
 

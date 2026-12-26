@@ -70,7 +70,7 @@ def raw (f : Probes a.width) (p : Test) (y : ℝ) (x : Space) :=
 
 theorem raw_eq (f : Probes a.width) (p : Test) {y : ℝ} (u : y ∈ Set.Ioc (0:ℝ) 1) (x : Space) :
     raw ht a f p y x = sectionAt ht a f p x ⟨y,u.1.le,u.2⟩ :=
-  (if_neg u.1.ne').symm
+  (ite_eq_right u.1.ne').symm
 
 theorem limit (f : Probes a.width) (p : Test) :
     Tendsto (fun y => ∫ x, raw ht a f p y x) (𝓝[>] 0)

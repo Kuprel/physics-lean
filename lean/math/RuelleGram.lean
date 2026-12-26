@@ -57,7 +57,7 @@ theorem finite_gram (h : P.VacuumLaw Ω v) (l : List I) {r : List I} (hr : r.Pai
       simp [wick, state, inner_self_eq_norm_sq_to_K, h.unit]
     | cons j r =>
       simp only [state, ← adjoint_inner_left, h.kills, inner_zero_left, wick, List.cons_ne_nil,
-        if_false]
+        ite_false]
       exact tendsto_const_nhds
   | cons i l ih =>
     have hw := tendsto_pick (fun j => ⟪v i, v j⟫_ℂ)

@@ -43,7 +43,7 @@ theorem count (hc : 0 < c) (ha : 0 < a) (hw : 0 < ω) :
     number c a ω = 1 / (Real.exp (2 * π * (c*ω) / a) - 1) := by
   have hs : 0 < frequency c a ω := div_pos (mul_pos hc hw) ha
   apply ModeCount.planck_count _ _ _ _ (c*ω) a ha (mul_pos hc hw) (RindlerMixing.norm hs)
-  rw [β,mul_pow,ratio,← Real.exp_nat_mul,mul_comm]
+  rw [β,mul_pow,ratio,← Real.exp_natCast_mul,mul_comm]
   congr 2
   unfold frequency
   push_cast

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Adjoining the vacuum and complexifying a real excitation space

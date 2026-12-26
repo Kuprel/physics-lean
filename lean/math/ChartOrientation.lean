@@ -31,7 +31,7 @@ open ThreeDimensions TwoBits
 
 theorem expect_mirror (A : Mat) (X Y : Q) :
     expect (mirror A) X Y = expect A X Yᵀ := by
-  simp only [expect,trace,diag_apply,mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two,
+  simp only [expect,trace,diag_apply,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two,
     mirror,of_apply,kronecker_apply,transpose_apply]
   ac_rfl
 
@@ -62,7 +62,7 @@ theorem bloch_mirror (A : Mat) :
   · funext i
     simp [blochPair,blochLeft,expect_mirror]
   · ext i j
-    simpa only [blochPair,blochCorr,mul_apply,transpose_apply,mulVec,dotProduct,mul_comm]
+    simpa only [blochPair,blochCorr,Matrix.mul_apply,transpose_apply,mulVec,dotProduct,mul_comm]
       using congrFun (reflected_row A (ThreeDimensions.pauli i)) j
 
 theorem branch_iff_chart (s : Bool) {A : Mat} (ha : A.IsHermitian) (ht : A.trace = 1) :
@@ -171,13 +171,13 @@ def Coherent (σ : ι → ι → Bool) (b : ι → Bool) : Prop :=
 theorem common_axes (h : Overlap σ T) (o : ι) :
     ∃ b, b o = false ∧ Coherent σ b := by
   classical
-  refine ⟨fun i => if i = o then false else σ o i, if_pos rfl,?_⟩
+  refine ⟨fun i => if i = o then false else σ o i, ite_eq_left rfl,?_⟩
   intro i j hij
   by_cases hi : i = o
   · subst i; simp [hij.symm]
   by_cases hj : j = o
   · subst j; simp [hi,h.symmetric i o]
-  simp only [if_neg hi,if_neg hj,triangle h (Ne.symm hi) (Ne.symm hj) hij]
+  simp only [ite_eq_right hi,ite_eq_right hj,triangle h (Ne.symm hi) (Ne.symm hj) hij]
   cases σ o i <;> cases σ i j <;> rfl
 
 theorem compatible (h : Overlap σ T) (o : ι) :
@@ -257,7 +257,7 @@ theorem compatibleCharts_of_overlap
   obtain ⟨u,p,hu,rfl⟩ := spectral hy
   simp only [map_sum,map_smul]
   exact Finset.sum_congr rfl fun k _ => congrArg (p k • ·) (hnorm _ (ketbra_mem
-    (show star (u k) ⬝ᵥ u k = 1 by rw [hu,if_pos rfl])))
+    (show star (u k) ⬝ᵥ u k = 1 by rw [hu,ite_eq_left rfl])))
 
 end
 end Theory.ChartOrientation

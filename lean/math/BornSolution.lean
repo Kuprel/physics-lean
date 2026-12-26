@@ -36,7 +36,7 @@ theorem contracting (ha : ‖a‖ * size R v ≤ 1/2) (k : Three) :
 
 theorem incident_le (v : Field) (k : Three) : ‖v * plane k‖ ≤ ‖v‖ := by
   refine (BoundedContinuousFunction.norm_le (norm_nonneg _)).mpr fun x => ?_
-  rw [BoundedContinuousFunction.mul_apply,norm_mul,norm_plane,mul_one]
+  rw [mul_apply,norm_mul,norm_plane,mul_one]
   exact v.norm_coe_le_norm x
 
 theorem estimate {u : Field} {k : Three} (ha : ‖a‖ * size R v ≤ 1/2)

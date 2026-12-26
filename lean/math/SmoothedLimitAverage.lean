@@ -47,15 +47,15 @@ theorem average_cont (a b : ℝ) : Continuous (averageAt a b) := by
     have h : 2/ε < |Real.log x| :=
       (show 2/ε < -Real.log x by linarith [show Real.log x < -(2/ε) from hx e]).trans_le (neg_le_abs _)
     have p : 0 < |Real.log x| := lt_trans (by positivity : 0 < 2/ε) h
-    rw [averageAt,if_neg e]
+    rw [averageAt,ite_eq_right e]
     apply lt_of_mul_lt_mul_right _ p.le
     exact (integrated_decay a b _).trans_lt ((div_lt_iff₀ hε).mp h |>.trans_eq (mul_comm _ _))
   · apply ((integrated_cont a b).continuousAt.comp (Real.continuousAt_log hz)).congr
     filter_upwards [eventually_ne_nhds hz] with x hx
-    exact (if_neg hx).symm
+    exact (ite_eq_right hx).symm
 
 def average (a b : ℝ) : ComplexBand :=
-  ⟨fun z => averageAt a b z.val,(average_cont a b).comp continuous_subtype_val⟩
+  ⟨fun z => averageAt a b z.val,(average_cont a b).comp continuous_subtypeVal⟩
 
 theorem average_zero (a b : ℝ) : average a b 0 = 0 := by simp [average,averageAt]
 

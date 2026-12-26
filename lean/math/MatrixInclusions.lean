@@ -44,7 +44,7 @@ theorem Inclusion.comp {i : Space m →ₗ[ℝ] Space k} (hj : Inclusion j) (hi 
   cases s
   · refine ⟨A * B,iso_mul a b,t,fun x => ?_⟩
     rw [LinearMap.comp_apply,h]
-    simp only [orient,Bool.false_eq_true,if_false,e,conjTranspose_mul,Matrix.mul_assoc]
+    simp only [orient,Bool.false_eq_true,ite_false,e,conjTranspose_mul,Matrix.mul_assoc]
   · refine ⟨A * Bᴴᵀ,iso_mul a (iso_bar b),!t,fun x => ?_⟩
     rw [LinearMap.comp_apply,h]
     cases t <;> simp [orient,e,transpose_mul,conjTranspose_mul,bar_adj,Matrix.mul_assoc]
@@ -163,7 +163,7 @@ theorem Inclusion.extends_all (hj : Inclusion j) (le : k ≤ n) :
   obtain ⟨f,hf,act⟩ := hj.extend le (turn U) ⟨_,hu,rfl⟩
   obtain ⟨t,ht,flip⟩ := hj.transpose le
   refine ⟨f * t,(unrestricted n).changes.mul_mem (sub hf) ht,fun x hx => ?_⟩
-  rw [Module.End.mul_apply,flip]
+  rw [mul_apply_eq_comp,flip]
   exact act _ (moves (unrestricted k) (transpose_allowed k) hx)
 
 /-- A full ambient symmetry group cannot restrict to smaller controls

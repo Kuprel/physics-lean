@@ -28,7 +28,7 @@ theorem cosine_comm (x y : Sphere) : cosine x y = cosine y x :=
   real_inner_comm _ _
 
 theorem cosine_cont (x : Sphere) : Continuous (cosine x) :=
-  continuous_const.inner continuous_subtype_val
+  continuous_const.inner continuous_subtypeVal
 
 theorem pole (x : Sphere) : cosine 1 x = (x:ℍ).re := by
   rw [cosine_comm, cosine, re_eq_inner]
@@ -53,9 +53,9 @@ private theorem test_cont (j : ℕ) (x : Sphere) : Continuous (test j x) := by
   have h : Continuous (Function.uncurry fun (f : C(interval, ℝ)) (z : Sphere) =>
       f (coord x z) * (coord x z:ℝ) * zonal j (z:ℍ).re) := by
     exact ((continuous_fst.eval ((coord_cont x).comp continuous_snd)).mul
-      (continuous_subtype_val.comp ((coord_cont x).comp continuous_snd))).mul
+      (continuous_subtypeVal.comp ((coord_cont x).comp continuous_snd))).mul
         ((zonal_cont j).comp (Quaternion.continuous_re.comp
-          (continuous_subtype_val.comp continuous_snd)))
+          (continuous_subtypeVal.comp continuous_snd)))
   let F : C(C(interval, ℝ) × Sphere, ℝ) :=
     ⟨_, h⟩
   let av : C(Sphere, ℝ) →L[ℝ] ℝ :=
@@ -74,7 +74,7 @@ private theorem test_poly (j : ℕ) (x : Sphere) (P : Polynomial ℝ) :
   have h (z : Sphere) (n : ℕ) : (coord x z:ℝ)^n * (coord x z:ℝ) = wt (n+1) (x*z⁻¹) := by
     rw [← pow_succ]
     dsimp only [coord, wt]
-    rw [re_mul_inv, ← Real.exp_nat_mul]
+    rw [re_mul_inv, ← Real.exp_natCast_mul]
     push_cast
     rfl
   have hi (n : ℕ) : Integrable (fun z : Sphere =>
@@ -82,7 +82,7 @@ private theorem test_poly (j : ℕ) (x : Sphere) (P : Polynomial ℝ) :
     have hc : Continuous (fun z : Sphere =>
         P.coeff n * (wt (n+1) (x*z⁻¹) * zonal j (z:ℍ).re)) :=
       continuous_const.mul (((wt_cont _).comp (continuous_const.mul continuous_inv)).mul
-        ((zonal_cont j).comp (Quaternion.continuous_re.comp continuous_subtype_val)))
+        ((zonal_cont j).comp (Quaternion.continuous_re.comp continuous_subtypeVal)))
     exact hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   unfold test
   change (∫ z, P.eval (coord x z:ℝ) * (coord x z:ℝ) * zonal j (z:ℍ).re ∂haarS) = _
@@ -115,8 +115,8 @@ theorem project (j : ℕ) (x : Sphere) (F : ℝ → ℝ) (hF : Continuous F) :
   have nz (r : interval) : (r:ℝ) ≠ 0 := ne_of_gt ((Real.exp_pos _).trans_le r.property.1)
   let f : C(interval, ℝ) :=
     ⟨fun r => F (log (r:ℝ) + 1) / (r:ℝ),
-      (hF.comp ((continuous_subtype_val.log nz).add continuous_const)).div
-        continuous_subtype_val nz⟩
+      (hF.comp ((continuous_subtypeVal.log nz).add continuous_const)).div
+        continuous_subtypeVal nz⟩
   have he (y z : Sphere) : f (coord y z) * (coord y z:ℝ) = F (cosine y z) := by
     dsimp only [f, ContinuousMap.coe_mk]
     rw [div_mul_cancel₀ _ (nz _)]

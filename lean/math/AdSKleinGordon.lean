@@ -63,7 +63,7 @@ theorem overlap (p n m l : ℕ) :
 theorem kg_factor (p n l : ℕ) :
     kg p n l * (radialFactor p (l+1) n : ℝ) = 1 := by
   rw [kg]
-  simp only [sq, overlap, if_true]
+  simp only [sq, overlap, ite_true]
   have e := jacobiMass_formula p (l+1) n
   push_cast at e
   unfold energy

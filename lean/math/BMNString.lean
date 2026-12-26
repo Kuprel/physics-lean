@@ -60,7 +60,7 @@ theorem bulk_cubic (n : ℕ) :
   have c : ContinuousAt f 0 := by
     have h : Continuous (fun g => frequency g n) := by unfold frequency; fun_prop
     unfold f
-    exact ContinuousAt.div (continuousAt_const.mul (h.continuousAt.add continuousAt_const))
+    exact ContinuousAt.div₀ (continuousAt_const.mul (h.continuousAt.add continuousAt_const))
       (continuousAt_const.mul ((h.continuousAt.add continuousAt_const).pow _))
       (by simp [frequency])
   rw [show (n:ℝ)^6/8 = f 0 by simp [f,frequency]; ring]

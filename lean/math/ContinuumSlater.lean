@@ -53,7 +53,7 @@ theorem sylvester (u : ι → H) (p : Two) (a b : ℂ) :
     ext i j
     simp [L,R,Matrix.mul_apply,Fin.sum_univ_two]
   rw [he,det_one_add_mul_comm,Matrix.det_fin_two]
-  simp [L,R,Matrix.mul_apply,kernel,one_apply,mul_assoc,Finset.mul_sum]
+  simp [L,R,Matrix.mul_apply,kernel,Matrix.one_apply,mul_assoc,Finset.mul_sum]
 
 theorem pair_density (u : ι → H) (p : Two) :
     P.mixed u p = ∑ i, ∑ j, (conj (P.product (u i) (u j) p) * P.product (u i) (u j) p -

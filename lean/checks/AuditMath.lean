@@ -26,6 +26,7 @@ private def fixedScalar (ci : ConstantInfo) : Bool := Id.run do
 
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let allowed : Array (String × Name) := #[
     ("L1", ``propext),
     ("L2", ``Classical.choice),
@@ -52,7 +53,7 @@ run_cmd do
       for d in ci.getUsedConstantsAsSet do
         if physicalName d then
           throwError "Physical premise {d} referenced by {n} in {m}"
-      for a in ← collectAxioms n do
+      for a in ← axiomsOf n do
         unless allowed.any (fun entry => entry.2 == a) do
           throwError "Unexpected logical axiom {a} in {n} from {m}"
         used := used.insert a

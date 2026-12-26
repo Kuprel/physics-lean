@@ -50,7 +50,7 @@ theorem entry_norm (x : H) (n : ℕ) :
   rw [← h,entry_gram,e,← ofReal_pow,← ofReal_natCast,← ofReal_div,ofReal_re]
 
 abbrev Fock (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] :=
-  ↥(lp (fun n => (sector H n).space) 2)
+  lp (fun n => (sector H n).space) 2
 
 def exponential (x : H) : Fock H := by
   refine ⟨entry x, (memℓp_gen_iff (by norm_num : 0 < (2:ENNReal).toReal)).mpr ?_⟩

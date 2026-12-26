@@ -60,7 +60,7 @@ theorem reference_power (a : ℝ) (n : ℕ) :
     reference a (fun z => z^n) = a*(1/(n+1:ℝ))^8 := by
   have eq (y : ℝ) :
       y^7*exp (-y)*damp 1 y^n = y^7*exp (-((n+1:ℝ)*y)) := by
-    rw [damp,mul_assoc,← Real.exp_nat_mul,← exp_add]
+    rw [damp,mul_assoc,← Real.exp_natCast_mul,← exp_add]
     congr 2
     ring
   have e := Real.integral_rpow_mul_exp_neg_mul_Ioi

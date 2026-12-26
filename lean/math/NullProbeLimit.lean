@@ -65,7 +65,7 @@ theorem transverse_inner (g : Sheet) (z : ℂ) (n : ℕ) :
   rw [transverse,L2.inner_indicatorConstLp_eq_inner_setIntegral,RCLike.inner_apply,map_inv₀,
     conj_ofReal,div_eq_mul_inv]
   congr 1
-  exact integral_congr_ae (ae_restrict_of_ae (g.coeFn_toLp 2 volume))
+  exact integral_congr_ae (ae_restrict_of_ae (g.coeFn_toLp two_ne_zero volume))
 
 theorem transverse_limit (g : Sheet) (z : ℂ) :
     Tendsto (fun n => ⟪transverse z n,g.toLp 2 volume⟫_ℂ) atTop (𝓝 (g (z.re,z.im))) := by

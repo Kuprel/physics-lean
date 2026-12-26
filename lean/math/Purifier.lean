@@ -21,7 +21,7 @@ omit [Fintype A] [DecidableEq A] [DecidableEq B] in
 theorem reduced (ψ : A × B → ℂ) :
     (amplitudes ψ)ᴴ * amplitudes ψ = (ptraceB (ketbra ψ ψ))ᵀ := by
   ext i j
-  simp [mul_apply, amplitudes, ptraceB_apply, ketbra_apply, mul_comm]
+  simp [Matrix.mul_apply, amplitudes, ptraceB_apply, ketbra_apply, mul_comm]
 
 /-- Add unused labels to both environments. Only the environment is rotated. -/
 theorem equivalent (ψ : A × B → ℂ) (φ : A × C → ℂ)
@@ -37,13 +37,13 @@ theorem equivalent (ψ : A × B → ℂ) (φ : A × C → ℂ)
     | .inr c => amplitudes φ c
   have eq : Pᴴ * P = Qᴴ * Q := by
     ext i j
-    simpa [P,Q,mul_apply,Fintype.sum_sum_type] using
+    simpa [P,Q,Matrix.mul_apply,Fintype.sum_sum_type] using
       congrArg (fun M : Matrix A A ℂ => M i j)
         ((reduced ψ).trans ((congrArg Matrix.transpose h).trans (reduced φ).symm))
   obtain ⟨U,hu,he⟩ := QuantumCode.gram eq
   refine ⟨U,hu,fun x a => ?_⟩
   have e := congrArg (fun M : Matrix (B ⊕ C) A ℂ => M x a) he
-  cases x <;> simpa [P,Q,mul_apply,Fintype.sum_sum_type,amplitudes] using e
+  cases x <;> simpa [P,Q,Matrix.mul_apply,Fintype.sum_sum_type,amplitudes] using e
 
 /-- Measuring the rotated purifier in the label basis realizes the prescribed
 ensemble. Every additional outcome has identically zero amplitude. -/
@@ -94,12 +94,12 @@ theorem schmidt (ψ : A × B → ℂ) (hn : star ψ ⬝ᵥ ψ = 1) :
   let u := fun i a => star (U.val a i)
   let v := fun i b => D b i / (Real.sqrt (p i) : ℂ)
   have dp (i j : A) : ∑ b, star (D b i) * D b j = if i = j then (p i : ℂ) else 0 := by
-    simpa [mul_apply, diagonal_apply] using congrArg (fun M : Matrix A A ℂ => M i j) hd
+    simpa [Matrix.mul_apply, diagonal_apply] using congrArg (fun M : Matrix A A ℂ => M i j) hd
   have nz (i : A) (hi : p i ≠ 0) : (Real.sqrt (p i) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.2 (lt_of_le_of_ne (hp.eigenvalues_nonneg i) hi.symm)).ne'
   refine ⟨p,u,v,hp.eigenvalues_nonneg,total,?_,?_,?_⟩
   · intro i j
-    simpa [dotProduct, u, mul_apply, one_apply, mul_comm, eq_comm] using
+    simpa [dotProduct, u, Matrix.mul_apply, Matrix.one_apply, mul_comm, eq_comm] using
       congrArg (fun M : Matrix A A ℂ => M j i) hu
   · intro i j hi hj
     simp only [dotProduct, v, Pi.star_apply, star_div₀, Complex.star_def,
@@ -113,7 +113,7 @@ theorem schmidt (ψ : A × B → ℂ) (hn : star ψ ⬝ᵥ ψ = 1) :
   · intro a b
     have eq : D * U.valᴴ = X := by rw [show D = X * U.val from rfl, Matrix.mul_assoc,hu',Matrix.mul_one]
     change X b a = _
-    rw [← eq, mul_apply]
+    rw [← eq, Matrix.mul_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [conjTranspose_apply, u, v]
     by_cases hi : p i = 0

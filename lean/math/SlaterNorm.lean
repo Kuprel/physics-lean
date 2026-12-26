@@ -45,7 +45,7 @@ theorem row_zero {s t : Levels n} {σ τ : Equiv.Perm (Fin n)}
     ⟪embed (σ.sign • product s σ),embed (τ.sign • product t τ)⟫_ℂ = 0 := by
   have e : ⟪embed (product s σ),embed (product t τ)⟫_ℂ = 0 := by
     rw [as_monomial,as_monomial,against_monomial]
-    simp [coeff_monomial,Ne.symm h]
+    simp [coeff_monomial,h]
   rcases Int.units_eq_one_or σ.sign with a|a <;>
     rcases Int.units_eq_one_or τ.sign with b|b <;> simp [a,b,e,Units.smul_def]
 

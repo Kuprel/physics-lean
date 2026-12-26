@@ -47,25 +47,25 @@ theorem cF_sq : conj cF * cF = 1/2 := by
     mul_neg, Complex.I_mul_I, neg_neg, ← pow_two, sqrt_two_sq]
 
 /-- The wave `√2 sin(aθ)`, written with Fourier modes as `-(i/√2)(e^{iaθ} - e^{-iaθ})`. -/
-def sineFun (a : ℤ) : C(𝕋, ℂ) := cF • (fourier a - fourier (-a))
+def sineFun (a : ℤ) : C(𝕋, ℂ) := cF • (AddCircle.fourier a - AddCircle.fourier (-a))
 
 theorem sineFun_coe (a : ℤ) (t : ℝ) :
     sineFun a (t : 𝕋) = ((Real.sqrt 2 * Real.sin (a * t) : ℝ) : ℂ) := by
   have hπ : (2 * (π : ℂ)) ≠ 0 :=
     mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
-  have e1 : fourier a (t : 𝕋) = Complex.exp (((a * t : ℝ) : ℂ) * Complex.I) := by
-    rw [fourier_coe_apply]
+  have e1 : AddCircle.fourier a (t : 𝕋) = Complex.exp (((a * t : ℝ) : ℂ) * Complex.I) := by
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     rw [div_eq_iff hπ]
     ring
-  have e2 : fourier (-a) (t : 𝕋) = Complex.exp ((-((a * t : ℝ) : ℂ)) * Complex.I) := by
-    rw [fourier_coe_apply]
+  have e2 : AddCircle.fourier (-a) (t : 𝕋) = Complex.exp ((-((a * t : ℝ) : ℂ)) * Complex.I) := by
+    rw [AddCircle.fourier_coe_apply]
     congr 1
     push_cast
     rw [div_eq_iff hπ]
     ring
-  rw [sineFun, ContinuousMap.smul_apply, ContinuousMap.sub_apply, e1, e2, smul_eq_mul, cF,
+  rw [sineFun, smul_apply, sub_apply, e1, e2, smul_eq_mul, cF,
     Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg, div_mul_eq_mul_div,
     div_eq_iff sqrt_two_ne]
   push_cast
@@ -87,7 +87,7 @@ theorem sineFun_weyl (j : ℕ) (t : ℝ) :
 def sine (a : ℤ) : Lp ℂ 2 (windStep τ hτ).μ := ℓ[windStep τ hτ] (sineFun a)
 
 theorem sine_split (a : ℤ) :
-    sine hτ a = cF • (ℓ[windStep τ hτ] (fourier a) - ℓ[windStep τ hτ] (fourier (-a))) := by
+    sine hτ a = cF • (ℓ[windStep τ hτ] (AddCircle.fourier a) - ℓ[windStep τ hτ] (AddCircle.fourier (-a))) := by
   rw [sine, sineFun, map_smul, map_sub]
 
 theorem sine_zero : sine hτ 0 = 0 := by
@@ -127,8 +127,8 @@ theorem sF_orthonormal : Orthonormal ℂ (sF hτ) := by
   intro i j
   rw [sF, sF, inner_sine hτ (a := (i : ℤ) + 1) (b := (j : ℤ) + 1) (by omega) (by omega)]
   by_cases h : i = j
-  · rw [if_pos (show (i : ℤ) + 1 = (j : ℤ) + 1 by rw [h]), if_pos h]
-  · rw [if_neg (show ¬((i : ℤ) + 1 = (j : ℤ) + 1) by omega), if_neg h]
+  · rw [ite_eq_left (show (i : ℤ) + 1 = (j : ℤ) + 1 by rw [h]), ite_eq_left h]
+  · rw [ite_eq_right (show ¬((i : ℤ) + 1 = (j : ℤ) + 1) by omega), ite_eq_right h]
 
 theorem fermionStep_sF (j : ℕ) :
     fermionStep hτ (sF hτ j) =

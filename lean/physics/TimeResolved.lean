@@ -53,7 +53,7 @@ theorem extract (F : Tests k) (hr : 0 < r) (u : Times k) :
       ← Complex.coe_smul]
     apply SliceLinear.ket_smul
     rw [TimeLayers.raw ht _ b,TimeLayers.raw ht _ b]
-    simp only [TimeLayers.product,TimeDisintegration.row,focus,dif_pos hr,
+    simp only [TimeLayers.product,TimeDisintegration.row,focus,dite_eq_left hr,
       SliceApprox.linear,Finset.prod_smul,weight]
   rw [vector,vector,Set.indicator_of_notMem b,Set.indicator_of_notMem b,smul_zero]
 

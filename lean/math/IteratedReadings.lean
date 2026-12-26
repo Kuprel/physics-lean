@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Recovering a fine-scale limit from a family of coarse limits

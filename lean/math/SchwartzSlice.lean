@@ -45,7 +45,7 @@ theorem derivative (p : 𝓢(X × Y,ℂ)) (n : ℕ) (x : X) (y : Y) :
   rw [L.iteratedFDeriv_comp_right (q.smooth n) _ le_rfl]
   refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
   refine (mul_le_of_le_one_right (norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => b))).trans ?_
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => b))).trans ?_
   change ‖iteratedFDeriv ℝ n (fun z => p (z-(-x,0))) (0,y)‖ ≤ _
   rw [iteratedFDeriv_comp_sub,show ((0:X),y)-(-x,0) = (x,y) by ext <;> simp]
 

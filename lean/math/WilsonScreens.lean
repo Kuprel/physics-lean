@@ -120,7 +120,7 @@ instance : CompactSpace SO3 := by
 
 instance : IsTopologicalGroup SO3 where
   continuous_mul := continuous_mul
-  continuous_inv := continuous_induced_rng.mpr continuous_subtype_val.star
+  continuous_inv := continuous_induced_rng.mpr continuous_subtypeVal.star
 
 instance : SecondCountableTopology SO3 :=
   inferInstanceAs (SecondCountableTopology
@@ -130,7 +130,7 @@ instance : SecondCountableTopology SO3 :=
 def rotation : Colour SO3 (Fin 3) where
   ρ := (Complex.ofRealHom.mapMatrix : Matrix (Fin 3) (Fin 3) ℝ →+* _).toMonoidHom.comp
     (Matrix.specialOrthogonalGroup (Fin 3) ℝ).subtype
-  cont := continuous_subtype_val.matrix_map Complex.continuous_ofReal
+  cont := continuous_subtypeVal.matrix_map Complex.continuous_ofReal
   unitary g := by
     ext i j
     change ((g.val)ᵀ i j : ℂ) = star ((g.val j i : ℝ) : ℂ)
@@ -195,7 +195,7 @@ theorem rotation_screen :
   refine Screen.plaquette (α := vane) ?_ (fun x y h => ?_) (fun h g => ?_) (g := quarter) ?_
   · refine continuous_matrix fun i j => Complex.continuous_ofReal.comp ?_
     have c (i j : Fin 3) : Continuous fun g : SO3 => g.val i j :=
-      (continuous_subtype_val : Continuous fun g : SO3 => g.val).matrix_elem i j
+      (continuous_subtypeVal : Continuous fun g : SO3 => g.val).matrix_elem i j
     fin_cases i
     · exact (c 1 2).sub (c 2 1)
     · exact (c 2 0).sub (c 0 2)

@@ -118,7 +118,7 @@ theorem skew_lower (h : ∀ ξ, div D (J ξ) = 0) (hf : ∀ b, First D (fun ξ =
   unfold boundary div at e e'
   simp only [hl,Derivation.leibniz,smul_eq_mul,D.coord,Finset.sum_add_distrib,
     ← Finset.mul_sum,mul_ite,mul_one,mul_zero,e'] at e
-  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true] at e
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,ite_true] at e
   exact eq_neg_of_add_eq_zero_left (by change lower D J ξ a b + (D.x b * J ξ a - J (D.x b • ξ) a) = 0; rw [← e]; ring)
 
 theorem vanish_lower (hf : ∀ b, First D (fun ξ => J ξ b))

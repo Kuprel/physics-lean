@@ -63,7 +63,7 @@ theorem boundary (t r : ℝ) (h : r^2 - t^2 ≠ 0) :
   have hn : (r : ℂ)^2 - (t : ℂ)^2 ≠ 0 := by exact_mod_cast h
   have hc : ContinuousAt F 0 := by
     unfold F
-    apply ContinuousAt.div (by fun_prop) (by fun_prop)
+    apply ContinuousAt.div₀ (by fun_prop) (by fun_prop)
     simp only [Complex.ofReal_zero, zero_mul, sub_zero]
     exact mul_ne_zero (by exact_mod_cast (show 4 * π^2 ≠ 0 by positivity)) hn
   have he : F 0 = ((1 / (4 * π^2 * (r^2 - t^2)) : ℝ) : ℂ) := by simp [F]

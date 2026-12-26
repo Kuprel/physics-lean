@@ -292,7 +292,7 @@ theorem noncommuting {A B A' B' : Module.End ℂ V} {v w : V}
   have h1 := half_norm ha hw hx
   have h2 := half_norm (A := B') (B := B) (fun x y => by
     rw [← inner_conj_symm, ← hb, inner_conj_symm]) hv hy
-  have h3 : B (A w) = -v := by rw [← Module.End.mul_apply, ← he]; exact hz
+  have h3 : B (A w) = -v := by rw [← mul_apply_eq_comp, ← he]; exact hz
   have ht := norm_inner_le_norm (𝕜 := ℂ) (A w) (B' v)
   rw [← hb, h3, inner_neg_left, inner_self_eq_norm_sq_to_K, hv] at ht
   simp at ht

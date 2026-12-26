@@ -64,8 +64,8 @@ def remainder (f g : C(X,ℝ)) := P.op (f*g) - P.op f * P.op g
 theorem conditional (f g : C(X,ℝ)) (y : Y) :
     P.remainder f g y = P.op ((f - P.op f y • 1) * (g - P.op g y • 1)) y := by
   simp only [remainder,sub_mul,mul_sub,smul_mul_assoc,mul_smul_comm,mul_one,one_mul,map_sub,
-    map_smul,P.one,ContinuousMap.sub_apply,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
-    ContinuousMap.one_apply,smul_eq_mul]
+    map_smul,P.one,sub_apply,smul_apply,mul_apply,
+    one_apply,smul_eq_mul]
   ring
 
 theorem square (f : C(X,ℝ)) (y : Y) : 0 ≤ P.remainder f f y := by
@@ -159,7 +159,7 @@ theorem telescope (h : m ≤ N) (f g : C(A N,ℝ)) :
     rw [sub_self,map_zero]
   | of_succ m t ih =>
     rw [down_step L P t,Channel.compose_error,ih,Finset.sum_eq_sum_Ico_succ_bot t,
-      layer,dif_pos t,add_comm]
+      layer,dite_eq_left t,add_comm]
 
 theorem variation (h : m ≤ N) (f g : C(A N,ℝ)) :
     ∑ i ∈ Finset.Ico m N, |layer L P f g i| ≤

@@ -18,7 +18,7 @@ theorem lift_mul (g h : G) : liftChange C hi ρ (g * h) =
   apply LinearMap.ext
   intro x
   apply (bitEquiv C hi).injective
-  rw [Module.End.mul_apply,lift_eval,lift_eval,lift_eval,map_mul]
+  rw [mul_apply_eq_comp,lift_eval,lift_eval,lift_eval,map_mul]
   rfl
 
 theorem lift_one : liftChange C hi ρ 1 = 1 := by

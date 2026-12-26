@@ -29,7 +29,7 @@ theorem least_solution (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g) :
 
 theorem root_solves (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g) : Solution J n g (root J n g) := by
   have a := least_solution hn h hg
-  rw [root,dif_pos a]
+  rw [root,dite_eq_left a]
   exact a.choose_spec.1
 
 theorem root_le (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g)
@@ -38,7 +38,7 @@ theorem root_le (hn : 0 < n) (h : 2*n ≤ J) (hg : 0 ≤ g)
   obtain ⟨y,hy,z⟩ := intermediate_value_Icc hx.1 c
     (show (0:ℝ) ∈ Icc _ _ from ⟨(low J hn g).le,hi⟩)
   have a := least_solution hn h hg
-  rw [root,dif_pos a]
+  rw [root,dite_eq_left a]
   exact (a.choose_spec.2 y ((solution_iff hn h g y).mpr
     ⟨⟨hy.1,hy.2.trans hx.2⟩,z⟩)).trans hy.2
 

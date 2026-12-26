@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A chiral wave with a nonzero tail
@@ -65,7 +66,7 @@ theorem tail (g : Test) (hg : spec g 0 ≠ 0) : ¬HasCompactSupport (wave (upper
     filter_upwards [self_mem_nhdsWithin] with ξ hξ
     have he : upper g =ᶠ[𝓝 ξ] fun _ => 0 :=
       (isOpen_Iio.eventually_mem hξ).mono fun _ h => indicator_of_notMem
-        (not_lt.mpr (le_of_lt h)) _
+        (notMem_Ioi.mpr (mem_Iio.mp h).le) _
     exact (hi.fourier_fourierInv_eq hk (continuousAt_const.congr he.symm)).trans he.eq_of_nhds
   have a := tendsto_nhds_unique ((ht.mono_left nhdsWithin_le_nhds).congr' hp)
     ((spec g).continuous.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)

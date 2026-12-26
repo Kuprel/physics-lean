@@ -38,7 +38,7 @@ theorem compress_feature (he : ∀ k l, D.energy (p k) = D.energy (p l)) (u : V)
       B.coord i (fun k => D.Q u (p k)) * B.coord j (fun k => D.Q u (p k)) := by
   change B.coord i (fun k => B.coord j (fun l =>
     if D.energy (p k) = D.energy (p l) then D.Q u (p k) * D.Q u (p l) else 0)) = _
-  simp only [if_pos (he _ _)]
+  simp only [ite_eq_left (he _ _)]
   let w : I → ℝ := fun k => D.Q u (p k)
   change B.coord i (fun k => B.coord j (w k • w)) = B.coord i w * B.coord j w
   simp only [map_smul, smul_eq_mul]
@@ -60,8 +60,8 @@ theorem full_projections [Fintype I] (hp : Function.Injective p) :
   simp only [Pi.smul_apply,smul_eq_mul]
   by_cases h : j = i
   · subst j
-    rw [if_pos rfl, D.norm_sq]
-  · rw [if_neg h, D.cross (hp.ne (Ne.symm h))]
+    rw [ite_eq_left rfl, D.norm_sq]
+  · rw [ite_eq_right h, D.cross (hp.ne (Ne.symm h))]
 
 variable [Fintype S] [DecidableEq S] {a : S → V}
 
@@ -87,7 +87,7 @@ theorem independent_states
   intro c hc i
   change ∑ s, c s • D.feature.row (a s) = 0 at hc
   have h := D.compress_linear_combination p B he hb c i i
-  rwa [hc, map_zero, if_pos rfl,eq_comm] at h
+  rwa [hc, map_zero, ite_eq_left rfl,eq_comm] at h
 
 theorem represented_state
     (he : ∀ k l, D.energy (p k) = D.energy (p l))
@@ -110,7 +110,7 @@ theorem represented_state
     exact hs (by rw [← diag, h,zero_mul])
   have hz (i : S) (_ : i ∈ univ) (hi : i ≠ s) : c i = 0 := by
     have hp := eq i s
-    rw [if_neg hi] at hp
+    rw [ite_eq_right hi] at hp
     rw [← diag, (mul_eq_zero.mp hp).resolve_right hs',zero_mul]
   rw [sum_eq_single s hz (by simp)] at total
   refine ⟨s, ?_⟩

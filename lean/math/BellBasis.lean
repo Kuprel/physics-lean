@@ -37,7 +37,7 @@ theorem complete (n : ℕ) [NeZero n] :
   ext ⟨a,b⟩ ⟨c,d⟩
   simp only [Matrix.sum_apply,ketbra_apply,entry,← Finset.mul_sum,coefficients]
   by_cases h : a = c <;> by_cases k : b = d <;>
-    simp [one_apply,h,k,Ne.symm,eq_comm,inv_mul_cancel₀ nz]
+    simp [Matrix.one_apply,h,k,Ne.symm,eq_comm,inv_mul_cancel₀ nz]
 
 theorem inner (j k : Index n) :
     star (bell j) ⬝ᵥ bell k = if j = k then 1 else 0 := by
@@ -47,14 +47,14 @@ theorem inner (j k : Index n) :
     ext x y
     simp only [V,Matrix.mul_apply,conjTranspose_apply,of_apply,Matrix.sum_apply,ketbra_apply]
   have hk := congrArg (fun A : Matrix (Index n) (Index n) ℂ => A j k) (mul_eq_one_comm.mp h)
-  simpa [V,Matrix.mul_apply,one_apply,dotProduct,conjTranspose_apply] using hk
+  simpa [V,Matrix.mul_apply,Matrix.one_apply,dotProduct,conjTranspose_apply] using hk
 
 /-- The Bell projectors form one projective measurement. -/
 theorem projective (n : ℕ) [NeZero n] :
     Projective (fun j : Index n => ketbra (bell j) (bell j)) := by
   refine ⟨fun j => ketbra_conjTranspose _ _,fun j => ?_,fun i j hij => ?_,complete n⟩
-  · rw [ketbra_mul_ketbra,inner,if_pos rfl,one_smul]
-  · rw [ketbra_mul_ketbra,inner,if_neg hij,zero_smul]
+  · rw [ketbra_mul_ketbra,inner,ite_eq_left rfl,one_smul]
+  · rw [ketbra_mul_ketbra,inner,ite_eq_right hij,zero_smul]
 
 /-- Both reduced operators are the maximally mixed state. -/
 theorem marginals (j : Index n) :
@@ -66,7 +66,7 @@ theorem marginals (j : Index n) :
     simp only [ketbra_apply,entry,← Finset.mul_sum]
     change (n : ℂ)⁻¹ * (op j * (op j)ᴴ) b a = _
     rw [mul_eq_one_comm.mp (WeylMatrices.unitary j)]
-    simp [one_apply,eq_comm]
+    simp [Matrix.one_apply,eq_comm]
   · ext a b
     rw [ptraceB_apply]
     simp only [ketbra_apply,entry,← Finset.mul_sum]
@@ -84,7 +84,7 @@ def transfer (j : Index n) : Square n :=
 theorem contraction (j : Index n) : transfer j = (n : ℂ)⁻¹ • op j := by
   ext b a
   simp only [transfer,of_apply,mul_comm (star (bell j _)),entry,op_zero]
-  simp [one_apply,apply_ite]
+  simp [Matrix.one_apply,apply_ite]
 
 end
 end Theory.Teleport

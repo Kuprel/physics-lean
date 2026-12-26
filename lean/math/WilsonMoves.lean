@@ -121,7 +121,7 @@ theorem torus_load (k : ℕ) {S : Finset Cell} {B : Finset ((Axis → ℤ) × Pl
         obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp q
         exact hp (Finset.mem_image_of_mem _ (hB _ m hj))
       change x l * fill S u (closest l) = x l
-      rw [fill,dif_neg z,mul_one]
+      rw [fill,dite_eq_right z,mul_one]
     exact sub_eq_zero.mpr (congrArg (fun g : G => β * (1 - R.trace g)) f.symm)
   have inj : Set.InjOn (wrapFace L) (B : Set ((Axis → ℤ) × Plane)) := by
     intro p hp q hq e
@@ -221,10 +221,10 @@ def place (S : Finset Cell) (g : S → G) (x : Cell → G) : Cell → G := fun e
 
 variable {S : Finset Cell}
 
-theorem place_here (g : S → G) (x : Cell → G) (e : S) : place S g x e.1 = g e := dif_pos e.2
+theorem place_here (g : S → G) (x : Cell → G) (e : S) : place S g x e.1 = g e := dite_eq_left e.2
 
 theorem place_away (g : S → G) (x : Cell → G) {e : Cell} (h : e ∉ S) : place S g x e = x e :=
-  dif_neg h
+  dite_eq_right h
 
 theorem place_place (g u : S → G) (x : Cell → G) : place S g (place S u x) = place S g x := by
   funext e
@@ -340,7 +340,7 @@ theorem reflect_move (late : ∀ e ∈ S, 1 ≤ e.1 0) (u : S → G) (x : Cell �
       have := late _ m
       simp only [flip,Function.update_self] at this
       split_ifs at this <;> omega
-    rw [Pi.mul_apply,fill,dif_neg a,mul_one]
+    rw [Pi.mul_apply,fill,dite_eq_right a,mul_one]
   simp only [reflect,k]
 
 /-- **Averaging over links at times later than zero does not change the state of an

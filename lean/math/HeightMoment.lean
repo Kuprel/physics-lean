@@ -50,7 +50,7 @@ theorem pointwise (k : ℕ) (z a : ℂ) :
     rw [← Complex.ofReal_pow,← Complex.normSq_eq_norm_sq,Complex.normSq_eq_conj_mul_self]] at t
   convert t using 1
   · ext y : 1
-    simp only [orient,Bool.false_eq_true,if_false,window,map_mul,map_pow,Complex.conj_ofReal]
+    simp only [orient,Bool.false_eq_true,ite_false,window,map_mul,map_pow,Complex.conj_ofReal]
     ring
   · congr 1
     ring
@@ -98,7 +98,7 @@ theorem first (p q : relative N) (k : ℕ) :
     simp only [← show particleSymbol p q = Husimi.symbol (orbital p) (orbital q) from rfl]
     rw [integral_const_mul,integral_sub (integrable_window p q k false hy)
       (integrable_power p q k false),← mode_pair p q k false hy,← move_pair p q k false,
-      Droplet.Multipole.move,if_neg (by decide : ¬false = true)]
+      Droplet.Multipole.move,ite_eq_right (by decide : ¬false = true)]
     field_simp
 
 end

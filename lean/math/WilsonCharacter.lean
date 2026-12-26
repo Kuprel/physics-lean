@@ -136,7 +136,7 @@ theorem convolution (x : G) :
 
 omit [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant] [ν.IsInvInvariant] [IsTopologicalGroup G] in
 theorem positive [ν.IsOpenPosMeasure] : 0 < R.coeff ν :=
-  (R.χ.continuous.mul R.χ.continuous).integral_pos_of_hasCompactSupport_nonneg_nonzero
+  (R.χ.continuous.mul R.χ.continuous).integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (HasCompactSupport.of_compactSpace _) (fun _ => mul_self_nonneg _) (x := 1) (by simp [R.χ_one])
 
 

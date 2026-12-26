@@ -48,7 +48,7 @@ theorem offset_mul (A B : Light) :
     rw [det_fin_two,triangular,mul_zero,sub_zero] at h
     exact h
   have eq : mat A.1 0 0 = (entry A)⁻¹ := eq_inv_of_mul_eq_one_left det
-  rw [offset,Subgroup.coe_mul,mat_mul,mul_apply,Fin.sum_univ_two,eq,map_mul,offset,offset,
+  rw [offset,Subgroup.coe_mul,mat_mul,Matrix.mul_apply,Fin.sum_univ_two,eq,map_mul,offset,offset,
     spin,Circle.coe_pow,Circle.coe_inv]
   change ((entry A)⁻¹ * mat B.1 0 1 + mat A.1 0 1 * entry B) / _ =
     _ + _ * (entry A)⁻¹ ^ 2
@@ -76,7 +76,7 @@ def wave (r : ℝ) (s : Bool) : Light →* Module.End ℂ (Circle → ℂ) where
     apply LinearMap.ext
     intro f
     funext z
-    have e : offset 1 = 0 := by simp [offset,mat_one,one_apply]
+    have e : offset 1 = 0 := by simp [offset,mat_one,Matrix.one_apply]
     change phase r s 1 z * f (spin 1 * z) = f z
     simp [phase,e,spin]
   map_mul' := by
@@ -90,10 +90,10 @@ def wave (r : ℝ) (s : Bool) : Light →* Module.End ℂ (Circle → ℂ) where
     simp only [spin,map_mul,_root_.mul_inv_rev,mul_pow,mul_assoc]
 
 theorem entry_cont : Continuous entry :=
-  (SpinTopology.continuous_mat.comp continuous_subtype_val).matrix_elem 1 1
+  (SpinTopology.continuous_mat.comp continuous_subtypeVal).matrix_elem 1 1
 
 theorem offset_cont : Continuous offset :=
-  ((SpinTopology.continuous_mat.comp continuous_subtype_val).matrix_elem 0 1).div
+  ((SpinTopology.continuous_mat.comp continuous_subtypeVal).matrix_elem 0 1).div
     entry_cont (fun A => (entry.toHomUnits A).ne_zero)
 
 theorem spin_cont : Continuous spin := by
@@ -109,7 +109,7 @@ theorem phase_cont (r : ℝ) (s : Bool) :
   exact (e.comp continuous_fst).mul (Complex.continuous_exp.comp
     ((Complex.continuous_ofReal.comp (continuous_const.mul
     (Complex.continuous_re.comp ((offset_cont.comp continuous_fst).mul
-      (continuous_subtype_val.comp continuous_snd))))).mul
+      (continuous_subtypeVal.comp continuous_snd))))).mul
       continuous_const))
 
 theorem norm_phase (r : ℝ) (s : Bool) (A : Light) (z : Circle) : ‖phase r s A z‖ = 1 := by
@@ -149,7 +149,7 @@ theorem joint_of_strong {G V : Type*} [Group G] [TopologicalSpace G]
   have iso (A : G) : Isometry (T A) :=
     Isometry.of_dist_eq fun f g => by rw [dist_eq_norm,← map_sub,length,dist_eq_norm]
   have h := continuous_prod_of_continuous_lipschitzWith
-    (fun z : V × G => T z.2 z.1) 1 cont (fun A => (iso A).lipschitz)
+    (fun z : V × G => T z.2 z.1) 1 cont (fun A => (iso A).lipschitzWith)
   exact h.comp continuous_swap
 
 theorem joint (r : ℝ) (s : Bool) :
@@ -167,7 +167,7 @@ theorem on_move (a b t : ℝ) : offset (move a b t) = -(a:ℂ) + b * Complex.I :
     rw [entry_move]
     change mat (SpinLift.shear a b * SpinLift.rot t) 0 1 = _
     rw [mat_mul,SpinLift.mat_rot]
-    simp [mat,SpinLift.shear,Qubit.U,mul_apply,Fin.sum_univ_two]
+    simp [mat,SpinLift.shear,Qubit.U,Matrix.mul_apply,Fin.sum_univ_two]
   rw [offset,e]
   exact mul_div_cancel_right₀ _ (show entry (move a b t) ≠ 0 from (entry.toHomUnits _).ne_zero)
 

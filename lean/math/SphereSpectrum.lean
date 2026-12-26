@@ -88,11 +88,11 @@ theorem directions (t : E) (ht : ∀ a ∈ T.W, ⟪t,a⟫ ≠ 0) :
     have hi : im (star (F.f a)) = -im (F.f a) := by ext; simp [im]
     simp only [d,inner_neg_right,F.dual a ha,hr,hi] at h1 h2
     rcases lt_or_gt_of_ne (ht a ha) with he | he
-    · rw [if_neg he.not_gt] at h1
-      rw [if_pos (by linarith)] at h2
+    · rw [ite_eq_right he.not_gt] at h1
+      rw [ite_eq_left (by linarith)] at h2
       exact ⟨h2,h1⟩
-    · rw [if_pos he] at h1
-      rw [if_neg (by linarith)] at h2
+    · rw [ite_eq_left he] at h1
+      rw [ite_eq_right (by linarith)] at h2
       exact ⟨h1, S.neg_mem_iff.mp h2⟩
   apply top_unique
   intro x _

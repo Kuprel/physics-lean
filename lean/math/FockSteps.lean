@@ -33,7 +33,7 @@ theorem put_add (v : Space M) (x y : Full M) (w : List M) :
   | nil => simp [put]
   | cons i w ih =>
     have h : slice (x+y) i = slice x i + slice y i := rfl
-    rw [put, put, put, h, ih, lp.coeFn_add, Pi.add_apply]
+    rw [put, put, put, h, ih, FunLike.coe_add, Pi.add_apply]
     ring
 
 variable (h : Law ε) (v : Space M)

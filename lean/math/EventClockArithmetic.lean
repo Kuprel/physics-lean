@@ -51,20 +51,20 @@ theorem projection_change {Q : Mat} (o : Q*Qᵀ = 1) (W K : Mat) :
 open Theory.EventGeometry.Orbital.Circle
 
 theorem small_eq (C : Circle) : small C.generator = C.a := by
-  simp [small,generator,Matrix.trace,diag,Fin.sum_univ_three,mul_apply]
+  simp [small,generator,Matrix.trace,diag,Fin.sum_univ_three,Matrix.mul_apply]
   linarith [C.angularRate_sq]
 
 theorem large_eq (C : Circle) :
     large C.generator (diagonal C.a C.b) = C.b := by
   rw [large,small_eq,div_eq_iff C.a_pos.ne']
-  simp [generator,Matrix.trace,diag,Fin.sum_univ_three,mul_apply,diagonal]
+  simp [generator,Matrix.trace,diag,Fin.sum_univ_three,Matrix.mul_apply,diagonal]
   linear_combination C.b*C.angularRate_sq
 
 theorem projection_eq (C : Circle) :
     projection C.generator (diagonal C.a C.b) = last (C.a*(2*C.a+C.b)) := by
   rw [projection,small_eq,large_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [generator,diagonal,last,mul_apply,Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [generator,diagonal,last,Matrix.mul_apply,Fin.sum_univ_three]
   linear_combination (2*C.a+C.b)*C.angularRate_sq
 
 def omega (p : Snapshot) := solve p.1.B (p.2.B - p.1.A)

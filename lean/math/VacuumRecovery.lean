@@ -27,7 +27,7 @@ variable {X H : Type*} [TopologicalSpace X] [NormedAddCommGroup H] [InnerProduct
 theorem spectral_continuity (x : X) (t : ℝ) :
     Continuous ((system M inc a ha cyc p u).deficit x t) := by
   let b := fun r : Param => √(r:ℝ) • a
-  have cb : Continuous b := continuous_subtype_val.sqrt.smul continuous_const
+  have cb : Continuous b := continuous_subtypeVal.sqrt.smul continuous_const
   let K := fun r : Param => generated (direct (M t) (b r)) (ψ x)
   have dir : Core K := by
     apply generated_core (f:=fun T : M t => fun r => direct (M t) (b r) T (ψ x))
@@ -41,7 +41,7 @@ theorem spectral_continuity (x : X) (t : ℝ) :
     exact vec_cont continuous_const (((star Y.val).continuous.comp cb).neg)
   let : ∀ r, (K r).HasOrthogonalProjection := fun r => projected _ _
   have ev := dir.projection opp (vec (ψ x) 0)
-  have hr : Continuous (fun r : Param => (r:ℝ)) := continuous_subtype_val
+  have hr : Continuous (fun r : Param => (r:ℝ)) := continuous_subtypeVal
   exact (continuous_const.div (continuous_const.add hr)
     (fun r => (add_pos zero_lt_one r.property).ne')).sub
       ((ev.norm.pow 2).div hr (fun r => r.property.ne'))

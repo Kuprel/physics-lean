@@ -58,7 +58,7 @@ theorem evaluate_weights (n : ℕ) (z : ℂ) (i : Fin (n+1)) :
 theorem evaluate_probe (n : ℕ) (z : ℂ) :
     weights (n+1) z ⬝ᵥ probe (n+1) z = C (kernelNorm z n : ℂ) := by
   rw [← slice_coherent (0 : Fin (n+1)), coherent, map_sum]
-  simp only [map_smul, map_pow, slice_X, if_true]
+  simp only [map_smul, map_pow, slice_X, ite_true]
   simp only [MvPolynomial.smul_eq_C_mul]
   exact Fin.sum_univ_eq_sum_range (fun k => C (conj z ^ k / k.factorial) * (C z : Poly _) ^ k) _
 

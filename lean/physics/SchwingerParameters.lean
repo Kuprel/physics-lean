@@ -95,7 +95,7 @@ def layer (f : Probes a.width) (p : FiniteEdge.Test (Fin 3)) (y : unitInterval) 
   SchwingerDepth.value (tube ht a f) (law ht a f) p y
 
 theorem at_zero (f : Probes a.width) (p : FiniteEdge.Test (Fin 3)) :
-    layer ht a f p 0 = law ht a f p := if_pos rfl
+    layer ht a f p 0 = law ht a f p := ite_eq_left rfl
 
 theorem layer_linear (f : Probes a.width) (i : Fin 4) (p : FiniteEdge.Test (Fin 3)) (y : unitInterval) :
     Linear (fun x => layer ht a (Function.update f i x) p y) := by

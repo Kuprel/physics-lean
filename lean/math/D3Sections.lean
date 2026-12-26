@@ -28,7 +28,7 @@ theorem integrality {a : ℝ} (ha : 0 ≤ a) :
 theorem standard (N : ℕ) : Compatible N (fun z : ℂ => z^N) := by
   refine ⟨by fun_prop,fun z hz => ?_⟩
   have e := lifted_metric N (log z)
-  rwa [ofReal_natCast,exp_nat_mul,exp_log hz] at e
+  rwa [ofReal_natCast,exp_natCast_mul,exp_log hz] at e
 
 theorem prequantizable {a : ℝ} (ha : 0 ≤ a) :
     (∃ T, Compatible a T) ↔ ∃ N : ℕ, a = N := by
@@ -41,7 +41,7 @@ variable {N : ℕ} {T f : ℂ → ℂ}
 theorem Compatible.factor (h : Compatible N T) {w : ℂ} (e : w ≠ 0) :
     T w = T 1 * w^N := by
   have d := h.lift (log w)
-  rwa [ofReal_natCast,exp_nat_mul,exp_log e] at d
+  rwa [ofReal_natCast,exp_natCast_mul,exp_log e] at d
 
 theorem chart_rule : Quantized N f ↔ Section N f := by
   constructor

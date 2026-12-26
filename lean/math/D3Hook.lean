@@ -28,9 +28,9 @@ theorem as_move [NeZero N] (h : k+1 ≤ N) :
   funext i
   rw [Function.comp_apply,column_levels]
   by_cases u : i < b
-  · rw [Fin.cycleIcc_of_lt u,other _ u.ne,if_neg (by rw [← f]; exact not_le.mpr u)]
+  · rw [Fin.cycleIcc_of_lt u,other _ u.ne,ite_eq_right (by rw [← f]; exact not_le.mpr u)]
   have ge := le_of_not_gt u
-  rw [if_pos (show N-(k+1) ≤ i.val from ge)]
+  rw [ite_eq_left (show N-(k+1) ≤ i.val from ge)]
   by_cases q : i = top N
   · subst i
     rw [Fin.cycleIcc_of_last ge,same,l,firstLift]
@@ -64,7 +64,7 @@ theorem hook (h : k+1 ≤ N) :
 theorem paired_move (j : Fin N) (d : 0 < k) (h : N ≤ j.val+k) :
     ⟪embed (excited k j),embed (dual N k)⟫_ℂ = ⟪embed (sea N),embed (sea N)⟫_ℂ := by
   have e := row_pair d j
-  rw [if_pos h,Slater.term,map_smul,inner_smul_left,Complex.conj_ofReal] at e
+  rw [ite_eq_left h,Slater.term,map_smul,inner_smul_left,Complex.conj_ofReal] at e
   exact mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr (ratio_pos _ _).ne') e
 
 theorem column_pair (h : k ≤ N) (d : 0 < k) :

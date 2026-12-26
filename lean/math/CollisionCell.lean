@@ -60,7 +60,7 @@ theorem conserved (valid : r.allowed meet) (w : ι → ℝ)
     by_cases h : r.amount k = 0
     · simp [h]
     · simp only [mul_sub,Finset.sum_sub_distrib,mul_ite,mul_zero,
-        Finset.sum_ite_eq,hl k,hr k,if_true]
+        Finset.sum_ite_eq,hl k,hr k,ite_true]
       rw [same _ _ (valid k h),sub_self]
   simp [zero,mul_ite,ha]
 

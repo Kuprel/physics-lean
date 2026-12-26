@@ -34,11 +34,11 @@ variable {I G : Type} [TopologicalSpace G]
 
 theorem uses_mul {A : Set I} {f g : C(I → G,ℝ)} (hf : Uses A f) (hg : Uses A g) :
     Uses A (f*g) := fun x y e => by
-  simp only [ContinuousMap.mul_apply,hf x y e,hg x y e]
+  simp only [mul_apply,hf x y e,hg x y e]
 
 theorem uses_sum {A : Set I} {ι : Type} (s : Finset ι) {f : ι → C(I → G,ℝ)}
     (h : ∀ i ∈ s, Uses A (f i)) : Uses A (∑ i ∈ s, f i) := fun x y e => by
-  simp only [ContinuousMap.sum_apply]
+  simp only [sum_apply]
   exact Finset.sum_congr rfl fun i hi => h i hi x y e
 
 theorem uses_inter {A B : Set I} {f : C(I → G,ℝ)} (a : Uses A f) (b : Uses B f) :
@@ -46,12 +46,12 @@ theorem uses_inter {A B : Set I} {f : C(I → G,ℝ)} (a : Uses A f) (b : Uses B
   classical
   intro x y e
   let w := fun i => if i ∈ A then x i else y i
-  have u : EqOn x w A := fun i hi => (if_pos hi).symm
+  have u : EqOn x w A := fun i hi => (ite_eq_left hi).symm
   have v : EqOn w y B := by
     intro i hi
     by_cases h : i ∈ A
-    · exact (if_pos h).trans (e ⟨h,hi⟩)
-    exact if_neg h
+    · exact (ite_eq_left h).trans (e ⟨h,hi⟩)
+    exact ite_eq_right h
   exact (a x w u).trans (b w y v)
 
 variable {J : Type} [Fintype J] [DecidableEq J]
@@ -85,7 +85,7 @@ theorem ordered_bound {K : ℕ → Matrix J J C(I → G,ℝ)} {c : ℝ} (n : ℕ
     have q (k : J) : |ordered K n i k x * K n k j x| ≤ ((Fintype.card J : ℝ) * c)^n * c := by
       rw [abs_mul]
       exact mul_le_mul (r k) (h n n.lt_succ_self k j x) (abs_nonneg _) ((abs_nonneg _).trans (r k))
-    simp only [ordered,Matrix.mul_apply,ContinuousMap.sum_apply,ContinuousMap.mul_apply]
+    simp only [ordered,Matrix.mul_apply,sum_apply,mul_apply]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum fun k _ => q k).trans_eq ?_)
     rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,pow_succ]
     ring
@@ -179,7 +179,7 @@ theorem product_bound {A : ℕ → Set I} {B : Set I} {K : ℕ → Matrix J J C(
   have b (i j : J) : |mean μ D (ordered K T i j * S i j)| ≤ ((Fintype.card J : ℝ) * c)^T := by
     rw [average_slabs μ D hd apart out own wall T le_rfl i j _ (hS i j)]
     refine mean_abs μ D hd fun x => ?_
-    rw [ContinuousMap.mul_apply,abs_mul]
+    rw [mul_apply,abs_mul]
     have r := ordered_bound T small i j x
     exact (mul_le_of_le_one_right (abs_nonneg _) (one i j x)).trans r
   simp only [map_sum]

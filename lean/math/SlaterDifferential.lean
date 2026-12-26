@@ -26,7 +26,7 @@ theorem powers_adjoint (i : Fin n) (k : ℕ) (f g : Poly (Fin n)) :
   | succ k ih =>
     rw [pow_succ',mul_assoc]
     have e : jets i (k+1) g = jets i k (fockLower i g) := by
-      rw [jets,pow_succ,Module.End.mul_apply]; rfl
+      rw [jets,pow_succ,mul_apply_eq_comp]; rfl
     rw [← fockRaise_apply,ladder_adjoint,ih,e]
 
 def power (n k : ℕ) : Poly (Fin n) := ∑ i, X i ^ k

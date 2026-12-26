@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A single Wick vertex tested against Gaussian linear observables
@@ -101,7 +102,7 @@ theorem extract (n k : ℕ) (hk : k ≤ n) (p : ℝ[X])
     unfold a
     ring
   rw [e,finsetSum_coeff]
-  simp [coeff_monomial,hk,a]
+  simp [Polynomial.coeff_monomial_apply,Nat.lt_succ_iff.2 hk,a,-Polynomial.coeff_monomial]
 
 theorem combine (μ : Measure E) [IsGaussian μ] (t : ℝ) :
     Var[⇑(X + t • Y); μ] = Var[X; μ] + 2 * (t * cov[X,Y; μ]) + t^2 * Var[Y; μ] := by

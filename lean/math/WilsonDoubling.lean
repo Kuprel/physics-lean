@@ -49,7 +49,7 @@ theorem geometric_of_square {N : ℕ} (p : 0 < N) (a : f N < 1)
   let α := -log u / (2*N)
   have d : 0 < α := div_pos (neg_pos.mpr (log_neg v t)) (by positivity)
   have z : f N ≤ (exp (-α)^2)^N := by
-    rw [← pow_mul,← exp_nat_mul,Nat.cast_mul,Nat.cast_ofNat]
+    rw [← pow_mul,← exp_natCast_mul,Nat.cast_mul,Nat.cast_ofNat]
     rw [show (2:ℝ)*N * -α = log u by unfold α; field_simp,exp_log v]
     unfold u
     linarith

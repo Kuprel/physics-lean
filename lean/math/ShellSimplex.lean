@@ -61,15 +61,15 @@ theorem simplex (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     unfold x
     rw [T.inner_map_map]
     exact vertices hm i j
-  refine ⟨x,?_,?_,fun i j hij => (dot i j).trans (if_neg hij)⟩
+  refine ⟨x,?_,?_,fun i j hij => (dot i j).trans (ite_eq_right hij)⟩
   · intro i
     have h := dot i i
-    rw [if_pos rfl,real_inner_self_eq_norm_sq] at h
+    rw [ite_eq_left rfl,real_inner_self_eq_norm_sq] at h
     nlinarith [norm_nonneg (x i)]
   intro i j h
   by_contra ne
   have a := dot i j
-  rw [h,dot,if_pos rfl,if_neg ne] at a
+  rw [h,dot,ite_eq_left rfl,ite_eq_right ne] at a
   have n : -1/(m:ℝ) < 0 := div_neg_of_neg_of_pos (by norm_num) (by positivity)
   linarith
 

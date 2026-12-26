@@ -506,7 +506,7 @@ theorem norm_continued_mode (L μ θ : ℝ) :
 theorem mode_weight_ratio (x μ : ℝ) (hx : 0 < x) :
     ‖((-x : ℝ) : ℂ) ^ (Complex.I * (μ : ℂ))‖ ^ 2
       = Real.exp (-(2 * π * μ)) * ‖((x : ℝ) : ℂ) ^ (Complex.I * (μ : ℂ))‖ ^ 2 := by
-  rw [norm_cpow_I_of_neg x μ hx, norm_cpow_I_of_pos x μ hx, ← Real.exp_nat_mul]
+  rw [norm_cpow_I_of_neg x μ hx, norm_cpow_I_of_pos x μ hx, ← Real.exp_natCast_mul]
   norm_num
   ring_nf
 

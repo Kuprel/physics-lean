@@ -144,33 +144,33 @@ theorem fluxWeight_summable {τ : ℝ} (hτ : 0 < τ) : Summable (fluxWeight τ)
   linear_combination (-(τ * (n : ℝ) ^ 2 / 2)) * h
 
 /-- The flux sum `∑ₘ e^{-τ m²/2} e^{i m θ}` as a function on the circle. -/
-def fluxSum (τ : ℝ) (z : 𝕋) : ℂ := ∑' m : ℤ, (fluxWeight τ m : ℂ) * fourier m z
+def fluxSum (τ : ℝ) (z : 𝕋) : ℂ := ∑' m : ℤ, (fluxWeight τ m : ℂ) * AddCircle.fourier m z
 
-theorem norm_fourier_apply (m : ℤ) (z : 𝕋) : ‖fourier m z‖ = 1 := by
-  rw [fourier_apply]
+theorem norm_fourier_apply (m : ℤ) (z : 𝕋) : ‖AddCircle.fourier m z‖ = 1 := by
+  rw [AddCircle.fourier_apply]
   exact Circle.norm_coe _
 
 theorem fluxTerm_norm (τ : ℝ) (m : ℤ) (z : 𝕋) :
-    ‖(fluxWeight τ m : ℂ) * fourier m z‖ = fluxWeight τ m := by
+    ‖(fluxWeight τ m : ℂ) * AddCircle.fourier m z‖ = fluxWeight τ m := by
   rw [norm_mul, norm_fourier_apply, mul_one, Complex.norm_of_nonneg (fluxWeight_pos τ m).le]
 
 theorem fluxSum_cont {τ : ℝ} (hτ : 0 < τ) : Continuous (fluxSum τ) := by
-  show Continuous fun z => ∑' m : ℤ, (fluxWeight τ m : ℂ) * fourier m z
-  exact continuous_tsum (f := fun (m : ℤ) (z : 𝕋) => (fluxWeight τ m : ℂ) * fourier m z)
-    (fun m => continuous_const.mul (fourier m).continuous) (fluxWeight_summable hτ)
+  show Continuous fun z => ∑' m : ℤ, (fluxWeight τ m : ℂ) * AddCircle.fourier m z
+  exact continuous_tsum (f := fun (m : ℤ) (z : 𝕋) => (fluxWeight τ m : ℂ) * AddCircle.fourier m z)
+    (fun m => continuous_const.mul (AddCircle.fourier m).continuous) (fluxWeight_summable hτ)
     (fun m z => (fluxTerm_norm τ m z).le)
 
 theorem fluxSum_norm_le {τ : ℝ} (hτ : 0 < τ) (z : 𝕋) :
     ‖fluxSum τ z‖ ≤ ∑' m, fluxWeight τ m := by
-  have hs : Summable fun m : ℤ => ‖(fluxWeight τ m : ℂ) * fourier m z‖ := by
+  have hs : Summable fun m : ℤ => ‖(fluxWeight τ m : ℂ) * AddCircle.fourier m z‖ := by
     simp only [fluxTerm_norm]
     exact fluxWeight_summable hτ
-  calc ‖fluxSum τ z‖ ≤ ∑' m, ‖(fluxWeight τ m : ℂ) * fourier m z‖ := norm_tsum_le_tsum_norm hs
+  calc ‖fluxSum τ z‖ ≤ ∑' m, ‖(fluxWeight τ m : ℂ) * AddCircle.fourier m z‖ := norm_tsum_le_tsum_norm hs
     _ = ∑' m, fluxWeight τ m := tsum_congr fun m => fluxTerm_norm τ m z
 
 theorem fluxSum_zero (τ : ℝ) : fluxSum τ 0 = ((∑' m, fluxWeight τ m : ℝ) : ℂ) := by
   rw [fluxSum, Complex.ofReal_tsum]
-  exact tsum_congr fun m => by rw [fourier_eval_zero, mul_one]
+  exact tsum_congr fun m => by rw [AddCircle.fourier_eval_zero, mul_one]
 
 /-- The Jacobi factor `√(2π/τ)` of Poisson summation. -/
 def jacobiFactor (τ : ℝ) : ℝ := 1 / (τ / (2 * π)) ^ (1 / 2 : ℝ)
@@ -190,11 +190,11 @@ theorem fluxSum_coe {τ : ℝ} (hτ : 0 < τ) (θ : ℝ) :
   have ha : 0 < ((τ / (2 * π) : ℝ) : ℂ).re := by
     rw [Complex.ofReal_re]
     exact div_pos hτ Real.two_pi_pos
-  have e1 : ∀ m : ℤ, (fluxWeight τ m : ℂ) * fourier m (θ : 𝕋) =
+  have e1 : ∀ m : ℤ, (fluxWeight τ m : ℂ) * AddCircle.fourier m (θ : 𝕋) =
       Complex.exp (-(π : ℂ) * ((τ / (2 * π) : ℝ) : ℂ) * (m : ℂ) ^ 2 +
         2 * (π : ℂ) * (((θ / (2 * π) : ℝ) : ℂ) * Complex.I) * (m : ℂ)) := by
     intro m
-    rw [fourier_coe_apply, fluxWeight, Complex.ofReal_exp, ← Complex.exp_add]
+    rw [AddCircle.fourier_coe_apply, fluxWeight, Complex.ofReal_exp, ← Complex.exp_add]
     congr 1
     push_cast
     linear_combination ((τ : ℂ) * (m : ℂ) ^ 2 / 2) * h
@@ -301,54 +301,54 @@ theorem windSymm (τ : ℝ) (hτ : 0 < τ) (x y : 𝕋) :
 
 /-! ## The Fourier modes diagonalize the transfer step -/
 
-theorem integral_mode (j : ℤ) : ∫ z, fourier j z ∂μ𝕋 = if j = 0 then 1 else 0 := by
+theorem integral_mode (j : ℤ) : ∫ z, AddCircle.fourier j z ∂μ𝕋 = if j = 0 then 1 else 0 := by
   split_ifs with h
   · subst h
     simp
-  · exact integral_eq_zero_of_add_right_eq_neg (fourier_add_half_inv_index h Real.two_pi_pos)
+  · exact integral_eq_zero_of_add_right_eq_neg (AddCircle.fourier_add_half_inv_index h Real.two_pi_pos)
 
 /-- The Fourier coefficients of the flux sum are the flux weights. -/
 theorem fluxSum_coeff {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
-    ∫ z, fluxSum τ z * fourier m z ∂μ𝕋 = (fluxWeight τ m : ℂ) := by
-  have hF : ∀ k : ℤ, Integrable (fun z => (fluxWeight τ k : ℂ) * fourier k z * fourier m z) μ𝕋 :=
-    fun k => ((continuous_const.mul (fourier k).continuous).mul
-      (fourier m).continuous).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hn : ∀ k : ℤ, ∫ z, ‖(fluxWeight τ k : ℂ) * fourier k z * fourier m z‖ ∂μ𝕋 =
+    ∫ z, fluxSum τ z * AddCircle.fourier m z ∂μ𝕋 = (fluxWeight τ m : ℂ) := by
+  have hF : ∀ k : ℤ, Integrable (fun z => (fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z) μ𝕋 :=
+    fun k => ((continuous_const.mul (AddCircle.fourier k).continuous).mul
+      (AddCircle.fourier m).continuous).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hn : ∀ k : ℤ, ∫ z, ‖(fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z‖ ∂μ𝕋 =
       fluxWeight τ k := by
     intro k
-    have e : ∀ z : 𝕋, ‖(fluxWeight τ k : ℂ) * fourier k z * fourier m z‖ = fluxWeight τ k :=
+    have e : ∀ z : 𝕋, ‖(fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z‖ = fluxWeight τ k :=
       fun z => by rw [norm_mul, fluxTerm_norm, norm_fourier_apply, mul_one]
     simp only [e, integral_const, probReal_univ, one_smul]
   have hs : Summable fun k : ℤ =>
-      ∫ z, ‖(fluxWeight τ k : ℂ) * fourier k z * fourier m z‖ ∂μ𝕋 := by
+      ∫ z, ‖(fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z‖ ∂μ𝕋 := by
     simp only [hn]
     exact fluxWeight_summable hτ
-  have e1 : ∀ z, fluxSum τ z * fourier m z =
-      ∑' k : ℤ, (fluxWeight τ k : ℂ) * fourier k z * fourier m z :=
+  have e1 : ∀ z, fluxSum τ z * AddCircle.fourier m z =
+      ∑' k : ℤ, (fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z :=
     fun z => by rw [fluxSum, tsum_mul_right]
-  have e2 : ∀ k : ℤ, ∫ z, (fluxWeight τ k : ℂ) * fourier k z * fourier m z ∂μ𝕋 =
+  have e2 : ∀ k : ℤ, ∫ z, (fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z ∂μ𝕋 =
       if k = -m then (fluxWeight τ m : ℂ) else 0 := by
     intro k
-    have e : ∀ z : 𝕋, (fluxWeight τ k : ℂ) * fourier k z * fourier m z =
-        (fluxWeight τ k : ℂ) * fourier (k + m) z :=
-      fun z => by rw [mul_assoc, fourier_add]
+    have e : ∀ z : 𝕋, (fluxWeight τ k : ℂ) * AddCircle.fourier k z * AddCircle.fourier m z =
+        (fluxWeight τ k : ℂ) * AddCircle.fourier (k + m) z :=
+      fun z => by rw [mul_assoc, AddCircle.fourier_add]
     simp only [e]
     rw [integral_const_mul, integral_mode]
     by_cases hk : k = -m
     · subst hk
-      rw [if_pos (neg_add_cancel m), if_pos rfl, fluxWeight_neg, mul_one]
-    · rw [if_neg (fun h' => hk (by omega)), if_neg hk, mul_zero]
+      rw [ite_eq_left (neg_add_cancel m), ite_eq_left rfl, fluxWeight_neg, mul_one]
+    · rw [ite_eq_right (fun h' => hk (by omega)), ite_eq_right hk, mul_zero]
   simp only [e1]
   rw [← integral_tsum_of_summable_integral_norm hF hs]
   simp only [e2]
   exact tsum_ite_eq (-m) (fun _ => (fluxWeight τ m : ℂ))
 
 theorem windCircle_coeff {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
-    ∫ z, (windCircle τ z : ℂ) * fourier m z ∂μ𝕋 =
+    ∫ z, (windCircle τ z : ℂ) * AddCircle.fourier m z ∂μ𝕋 =
       ((fluxWeight τ m / jacobiFactor τ : ℝ) : ℂ) := by
   have hs : (jacobiFactor τ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (jacobiFactor_pos hτ).ne'
-  have e : ∀ z, (windCircle τ z : ℂ) * fourier m z =
-      (jacobiFactor τ : ℂ)⁻¹ * (fluxSum τ z * fourier m z) := fun z => by
+  have e : ∀ z, (windCircle τ z : ℂ) * AddCircle.fourier m z =
+      (jacobiFactor τ : ℂ)⁻¹ * (fluxSum τ z * AddCircle.fourier m z) := fun z => by
     rw [fluxSum_eq hτ z, Complex.ofReal_mul, mul_assoc, inv_mul_cancel_left₀ hs]
   simp only [e]
   rw [integral_const_mul, fluxSum_coeff hτ, Complex.ofReal_div, div_eq_inv_mul]
@@ -373,15 +373,15 @@ theorem eig_ratio {τ : ℝ} (hτ : 0 < τ) (m : ℤ) : (eig τ 0)⁻¹ * eig τ
     div_mul_cancel₀ _ (fluxWeight_tsum_pos hτ).ne']
 
 theorem kfun_fourier {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
-    kfun (windStep τ hτ) (ℓ[windStep τ hτ] (fourier m)) = ((eig τ m : ℝ) : ℂ) • fourier m := by
+    kfun (windStep τ hτ) (ℓ[windStep τ hτ] (AddCircle.fourier m)) = ((eig τ m : ℝ) : ℂ) • AddCircle.fourier m := by
   ext x
-  rw [kfun_vec, ContinuousMap.smul_apply, smul_eq_mul]
-  change ∫ y, ((windStep τ hτ).K x y : ℂ) * fourier m y ∂μ𝕋 = _
-  have h1 : ∫ y, ((windStep τ hτ).K x y : ℂ) * fourier m y ∂μ𝕋 =
-      ∫ z, ((windStep τ hτ).K x (x + z) : ℂ) * fourier m (x + z) ∂μ𝕋 :=
-    (integral_add_left_eq_self (fun y => ((windStep τ hτ).K x y : ℂ) * fourier m y) x).symm
-  have h2 : ∀ z, ((windStep τ hτ).K x (x + z) : ℂ) * fourier m (x + z) =
-      (fourier m x * (((windSum τ 0)⁻¹ : ℝ) : ℂ)) * ((windCircle τ z : ℂ) * fourier m z) := by
+  rw [kfun_vec, smul_apply, smul_eq_mul]
+  change ∫ y, ((windStep τ hτ).K x y : ℂ) * AddCircle.fourier m y ∂μ𝕋 = _
+  have h1 : ∫ y, ((windStep τ hτ).K x y : ℂ) * AddCircle.fourier m y ∂μ𝕋 =
+      ∫ z, ((windStep τ hτ).K x (x + z) : ℂ) * AddCircle.fourier m (x + z) ∂μ𝕋 :=
+    (integral_add_left_eq_self (fun y => ((windStep τ hτ).K x y : ℂ) * AddCircle.fourier m y) x).symm
+  have h2 : ∀ z, ((windStep τ hτ).K x (x + z) : ℂ) * AddCircle.fourier m (x + z) =
+      (AddCircle.fourier m x * (((windSum τ 0)⁻¹ : ℝ) : ℂ)) * ((windCircle τ z : ℂ) * AddCircle.fourier m z) := by
     intro z
     have hk : (windStep τ hτ).K x (x + z) = windCircle τ z / windSum τ 0 := by
       show windCircle τ (x + z - x) / windSum τ 0 = _
@@ -396,13 +396,13 @@ theorem kfun_fourier {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
 
 theorem act_one {τ : ℝ} (hτ : 0 < τ) (x : 𝕋) :
     (windStep τ hτ).act 1 x = eig τ 0 * (1 : C(𝕋, ℝ)) x := by
-  have e : cplx (1 : C(𝕋, ℝ)) = fourier 0 := by
+  have e : cplx (1 : C(𝕋, ℝ)) = AddCircle.fourier 0 := by
     ext y
     simp [cplx]
   have h := DFunLike.congr_fun (kfun_real (windStep τ hτ) 1) x
-  rw [e, kfun_fourier hτ, ContinuousMap.smul_apply, fourier_zero, smul_eq_mul, mul_one] at h
+  rw [e, kfun_fourier hτ, smul_apply, AddCircle.fourier_zero, smul_eq_mul, mul_one] at h
   have h3 : eig τ 0 = (windStep τ hτ).act 1 x := Complex.ofReal_injective h
-  rw [ContinuousMap.one_apply, mul_one]
+  rw [one_apply, mul_one]
   exact h3.symm
 
 /-- The constant function is the positive ground state. -/
@@ -418,19 +418,19 @@ def windGround (τ : ℝ) (hτ : 0 < τ) : Ground (windStep τ hτ) where
 /-- The Fourier series, from the flux space onto the square-integrable functions of the
 angle. -/
 def windU (τ : ℝ) (hτ : 0 < τ) : L2 ℤ ≃ₗᵢ[ℂ] Lp ℂ 2 (windStep τ hτ).μ :=
-  (fourierBasis (T := 2 * π)).repr.symm
+  (AddCircle.fourierBasis (T := 2 * π)).repr.symm
 
 theorem windU_single {τ : ℝ} (hτ : 0 < τ) (m : ℤ) (z : ℂ) :
-    windU τ hτ (lp.single 2 m z) = z • ℓ[windStep τ hτ] (fourier m) := by
+    windU τ hτ (lp.single 2 m z) = z • ℓ[windStep τ hτ] (AddCircle.fourier m) := by
   have e : (lp.single 2 m z : L2 ℤ) = z • (lp.single 2 m (1 : ℂ) : L2 ℤ) := by
     rw [← lp.single_smul, smul_eq_mul, mul_one]
-  have h : windU τ hτ (lp.single 2 m (1 : ℂ)) = ℓ[windStep τ hτ] (fourier m) :=
-    ((fourierBasis (T := 2 * π)).repr_symm_single m).trans (congrFun coe_fourierBasis m)
+  have h : windU τ hτ (lp.single 2 m (1 : ℂ)) = ℓ[windStep τ hτ] (AddCircle.fourier m) :=
+    ((AddCircle.fourierBasis (T := 2 * π)).repr_symm_single m).trans (congrFun AddCircle.coe_fourierBasis m)
   rw [e, map_smul]
   exact congrArg (fun v => z • v) h
 
 theorem windU_ket {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
-    windU τ hτ (ket m) = ℓ[windStep τ hτ] (fourier m) :=
+    windU τ hτ (ket m) = ℓ[windStep τ hτ] (AddCircle.fourier m) :=
   (windU_single hτ m 1).trans (one_smul ℂ _)
 
 /-- The transfer operator is diagonal in the Fourier basis, with the eigenvalues `eig τ m`. -/
@@ -489,28 +489,28 @@ theorem windingTheory_table (τ : ℝ) (hτ : 0 < τ) :
 /-- **The flux form of the transfer matrix, derived from the winding sum.** The normalized
 transfer step multiplies the Fourier mode `m` by `e^{-τ m²/2}`. -/
 theorem T_fourier {τ : ℝ} (hτ : 0 < τ) (m : ℤ) :
-    (windSample τ hτ).T (ℓ[windStep τ hτ] (fourier m)) =
-      (fluxWeight τ m : ℂ) • ℓ[windStep τ hτ] (fourier m) := by
-  change ((eig τ 0 : ℝ) : ℂ)⁻¹ • op (windStep τ hτ) (ℓ[windStep τ hτ] (fourier m)) = _
+    (windSample τ hτ).T (ℓ[windStep τ hτ] (AddCircle.fourier m)) =
+      (fluxWeight τ m : ℂ) • ℓ[windStep τ hτ] (AddCircle.fourier m) := by
+  change ((eig τ 0 : ℝ) : ℂ)⁻¹ • op (windStep τ hτ) (ℓ[windStep τ hτ] (AddCircle.fourier m)) = _
   rw [op_apply, kfun_fourier hτ, map_smul, smul_smul, ← Complex.ofReal_inv,
     ← Complex.ofReal_mul, eig_ratio hτ]
 
 theorem A_fourier {τ : ℝ} (hτ : 0 < τ) (x : ℝ) (m : ℤ) :
-    (windSample τ hτ).A x (ℓ[windStep τ hτ] (fourier m)) =
-      (1/2 : ℂ) • ℓ[windStep τ hτ] (fourier m) +
-        (phase x / 4) • ℓ[windStep τ hτ] (fourier (m + 1)) +
-          (conj (phase x) / 4) • ℓ[windStep τ hτ] (fourier (m - 1)) := by
-  change mult (windStep τ hτ) (Abelian.wprobe x) (ℓ[windStep τ hτ] (fourier m)) = _
+    (windSample τ hτ).A x (ℓ[windStep τ hτ] (AddCircle.fourier m)) =
+      (1/2 : ℂ) • ℓ[windStep τ hτ] (AddCircle.fourier m) +
+        (phase x / 4) • ℓ[windStep τ hτ] (AddCircle.fourier (m + 1)) +
+          (conj (phase x) / 4) • ℓ[windStep τ hτ] (AddCircle.fourier (m - 1)) := by
+  change mult (windStep τ hτ) (Abelian.wprobe x) (ℓ[windStep τ hτ] (AddCircle.fourier m)) = _
   rw [mult_vec, Abelian.probe_fourier, map_add, map_add, map_smul, map_smul, map_smul]
 
 /-! ## The dictionary -/
 
 /-- The vacua correspond: flux zero is the constant function. -/
 theorem U_vac {τ : ℝ} (hτ : 0 < τ) : windU τ hτ (u1Limit τ hτ.le).Ω = (windSample τ hτ).Ω := by
-  have e : cplx (1 : C(𝕋, ℝ)) = fourier 0 := by
+  have e : cplx (1 : C(𝕋, ℝ)) = AddCircle.fourier 0 := by
     ext y
     simp [cplx]
-  have hn : ‖ℓ[windStep τ hτ] (fourier 0)‖ = 1 := (orthonormal_fourier (T := 2 * π)).1 0
+  have hn : ‖ℓ[windStep τ hτ] (AddCircle.fourier 0)‖ = 1 := (AddCircle.orthonormal_fourier (T := 2 * π)).1 0
   change windU τ hτ (lp.single 2 0 1) =
     ((‖ℓ[windStep τ hτ] (cplx 1)‖ : ℂ)⁻¹) • ℓ[windStep τ hτ] (cplx 1)
   rw [e, hn, windU_single, Complex.ofReal_one, inv_one]

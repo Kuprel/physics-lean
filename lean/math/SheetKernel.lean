@@ -61,8 +61,8 @@ theorem cancellation (D : Setup) {x y : ℝ} (hx : x ∉ tsupport D.g)
     (hy : y ∉ tsupport D.g) : meanKernel D x y = 0 := by
   have he := congrArg (fun x : ℝ => (x:ℂ)) (balanced D)
   simp only [Complex.ofReal_pow] at he
-  simp only [meanKernel,kernel,packet,coefficient,orbital,orientation,if_true,Bool.false_eq_true,
-    if_false,D.cancel hx,D.cancel hy,map_neg,he]
+  simp only [meanKernel,kernel,packet,coefficient,orbital,orientation,ite_true,Bool.false_eq_true,
+    ite_false,D.cancel hx,D.cancel hy,map_neg,he]
   ring
 
 

@@ -250,7 +250,7 @@ variable {N : ℕ} [NeZero N] {s : ℝ} {i : ℤ} {g : Register N}
 
 instance inside_closed (N : ℕ) [NeZero N] (m : ℕ) :
     IsClosed (insideSpace N m : Set (Register N)) :=
-  (insideSpace N m).closed_of_finiteDimensional
+  (insideSpace N m).isClosed_of_finiteDimensional
 
 theorem tail_int (m : ℕ) {y : ℝ → Register N} (h : Integrable y volume)
     {g : ℝ → ℝ} (a : Integrable g volume) (k : ∀ t, tail m (y t) ≤ g t) :

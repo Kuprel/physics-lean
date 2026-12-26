@@ -108,12 +108,10 @@ theorem commutator (ha : A.In K) (hk : IsCompact K) (w : Word) (i) :
   induction w with
   | nil =>
     convert (Terms.zero (ι := ι) (K := K) (n := 0) (r := 0)) using 1
-    · rfl
     funext h u
     exact sub_self _
   | cons k w ih =>
     convert (ih.diff hk k).add (differentiated_principal ha hk k w i) using 1
-    · rfl
     funext h u
     rw [Pi.add_apply,Pi.add_apply,
       dir_sub (smooth_jet (ha.stencil u.property h i).smooth w)

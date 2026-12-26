@@ -44,7 +44,7 @@ theorem component {f : X → ℕ → ℝ} {C : ℝ}
   let b (y : X) := max (f y (n+1)-f y n) 0
   have h : Continuous b := ((c _).sub (c _)).max continuous_const
   have p : 0 < ∫ y, b y ∂μ :=
-    h.integral_pos_of_hasCompactSupport_nonneg_nonzero (HasCompactSupport.of_compactSpace _)
+    h.integral_pos_of_hasCompactSupport_nonneg_ne_zero (HasCompactSupport.of_compactSpace _)
       (fun _ => le_max_right _ _) (x:=x) ((sub_pos.mpr e).trans_le (le_max_left _ _)).ne'
   have l : Tendsto (fun k : ℕ => (k:ℝ) * ∫ y, b y ∂μ) atTop atTop :=
     tendsto_natCast_atTop_atTop.atTop_mul_const p

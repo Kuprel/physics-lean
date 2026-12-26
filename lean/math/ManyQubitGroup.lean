@@ -119,8 +119,8 @@ theorem special_unitary_of_two_qubit (h : PairSteps H)
     {U : Register m} (hu : Uᴴ * U = 1) (hd : U.det = 1) : U ∈ H := by
   refine GroupFromGenerators.specialUnitary_subset pauliString (0 : Labels m) string_hermitian
     ?_ ?_ ?_ ?_ (pauliString_exp_mem h) U hu hd
-  · rw [string_trace, if_pos rfl]; exact pow_ne_zero _ (by norm_num)
-  · intro i hi; rw [string_trace, if_neg hi]
+  · rw [string_trace, ite_eq_left rfl]; exact pow_ne_zero _ (by norm_num)
+  · intro i hi; rw [string_trace, ite_eq_right hi]
   · intro A
     obtain ⟨c, hc⟩ := (synth_bijective m).2 A
     exact ⟨c, hc.symm⟩

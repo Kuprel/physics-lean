@@ -47,11 +47,11 @@ theorem complete (ρ E : Fin N → M) (hρ : ∀ i, ρ i ∈ densities (Fin N))
     split <;> simp
   have yes (i) : E i * ρ i = ρ i := by
     have h := Capacity.mul_eq_zero_of_trace_mul_eq_zero _ _ (hρ i).1 (he i).2
-      (by rw [mul_sub,mul_one,trace_sub,(hρ i).2,tr,if_pos rfl,sub_self])
+      (by rw [mul_sub,mul_one,trace_sub,(hρ i).2,tr,ite_eq_left rfl,sub_self])
     rw [sub_mul,one_mul,sub_eq_zero] at h
     exact h.symm
   have no (i j) (h : i ≠ j) : E i * ρ j = 0 :=
-    Capacity.mul_eq_zero_of_trace_mul_eq_zero _ _ (hρ j).1 (he i).1 (by rw [tr,if_neg h])
+    Capacity.mul_eq_zero_of_trace_mul_eq_zero _ _ (hρ j).1 (he i).1 (by rw [tr,ite_eq_right h])
   choose u hu using fun i => unit_column (hρ i)
   let v := fun i => ρ i *ᵥ u i
   have on (i) : E i *ᵥ v i = v i := by unfold v; rw [mulVec_mulVec,yes]
@@ -64,7 +64,7 @@ theorem complete (ρ E : Fin N → M) (hρ : ∀ i, ρ i ∈ densities (Fin N))
   let U : M := Matrix.of fun i j => v j i
   have unit : Uᴴ * U = 1 := by
     ext i j
-    rw [one_apply]
+    rw [Matrix.one_apply]
     exact ortho i j
   refine ⟨U,unit,fun i => ?_⟩
   have a : E i * U = U * basisP i := by
@@ -73,8 +73,8 @@ theorem complete (ρ E : Fin N → M) (hρ : ∀ i, ρ i ∈ densities (Fin N))
     have b : (E i * U) k j = (E i *ᵥ v j) k := rfl
     rw [b]
     by_cases h : i = j
-    · subst j; rw [on]; simp [mul_apply,single_apply,U]
-    · rw [off _ _ h]; simp [mul_apply,h]
+    · subst j; rw [on]; simp [Matrix.mul_apply,single_apply,U]
+    · rw [off _ _ h]; simp [Matrix.mul_apply,h]
   rw [conjN_apply,← a,Matrix.mul_assoc,mul_eq_one_comm.mp unit,mul_one]
 
 theorem measurement (x : Fin N → Space N) (p : Fin N → Module.Dual ℝ (Space N))

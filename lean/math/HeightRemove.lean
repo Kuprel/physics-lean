@@ -37,7 +37,7 @@ theorem reduce_all (p : relative N) (j r : ℕ) (x : Table N) :
     cases j with
     | zero => simp [vanish]
     | succ j =>
-      rw [pow_succ',Module.End.mul_apply,reduce,ih,Nat.succ_descFactorial_succ,
+      rw [pow_succ',mul_apply_eq_comp,reduce,ih,Nat.succ_descFactorial_succ,
         Nat.cast_mul,Nat.cast_succ,Nat.succ_sub_succ_eq_sub,mul_assoc]
 
 theorem discard (p : relative N) {q r : ℕ} (b : q < r) (x : Table N) :
@@ -74,7 +74,7 @@ theorem passthrough (p : relative N) (x : Table N) (q k : ℕ) (d : q ≤ k) :
   have e : test p (q+1) (eliminate N k x) =
       ∑ r ∈ range (k+1), coefficient N r *
         test p (q+1) ((rise N 1 ^ r) ((fall N 1 ^ r) x)) := by
-    simp only [test,eliminate,LinearMap.sum_apply,LinearMap.smul_apply,Module.End.mul_apply,
+    simp only [test,eliminate,LinearMap.sum_apply,LinearMap.smul_apply,mul_apply_eq_comp,
       map_sum,map_smul,inner_sum,inner_smul_right]
   rw [e]
   symm

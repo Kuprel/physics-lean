@@ -210,17 +210,17 @@ theorem term_succ (i : Fin n) (α : ℝ) :
     lineTerm α i.succ = front σz (lineTerm α i) := by
   by_cases h : i.val+1 < n
   · have hh : i.succ.val+1 < n+1 := by simp [h]
-    rw [lineTerm, dif_pos hh, lineTerm, dif_pos h]
+    rw [lineTerm, dite_eq_left hh, lineTerm, dite_eq_left h]
     exact edge_succ i ⟨i.val+1,h⟩ α
   · have hh : ¬ i.succ.val+1 < n+1 := by simp [h]
-    rw [lineTerm, dif_neg hh, lineTerm, dif_neg h]
+    rw [lineTerm, dite_eq_right hh, lineTerm, dite_eq_right h]
     ext; simp [front_apply]
 
 theorem term_interior (i : Fin n) (α : ℝ) :
     lineTerm α i.castSucc.castSucc = back (lineTerm α i.castSucc) 1 := by
   have h : i.castSucc.val+1 < n+1 := by simp
   have h' : i.castSucc.castSucc.val+1 < n+2 := by simp
-  rw [lineTerm, dif_pos h', lineTerm, dif_pos h]
+  rw [lineTerm, dite_eq_left h', lineTerm, dite_eq_left h]
   exact edge_cast i.castSucc ⟨i.castSucc.val+1,h⟩ α
 
 theorem front_sum {ι : Type} [Fintype ι] (U : BitMat) (A : ι → Register n) :
@@ -240,7 +240,7 @@ theorem block_zero (α : ℝ) : block 0 α = (1-α) • head 0 := by
 theorem block_front (n : ℕ) (α : ℝ) :
     block (n+1) α = (1-α) • head (n+1) + α • front 1 (head n) + front σz (block n α) := by
   have h : lineTerm α (0 : Fin (n+2)) = (1-α) • head (n+1) + α • front 1 (head n) := by
-    rw [lineTerm, dif_pos (by simp)]
+    rw [lineTerm, dite_eq_left (by simp)]
     exact edge_start n α
   rw [block, lineQ, Fin.sum_univ_succ, h]
   simp_rw [term_succ]
@@ -252,7 +252,7 @@ theorem line_back (n : ℕ) (α : ℝ) :
   have h (m : ℕ) : lineTerm α (Fin.last m) = 0 := by simp [lineTerm]
   have he : lineTerm α (Fin.last n).castSucc =
       (1-α) • back (b (Fin.last n)) 1 + α • back (prior n) σx := by
-    rw [lineTerm, dif_pos (by simp)]
+    rw [lineTerm, dite_eq_left (by simp)]
     exact edge_end n α
   rw [lineQ, Fin.sum_univ_castSucc, h, add_zero, Fin.sum_univ_castSucc, he,
     block, lineQ, Fin.sum_univ_castSucc, h, add_zero]

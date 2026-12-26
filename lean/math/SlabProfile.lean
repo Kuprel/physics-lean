@@ -48,7 +48,7 @@ theorem small_profile {z : ℝ} (p : 0 ≤ z) (j : ℕ) {d : ℝ}
 
 theorem profile_tail {z : ℝ} (p : 0 ≤ z) (j : ℕ) (b : 2 ≤ j) :
     |profile z j| ≤ 1600 * exp (-16*z)^j := by
-  rw [← exp_nat_mul,show (j:ℝ)*(-16*z)=-(16*j)*z by ring]
+  rw [← exp_natCast_mul,show (j:ℝ)*(-16*z)=-(16*j)*z by ring]
   apply small_profile p
   have h : 2 ≤ (j:ℝ) := by exact_mod_cast b
   nlinarith only [h,sq_nonneg ((j:ℝ)-2)]

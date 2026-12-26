@@ -32,7 +32,7 @@ theorem append_vector (T : Hierarchy C) (l r : Word T) :
   | nil => rfl
   | cons p l ih =>
     obtain ⟨a,f⟩ := p
-    rw [List.cons_append, FieldSystem.vector, product, Module.End.mul_apply, ih]
+    rw [List.cons_append, FieldSystem.vector, product, mul_apply_eq_comp, ih]
 
 /-- Continuity in one slot, even with a field product on its left.
 The product may be unbounded on the ambient Hilbert space. -/
@@ -188,13 +188,13 @@ theorem move_adjoint (h : T.Reconstructed) (z : Spacetime) :
     Paired T (move h z) (move h (-z)) := by
   intro v w
   have k := move_inner h z v (move h (-z) w)
-  rw [← Module.End.mul_apply,move_inverse,Module.End.one_apply] at k
+  rw [← mul_apply_eq_comp,move_inverse,one_apply_eq_self] at k
   exact k
 
 theorem relocated_pair (h : T.Reconstructed) (z : Spacetime) {A : Op T} (a : Paired T A A) :
     Paired T (move h z * A * move h (-z)) (move h z * A * move h (-z)) := by
   intro v w
-  simp only [Module.End.mul_apply]
+  simp only [mul_apply_eq_comp]
   rw [move_adjoint h z, a, (move_adjoint h z).symm]
 
 end
@@ -217,7 +217,7 @@ theorem shift_centered (h : T.Reconstructed) (A : Op T) (z : Spacetime) :
     exact h.axioms.w2.vacuumInvariant _
   have e : create T (move h z * A * move h (-z)) = U (create T A) := by
     unfold create
-    rw [Module.End.mul_apply, move_vacuum]
+    rw [mul_apply_eq_comp, move_vacuum]
     rfl
   have w := unitary_inner T z Ω.val (create T A)
   change ⟪U Ω.val, U (create T A)⟫_ℂ = _ at w

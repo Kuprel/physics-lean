@@ -107,7 +107,7 @@ theorem unit_grid (b : ℕ × ℕ) (a : i ∈ side timeAxis) :
     intro k
     apply h
     rw [← (Equiv.swap timeAxis i).apply_symm_apply j,k,Equiv.swap_apply_left]
-  simp only [SideMirror.sites,jump,Equiv.coe_fn_mk,Pi.single_eq_of_ne q,if_neg h,Int.cast_zero]
+  simp only [SideMirror.sites,jump,Equiv.coe_fn_mk,Pi.single_eq_of_ne q,ite_eq_right h,Int.cast_zero]
 
 def oddTrial (a : i ∈ side timeAxis) (N : ℕ) (D : ℝ) (x : ℕ × ℕ × ℕ) : Prop :=
   let C := M.run.family

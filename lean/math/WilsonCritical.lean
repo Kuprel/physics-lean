@@ -247,7 +247,7 @@ theorem reflect_base {e : Cell} (h : Base e) (x : Cell → G) : reflect x e = x 
       simp [WilsonVacuum.flip,h.1,h.2]
     simp [WilsonVacuum.flip,z]
   change (if e.2 = 0 then _ else _) = _
-  rw [if_neg h.2,f]
+  rw [ite_eq_right h.2,f]
 
 /-- A real observable of the spatial links at time 0, minus a constant, as an observable of the
 half space. -/

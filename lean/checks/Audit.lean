@@ -22,6 +22,7 @@ open Lean Elab Command
 
 run_cmd do
   let env ← getEnv
+  let axiomsOf ← Theory.axiomScan env
   let mut thms : Array Name := #[]
   let mut declared : Array Name := #[]
   let mut seen : NameSet := {}
@@ -47,7 +48,7 @@ run_cmd do
     -- structure also have one, and they are assumptions, so they are not counted
     if (← findDeclarationRanges? n).isSome && (env.getProjectionFnInfo? n).isNone then
       written := written + 1
-    let axs ← collectAxioms n
+    let axs ← axiomsOf n
     if emitIndex then
       IO.println ("AXIOMS " ++ (toJson (n.toString, axs.map toString)).compress)
     for a in axs do

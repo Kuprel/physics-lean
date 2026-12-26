@@ -186,7 +186,7 @@ theorem rate_le (x : ℝ) : Real.cosh x ^ 2 + 5 * Real.sinh x ^ 2 ≤ Real.exp (
   have c := Real.cosh_sq x
   have w := Real.add_one_le_exp (2*x^2)
   have e : Real.exp (6*x^2) = Real.exp (2*x^2)^3 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     ring_nf
   rw [e]
   generalize Real.exp (2*x^2) = v at *
@@ -409,7 +409,7 @@ theorem growth_le {κ : ℝ} (k1 : 2 * κ ≤ 1) (T : ℕ) :
     exact pow_le_pow_right₀ (Real.one_le_exp zero_le_one) (by omega)
   have h2 : (Real.cosh (2*κ)^2 + 5 * Real.sinh (2*κ)^2)^(2 * (T/2)) ≤ Real.exp (17 * κ^2 * T)^2 := by
     refine (pow_le_pow_left₀ (by positivity) (rate_le (2*κ)) _).trans ?_
-    rw [← Real.exp_nat_mul,← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul]
     refine Real.exp_le_exp.mpr ?_
     have i : ((2 * (T/2) : ℕ) : ℝ) ≤ T := Nat.cast_le.mpr (by omega)
     have t0 : (0:ℝ) ≤ T := Nat.cast_nonneg T

@@ -60,7 +60,7 @@ theorem difference_limit (p : 0 < y) (F : Tests c.size) (m : Fin c.size)
   refine h.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with δ hδ
   have a : 0 < δ := hδ
-  rw [c.component,pos,if_pos a,sample,sample,← c.factorization A _ p a,← c.factorization A _ p a]
+  rw [c.component,pos,ite_eq_left a,sample,sample,← c.factorization A _ p a,← c.factorization A _ p a]
   change _ = c.factor A r y δ (q r G) - c.factor A (r ∘ c.flip) y δ (q r G ∘ c.flip)
   rw [c.fixed e]
 

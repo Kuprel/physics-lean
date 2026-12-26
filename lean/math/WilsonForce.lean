@@ -97,7 +97,7 @@ omit [Extra] in
 theorem string_pow (σ : ℝ) (M r : ℕ) (a K q : ℝ) :
     Real.exp (-(σ * (M*r : ℕ))) * (a * (K * q^M)) = a * K * (Real.exp (-(σ * r)) * q)^M := by
   have e : Real.exp (-(σ * (M*r : ℕ))) = Real.exp (-(σ * r))^M := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

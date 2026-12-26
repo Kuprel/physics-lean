@@ -129,7 +129,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.mean_exp (h : Limit R ν β P) (hb : 0 
   have p := h.mean_pos hb small r T
   have rt : 0 < (r : ℝ) * T := mul_pos (Nat.cast_pos.mpr hr) (Nat.cast_pos.mpr hT)
   rw [rate,le_div_iff₀ rt] at a
-  rw [← Real.exp_nat_mul,← Real.log_le_iff_le_exp p]
+  rw [← Real.exp_natCast_mul,← Real.log_le_iff_le_exp p]
   linarith only [a]
 
 /-- **One step of a string between two rails.** -/
@@ -159,7 +159,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.decay (h : Limit R ν β P) (hb : 0 < �
     rw [k (u,1) (by simp),k (v,1) (by simp)]⟩
   have turned (w : Axis → ℤ) (w1 : w 1 = 0) (z : Cell → G) :
       R.ρ (reflectAlong 1 (shift (WilsonRail.ahead 1) z) (w,1)) = (R.ρ (z (w,1)))ᴴ := by
-    rw [mirror_apply,if_pos rfl,R.unitary]
+    rw [mirror_apply,ite_eq_left rfl,R.unitary]
     refine congrArg (fun e => (R.ρ (z e))ᴴ) (Prod.ext (funext fun b => ?_) rfl)
     by_cases k : b = 1
     · subst k; simp [facing,unit,w1]
@@ -218,7 +218,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.decay (h : Limit R ν β P) (hb : 0 < �
   have c0 : 0 ≤ c := (Real.exp_pos _).le
   have fixed (z : Cell → G) : W (reflectAlong 1 z) = W z := tW.sees _ _ fun i hi => by
     obtain ⟨_,a,b,_,_⟩ := hS i hi
-    rw [mirror_apply,if_neg a]
+    rw [mirror_apply,ite_eq_right a]
     refine congrArg z (Prod.ext (funext fun t => ?_) rfl)
     by_cases k : t = 1
     · subst k; simp [facing,a,b]

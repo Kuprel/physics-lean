@@ -55,7 +55,7 @@ def extendable (n : ℕ) : Operations (Space (size n)) where
       rintro g h ⟨hg,f,hf,e⟩ ⟨hh,k,hk,d⟩
       refine ⟨(unrestricted _).changes.mul_mem hg hh,f * k,
         (unrestricted _).changes.mul_mem hf hk,fun z => ?_⟩
-      rw [Module.End.mul_apply,e,d,← LinearMap.comp_apply,← TensorProduct.map_comp]
+      rw [mul_apply_eq_comp,e,d,← LinearMap.comp_apply,← TensorProduct.map_comp]
       rfl }
   onto := fun _ h => h.1
 

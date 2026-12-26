@@ -39,12 +39,12 @@ theorem usable (o : Q*Qᵀ = 1) :
   exact S.rigid.rotate _ o
 
 theorem small_eq : small S.generator = S.a := by
-  simp [small,generator,Matrix.trace,diag,Fin.sum_univ_three,mul_apply]
+  simp [small,generator,Matrix.trace,diag,Fin.sum_univ_three,Matrix.mul_apply]
   linarith [S.spin_sq]
 
 theorem large_eq : large S.generator S.tides = -(S.radial+S.a) := by
   rw [large,S.small_eq,div_eq_iff S.ha.ne']
-  simp [generator,Matrix.trace,diag,Fin.sum_univ_three,mul_apply,tides]
+  simp [generator,Matrix.trace,diag,Fin.sum_univ_three,Matrix.mul_apply,tides]
   linear_combination -(S.radial+S.a)*S.spin_sq
 
 theorem upright_eq : large S.generator S.tides + S.tides.trace = S.vertical := by

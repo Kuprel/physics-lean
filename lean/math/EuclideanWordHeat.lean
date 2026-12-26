@@ -13,7 +13,7 @@ open scoped InnerProductSpace
 /-- On negative times this is extended constantly. Only the nonnegative
 part of the parameter is used as imaginary time. -/
 def power (t : ℝ) : FunctionOnBand :=
-  ⟨fun z => z.val ^ max t 0, continuous_subtype_val.rpow_const fun _ => Or.inr (le_max_right _ _)⟩
+  ⟨fun z => z.val ^ max t 0, continuous_subtypeVal.rpow_const fun _ => Or.inr (le_max_right _ _)⟩
 
 theorem power_zero : power 0 = 1 := by ext z; simp [power]
 theorem power_one : power 1 = coord := by ext z; simp [power,coord]
@@ -21,7 +21,7 @@ theorem power_one : power 1 = coord := by ext z; simp [power,coord]
 theorem power_add {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
     power (s+t) = power s * power t := by
   ext z
-  simp only [power,ContinuousMap.coe_mk,ContinuousMap.mul_apply,
+  simp only [power,ContinuousMap.coe_mk,mul_apply,
     max_eq_left hs,max_eq_left ht,max_eq_left (add_nonneg hs ht)]
   exact Real.rpow_add_of_nonneg z.property.1 hs ht
 
@@ -39,7 +39,7 @@ theorem weighted : Continuous (fun t => power t * coord) := by
     rw [Real.rpow_add_of_nonneg p.2.property.1 (le_max_right _ _) zero_le_one, Real.rpow_one]
     rfl
   rw [e]
-  exact (continuous_subtype_val.comp continuous_snd).rpow
+  exact (continuous_subtypeVal.comp continuous_snd).rpow
     ((continuous_fst.max continuous_const).add continuous_const)
     (fun p => Or.inr (add_pos_of_nonneg_of_pos (le_max_right _ _) zero_lt_one))
 

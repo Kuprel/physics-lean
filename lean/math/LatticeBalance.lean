@@ -81,7 +81,7 @@ theorem invariant (h : D.CurrentLaw) (x : V) : Commute (gauss D G x) (C.H D) := 
 theorem sector (h : D.CurrentLaw) (q : V → ℂ) (ψ : State E W)
     (hq : ∀ x, gauss D G x ψ = q x • ψ) (x : V) :
     gauss D G x (C.H D ψ) = q x • C.H D ψ := by
-  rw [← Module.End.mul_apply, (C.invariant D h x).eq, Module.End.mul_apply, hq, map_smul]
+  rw [← mul_apply_eq_comp, (C.invariant D h x).eq, mul_apply_eq_comp, hq, map_smul]
 
 theorem charge (h : D.CurrentLaw) : (∑ x, rate (C.H D) (density D x)) = 0 := by
   simp_rw [C.continuity D h]

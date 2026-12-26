@@ -79,7 +79,7 @@ theorem local_front (x : Combo (Front C)) :
     filter_upwards [hx,hy] with i h k
     intro U V e
     unfold localEvaluation at *
-    simp only [Combo.eval,ContinuousMap.sub_apply,ContinuousMap.smul_apply,h U V e,k U V e]
+    simp only [Combo.eval,sub_apply,smul_apply,h U V e,k U V e]
 
 theorem base_pos (x : Combo (Front C)) : 0 ≤ pair E.base x x := by
   refine ge_of_tendsto (pair_tendsto E.base (B:=E.sample)

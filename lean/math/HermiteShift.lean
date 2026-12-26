@@ -30,7 +30,7 @@ theorem ladder_weight (n : ℕ) : ∃ c : ℂ,
   rw [hc,hd,← basis_apply,← basis_apply,inner_smul_left,inner_smul_right,
     orthonormal_iff_ite.mp (basis ha).orthonormal,
     orthonormal_iff_ite.mp (basis ha).orthonormal] at e
-  simp only [if_true,mul_one] at e
+  simp only [ite_true,mul_one] at e
   exact ⟨c,hc,e.symm ▸ hd⟩
 
 theorem unit_low : j (lower a (unitTest ha 0)) = 0 := by

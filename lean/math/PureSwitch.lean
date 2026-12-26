@@ -71,7 +71,7 @@ theorem coherent_blocks (U V D : Matrix N N ℂ) (C : Matrix (Fin 2) (Fin 2) ℂ
       C b c * (branches U V b * D * (branches U V c)ᴴ) i j := by
   simp only [gate,Matrix.mul_apply,Fintype.sum_prod_type,blockDiagonal_apply',
     conjTranspose_apply,kroneckerMap_apply,apply_ite star,star_zero,ite_mul,zero_mul,
-    mul_ite,mul_zero,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    mul_ite,mul_zero,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   simp only [Finset.mul_sum,Finset.sum_mul]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   ring
@@ -103,10 +103,10 @@ theorem earlier (K : I → Matrix N N ℂ) (L : J → Matrix N N ℂ)
   constructor
   · intro i
     rw [← Locc.trace_kraus_rect L (K i * D * (K i)ᴴ) hl]
-    simp only [weight_eq,branches,if_true,conjTranspose_mul,Matrix.mul_assoc,Finset.mul_sum]
+    simp only [weight_eq,branches,ite_true,conjTranspose_mul,Matrix.mul_assoc,Finset.mul_sum]
   · intro j
     rw [← Locc.trace_kraus_rect K (L j * D * (L j)ᴴ) hk]
-    simp only [weight_eq,branches,one_ne_zero,if_false,conjTranspose_mul,
+    simp only [weight_eq,branches,one_ne_zero,ite_false,conjTranspose_mul,
       Matrix.mul_assoc,Finset.mul_sum]
 
 /-- A nonselective operation on either factor preserves the other marginal,

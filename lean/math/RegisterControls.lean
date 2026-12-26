@@ -266,7 +266,7 @@ theorem limited_proper (n : ℕ) : ¬ (family (size (n+1))).changes ≤ (limited
   have h := e (marked n ground)
   rw [fix] at h
   simpa only [marked,LinearEquiv.symm_apply_apply,TensorProduct.map_tmul,
-    Module.End.one_apply] using h.symm
+    one_apply_eq_self] using h.symm
 
 end
 end Theory.RegisterControls

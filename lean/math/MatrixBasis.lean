@@ -84,7 +84,7 @@ theorem BasisChange.push (h : BasisChange s f) {g} (hg : g ∈ (family n).change
     · rw [eq,← transpose_mul,
         hv,transpose_one]
     · intro X
-      simp only [orient,if_true,conjN_apply,transpose_mul,eq,Matrix.mul_assoc]
+      simp only [orient,ite_true,conjN_apply,transpose_mul,eq,Matrix.mul_assoc]
   refine ⟨turn (U*A*Uᴴ),⟨_,unitary_mul (unitary_mul hu ha) (adj_unitary hu),rfl⟩,?_⟩
   intro x
   apply Subtype.ext
@@ -123,7 +123,6 @@ theorem assembly {b : Space 2 ≃ₗ[ℝ] Space 2} (hb : BasisChange s b) (m : �
       (K.symm (K t)))).val = conjN (kr U V) (orient s (K t).val)
     rw [K.symm_apply_apply]
     induction t with
-    | zero => simp [orient]
     | add x y hx hy =>
       have add (X Y : Matrix (Fin (size m * 2)) (Fin (size m * 2)) ℂ) :
           orient s (X+Y) = orient s X + orient s Y := by cases s <;> simp [orient]

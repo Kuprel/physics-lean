@@ -68,7 +68,7 @@ theorem lower_bound (u : (H he f).domain) :
   have act : D (H he f u) = (∑ i, (E i:ℂ) • (v i).count) - (cost E f:ℂ) • x := by
     apply lp.ext
     funext n
-    rw [lp.coeFn_sub,Pi.sub_apply,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,free_coord]
+    rw [FunLike.coe_sub,Pi.sub_apply,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,free_coord]
     unfold D
     rw [H_coord,shiftedLevel,ofReal_sub,sub_mul]
   have pos : 0 ≤ (⟪∑ i, (E i:ℂ) • (v i).count,x⟫_ℂ).re := by
@@ -102,14 +102,14 @@ theorem ground_unique {x : Fock ι} (h : (x,(↑(-cost E f):ℂ) • x) ∈ (H h
   funext n
   by_cases hn : n = 0
   · subst n
-    simp [ket,y,lp.coeFn_smul]
+    simp [ket,y,FunLike.coe_smul]
   have e := (H_graph he f).mp h n
-  rw [map_smul,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,shiftedLevel,ofReal_sub,ofReal_neg] at e
+  rw [map_smul,FunLike.coe_smul,Pi.smul_apply,smul_eq_mul,shiftedLevel,ofReal_sub,ofReal_neg] at e
   have hy : W (-alpha E f) x n = 0 := by
     apply (mul_eq_zero.mp (show (level E n:ℂ) * W (-alpha E f) x n = 0 by
       linear_combination -e)).resolve_left
     exact ofReal_ne_zero.mpr (positive_level he hn).ne'
-  simp [hy,ket,lp.single_apply,lp.coeFn_smul,hn]
+  simp [hy,ket,lp.single_apply,FunLike.coe_smul,hn]
 
 
 end

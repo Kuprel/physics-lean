@@ -20,8 +20,10 @@ theorem weak_iff (k : Fin 4 → ℝ) (H : Fin 4 → Fin 4 → ℝ)
     Stationary (waveD k) (waveConnection k H) (waveMetric H) (waveInverse H) s 0 κ T ↔
     ∀ i j, (1 / 2 * Forces.candidate 1 (-1) 1 (-1) 1 k H i j) • cosWave = (κ • T) i j := by
   have hw := firstOrder_weakWave k H hH
+  have z {A : Type} [CommRing A] (M N : Mat 4 A) : M + (0 : A) • N = M := by
+    rw [zero_smul, add_zero]
   rw [equation _ _ _ _ s hw.commuting hw.metric_symm hw.inverse hw.torsion_free
-    hw.compatible hs hv 0 κ T hT, zero_smul, add_zero, ← Matrix.ext_iff]
+    hw.compatible hs hv 0 κ T hT, z, ← Matrix.ext_iff]
   simp only [firstOrder_einstein_eq_candidate k H hH]
 
 open SphericalVacuum Schwarzschild

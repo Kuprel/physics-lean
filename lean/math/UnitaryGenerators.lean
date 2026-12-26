@@ -90,8 +90,8 @@ theorem sum_diagonal : ∑ i : Fin n, single i i (1:ℂ) = 1 := by
   by_cases h : a = b
   · subst h
     simp
-  rw [if_neg h]
-  exact sum_eq_zero fun i _ => if_neg fun k => h (k.1.symm.trans k.2)
+  rw [ite_eq_right h]
+  exact sum_eq_zero fun i _ => ite_eq_right fun k => h (k.1.symm.trans k.2)
 
 /-- The sum of the squares over all pairs. -/
 theorem all_squares : ∑ i : Fin n, ∑ j : Fin n, (single i i (1/2 : ℂ) + single j j (1/2 : ℂ)) =
@@ -181,9 +181,9 @@ theorem flip_row {i j : Fin n} (h : i ≠ j) (c : ℂ) :
   rw [flipSign,mul_diagonal,diagonal_mul,Matrix.neg_apply,single_apply]
   by_cases k : i = a ∧ j = b
   · obtain ⟨rfl,rfl⟩ := k
-    rw [if_pos rfl,if_neg h.symm]
+    rw [ite_eq_left rfl,ite_eq_right h.symm]
     simp
-  rw [if_neg k]
+  rw [ite_eq_right k]
   simp
 
 theorem flip_column {i j : Fin n} (h : i ≠ j) (c : ℂ) :
@@ -192,9 +192,9 @@ theorem flip_column {i j : Fin n} (h : i ≠ j) (c : ℂ) :
   rw [flipSign,mul_diagonal,diagonal_mul,Matrix.neg_apply,single_apply]
   by_cases k : j = a ∧ i = b
   · obtain ⟨rfl,rfl⟩ := k
-    rw [if_pos rfl,if_neg h.symm]
+    rw [ite_eq_left rfl,ite_eq_right h.symm]
     simp
-  rw [if_neg k]
+  rw [ite_eq_right k]
   simp
 
 theorem flip_velocity {k : Direction n} (h : k.1 ≠ k.2.1) :
@@ -246,21 +246,21 @@ def special (n : ℕ) :
           (single i i (1/2 : ℂ) + single j j (1/2 : ℂ)) - if i = j then single i i 1 else 0 := by
       by_cases h : i = j
       · subst h
-        simp only [offdiagonal,if_true,conjTranspose_zero,zero_mul,add_zero,← single_add]
+        simp only [offdiagonal,ite_true,conjTranspose_zero,zero_mul,add_zero,← single_add]
         rw [add_halves,sub_self]
-      simp only [offdiagonal,if_neg h,sub_zero]
+      simp only [offdiagonal,ite_eq_right h,sub_zero]
       exact pair_square i j
-    simp only [e,sum_sub_distrib,all_squares,sum_ite_eq,Finset.mem_univ,if_true,sum_diagonal]
+    simp only [e,sum_sub_distrib,all_squares,sum_ite_eq,Finset.mem_univ,ite_true,sum_diagonal]
     rw [sub_smul,one_smul]
   bessel M := by
     rw [sum_directions,← all_bessel M]
     refine sum_le_sum fun i _ => sum_le_sum fun j _ => ?_
     by_cases h : i = j
-    · simp only [offdiagonal,if_pos h,inner_zero_left]
+    · simp only [offdiagonal,ite_eq_left h,inner_zero_left]
       have a := sq_nonneg ‖M i j‖
       have b := sq_nonneg ‖M j i‖
       linarith only [a,b]
-    simp only [offdiagonal,if_neg h]
+    simp only [offdiagonal,ite_eq_right h]
     exact pair_bessel i j M
 
 /-! ## U(n) -/
@@ -299,7 +299,7 @@ instance unitaryHaar_invariant : Measure.IsHaarMeasure (unitaryHaar n) := by
 /-- The defining representation of U(n). -/
 def unitaryColour (n : ℕ) : Colour (UN n) (Fin n) where
   ρ := (unitaryGroup (Fin n) ℂ).subtype
-  cont := continuous_subtype_val
+  cont := continuous_subtypeVal
   unitary _ := rfl
 
 /-- **Generators of U(n)** with the Casimir sum n. -/

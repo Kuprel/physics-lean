@@ -27,7 +27,7 @@ theorem pm (hp : IsStarProjection p) : p * p = p := hp.isIdempotentElem.eq
 
 theorem ps (hp : IsStarProjection p) : star p = p := hp.isSelfAdjoint
 
-theorem pn (hp : IsStarProjection p) : ‖p‖ ≤ 1 := hp.norm_le _
+theorem pn (hp : IsStarProjection p) : ‖p‖ ≤ 1 := hp.norm_le
 
 variable [PartialOrder A] [StarOrderedRing A]
 
@@ -524,7 +524,7 @@ theorem wfull (a : ℤ) {n : ℕ} (hn : N ≤ n) : C.W a n = C.groundP := by
   have u : C.q.vac * C.p.vac = 0 := by
     simpa only [star_mul, ps C.q.vP_all, ps C.p.vP_all, star_zero] using congrArg star C.twist
   rw [W, C.p.v_full _ (by omega : N ≤ n+1), C.q.v_full _ hn, unionP, overlap,
-    if_neg (by omega), sub_zero, inv_one, one_smul, sub_mul, one_mul, u, sub_zero,
+    ite_eq_right (by omega), sub_zero, inv_one, one_smul, sub_mul, one_mul, u, sub_zero,
     mul_sub, mul_one, C.twist, sub_zero]
   rfl
 

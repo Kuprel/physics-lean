@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Continuum Klein–Gordon normalization in logarithmic coordinates

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Fermion masses for arbitrary complex Yukawa matrices

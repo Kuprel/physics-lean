@@ -55,9 +55,9 @@ theorem total_continuous (M : ℕ) (reg : Regular g n e) (f k : ℕ → ℝ) :
   refine tendsto_finsetSum _ ?_
   intro m _
   by_cases a : m = n
-  · simp only [term,if_pos a]
+  · simp only [term,ite_eq_left a]
     exact tendsto_const_nhds
-  simp only [term,if_neg a]
+  simp only [term,ite_eq_right a]
   exact (continuousAt_const.div (continuousAt_const.sub continuousAt_id) (reg _ a)).tendsto
 
 theorem term_bound (hd : 0 < d) (s : Separated g n d)
@@ -71,7 +71,7 @@ theorem term_bound (hd : 0 < d) (s : Separated g n d)
   have u := abs_pos.mp ((show 0 < 2*d by positivity).trans_le (s m a))
   have p : term g n e f k m - term g n (bulkEnergy g n) f k m =
       (e-bulkEnergy g n)/(bulkEnergy g m-e) * term g n (bulkEnergy g n) f k m := by
-    simp only [term,if_neg a]
+    simp only [term,ite_eq_right a]
     field_simp
     ring
   rw [p,abs_mul,abs_div]

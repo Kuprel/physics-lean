@@ -349,7 +349,7 @@ private theorem exists_linear {g : Pair 2 → Pair 2}
     ∃ L : Pair 2 →ₗ[ℝ] Pair 2, ⇑L = g := by
   obtain ⟨f, rfl⟩ := haff
   refine ⟨f.linear, funext fun v => ?_⟩
-  have h := f.linearMap_vsub v 0
+  have h := f.linear_apply_vsub v 0
   simpa [vsub_eq_sub, hfix] using h
 
 /-- Each change of a set of affine changes that fix the zero triple is a linear map whose
@@ -498,7 +498,7 @@ theorem measurement_trace_rule
   obtain ⟨R, hR, hRtr, hRw⟩ := PairPauli.exists_blochPair_eq w
   have hfu : ∀ u, f u = f.linear u + f 0 := by
     intro u
-    have h := f.linearMap_vsub u 0
+    have h := f.linear_apply_vsub u 0
     rw [vsub_eq_sub, vsub_eq_sub, sub_zero] at h
     rw [h]
     ring
@@ -656,9 +656,10 @@ private theorem conj_image_eq {g : Pair 2 →ₗ[ℝ] Pair 2}
       rw [conjTranspose_conjTranspose]
       exact hU'
     obtain ⟨h1, h2, -⟩ := Capacity.unitary_keeps_states Uᴴ ρ hUh hρ htr
-    refine ⟨blochPair (Uᴴ * ρ * Uᴴᴴ), ⟨_, ⟨h1, h2⟩, rfl⟩, ?_⟩
+    have hm : blochPair (Uᴴ * ρ * Uᴴᴴ) ∈ qubitPairs := ⟨_, ⟨h1, h2⟩, rfl⟩
+    refine (Set.mem_image _ _ _).mpr ⟨_, hm, ?_⟩
     rw [← hUg _ h1.isHermitian, conjTranspose_conjTranspose]
-    congr 1
+    refine congrArg blochPair ?_
     simp only [← Matrix.mul_assoc]
     rw [hU', Matrix.one_mul, Matrix.mul_assoc, hU', Matrix.mul_one]
 
@@ -798,7 +799,7 @@ private theorem dt_localPair {A B : Matrix (Coord 2) (Coord 2) ℝ} (hA : Aᵀ *
     (hB : Bᵀ * B = 1) (ω : Pair 2) :
     dt (localPair A B ω) (localPair A B ω) = dt ω ω := by
   have frob : ∀ M : Matrix (Coord 2) (Coord 2) ℝ, ∑ i, ∑ j, M i j * M i j = (M * Mᵀ).trace :=
-    fun M => by simp [Matrix.trace, mul_apply]
+    fun M => by simp [Matrix.trace, Matrix.mul_apply]
   simp only [dt, localPair, LinearMap.coe_mk, AddHom.coe_mk]
   rw [orthogonal_dotProduct hA, orthogonal_dotProduct hB, frob (A * ω.2.2 * Bᵀ), frob ω.2.2]
   have e : A * ω.2.2 * Bᵀ * (A * ω.2.2 * Bᵀ)ᵀ = A * (ω.2.2 * ω.2.2ᵀ) * Aᵀ := by

@@ -112,7 +112,7 @@ theorem cyclic : Total (packet h) := by
   intro x
   induction x using Finsupp.induction_linear with
   | zero => simp
-  | add x z hx hz => simp [hx,hz]
+  | add x z hx hz => simp [inner_add_left, hx,hz]
   | single f r =>
     have e : Finsupp.single f r = r • (Finsupp.single f (1:ℂ)) := by simp
     rw [e,map_smul,inner_smul_left]

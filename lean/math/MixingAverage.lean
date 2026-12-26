@@ -93,11 +93,11 @@ private theorem mean_cos (a b c : ℝ) :
     Tendsto (fun T : ℝ => T⁻¹ * ∫ t in 0..T, Real.cos ((a-b)*t)*c) atTop
       (𝓝 (if a = b then c else 0)) := by
   by_cases h : a = b
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with T hT
     simp [h,intervalIntegral.integral_const,← mul_assoc,inv_mul_cancel₀ hT.ne']
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hz : a-b ≠ 0 := sub_ne_zero.mpr h
     have hbound : Tendsto (fun T : ℝ => T⁻¹ * Real.sin ((a-b)*T)) atTop (𝓝 0) := by
       apply (tendsto_zero_iff_abs_tendsto_zero _).mpr

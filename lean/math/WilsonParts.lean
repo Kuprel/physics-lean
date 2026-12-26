@@ -135,7 +135,7 @@ omit [T2Space G] in
 theorem pr_parts (φ ψ : C(Cell → G,Frob (Λ × N))) : pr P (Frob (Λ × N)) φ ψ =
     ∑ h, ∑ k, pr P (Frob N) (piece h k φ) (piece h k ψ) := by
   have : IsProbabilityMeasure (P.map (axial (G := G))) :=
-    Measure.isProbabilityMeasure_map axial_cont.aemeasurable
+    inferInstance
   have ca := along_cont (G := G) 1
   have i (h k : Λ) : Integrable (fun z => ⟪piece h k φ (reflectAlong 1 z),piece h k ψ z⟫_ℝ)
       (P.map axial) :=

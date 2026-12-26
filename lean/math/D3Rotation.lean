@@ -45,7 +45,7 @@ theorem rotation (b : Profile N m → ℂ) (t : ℝ) (x : Config m) :
     symmetrize b (phase (-t) • x) =
       symmetrize (fun p => phase (t * -(degree p:ℝ)) * b p) x := by
   have e (k : ℕ) : phase (-t) ^ k = phase (t * -(k:ℝ)) := by
-    rw [phase,phase,← Complex.exp_nat_mul]
+    rw [phase,phase,← Complex.exp_natCast_mul]
     push_cast
     congr 1
     ring

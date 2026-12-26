@@ -47,7 +47,8 @@ def rotate (L : StrongDual ℝ X) : Lp ℂ 2 μ →ₗᵢ[ℂ] Lp ℂ 2 μ where
     change ‖(mem L f).toLp _‖ = ‖f‖
     rw [Lp.norm_toLp,Lp.norm_def]
     congr 1
-    exact eLpNorm_congr_norm_ae (ae_of_all _ fun x => by rw [norm_mul,unit,one_mul])
+    exact eLpNorm_congr_norm_ae (mem L f).aestronglyMeasurable (Lp.aestronglyMeasurable f)
+      (ae_of_all _ fun x => by rw [norm_mul,unit,one_mul])
 
 theorem rotate_ae (L : StrongDual ℝ X) (f : Lp ℂ 2 μ) :
     ⇑(rotate L f) =ᵐ[μ] fun x => e L x * f x := (mem L f).coeFn_toLp

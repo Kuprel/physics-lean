@@ -33,7 +33,7 @@ def size (q : ℕ) {N k : ℕ} [NeZero N] (h : k ≤ N) : ℝ :=
 
 theorem factor_phase [NeZero N] (h : k ≤ N) (d : q ≤ k) (u : 0 < q) :
     extremal N k q = -(-1:ℂ)^q * (size q h:ℂ) := by
-  rw [extremal,dif_pos (show 0 < N ∧ k ≤ N from ⟨NeZero.pos _,h⟩)]
+  rw [extremal,dite_eq_left (show 0 < N ∧ k ≤ N from ⟨NeZero.pos _,h⟩)]
   dsimp only
   rw [three_point h d u,amplitude,size]
   by_cases z : ‖boundary N (k-q) (by omega)‖ = 0

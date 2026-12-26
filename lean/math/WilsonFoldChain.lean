@@ -259,7 +259,7 @@ variable {g w : (Cell → Uni N) → (Axis → ℤ) → Uni N} (c : Axis) (ℓ :
 
 theorem lag_cont (hg : ∀ X, Continuous fun y => g y X) (hw : ∀ X, Continuous fun y => w y X)
     (j : ℤ) : Continuous fun y => lag g w c ℓ y j :=
-  (continuous_subtype_val.comp (hg _)).sub (continuous_subtype_val.comp (hw _))
+  (continuous_subtypeVal.comp (hg _)).sub (continuous_subtypeVal.comp (hw _))
 
 theorem beads_cont (hw : ∀ X, Continuous fun y => w y X) : Continuous fun y => beads w ℓ y :=
   continuous_pi fun _ => hw _
@@ -268,8 +268,8 @@ omit [Extra] in
 theorem between_cont {A : Type*} [TopologicalSpace A] {u v : A → Uni N} {D : A → Matrix N N ℂ}
     (hu : Continuous u) (hD : Continuous D) (hv : Continuous v) :
     Continuous fun x => (u x : Matrix N N ℂ) * D x * (v x : Matrix N N ℂ)ᴴ :=
-  ((continuous_subtype_val.comp hu).mul hD).mul
-    (continuous_subtype_val.comp hv).matrix_conjTranspose
+  ((continuous_subtypeVal.comp hu).mul hD).mul
+    (continuous_subtypeVal.comp hv).matrix_conjTranspose
 
 theorem haul_cont (hg : ∀ X, Continuous fun y => g y X) (hw : ∀ X, Continuous fun y => w y X)
     (j : ℤ) : Continuous fun y => haul g w c ℓ y j :=
@@ -281,7 +281,7 @@ theorem tow_cont (hg : ∀ X, Continuous fun y => g y X) (hw : ∀ X, Continuous
   have r (i : ℕ) : Continuous fun y => relay w c ℓ y X i :=
     (leg_cont 0 c i).comp (continuous_pi fun _ => hw _)
   exact continuous_finsetSum _ fun i _ => between_cont (r i)
-    ((continuous_subtype_val.comp (hg _)).sub (continuous_subtype_val.comp (hw _))) (r (i+1))
+    ((continuous_subtypeVal.comp (hg _)).sub (continuous_subtypeVal.comp (hw _))) (r (i+1))
 
 theorem twig_cont (hg : ∀ X, Continuous fun y => g y X) (hw : ∀ X, Continuous fun y => w y X)
     {a : (Cell → Uni N) → Uni N} (ha : Continuous a) (i : ℕ) :

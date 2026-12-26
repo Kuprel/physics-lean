@@ -45,7 +45,7 @@ theorem selection : refines (table r a) (selected r a) := by
   have inside : (Subtype.val '' K : Set (Points n)) ⊆ WilsonFamily.separated n := by
     rintro _ ⟨x,_,rfl⟩
     exact x.property
-  filter_upwards [h.pointwise n a _ (hK.image continuous_subtype_val) inside ε he] with k hk
+  filter_upwards [h.pointwise n a _ (hK.image continuous_subtypeVal) inside ε he] with k hk
   intro z hz
   exact hk z.val (mem_image_of_mem _ hz)
 

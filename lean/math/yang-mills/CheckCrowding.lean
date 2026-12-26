@@ -87,7 +87,7 @@ theorem crowd_laplace (h : D.Selected) (v : m < N) (z : 0 < a)
     (fun U => mul_le_mul_of_nonneg_right (j U) (law_positive h N p m v U).le)
   apply (f.trans e).trans
   apply mul_le_mul_of_nonneg_right _ (integral_nonneg (fun U => (law_positive h N p m v U).le))
-  rw [sites,mul_comm (-frequency D m a),exp_nat_mul]
+  rw [sites,mul_comm (-frequency D m a),exp_natCast_mul]
   apply pow_le_pow_left₀ (sub_nonneg.mpr (frequency_le D m z).le)
   linarith only [add_one_le_exp (-frequency D m a)]
 

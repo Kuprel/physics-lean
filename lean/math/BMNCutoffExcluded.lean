@@ -31,7 +31,7 @@ theorem excluded (hg : 0 < g) (r : Regime F M z)
 
 theorem light_square (hg : 0 ≤ g) (hn : 0 < n) :
     light g n ^ 2 = 1/(2*(1+g*(n:ℝ)^2)) := by
-  rw [light,div_pow,mul_pow,Modes.size_sq,Modes.multiplicity,if_neg hn.ne',
+  rw [light,div_pow,mul_pow,Modes.size_sq,Modes.multiplicity,ite_eq_right hn.ne',
     square_frequency hg,one_pow,mul_one,mul_comm]
 
 end

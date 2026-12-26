@@ -32,7 +32,7 @@ theorem light_sum (hg : 0 < g) (n : ℕ) :
   filter_upwards [eventually_gt_atTop n,r.norm.eventually
     (gt_mem_nhds (by rw [norm_zero]; norm_num : ‖(0:ℝ)‖ < 1))] with m hm ha
   have p : 0 < m := by omega
-  rw [le_div_iff₀ (by positivity),term,if_neg hm.ne',← Real.norm_of_nonneg
+  rw [le_div_iff₀ (by positivity),term,ite_eq_right hm.ne',← Real.norm_of_nonneg
     (sq_nonneg (m:ℝ)),← norm_mul]
   apply le_of_eq_of_le _ ha.le
   congr 1
@@ -70,7 +70,7 @@ theorem mixed (hg : 0 < g) (hM : Tendsto M F atTop)
     rw [zero_mul] at b
     apply b.congr'
     filter_upwards [eventually_gt_atTop n] with m hm
-    simp only [term,if_neg hm.ne',mul_div_assoc]
+    simp only [term,ite_eq_right hm.ne',mul_div_assoc]
   exact transport hg hM he count_pos (cesaro a) (cesaro a.abs)
 
 theorem dominant (hg : 0 < g) (hM : Tendsto M F atTop)
@@ -84,7 +84,7 @@ theorem dominant (hg : 0 < g) (hM : Tendsto M F atTop)
       rw [← mul_div_assoc,mul_right_comm,← sq,sq_sqrt (by norm_num)]; ring] at b
     apply b.congr'
     filter_upwards [eventually_gt_atTop n] with m hm
-    simp only [f,term,if_neg hm.ne']
+    simp only [f,term,ite_eq_right hm.ne']
     ring
   have b : Tendsto (fun m : ℕ => |f m|/m) atTop (𝓝 |√g|) := by
     simpa only [abs_div,Nat.abs_cast] using a.abs

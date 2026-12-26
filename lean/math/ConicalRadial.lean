@@ -55,11 +55,11 @@ theorem solve (h : Schwarzschild.Chart 0 r u s c t δ) (hc : Commuting δ)
       hk i,hm i,he i]
     split_ifs <;> ring
   obtain ⟨a,b,Z,eb,A1⟩ := adapted h hc hC
-    (show isRadial δ F from fun i hi => by rw [df,if_neg hi])
+    (show isRadial δ F from fun i hi => by rw [df,ite_eq_right hi])
   have da : a-b*F = k*r-e^2*u^3 := by
     apply two_cancel
     have z := A1.df 1
-    rw [df,if_pos rfl,if_pos rfl] at z
+    rw [df,ite_eq_left rfl,ite_eq_left rfl] at z
     exact z.symm
   have force : 4*((2*b)*(a-b*F)) = 4*k - 4*e^2*(2*b)^4 := by
     rw [da,eb]

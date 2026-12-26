@@ -56,8 +56,8 @@ theorem grad_center (n : 0 < N) (f : Ring N) : gradient (center N f) = 0 := by
     next d =>
       have t (g v : Ring N) : gradient (g-v) = gradient g - gradient v := by
         simp [gradient,sum_sub_distrib]
-      rw [t,grad_X,if_pos d,grad_mean n,sub_self,mul_zero]
-    next d => rw [sub_zero,grad_X,if_neg d,mul_zero]
+      rw [t,grad_X,ite_eq_left d,grad_mean n,sub_self,mul_zero]
+    next d => rw [sub_zero,grad_X,ite_eq_right d,mul_zero]
 
 theorem discarded (f : Ring N) : trace N ∣ f - center N f := by
   induction f using MvPolynomial.induction_on with
@@ -72,10 +72,10 @@ theorem discarded (f : Ring N) : trace N ∣ f - center N f := by
     rcases x with ⟨i,j⟩
     rw [map_mul,center_X]
     by_cases d : i = j
-    · rw [if_pos d,show f * X (i,j) - center N f * (X (i,j) - mean N) =
+    · rw [ite_eq_left d,show f * X (i,j) - center N f * (X (i,j) - mean N) =
         (f - center N f) * X (i,j) + center N f * mean N by ring]
       exact dvd_add (dvd_mul_of_dvd_left h _) (dvd_mul_of_dvd_right (dvd_mul_left _ _) _)
-    rw [if_neg d,sub_zero,← sub_mul]
+    rw [ite_eq_right d,sub_zero,← sub_mul]
     exact dvd_mul_of_dvd_left h _
 
 theorem project_left (n : 0 < N) (f g : Ring N) :

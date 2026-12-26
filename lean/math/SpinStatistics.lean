@@ -389,10 +389,10 @@ theorem evenness_fails_inside_the_light_cone :
   unfold timeSign
   rcases lt_or_gt_of_ne hne with hlt | hgt
   · have h1 : (0 : ℝ) < (-x) 0 := by simpa using hlt
-    simp only [hx', hx, if_true, h1, not_lt.mpr hlt.le, if_false]
+    simp only [hx', hx, ite_true, h1, not_lt.mpr hlt.le, ite_false]
     norm_num
   · have h1 : ¬ (0 : ℝ) < (-x) 0 := by simpa using hgt.le
-    simp only [hx', hx, if_true, h1, hgt, if_false]
+    simp only [hx', hx, ite_true, h1, hgt, ite_false]
     norm_num
 
 /-! ## Spin sums -/

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Redshift, adiabatic sound speed and comoving acoustic distance

@@ -24,12 +24,12 @@ def kernel (k : ℕ) : TimeKernel.Kernel k (K A) := fun r y =>
 
 theorem value (r : Times k) {y : ℝ} (p : 0 < y) (g : Profiles k) :
     kernel A k r y g = SlicePath.ket A 0 (sequence (positions r y) g) := by
-  rw [kernel,dif_pos p,identify A (below r p)]
+  rw [kernel,dite_eq_left p,identify A (below r p)]
   rfl
 
 theorem read (r : Times k) {y : ℝ} (p : 0 < y) (g : Profiles k) :
     kernel A k r y g = SliceTube.V A (SliceMaps.word some g) (point r y) := by
-  rw [kernel,dif_pos p]
+  rw [kernel,dite_eq_left p]
   rfl
 
 theorem growth_labels (k : ℕ) (lab : Fin k → Option (Fin k)) :

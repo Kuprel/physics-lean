@@ -43,7 +43,8 @@ namespace Shell
 
 theorem isolated {R : ℝ} (h : Layer.Allowed R) : Clocks.Isolated (factor R h) := by
   refine ⟨?_,dominant h,2,?_⟩
-  · apply ContinuousOn.congr (f:=vacuum.J) _ (fun _ b => ((shared h).data _ b.le).2.2)
+  · refine ContinuousOn.congr (f:=vacuum.J) ?_
+      (fun x (b : x ∈ Ioi (9:ℝ)) => ((shared h).data x (le_of_lt (mem_Ioi.mp b))).2.2)
     intro x b
     change 9 < x at b
     have k : 0 < x := by linarith

@@ -110,8 +110,10 @@ theorem smear_cont {X : Type} [TopologicalSpace X] [FirstCountableTopology X] [C
 /-- The transport between the slices 0 and 1 with noise. -/
 def noisy (R : Colour G N) (g : κ → Cell) (hb : 0 < b) (hV : Mild fun m => ofMat (V m)) :
     C(Cell → G,Frob I →L[ℝ] Frob I) :=
-  ⟨fun z => smear b V V (look R g (fold z)) (look R g z),
-    smear_cont hb hV hV ((look_cont g).comp fold_cont) (look_cont g)⟩
+  ⟨fun z => smear b V V (look R g (fold z)) (look R g z),by
+    have : FirstCountableTopology (Cell → G) :=
+      TopologicalSpace.SecondCountableTopology.to_firstCountableTopology _
+    exact smear_cont hb hV hV ((look_cont g).comp fold_cont) (look_cont g)⟩
 
 omit [T2Space G] [MeasurableSpace G] [BorelSpace G] [Nonempty N] [DecidableEq κ] in
 theorem climb_noisy (hb : 0 < b) (hV : Mild fun m => ofMat (V m)) (M : ℕ) (z : Cell → G) :

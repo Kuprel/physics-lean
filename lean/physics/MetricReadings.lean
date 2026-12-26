@@ -85,7 +85,7 @@ theorem tests : A20 readings ∧ MetricExperiment device readings := by
     refine ⟨meter,?_,?_⟩
     · intro x y e
       unfold meter at e
-      exact Real.arctan_injective ((div_left_inj' Real.pi_pos.ne').mp (add_right_cancel e))
+      exact Real.arctan_injective ((div_left_inj₀ Real.pi_pos.ne').mp (add_right_cancel e))
     · intro L hl k h
       filter_upwards with t i j
       refine ⟨rfl,?_⟩

@@ -52,7 +52,7 @@ theorem pile_compare {D : Type} [Fintype D] (R : Mat (I × J)) (V : D → Mat I)
     quad z (pile k (∑ i, w i • compress R (V i) (W i))) := by
   rw [pile_random_frame,pile_random_frame,quad_sum,quad_sum]
   refine sum_le_sum fun d _ => mul_le_mul_of_nonneg_right
-    (prod_le_prod (fun _ _ => hv _) (fun _ _ => hw _)) ?_
+    (prod_le_prod₀ (fun _ _ => hv _) (fun _ _ => hw _)) ?_
   rw [quad_compress]
   exact h _ (hz.pull _ _)
 

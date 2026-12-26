@@ -36,7 +36,7 @@ theorem spread_drop [Fintype I] {ε K : ℝ} (hε : 0 ≤ ε) (hK : 0 ≤ K) (sm
   have b := mul_le_mul_of_nonneg_left l (mul_nonneg hε (ha i))
   have c := mul_le_mul_of_nonneg_right small (mul_nonneg (ha i) (hw i))
   simp only [spread,add_mul,sub_mul,ite_mul,zero_mul,sum_add_distrib,sum_sub_distrib,
-    sum_ite_eq',mem_univ,if_true,← sum_filter,filter_mem_eq_inter,univ_inter,← mul_sum]
+    sum_ite_eq',mem_univ,ite_true,← sum_filter,filter_mem_eq_inter,univ_inter,← mul_sum]
   linarith only [b,c]
 
 variable [Fintype I] {G : Type} [TopologicalSpace G]
@@ -116,14 +116,14 @@ theorem resample_spread [Nonempty G] (T : Step (I → G)) (i : I) {f : C(I → G
   intro j x y h
   by_cases e : j = i
   · subst j
-    rw [fixed T i (own x y h) f h,sub_self,abs_zero,spread,if_pos rfl,sub_self,zero_add]
+    rw [fixed T i (own x y h) f h,sub_self,abs_zero,spread,ite_eq_left rfl,sub_self,zero_add]
     split
     · exact mul_nonneg (sub_nonneg.mpr T.le) (hf.pos i)
     exact le_rfl
   have b : |avg T x (vary i f x) - avg T x (vary i f y)| ≤ a j :=
     avg_close T x _ _ _ (fun z => hf j _ _ (replace_apart i j h z))
   change |avg T x (vary i f x) - avg T y (vary i f y)| ≤ _
-  rw [spread,if_neg e,sub_zero]
+  rw [spread,ite_eq_right e,sub_zero]
   refine (abs_sub_le _ (avg T x (vary i f y)) _).trans (add_le_add b ?_)
   split
   · exact avg_range T x y (vary i f y) (a i) (fun z w => hf i _ _ (replace_same i y z w))
@@ -381,7 +381,7 @@ theorem heat_mul (e : Cell) (F f : C(Cell → G,ℝ))
     (h : ∀ x g, F (Function.update x e g) = F x) :
     heat R β ν e (F*f) = F * heat R β ν e f := by
   ext x
-  simp only [heat_apply,ContinuousMap.mul_apply,h,mul_left_comm _ (F x),integral_const_mul,
+  simp only [heat_apply,mul_apply,h,mul_left_comm _ (F x),integral_const_mul,
     mul_div_assoc]
 
 end
@@ -473,7 +473,7 @@ theorem resample_link {I : Type} [DecidableEq I] [Fintype I] (T : Step (I → G)
   have c : Continuous fun g : G => Function.update x i g := continuous_const.update i continuous_id
   change (∫ z, T.K x z * f (replace i x z) ∂T.μ) /
     (∫ z, T.K x z * (1 : C(I → G,ℝ)) z ∂T.μ) = _
-  simp only [hK,ContinuousMap.one_apply,mul_one]
+  simp only [hK,one_apply,mul_one]
   rw [hT]
   congr 1
   · exact integral_comp_eval (μ := fun _ : I => ν) (i := i)

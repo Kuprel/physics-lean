@@ -75,14 +75,14 @@ theorem summandSU_exact {N : ℕ} (hN : 1 ≤ N) (t : ℝ) {δ δ' : Diagram}
 
 theorem majorantSU_eq (t : ℝ) (d : Diagram × Diagram) :
     majorantSU t d = Real.exp (-(t / 4 * ((size d.1 + size d.2 : ℕ) : ℝ))) := by
-  rw [majorantSU, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [majorantSU, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   push_cast
   ring
 
 theorem limitSU_eq (t : ℝ) (d : Diagram × Diagram) :
     limitSU t d = Real.exp (-(t / 2 * ((size d.1 + size d.2 : ℕ) : ℝ))) := by
-  rw [limitSU, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [limitSU, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   push_cast
   ring
@@ -181,7 +181,7 @@ theorem torusCorrection_eq (t : ℝ) :
         (t ^ 2 * ((content d.1 + content d.2 : ℤ) : ℝ) ^ 2 / 2 +
           t * ((size d.1 : ℝ) - size d.2) ^ 2 / 2) := by
   refine tsum_congr fun d => ?_
-  rw [← Real.exp_nat_mul, show ((size d.1 + size d.2 : ℕ) : ℝ) * -(t / 2) =
+  rw [← Real.exp_natCast_mul, show ((size d.1 + size d.2 : ℕ) : ℝ) * -(t / 2) =
     -(t / 2 * ((size d.1 + size d.2 : ℕ) : ℝ)) by ring]
 
 /-- **The `1/N²` term.** For `t > 0`, `N² (torusZSU N t - φ(t/2)⁻²) → torusCorrection t`. -/

@@ -39,7 +39,7 @@ theorem formula (h : k ≤ N) :
   apply sum_congr rfl
   intro r b
   have a := mem_range_succ_iff.mp b
-  rw [raw,if_pos (by omega),show N-(k-r) = N-k+r by omega,term,neg_pow,inv_pow]
+  rw [raw,ite_eq_left (by omega),show N-(k-r) = N-k+r by omega,term,neg_pow,inv_pow]
   ring
 
 theorem decreasing (h : k ≤ N) (d : r < k) : term N k (r+1) ≤ term N k r := by

@@ -15,7 +15,7 @@ open scoped InnerProductSpace ComplexConjugate Real NNReal ENNReal
 variable {c : ℝ}
 
 theorem dilation_preserves (h : 0 < c) :
-    Measure.QuasiMeasurePreserving (fun x : ℝ => c*x) volume volume :=
+    QuasiMeasurePreserving (fun x : ℝ => c*x) volume volume :=
   Measure.quasiMeasurePreserving_smul volume h.ne'
 
 theorem scale_mem (h : 0 < c) (x : Waves ℝ) :

@@ -22,7 +22,7 @@ def alignment (N k : ℕ) :=
 theorem alignment_eq {N k : ℕ} (d : 1 < k) (h : k ≤ N) :
     alignment N k = share N k / retained N k := by
   let : NeZero N := ⟨by omega⟩
-  rw [alignment,dif_pos (show 0 < N ∧ k ≤ N from ⟨by omega,h⟩)]
+  rw [alignment,dite_eq_left (show 0 < N ∧ k ≤ N from ⟨by omega,h⟩)]
   exact split_overlap d h
 
 variable {k : ℕ → ℕ} {a : ℝ}

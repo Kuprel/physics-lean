@@ -160,7 +160,7 @@ theorem varying_sum (I : C(K,ℝ) → ℝ)
     apply (norm_sum_le _ _).trans
     refine Finset.sum_le_sum fun j _ => ?_
     rw [← mul_sub,norm_mul,Real.norm_of_nonneg (by positivity : 0 ≤ a n ^ 4),
-      ContinuousMap.one_apply,mul_one]
+      one_apply,mul_one]
     exact mul_le_mul_of_nonneg_left (ContinuousMap.norm_coe_le_norm (f n - g) (x n j))
       (by positivity)
   simpa using he.add (mesh g)
@@ -184,7 +184,7 @@ theorem continuum {D : Type*} [Fintype D] {X Y : D → V}
   apply ht.congr'
   filter_upwards [ha.eventually self_mem_nhdsWithin] with n hn
   have hne : a n ≠ 0 := hn
-  simp only [quadrature,Function.comp_apply,ContinuousMap.smul_apply,smul_eq_mul,
+  simp only [quadrature,Function.comp_apply,smul_apply,smul_eq_mul,
     ← mul_assoc,mul_inv_cancel₀ (pow_ne_zero 4 hne),one_mul]
 
 

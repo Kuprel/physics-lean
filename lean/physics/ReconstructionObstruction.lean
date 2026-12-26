@@ -88,7 +88,7 @@ def physical : Prop :=
     E1 neutral ∧ E2 neutral ∧ E3 neutral ∧ E4 neutral
 
 theorem observations : physical := by
-  refine ⟨fun _ _ _ _ _ => rfl,fun _ d => d.property,⟨1,one_pos,by simp⟩,
+  refine ⟨fun _ _ _ _ _ => rfl,fun _ d => d.val_nonneg,⟨1,one_pos,by simp⟩,
     fun _ => bddBelow_singleton,?_,?_,⟨1,by decide,1,one_pos,1,one_pos,?_⟩,
     ⟨1 / 2,by norm_num,?_⟩⟩
   · intro r hr

@@ -23,7 +23,7 @@ def slice (t : ℝ) : 𝓢(ℝ × X, ℝ) →L[ℝ] 𝓢(X, ℝ) := by
     simpa [Pi.add_def] using a
   have e : Isometry (fun x : X => (t,x)) :=
     Isometry.of_dist_eq fun x y => by simp [Prod.dist_eq]
-  exact SchwartzMap.compCLMOfAntilipschitz ℝ h e.antilipschitz
+  exact SchwartzMap.compCLMOfAntilipschitz ℝ h e.antilipschitzWith
 
 theorem slice_apply (t : ℝ) (f : 𝓢(ℝ × X, ℝ)) (x : X) : slice t f x = f (t,x) := rfl
 

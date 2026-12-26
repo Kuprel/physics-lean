@@ -28,7 +28,7 @@ theorem column_zero (N : ℕ) : singleColumn N 0 (Nat.zero_le _) = zeroIndex pos
 theorem column_gaps (h : k ≤ N) (i : Fin N) :
     gaps N (singleColumn N k h) i = if i.val = N-k then 1 else 0 := by
   by_cases d : 0 < k
-  · rw [singleColumn,dif_pos d,gap]
+  · rw [singleColumn,dite_eq_left d,gap]
     let j : Slot N := ⟨k,Nat.lt_succ_of_le h⟩
     change Fintype.card {l : Fin 1 // j = column N i} = _
     have e : j = column N i ↔ i.val = N-k := by
@@ -37,7 +37,7 @@ theorem column_gaps (h : k ≤ N) (i : Fin N) :
       omega
     by_cases q : i.val = N-k <;> simp [e,q]
   have q : i.val ≠ N-k := by omega
-  rw [if_neg q,singleColumn,dif_neg d]
+  rw [ite_eq_right q,singleColumn,dite_eq_right d]
   rfl
 
 theorem column_levels (h : k ≤ N) (i : Fin N) :
@@ -48,18 +48,18 @@ theorem column_levels (h : k ≤ N) (i : Fin N) :
   by_cases d : N-k ≤ i.val
   · let b : Fin N := ⟨N-k,by omega⟩
     have e : b ∈ Iic i := mem_Iic.mpr d
-    rw [if_pos d,sum_eq_single_of_mem b e,if_pos (show b.val = N-k by rfl)]
-    exact fun j _ ne => if_neg (fun p => ne (Fin.ext p))
-  rw [if_neg d,sum_eq_zero,add_zero]
+    rw [ite_eq_left d,sum_eq_single_of_mem b e,ite_eq_left (show b.val = N-k by rfl)]
+    exact fun j _ ne => ite_eq_right (fun p => ne (Fin.ext p))
+  rw [ite_eq_right d,sum_eq_zero,add_zero]
   intro j hj
   have u : j.val ≤ i.val := Fin.le_def.mp (mem_Iic.mp hj)
-  exact if_neg (by omega)
+  exact ite_eq_right (by omega)
 
 def firstLift (h : k+1 ≤ N) : Fin N := ⟨N-(k+1),by omega⟩
 
 theorem first_value (h : k+1 ≤ N) :
     levels (singleColumn N (k+1) h) (firstLift h) = N-k := by
-  rw [column_levels,firstLift,if_pos le_rfl]
+  rw [column_levels,firstLift,ite_eq_left le_rfl]
   dsimp
   omega
 
@@ -82,7 +82,7 @@ theorem blocked_column (h : k+1 ≤ N) (i : Fin N) (ne : i ≠ firstLift h) :
   dsimp only
   have d : i.val ≠ N-(k+1) := fun e => ne (Fin.ext e)
   by_cases z : i.val = 0
-  · rw [column_levels,if_neg (by omega),z,Nat.cast_zero,zero_smul]
+  · rw [column_levels,ite_eq_right (by omega),z,Nat.cast_zero,zero_smul]
   let p : Fin N := ⟨i.val-1,by omega⟩
   have lt : p.val < i.val := by dsimp [p]; omega
   have u : p ≠ i := (Fin.lt_def.mpr lt).ne

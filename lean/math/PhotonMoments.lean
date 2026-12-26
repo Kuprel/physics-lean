@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Radial and azimuthal integrals for the regulated photon field
@@ -78,7 +79,7 @@ theorem angular (n : ℤ) :
     mul_ne_zero (by exact_mod_cast h)
       (mul_ne_zero (mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)) Complex.I_ne_zero)
   unfold harmonic
-  rw [integral_exp_mul_complex hn, if_neg h, Complex.ofReal_one, mul_one,
+  rw [integral_exp_mul_complex hn, ite_eq_right h, Complex.ofReal_one, mul_one,
     Complex.exp_int_mul_two_pi_mul_I]
   simp
 

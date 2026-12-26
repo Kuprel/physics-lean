@@ -28,9 +28,9 @@ def ratios (s : Finset (Tiles w h × Z)) : C(Grid w h Z G E,Grid w h Z G E) :=
     else p.1 i y, p.2), by
     refine Continuous.prodMk (continuous_pi fun i => continuous_pi fun y => ?_) continuous_snd
     by_cases hy : (i,y) ∈ s
-    · simp only [if_pos hy]
+    · simp only [ite_eq_left hy]
       exact (link_cont _ _ _).inv.mul (by fun_prop)
-    · simp only [if_neg hy]
+    · simp only [ite_eq_right hy]
       fun_prop⟩
 
 omit [IsTopologicalGroup G] [TopologicalSpace E] [TopologicalSpace G] in
@@ -40,7 +40,7 @@ theorem earlier (p : Grid w h Z G E) (i : Tiles w h) (z : Z) (g : G) (a : Fin w)
   unfold link
   split
   · rename_i h
-    rw [single,read_shift,if_neg]
+    rw [single,read_shift,ite_eq_right]
     intro he
     have he' := congrArg (fun b : Tiles w _ => b.2.val) he
     simp only at he'

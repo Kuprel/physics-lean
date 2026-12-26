@@ -31,7 +31,7 @@ theorem smooth_mem (a : ℝ) (n : ℕ) (g : 𝓢(Plane,ℂ)) :
       gaussian n ((p.1:ℂ)+a) * (g p.2 + conj (g p.2)) := by
     filter_upwards [tensor_ae (ray a n) b,first_ae (Y:=Plane) (ray_ae a n),
       second_ae (X:=ℝ) (Lp.coeFn_add (g.toLp 2 volume) (star (g.toLp 2 volume))),
-      second_ae (X:=ℝ) (star_ae (g.toLp 2 volume)),second_ae (X:=ℝ) (g.coeFn_toLp 2 volume)]
+      second_ae (X:=ℝ) (star_ae (g.toLp 2 volume)),second_ae (X:=ℝ) (g.coeFn_toLp two_ne_zero volume)]
       with p e r h k i
     change tensor (ray a n) _ p = _
     rw [e,r,show b p.2 = _ from h,Pi.add_apply,k,i]

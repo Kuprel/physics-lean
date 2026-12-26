@@ -89,7 +89,7 @@ abbrev Index (O : Orbit h) := {s : Set Four // MeasurableSet s} × space O
 def original (i : Index O) := projected i.2 i.1.val i.1.property
 
 def modelVector (i : Index O) : Waves L :=
-  ((square_integrable L i.2).indicator (continuous_momentum.measurable i.1.property)).toLp _
+  ((square_integrable L i.2).indicator (continuous_momentum.measurable i.1.property).nullMeasurableSet).toLp _
 
 theorem sample (i : Index O) : ⇑(modelVector L i) =ᵐ[O.measure]
     (Shell.momentum ⁻¹' i.1.val).indicator (wave L i.2) :=

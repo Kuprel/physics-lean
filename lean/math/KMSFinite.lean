@@ -58,7 +58,7 @@ theorem regular : Regular (F E β ρ X Y) := by
       Complex.exp (((E j - E i)*β : ℝ) * z) := by
     funext z
     rw [F,trace_mul_cycle]
-    simp only [trace,diag_apply,mul_apply,evolve,of_apply]
+    simp only [trace,diag_apply,Matrix.mul_apply,evolve,of_apply]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
   rw [e]

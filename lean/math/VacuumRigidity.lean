@@ -109,7 +109,7 @@ def form (g : Mat A) (Λ : ℝ) (c d : I) : Mat A :=
 theorem form_trace (g : Mat A) (Λ : ℝ) (hg : gᵀ = g) (b d : I) :
     ∑ a, form g Λ a d a b = (2 * Λ) • g b d := by
   have hs : g d b = g b d := congrFun (congrFun hg b) d
-  simp only [form, Matrix.of_apply, if_true, ← Finset.smul_sum, Finset.sum_sub_distrib,
+  simp only [form, Matrix.of_apply, ite_true, ← Finset.smul_sum, Finset.sum_sub_distrib,
     Finset.sum_const, Finset.card_univ, Finset.sum_ite_eq', Finset.mem_univ, hs]
   rw [show Fintype.card I = 3 from rfl, mul_comm (2 : ℝ), mul_smul,
     two_smul]
@@ -120,7 +120,7 @@ theorem form_lower (g : Mat A) (Λ : ℝ) (a b c d : I) :
     (g * form g Λ c d) a b = Λ • (g a c * g d b - g a d * g c b) := by
   simp only [Matrix.mul_apply, form, Matrix.of_apply, mul_smul_comm, mul_sub, mul_ite,
     mul_zero, ← Finset.smul_sum, Finset.sum_sub_distrib, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 theorem lower_skew (g : Mat A) (Λ : ℝ) (hg : gᵀ = g) (c d : I) :
     (g * form g Λ c d)ᵀ = -(g * form g Λ c d) := by

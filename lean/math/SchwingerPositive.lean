@@ -54,7 +54,7 @@ theorem mask {F : Joint k} (h : Future F) {ε : ℝ} (p : 0 < ε) :
   refine ⟨b,fun i => Real.smoothTransition.contDiff.comp (contDiff_fst.div_const _),
     fun i y a => Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg a.le (z i).le),
     fun x => ⟨prod_nonneg fun _ _ => Real.smoothTransition.nonneg _,
-      prod_le_one (fun _ _ => Real.smoothTransition.nonneg _) (fun _ _ => Real.smoothTransition.le_one _)⟩,
+      prod_le_one₀ (fun _ _ => Real.smoothTransition.nonneg _) (fun _ _ => Real.smoothTransition.le_one _)⟩,
     fun x hx => prod_eq_one fun i _ => ?_⟩
   exact Real.smoothTransition.one_of_one_le ((one_le_div (z i)).mpr (u i x hx))
 

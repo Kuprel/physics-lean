@@ -18,7 +18,7 @@ theorem conditional {P : Panel} (h : Resolved P) :
   have w : 0 < ‖P.w‖^2 := sq_pos_of_pos (norm_pos_iff.mpr h.1.2.2.2)
   have a := add_pos x y
   have b := add_pos z w
-  rw [port,port,if_neg a.ne',if_neg b.ne']
+  rw [port,port,ite_eq_right a.ne',ite_eq_right b.ne']
   refine ⟨_,_,rfl,rfl,div_pos z b,(div_lt_div_iff₀ b a).mpr ?_,(div_lt_one a).mpr ?_⟩
   · linarith only [h.2.2.2.2]
   exact lt_add_of_pos_right _ y

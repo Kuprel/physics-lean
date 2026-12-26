@@ -43,7 +43,7 @@ theorem diagonal_solution (ha : A.PosSemidef) (hb : B.PosSemidef) (d : n → ℝ
           _ = (d j:ℂ) := hd j
           _ ≤ (d i:ℂ) + d j := le_add_of_nonneg_left (hn i)
           _ = 0 := h
-      have hz := (ha.dotProduct_mulVec_zero_iff (Pi.single j 1)).mp (by
+      have hz := (ha.dotProduct_mulVec_zero_iff (x := (Pi.single j 1))).mp (by
         simp [Pi.single_apply,dotProduct,hj])
       rw [mulVec_single_one] at hz
       rw [h,mul_zero]
@@ -144,34 +144,34 @@ theorem left_mul (L : Matrix n n ℂ) (M : Matrix (n × n) (n × n) ℂ) :
     ptraceB (left L * M) = L * ptraceB M := by
   ext i j
   simp only [ptraceB_apply,Matrix.mul_apply,Fintype.sum_prod_type,left,
-    kronecker_apply,one_apply,Finset.mul_sum]
-  simp only [mul_ite,mul_one,mul_zero,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+    kronecker_apply,Matrix.one_apply,Finset.mul_sum]
+  simp only [mul_ite,mul_one,mul_zero,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
 
 theorem mul_left (L : Matrix n n ℂ) (M : Matrix (n × n) (n × n) ℂ) :
     ptraceB (M * left L) = ptraceB M * L := by
   ext i j
   simp only [ptraceB_apply,Matrix.mul_apply,Fintype.sum_prod_type,left,
-    kronecker_apply,one_apply,Finset.sum_mul]
-  simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    kronecker_apply,Matrix.one_apply,Finset.sum_mul]
+  simp only [mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
 
 theorem right_mul (L : Matrix n n ℂ) (M : Matrix (n × n) (n × n) ℂ) :
     ptraceA (right L * M) = L * ptraceA M := by
   ext i j
   simp only [ptraceA_apply,Matrix.mul_apply,Fintype.sum_prod_type,right,
-    kronecker_apply,one_apply,Finset.mul_sum]
+    kronecker_apply,Matrix.one_apply,Finset.mul_sum]
   simp only [ite_mul,one_mul,zero_mul,← Finset.ite_sum_zero,Finset.sum_ite_eq,
-    Finset.mem_univ,if_true]
+    Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
 
 theorem cycle_right (L : Matrix n n ℂ) (M : Matrix (n × n) (n × n) ℂ) :
     ptraceB (right L * M) = ptraceB (M * right L) := by
   ext i j
   simp only [ptraceB_apply,Matrix.mul_apply,Fintype.sum_prod_type,right,
-    kronecker_apply,one_apply]
+    kronecker_apply,Matrix.one_apply]
   simp only [ite_mul,mul_ite,one_mul,zero_mul,mul_zero,← Finset.ite_sum_zero,
-    Finset.sum_ite_eq,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    Finset.sum_ite_eq,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   rw [Finset.sum_comm]
   simp only [mul_comm]
 

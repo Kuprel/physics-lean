@@ -39,7 +39,7 @@ def cyclic (u : Line J) (q : Site J) := if q = 0 then 0 else read u (q.val-1)
 
 theorem at_span (u : Line J) {p : ℕ} (hp : p ≤ J) :
     cyclic u (spanGap J p) = read u p := by
-  rw [cyclic,if_neg (span_ne hp),span_val hp,Nat.add_sub_cancel]
+  rw [cyclic,ite_eq_right (span_ne hp),span_val hp,Nat.add_sub_cancel]
 
 theorem EvenLine.cyclic_neg {u : Line J} (hu : EvenLine u) (q : Site J) :
     cyclic u (-q) = cyclic u q := by
@@ -84,7 +84,7 @@ theorem representation (F : PairState (Site J)) :
       funext x y
       rw [word,translate]
       by_cases h : y-x = 0
-      · rw [h,cyclic,if_pos rfl,sub_eq_zero.mp h,diag]
+      · rw [h,cyclic,ite_eq_left rfl,sub_eq_zero.mp h,diag]
       obtain ⟨p,hp,d⟩ := gap_exists h
       rw [d,at_span u hp,r _ hp,← d]
       simpa [sub_eq_add_neg] using rot (-x) x y

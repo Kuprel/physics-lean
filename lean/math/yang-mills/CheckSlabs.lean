@@ -61,10 +61,10 @@ theorem opposite_height (h : l.val = 4*L) (x : Site l) :
     simp only [opposite,Pi.single_eq_same]
     exact ZMod.val_natCast_of_lt (by omega)
   by_cases z : height x < 2*L
-  · rw [if_pos z]
+  · rw [ite_eq_left z]
     unfold height at z ⊢
     rw [Pi.add_apply,ZMod.val_add_of_lt (by rw [e]; omega),e]
-  rw [if_neg z]
+  rw [ite_eq_right z]
   unfold height at z ⊢
   rw [Pi.add_apply,ZMod.val_add_of_le (by rw [e]; omega),e]
   omega
@@ -76,7 +76,7 @@ theorem origin_height (h : l.val = 4*L) (x : Site l) :
   have a := height_step v y
   have b : height x < l.val := ZMod.val_lt _
   rw [show y + unitStep l timeAxis = timeMirror x from sub_add_cancel _ _,mirror_height] at a
-  simp only [origin,if_true]
+  simp only [origin,ite_true]
   change height y = _
   split at a <;> omega
 
@@ -88,7 +88,7 @@ def fill (g : GaugeGroup) (l : ℕ+) (L : ℕ) :
     apply continuous_pi
     intro e
     by_cases b : e ∈ front l L <;> by_cases a : height e.1 = 0 <;>
-      simp only [a,b,if_true,if_false] <;> fun_prop⟩
+      simp only [a,b,ite_true,ite_false] <;> fun_prop⟩
 
 def chunk (L : ℕ) (u v a b : Configuration g l) (e : Link l) :=
   if e ∈ front l L then a e else
@@ -121,13 +121,13 @@ theorem assemble_cont (g : GaugeGroup) (l : ℕ+) (L : ℕ) :
   apply continuous_pi
   intro e
   by_cases b : height e.1 < 2*L
-  · simp only [assemble,if_pos b,chunk]
+  · simp only [assemble,ite_eq_left b,chunk]
     by_cases t : e ∈ front l L <;> by_cases a : e ∈ walls l L <;>
-      by_cases d : height e.1 = 0 <;> simp only [a,t,d,if_true,if_false] <;> fun_prop
-  · simp only [assemble,if_neg b,chunk]
+      by_cases d : height e.1 = 0 <;> simp only [a,t,d,ite_true,ite_false] <;> fun_prop
+  · simp only [assemble,ite_eq_right b,chunk]
     generalize slide (opposite l L) e = i
     by_cases t : i ∈ front l L <;> by_cases a : i ∈ walls l L <;>
-      by_cases d : height i.1 = 0 <;> simp only [a,t,d,if_true,if_false] <;> fun_prop
+      by_cases d : height i.1 = 0 <;> simp only [a,t,d,ite_true,ite_false] <;> fun_prop
 
 def assembleHom (g : GaugeGroup) (l : ℕ+) (L : ℕ) :
     Eight (Configuration g l) →* Configuration g l where
@@ -160,8 +160,8 @@ theorem other_assemble (h : l.val = 4*L) (w : Eight (Configuration g l)) :
   have t : (slide (opposite l L) e).1 = e.1 + opposite l L := rfl
   simp only [assemble,t,opposite_height h,a,otherHalf,Prod.fst_swap,Prod.snd_swap]
   by_cases v : height e.1 < 2*L
-  · rw [if_pos v,if_pos v,if_neg (by omega)]
-  rw [if_neg v,if_neg v,if_pos (by omega)]
+  · rw [ite_eq_left v,ite_eq_left v,ite_eq_right (by omega)]
+  rw [ite_eq_right v,ite_eq_right v,ite_eq_left (by omega)]
 
 theorem fits_assemble (h : l.val = 4*L) (w : Eight (Configuration g l)) :
     EqOn (assemble L w) (fill g l L ((w.1.1.1,w.1.2.1),w.2.1.1))
@@ -172,10 +172,10 @@ theorem fits_assemble (h : l.val = 4*L) (w : Eight (Configuration g l)) :
     rcases he with t|t
     · exact t.1.trans (by omega)
     rcases t.2 with v|v <;> omega
-  simp only [assemble,if_pos b,fill,ContinuousMap.coe_mk,chunk]
+  simp only [assemble,ite_eq_left b,fill,ContinuousMap.coe_mk,chunk]
   by_cases v : e ∈ front l L
-  · rw [if_pos v,if_pos v]
-  rw [if_neg v,if_neg v,if_pos (he.resolve_left v)]
+  · rw [ite_eq_left v,ite_eq_left v]
+  rw [ite_eq_right v,ite_eq_right v,ite_eq_left (he.resolve_left v)]
 
 theorem far_link (h : l.val = 4*L) (e : Link l) (a : e ∈ front l L) :
     2*L ≤ height (bonds l e).1 ∧
@@ -192,8 +192,8 @@ theorem far_link (h : l.val = 4*L) (e : Link l) (a : e ∈ front l L) :
     rw [temporal_closed,opposite_height h,origin_height h]
     split <;> omega
   have w := v.resolve_right r
-  rw [spatial_closed _ _ r,opposite_height h,show origin i x = timeMirror x from if_neg r,
-    mirror_height,if_neg w.ne']
+  rw [spatial_closed _ _ r,opposite_height h,show origin i x = timeMirror x from ite_eq_right r,
+    mirror_height,ite_eq_right w.ne']
   split <;> omega
 
 theorem far_plane (h : l.val = 4*L) (x : Site l) (a : height x = L) :
@@ -204,7 +204,7 @@ theorem far_plane (h : l.val = 4*L) (x : Site l) (a : height x = L) :
   · subst i
     apply ZMod.val_injective
     change height (timeMirror x + opposite l L) = height x
-    rw [opposite_height h,mirror_height,a,if_neg p.ne']
+    rw [opposite_height h,mirror_height,a,ite_eq_right p.ne']
     split <;> omega
   simp [timeMirror,b,opposite,Pi.single_eq_of_ne b]
 
@@ -227,7 +227,7 @@ theorem far_value (h : l.val = 4*L) (w : Eight (Configuration g l))
   have t : slide (opposite l L) (bonds l e) ∉ walls l L :=
     fun k => v (Or.inr k)
   change _ = timeMirrorLinks (shifted g (opposite l L) w.2.2.2) e
-  rw [mirror_link,mirror_link,assemble,if_neg (not_lt.mpr u),chunk,if_neg z,if_neg t]
+  rw [mirror_link,mirror_link,assemble,ite_eq_right (not_lt.mpr u),chunk,ite_eq_right z,ite_eq_right t]
   rfl
 
 theorem far_assemble (h : l.val = 4*L) (w : Eight (Configuration g l)) :
@@ -236,24 +236,24 @@ theorem far_assemble (h : l.val = 4*L) (w : Eight (Configuration g l)) :
       (front l L ∪ walls l L) := by
   intro e he
   by_cases v : e ∈ front l L
-  · simp only [fill,ContinuousMap.coe_mk,if_pos v]
+  · simp only [fill,ContinuousMap.coe_mk,ite_eq_left v]
     exact far_value h w e v
   have p := quarter_pos h
   have t : e ∈ walls l L := he.resolve_left v
   rcases e with ⟨x,i⟩
   have a : i ≠ timeAxis := t.1
-  simp only [fill,ContinuousMap.coe_mk,if_neg v,timeMirrorLinks,if_neg a]
+  simp only [fill,ContinuousMap.coe_mk,ite_eq_right v,timeMirrorLinks,ite_eq_right a]
   rcases (show height x = 0 ∨ height x = L from t.2) with b|b
   · have r := fixed_site (l := l) (T := 2*L) (by omega) x (Or.inl b)
-    rw [r,assemble,if_pos (show height x < 2*L by omega),chunk,
-      if_neg v,if_pos t,if_pos b,if_pos b]
+    rw [r,assemble,ite_eq_left (show height x < 2*L by omega),chunk,
+      ite_eq_right v,ite_eq_left t,ite_eq_left b,ite_eq_left b]
   have r : ¬ height (timeMirror x) < 2*L := by
-    rw [mirror_height,b,if_neg p.ne']
+    rw [mirror_height,b,ite_eq_right p.ne']
     omega
   have m : slide (opposite l L) (timeMirror x,i) = (x,i) :=
     Prod.ext (far_plane h x b) rfl
   have j : height x ≠ 0 := by omega
-  rw [assemble,if_neg r,m,chunk,if_neg v,if_pos t,if_neg j,if_neg j]
+  rw [assemble,ite_eq_right r,m,chunk,ite_eq_right v,ite_eq_left t,ite_eq_right j,ite_eq_right j]
 
 def InSlab (L : ℕ) (f : C(Configuration g l,ℂ)) : Prop :=
   ∀ U V, EqOn U V (front l L ∪ walls l L) → f U = f V
@@ -299,7 +299,7 @@ theorem face_inside (h : l.val = 4*L) (p : Face l) (e : fraction L p ≠ 0) :
       by_contra t
       simp [share,t] at e
     intro r hr
-    simp only [boundary,mem_setOf_eq] at hr
+    simp only [boundary,mem_ofPred_eq] at hr
     rcases hr with rfl|rfl|rfl|rfl <;>
       simp only [spatial_closed _ _ hi,temporal_closed,time_spatial x hi] <;> omega
   have u : height x ≤ L := by
@@ -308,7 +308,7 @@ theorem face_inside (h : l.val = 4*L) (p : Face l) (e : fraction L p ≠ 0) :
     have w : ¬ (height x = 0 ∨ height x = L) := by omega
     simp [share,v,w] at e
   intro r hr
-  simp only [boundary,mem_setOf_eq] at hr
+  simp only [boundary,mem_ofPred_eq] at hr
   rcases hr with rfl|rfl|rfl|rfl <;>
     simp only [spatial_closed _ _ hi,spatial_closed _ _ z,time_spatial x hi,time_spatial x z] <;>
     exact u
@@ -336,10 +336,10 @@ theorem share_mirror (h : l.val = 4*L) (x : Site l) (i : Axis) :
   by_cases b : i = timeAxis
   · subst i
     rw [origin_height h]
-    simp only [share,ne_eq,not_true_eq_false,false_and,if_false,doubleShare,if_true]
+    simp only [share,ne_eq,not_true_eq_false,false_and,ite_false,doubleShare,ite_true]
     split_ifs <;> first | omega | norm_num
-  rw [show origin i x = timeMirror x from if_neg b,mirror_height]
-  simp only [share,b,ne_eq,not_false_eq_true,true_and,doubleShare,if_false]
+  rw [show origin i x = timeMirror x from ite_eq_right b,mirror_height]
+  simp only [share,b,ne_eq,not_false_eq_true,true_and,doubleShare,ite_false]
   split_ifs <;> first | omega | norm_num
 
 set_option maxHeartbeats 700000 in
@@ -536,7 +536,7 @@ theorem opposite_bound (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHa
   have s := arc_closed ν h β a o o o
   dsimp only at r s
   rw [partition_eq ν h,r,s] at q
-  simp only [close,ContinuousMap.coe_mk,ContinuousMap.one_apply,map_one,mul_one,one_mul,
+  simp only [close,ContinuousMap.coe_mk,one_apply,map_one,mul_one,one_mul,
     e,zero_mul,sub_zero] at q
   rw [copies_eq ν h β a,copies_eq ν h β b,shortfall_eq ν h]
   exact q

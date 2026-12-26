@@ -55,7 +55,7 @@ theorem crossing_bounds (h : lowerRoot < M.energyRate*D) :
   have l : M.energyRate*d < upperRoot := by rw [mul_comm]; exact (lt_div_iff₀ q).mp c
   refine ⟨d,v,b,?_⟩
   filter_upwards [M.negative_between a (scaledDistance_limit v.le) r l] with x k
-  rw [lateral,dif_pos a] at k
+  rw [lateral,dite_eq_left a] at k
   refine ⟨_,_,?_,k.le⟩
   rw [norm_smul,axis_norm,mul_one,Real.norm_eq_abs,sq_abs,scaledDistance,
     Real.sq_sqrt (mul_nonneg v.le (stamp_pos _).le),

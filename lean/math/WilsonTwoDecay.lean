@@ -106,7 +106,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.string_step (h : Limit R ν β P) (hb :
     rw [k (u,1) (by simp),k (v,1) (by simp)]⟩
   have turned (w : Axis → ℤ) (w1 : w 1 = 0) (z : Cell → G) :
       S.ρ (reflectAlong 1 (shift (WilsonRail.ahead 1) z) (w,1)) = (S.ρ (z (w,1)))ᴴ := by
-    rw [mirror_apply,if_pos rfl,S.unitary]
+    rw [mirror_apply,ite_eq_left rfl,S.unitary]
     refine congrArg (fun e => (S.ρ (z e))ᴴ) (Prod.ext (funext fun b => ?_) rfl)
     by_cases k : b = 1
     · subst k; simp [facing,unit,w1]
@@ -163,12 +163,12 @@ theorem _root_.Theory.WilsonVacuum.Limit.string_step (h : Limit R ν β P) (hb :
   have half : W ∈ WilsonRail.Half (Frob I) := ⟨B,fun i hi => (hB i hi).2.2.1.ge,tW.sees⟩
   have F := h.frame ahead faces
   have b1 := slow.uniform F (I := 0) (by simpa using half) n
-  rw [Nat.add_zero,pow_zero,Module.End.one_apply] at b1
+  rw [Nat.add_zero,pow_zero,one_apply_eq_self] at b1
   have b2 := schwarz (F.symm _ _) F.pos half (F.iterate_keep half n)
   have p0 := F.pos _ half
   have fixed (z : Cell → G) : W (reflectAlong 1 z) = W z := tW.sees _ _ fun i hi => by
     obtain ⟨_,a,b,_,_⟩ := hB i hi
-    rw [mirror_apply,if_neg a]
+    rw [mirror_apply,ite_eq_right a]
     refine congrArg z (Prod.ext (funext fun t => ?_) rfl)
     by_cases k : t = 1
     · subst k; simp [facing,a,b]

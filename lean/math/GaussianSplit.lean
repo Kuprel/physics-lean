@@ -120,7 +120,7 @@ theorem compatible (hc : Compatible (tangent D) C h) (hs : Kᵀ = K) (hh : hᵀ 
   intro a
   ext i j
   cases a using Fin.cases <;> cases i using Fin.cases <;> cases j using Fin.cases <;>
-    simp [connection,block,full,Fin.sum_univ_succ,Matrix.mul_apply,h1,h2]
+    simp [Function.swap, connection,block,full,Fin.sum_univ_succ,Matrix.mul_apply,h1,h2]
   · simpa using congrFun (congrFun hd _ ) _
   · exact (neg_add_eq_zero.mpr (h3 _ _)).symm
   · simpa [tangent,Matrix.mul_apply] using congrFun (congrFun (hc _) _) _

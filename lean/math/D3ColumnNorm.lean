@@ -59,14 +59,14 @@ theorem iterated_fall (h : k ≤ N) (d : r ≤ k) :
   | succ r ih =>
     have u : k-r = k-(r+1)+1 := by omega
     have v : N-(k-(r+1)) = (N-k+1)+r := by omega
-    rw [pow_succ',Module.End.mul_apply,ih (by omega),map_smul]
+    rw [pow_succ',mul_apply_eq_comp,ih (by omega),map_smul]
     have z : columnTable N (k-r) (by omega) = columnTable N (k-(r+1)+1) (by omega) := by
       congr 1
     rw [z,fall_column,smul_smul,v,Nat.ascFactorial_succ,Nat.cast_mul,mul_comm]
 
 theorem after_column (h : k ≤ N) :
     (fall N 1 ^ (k+1)) (columnTable N k h) = 0 := by
-  rw [pow_succ',Module.End.mul_apply,iterated_fall h le_rfl,map_smul]
+  rw [pow_succ',mul_apply_eq_comp,iterated_fall h le_rfl,map_smul]
   have e : columnTable N (k-k) (by omega) = ket (zeroIndex positiveCharge) := by
     rw [columnTable,← column_zero N]
     congr 2

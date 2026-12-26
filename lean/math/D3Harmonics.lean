@@ -18,7 +18,7 @@ def fourier (f : ℂ → ℂ) (k : ℤ) := ∫ t in Ioo (0:ℝ) 1, conj (harmoni
 
 theorem harmonic_power (j : ℕ) (t : ℝ) : harmonic 1 t ^ j = harmonic j t := by
   unfold PhotonMoments.harmonic
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   push_cast
   congr 1
   ring
@@ -80,7 +80,7 @@ theorem simple {f : ℂ → ℂ} (h : Quantized N f) (j : Fin (N+1))
     rw [← extract a i,eigen_coefficient q]
     simp [Fin.val_inj]
   conv_lhs => rw [express]
-  simp only [s,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [s,ite_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
 
 theorem charges (N : ℕ) (k : ℤ) :
     (∃ f : ℂ → ℂ, Quantized N f ∧ f ≠ 0 ∧ HasCharge f k) ↔ 0 ≤ k ∧ k ≤ N := by
@@ -89,7 +89,7 @@ theorem charges (N : ℕ) (k : ℤ) :
     obtain ⟨a,rfl⟩ := wavefunctions.mp h
     by_contra! e
     have z (i : Fin (N+1)) : a i = 0 := by
-      rw [← extract a i,eigen_coefficient hk,if_neg (by omega)]
+      rw [← extract a i,eigen_coefficient hk,ite_eq_right (by omega)]
     exact hn (by ext; simp [express,z])
   rintro ⟨h,l⟩
   refine ⟨fun z => z^k.toNat,power_allowed (by omega),?_,?_⟩

@@ -77,7 +77,7 @@ theorem version (mf : Measurable f)
     apply Metric.tendsto_nhds.mpr
     intro ε he
     obtain ⟨V,hV,small⟩ := osc a ε he
-    filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds hV] with x hx
+    filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds hV] with x hx
     exact small x a hx (mem_of_mem_nhds hV)
   refine ⟨dense.extend v,dense.continuous_extend lim,?_⟩
   filter_upwards [aeS] with a ha

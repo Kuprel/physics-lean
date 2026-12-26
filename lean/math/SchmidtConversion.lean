@@ -29,7 +29,7 @@ theorem mass_nonneg (X : Op) : 0 ≤ mass X :=
 
 omit [DecidableEq D] in
 theorem row_mass (X : Op) (i : D) : (X * Xᴴ) i i = ((∑ j, ‖X i j‖^2 : ℝ) : ℂ) := by
-  simp [mul_apply,Complex.mul_conj',Complex.ofReal_sum]
+  simp [Matrix.mul_apply,Complex.mul_conj',Complex.ofReal_sum]
 
 omit [DecidableEq D] in
 theorem mass_trace (X : Op) : (X * Xᴴ).trace = (mass X : ℂ) := by

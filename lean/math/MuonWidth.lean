@@ -37,7 +37,7 @@ theorem finite_box (G m ε : ℝ) :
     apply setIntegral_eq_zero_of_forall_eq_zero
     intro c _
     have e : m+ε ≤ energy r s c := h.trans (le_add_of_nonneg_right (Real.sqrt_nonneg _))
-    exact if_neg (fun t : energy r s c ∈ Ioo m (m+ε) => (not_lt.mpr e) t.2)
+    exact ite_eq_right (fun t : energy r s c ∈ Ioo m (m+ε) => (not_lt.mpr e) t.2)
   unfold events
   rw [cut (m+ε) (f := fun r => ∫ s in Ioi (0:ℝ), ∫ c in Ioo (-1:ℝ) 1,
     integrand G m ε r s c) (by

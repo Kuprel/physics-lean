@@ -282,7 +282,7 @@ theorem Thru.mem {f : C(Cell → G,ℝ)} (h : Thru R S f) :
   have hd : d ≠ 0 := inv_ne_zero (Real.sqrt_ne_zero'.mpr (Nat.cast_pos.mpr Fintype.card_pos))
   let u (p : S × N × N × Bool) : C(K,ℝ) := ⟨fun y => d * part p.2 (y.1 p.1),
     continuous_const.mul ((part_cont p.2).comp ((continuous_apply p.1).comp
-      continuous_subtype_val))⟩
+      continuous_subtypeVal))⟩
   let U := Algebra.adjoin ℝ (Set.range u)
   have sep : U.SeparatesPoints := by
     intro x y hxy

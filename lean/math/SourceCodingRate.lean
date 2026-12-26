@@ -44,7 +44,7 @@ theorem fixed_length (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1)
   let dec := Function.extend e (fun x : ↥T => x.val) (fun _ _ => a)
   refine ⟨enc, dec, fun w hw => ?_⟩
   unfold enc dec
-  rw [dif_pos (show w ∈ T from hw), e.injective.extend_apply]
+  rw [dite_eq_left (show w ∈ T from hw), e.injective.extend_apply]
 
 theorem rate_achievable (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1)
     (hr : shannon 1 p < r) :

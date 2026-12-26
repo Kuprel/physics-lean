@@ -56,12 +56,12 @@ theorem shift_mul (h : T.Reconstructed) (z : Spacetime) (A B : Op T) :
 theorem shift_pair (h : T.Reconstructed) (z : Spacetime) (p : Paired T A B) :
     Paired T (atShift h z A) (atShift h z B) := by
   intro v w
-  simp only [atShift,Module.End.mul_apply]
+  simp only [atShift,mul_apply_eq_comp]
   rw [move_adjoint h z,p,(move_adjoint h z).symm]
 
 theorem shift_create (h : T.Reconstructed) (z : Spacetime) (A : Op T) :
     create T (atShift h z A) = T.theory.translations.operator z (create T A) := by
-  rw [create,atShift,Module.End.mul_apply,move_vacuum]
+  rw [create,atShift,mul_apply_eq_comp,move_vacuum]
   rfl
 
 theorem field_exchange (h : T.Reconstructed) (i : LocalOp T d A)

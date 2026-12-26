@@ -108,7 +108,7 @@ theorem sum_overlap (h : l.val = 2*T) (v : InSlab T f)
   let G := ∑ i, B i
   have e : InSlab T G := by
     intro U V p
-    simp only [G,ContinuousMap.sum_apply,fun i => in_half (u i) U V p]
+    simp only [G,sum_apply,fun i => in_half (u i) U V p]
   have y : rp ν β G G ≤ ∑ i, rp ν β (B i) (B i) := by
     rw [show rp ν β G G = ∑ i, rp ν β (B i) G from rp_sum ν β B G]
     refine Finset.sum_le_sum fun i _ => ?_

@@ -44,7 +44,7 @@ theorem entry (hp : ρ.PosSemidef) (i : ι) : (populations ρ i : ℂ) = ρ i i 
 
 theorem zero_column (hp : ρ.PosSemidef) {j : ι} (hz : populations ρ j = 0) (i : ι) :
     ρ i j = 0 := by
-  have h := (hp.dotProduct_mulVec_zero_iff (Pi.single j 1)).mp (by
+  have h := (hp.dotProduct_mulVec_zero_iff (x := (Pi.single j 1))).mp (by
     rw [Pi.star_single,star_one,single_dotProduct,Matrix.mulVec_single_one,Matrix.col_apply,
       ← entry hp j,hz,Complex.ofReal_zero,mul_zero])
   rw [Matrix.mulVec_single_one] at h
@@ -193,7 +193,7 @@ theorem readout_minimum (E p : ι → ℝ) {k T : ℝ} (hk : 0 < k) (ht : 0 < T)
     constructor
     · exact div_le_div_of_nonneg_right
         (sub_le_sub_left (mul_le_mul_of_nonneg_left (sub_le_sub_right le _) ht.le) _) (mul_pos hk ht).le
-    · rw [div_left_inj' (mul_pos hk ht).ne',sub_right_inj,mul_right_inj' ht.ne',
+    · rw [div_left_inj₀ (mul_pos hk ht).ne',sub_right_inj,mul_right_inj' ht.ne',
         sub_left_inj]
       exact iff
   have pos : (diagR p).PosSemidef := real_diagonal_pos hp

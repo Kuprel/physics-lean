@@ -32,7 +32,7 @@ theorem covariance (p : ℝ) (i j : N) :
       ring
     simp_rw [h₁]
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.prod_eq_zero (Finset.mem_univ i)
     simp [f,bern,fluct,Ne.symm h]
     ring
@@ -174,7 +174,7 @@ theorem positive_rate (hp : p ∈ Set.Ico (0:ℝ) (1/2)) (hq : 2 ≤ Fintype.car
       0 ≤ (c i).error p ∧ (c i).error p ≤ budget (Fintype.card Q) i := by
     filter_upwards [ho] with i hi
     dsimp only [c]
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
     exact Classical.choose_spec (hu i hi)
   refine ⟨c, (tendsto_pow_atTop (by norm_num : (3:ℕ) ≠ 0)).congr'
     (hc.mono fun _ h => h.1.symm),

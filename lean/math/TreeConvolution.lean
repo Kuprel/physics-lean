@@ -90,7 +90,7 @@ theorem series (n : ℕ) :
     nlinarith only [q,mul_nonneg (sub_nonneg.mpr (small n)) (sub_nonneg.mpr a)]
   have e (x : Axis n) : exp (-(x.val:ℝ)*spacing n/8) = z^x.val := by
     unfold z
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     ring
   simp_rw [e]
@@ -110,7 +110,7 @@ theorem by_half (x : Axis n) : axis 0 x ≤ half x + half (-x) := by
     rcases le_total x.val ((n+1)*(n+1)-x.val) with h|h
     · left; rw [min_eq_left h]
     right
-    rw [min_eq_right h,Fin.val_neg,if_neg]
+    rw [min_eq_right h,Fin.val_neg,ite_eq_right]
     intro a
     subst x
     simp at h

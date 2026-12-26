@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Weak limits from polynomial bounds and a transport equation
@@ -91,9 +92,9 @@ theorem boundedLimit (c : Continuous D) (z : D 0 = 0) (h : Equation J D) {m : �
   obtain ⟨A,e,r,u⟩ := first c z h b
   refine ⟨fun p => A p + 2*A (D p),e.add (continuous_const.mul (e.comp c)),
     by simp [z,r],fun p => ?_⟩
-  let K : NNReal := ⟨2*A (D p),mul_nonneg zero_le_two (u _).1⟩
+  let K : NNReal := ⟨2*A (D p),mul_nonneg zero_le_two (u (D p)).1⟩
   have i : LipschitzOnWith K (J p) (Ioc 0 1) := by
-    apply (convex_Ioc _ _).lipschitzOnWith_of_nnnorm_hasDerivWithin_le
+    apply (convex_Ioc (0:ℝ) 1).lipschitzOnWith_of_nnNorm_hasDerivWithin_le
       (fun x hx => (h p x hx.1 hx.2).hasDerivWithinAt)
     intro x hx
     change ‖(2*x:ℝ) • (Complex.I * J (D p) x)‖ ≤ 2*A (D p)

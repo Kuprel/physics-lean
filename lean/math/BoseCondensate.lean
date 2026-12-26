@@ -67,7 +67,7 @@ theorem condensate (ha : ∀ n, 0 < a n) (hl : Tendsto a atTop (𝓝 0))
     filter_upwards [(hn.sub lim).eventually_lt_const ((le_max_right _ _).trans_lt hr)]
       with n hlt
     by_contra! he
-    have he' : v n = u n := if_pos he
+    have he' : v n = u n := ite_eq_left he
     rw [he',total,add_sub_cancel_right] at hlt
     exact he.not_gt hlt
 
@@ -92,7 +92,7 @@ theorem no_condensate {d : ℕ} [NeZero d] (hd : d ≤ 2) (ha : ∀ n, 0 < a n)
     filter_upwards [hn.eventually_lt_const (lt_add_one ρ),
       lim.eventually (eventually_ge_atTop ((ρ+1)/scale m h d))] with n hlt hlo
     by_contra! he
-    have he' : v n = u n := if_pos he
+    have he' : v n = u n := ite_eq_left he
     change (ρ+1)/scale m h d ≤ gas d T (a n) (v n) at hlo
     rw [he',div_le_iff₀ hs,mul_comm] at hlo
     unfold total at hlt

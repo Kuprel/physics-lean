@@ -35,8 +35,8 @@ theorem restart (loc : GermLocal P) (cmp : LocalComparison S P P (fun _ => True)
   let g := if s = a then d else D.field
   have init : (s = a ∧ g = d) ∨ (∀ q ∈ S.shadow s p, S.t q = s → Near P g q) := by
     by_cases e : s = a
-    · exact Or.inl ⟨e,if_pos e⟩
-    rw [show g = D.field from if_neg e]
+    · exact Or.inl ⟨e,ite_eq_left e⟩
+    rw [show g = D.field from ite_eq_right e]
     exact Or.inr fun q h t => D.near ((base q h t).resolve_left e)
   obtain ⟨O,hO,sub,v,hv,h0⟩ := sol g init
   let W := O ∩ {q | S.t q = s → s = a ∨ q ∈ D.U}
@@ -59,7 +59,7 @@ theorem restart (loc : GermLocal P) (cmp : LocalComparison S P P (fun _ => True)
     · intro q hq h
       have eq : s = a := by simpa [h,mem_uIcc] using Beyond.between hq.2
       exact (h0 q (z hq) (h.trans eq.symm)).trans
-        (congrFun (show g = d from if_pos eq) q)
+        (congrFun (show g = d from ite_eq_left eq) q)
     intro x hx hy
     have k : S.shadow s x ⊆ D.U := (S.shorter (Beyond.between hy.2)).trans (D.down x hx)
     have r : S.shadow s x ⊆ O := fun _ hl => (hy.1 hl).1
@@ -68,9 +68,9 @@ theorem restart (loc : GermLocal P) (cmp : LocalComparison S P P (fun _ => True)
     intro y ty e
     rw [h0 y (r ty) e]
     by_cases E : s = a
-    · rw [show g = d from if_pos E]
+    · rw [show g = d from ite_eq_left E]
       exact D.data _ (k ty) (e.trans E)
-    rw [show g = D.field from if_neg E]
+    rw [show g = D.field from ite_eq_right E]
   exact e ⟨incl,ht⟩
 
 theorem maximal_global (loc : GermLocal P) (cmp : LocalComparison S P P (fun _ => True))

@@ -55,8 +55,8 @@ theorem side_eq (hJ : 2 ≤ J) (hu : EvenLine u) (hp : p ≤ J) :
   · norm_num; ring
   · norm_num; ring
   · norm_num; ring
-  simp only [if_pos h,if_pos (by omega : 2 ≤ p),if_pos (by omega : 1 ≤ p),
-    if_neg (by omega : 0 ≠ p),if_neg (by omega : 1 ≠ p),if_neg (by omega : 2 ≠ p)]
+  simp only [ite_eq_left h,ite_eq_left (by omega : 2 ≤ p),ite_eq_left (by omega : 1 ≤ p),
+    ite_eq_right (by omega : 0 ≠ p),ite_eq_right (by omega : 1 ≠ p),ite_eq_right (by omega : 2 ≠ p)]
   ring
 
 end

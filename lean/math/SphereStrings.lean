@@ -171,20 +171,20 @@ theorem frame (U : Pole T) : Nonempty (Frame T) := by
   let f := fun a : E => if a = 0 then cv U.u else
     if 0 < ⟪t,a⟫ then g a else star (g (-a))
   have he (a) (ha : a ∈ T.W) : T.Vec a (f a) := by
-    simp only [f,if_neg ha.1]
+    simp only [f,ite_eq_right ha.1]
     split
     · exact hg a ha
     · simpa using (hg _ (negative ha)).conjugate
   have hn (a) (ha : a ∈ T.W) : star (f a) ⬝ᵥ f a = 1 := by
-    simp only [f,if_neg ha.1]
+    simp only [f,ite_eq_right ha.1]
     split
     · exact h1 a ha
     · rw [star_star,dotProduct_comm,h1 _ (negative ha)]
   have hd (a) (ha : a ∈ T.W) : f (-a) = star (f a) := by
-    simp only [f,if_neg ha.1,if_neg (negative ha).1,inner_neg_right,neg_neg]
+    simp only [f,ite_eq_right ha.1,ite_eq_right (negative ha).1,inner_neg_right,neg_neg]
     rcases lt_or_gt_of_ne (ht a ha) with hh | hh
-    · rw [if_pos (by linarith),if_neg (by linarith),star_star]
-    · rw [if_neg (by linarith),if_pos hh]
+    · rw [ite_eq_left (by linarith),ite_eq_right (by linarith),star_star]
+    · rw [ite_eq_right (by linarith),ite_eq_left hh]
   choose! A hA hB using fun a (ha : a ∈ T.W) =>
     U.image (he a ha) (U.perpendicular ha.1 (he a ha))
   exact ⟨U,f,A,by simp [f],hn,hd,he,hA,hB⟩

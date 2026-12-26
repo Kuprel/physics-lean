@@ -60,7 +60,7 @@ theorem derivative (l : Words F) :
     simp only [state, action, List.map_nil, energy, smul_zero]
     exact hasDerivAt_const _ _
   | cons u l ih =>
-    have h := ((bilinear (M := M)).bilinearRestrictScalars ℝ).hasFDerivAt.comp_hasDerivAt
+    have h := ((bilinear (M := M)).bilinearRestrictScalars ℝ ℝ).hasFDerivAt.comp_hasDerivAt
       0 (at_zero F u)
     have k := h.clm_apply ih
     change HasDerivAt (fun t => bilinear (F.U t u.val) ((flow F).U t (state F l)))

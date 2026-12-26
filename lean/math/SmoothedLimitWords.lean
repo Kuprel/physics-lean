@@ -93,7 +93,7 @@ theorem svector_pow (n : ℕ) (p : Words (Option ℝ)) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, M.svector_prepend, ih, pow_succ', mul_apply_eq_comp]
+    rw [pow_succ', mul_apply_eq_comp, M.svector_prepend, ih, pow_succ', mul_apply_eq_comp]
     rfl
 
 /-- A polynomial in the step acts on slice superpositions by prepending blanks. -/
@@ -103,9 +103,9 @@ theorem svector_aeval (q : ℂ[X]) (p : Words (Option ℝ)) :
   induction q using Polynomial.induction_on' with
   | add q r hq hr => simp only [map_add, LinearMap.add_apply, add_apply, hq, hr]
   | monomial n c =>
-    simp only [aeval_monomial, Module.End.mul_apply, mul_apply_eq_comp, map_smul, M.svector_pow,
+    simp only [aeval_monomial, mul_apply_eq_comp, mul_apply_eq_comp, map_smul, M.svector_pow,
       Algebra.algebraMap_eq_smul_one, smul_apply, one_apply_eq_self, LinearMap.smul_apply,
-      Module.End.one_apply]
+      one_apply_eq_self]
 
 theorem svector_poly (q : ℂ[X]) (p : Words (Option ℝ)) :
     M.svector J (aeval (prepend none : Module.End ℂ (Words (Option ℝ))) q p) =

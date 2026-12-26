@@ -78,7 +78,7 @@ theorem smooth_reduction (cont : ∀ x, Continuous (fun t => A.Z t x))
       Tendsto (fun n => G.entropy spectralMeasure (y n) t) atTop
         (𝓝 (G.entropy spectralMeasure z t)) := by
     let B' : ℕ → (N t).toStarSubalgebra := fun n => ⟨(B n).val,inc ht (B n).property⟩
-    exact recover inc a ha cyc continuous_subtype_val (fun z : States H => z.property) lim
+    exact recover inc a ha cyc continuous_subtypeVal (fun z : States H => z.property) lim
       (le_max_left 1 ((2*‖T.val‖)^2)) B' rep
       (fun n => (pow_le_pow_left₀ (norm_nonneg _) (norm n) 2).trans (le_max_right _ _))
   refine Approximable.limit (R:=fun n => G.entropy spectralMeasure (y n))

@@ -34,7 +34,7 @@ local macro "five_sites" h:ident a:ident b:ident c:ident d:ident e:ident : tacti
       ($h).same $b $a,($h).same $c $a,($h).same $d $a,($h).same $e $a,($h).same $c $b,
       ($h).same $d $b,($h).same $e $b,($h).same $d $c,($h).same $e $c,($h).same $e $d,
       ($h).one,($h).two,($h).three,($h).next,($h).near,($h).last, *,
-      true_and,false_and,and_false,if_true,if_false,zero_mul,one_mul,add_zero,zero_add,sub_self]
+      true_and,false_and,and_false,ite_true,ite_false,zero_mul,one_mul,add_zero,zero_add,sub_self]
     ring))
 
 theorem row_a (h : Five a b c d e F) (β δ : ℝ) (xy : a ≠ y) :

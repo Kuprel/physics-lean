@@ -22,7 +22,7 @@ theorem change_basis (X : Pair) (A B : QMat) :
 
 theorem zero_column {X : Pair} (h : X.PosSemidef) {p : Idx} (he : X p p = 0)
     (i : Idx) : X i p = 0 := by
-  have hh := (h.dotProduct_mulVec_zero_iff (Pi.single p 1)).mp (by
+  have hh := (h.dotProduct_mulVec_zero_iff (x := (Pi.single p 1))).mp (by
     rw [Pi.star_single,star_one,single_dotProduct,Matrix.mulVec_single_one,Matrix.col_apply,he,mul_zero])
   rw [Matrix.mulVec_single_one] at hh
   exact congrFun hh i

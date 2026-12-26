@@ -44,7 +44,7 @@ example {n : ℕ} {δ : Strings.Diagram} (h : Strings.size δ = n) :
 
 /-- `euler` multiplies the coefficient of `x^α` by `∑ᵢ αᵢ²`. -/
 example (N : ℕ) (α : Fin N →₀ ℕ) (F : Poly N) :
-    MvPolynomial.coeff α (euler N F) = (∑ i, ((α i : ℕ) : ℚ) ^ 2) * MvPolynomial.coeff α F :=
+    (euler N F).coeff α = (∑ i, ((α i : ℕ) : ℚ) ^ 2) * F.coeff α :=
   Spectrum.coeff_euler N α F
 
 /-- The vanishing criterion for the Vandermonde product times a symmetric polynomial. -/
@@ -52,7 +52,7 @@ example {N D : ℕ} {S : Poly N}
     (hsym : ∀ π : Perm (Fin N), MvPolynomial.rename π S = S) (hhom : S.IsHomogeneous D)
     (hcoeff : ∀ α : Fin N →₀ ℕ, StrictAnti α →
       ∑ i, α i = (∑ i : Fin N, (N - 1 - (i : ℕ))) + D →
-      MvPolynomial.coeff α (vandermonde N * S) = 0) : S = 0 :=
+      (vandermonde N * S).coeff α = 0) : S = 0 :=
   Spectrum.eq_zero_of_coeff_strictAnti hsym hhom hcoeff
 
 /-- There are at least as many independent class functions as diagrams, with no hypothesis. -/

@@ -113,7 +113,7 @@ theorem bracket {A B : M} (ha : A ∈ algebra h) (hb : B ∈ algebra h) :
   have hs := hd.tendsto_slope_zero_right
   simp only [zero_add, zero_smul, NormedSpace.exp_zero, Matrix.one_mul, Matrix.mul_one,
     Matrix.mul_neg, ← sub_eq_add_neg] at hs
-  apply (algebra h).closed_of_finiteDimensional.mem_of_tendsto hs
+  apply (algebra h).isClosed_of_finiteDimensional.mem_of_tendsto hs
   refine .of_forall fun t => Submodule.smul_mem _ _ (Submodule.sub_mem _ ?_ hb)
   rw [← skew h ha, ← Matrix.transpose_smul, Matrix.exp_transpose]
   exact conjugate h hb (ha t)
@@ -173,7 +173,7 @@ theorem extract {P : Submodule ℝ M} {X : ℕ → M} (ht : Tendsto X atTop (�
     exact tendsto_nhdsWithin_iff.mpr ⟨by simpa using h0.norm,
       .of_forall fun _ => norm_pos_iff.mpr (hz _)⟩
   refine ⟨A, generator_limit h hi hl (.of_forall fun j => hx _),
-    P.closed_of_finiteDimensional.mem_of_tendsto hl (.of_forall fun _ => P.smul_mem _ (hp _)),
+    P.isClosed_of_finiteDimensional.mem_of_tendsto hl (.of_forall fun _ => P.smul_mem _ (hp _)),
     by rintro rfl; simp at ha, φ, hφ, ?_⟩
   have hd := hasFDerivAt_iff_tendsto.mp
     (hasStrictFDerivAt_exp_zero (𝕂 := ℝ) (𝔸 := M)).hasFDerivAt
@@ -215,7 +215,7 @@ theorem generated (S : Submonoid M) (hs : ∀ A ∈ algebra h, exp A ∈ S) :
     have he := rotation_transpose_mul (h.rotations g.property)
     have h1 : Tendsto (fun a : G => g.valᵀ * a.val) (𝓝 g) (𝓝 1) := by
       simpa only [Pi.mul_apply, he] using! (continuous_const.mul
-        (continuous_subtype_val : Continuous (@Subtype.val M (· ∈ G))) :
+        (continuous_subtypeVal : Continuous (@Subtype.val M (· ∈ G))) :
         Continuous fun a : G => g.valᵀ * a.val).tendsto g
     have h2 : Tendsto (fun a : G => a.valᵀ * g.val) (𝓝 g) (𝓝 1) := by
       simpa only [he] using (show Continuous fun a : G => a.valᵀ * g.val by fun_prop).tendsto g
@@ -355,7 +355,7 @@ theorem evaluation (u v : V) (hu : u ⬝ᵥ u = 1) (hp : u ⬝ᵥ v = 0) :
   obtain ⟨A,hA,hP,hne,φ,_,hl⟩ := extract h hX (fun i => (hm i).1)
     (fun i => (hm i).2.2.1) (fun i => (hm i).2.1)
   have hh : A *ᵥ u ∈ S := by
-    apply S.closed_of_finiteDimensional.mem_of_tendsto
+    apply S.isClosed_of_finiteDimensional.mem_of_tendsto
       ((e.continuous_of_finiteDimensional.tendsto A).comp hl)
     apply Eventually.of_forall
     intro i

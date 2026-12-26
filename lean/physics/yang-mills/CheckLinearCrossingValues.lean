@@ -54,7 +54,7 @@ theorem box_margin (a : i ∈ side timeAxis) (p : 20 ≤ stamp n) :
       M.lateral b n i s < -(M.reading b (comparisonIndex n)/536870912) := by
   obtain ⟨s,q,k⟩ := M.linear_margin a p
   have h : Tendsto (fun b => M.lateral b n i s) latticeLimit (𝓝 (M.offAxis i n s)) := by
-    simp only [lateral,dif_pos a]
+    simp only [lateral,dite_eq_left a]
     exact M.response_limit n _
   exact ⟨s,q,h.eventually_lt ((M.reading_limit _).div_const _).neg k⟩
 
@@ -64,7 +64,7 @@ theorem box_negative (a : i ∈ side timeAxis) (p : 20 ≤ stamp n) :
   obtain ⟨s,k,h⟩ := M.linear_negative a p
   refine ⟨s,k,?_⟩
   have y : Tendsto (fun b => M.lateral b n i s) latticeLimit (𝓝 (M.offAxis i n s)) := by
-    simp only [lateral,dif_pos a]
+    simp only [lateral,dite_eq_left a]
     exact M.response_limit n _
   exact y.eventually (gt_mem_nhds h)
 
@@ -80,7 +80,7 @@ theorem crossing_linear :
   obtain ⟨i,a⟩ := Finset.card_pos.mp (by rw [card_side]; decide : 0 < (side timeAxis).card)
   filter_upwards [M.linear_search a] with x h
   obtain ⟨s,k,v⟩ := h
-  rw [lateral,dif_pos a] at v
+  rw [lateral,dite_eq_left a] at v
   refine ⟨_,_,?_,v.le⟩
   rw [norm_smul,axis_norm,mul_one,Real.norm_eq_abs,sq_abs,div_le_iff₀ (stamp_pos _)]
   linarith only [pow_le_pow_left₀ k.1.le k.2.le 2]

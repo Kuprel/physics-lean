@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Exact correction of finitely many linear readings
@@ -19,7 +20,7 @@ theorem correction {V E X : Type*} [AddCommGroup V] [Module ℝ V]
     ∃ c : ℕ → V, (∀ n, A (f n - c n) = e) ∧
       Tendsto (fun n => B (c n)) atTop (𝓝 0) := by
   have p : e ∈ LinearMap.range A :=
-    (LinearMap.range A).closed_of_finiteDimensional.mem_of_tendsto h
+    (LinearMap.range A).isClosed_of_finiteDimensional.mem_of_tendsto h
       (Eventually.of_forall fun n => ⟨f n,rfl⟩)
   obtain ⟨T,k⟩ := A.rangeRestrict.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr A.surjective_rangeRestrict)
@@ -57,7 +58,7 @@ instance (R : ℝ) : CompactSpace (window R) :=
 variable {R : ℝ}
 
 def onWindow (R : ℝ) : jets R →ₗ[ℝ] C(window R,ℝ × ℝ) where
-  toFun f := ⟨fun x => f.val x,f.property.1.comp continuous_subtype_val⟩
+  toFun f := ⟨fun x => f.val x,f.property.1.comp continuous_subtypeVal⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

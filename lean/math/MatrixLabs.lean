@@ -96,7 +96,6 @@ theorem tensor_read {E : Matrix (Fin a) (Fin a) ℂ} {F : Matrix (Fin b) (Fin b)
     (t : Space a ⊗[ℝ] Space b) :
     read F (slice t (read E)) = read (kr E F) (kronEquiv a b t) := by
   induction t with
-  | zero => simp [slice]
   | add x y hx hy =>
     rw [← ProductLimits.read] at hx hy ⊢
     rw [map_add,hx,hy,map_add,map_add]

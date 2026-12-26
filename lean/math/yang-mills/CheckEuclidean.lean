@@ -44,7 +44,7 @@ theorem along_add (x : Spacetime) (s : ℝ) :
   · ext i
     change (x + WilsonTime.along s) i.castSucc = x i.castSucc
     simp only [PiLp.add_apply,WilsonTime.along,PiLp.single_apply,
-      if_neg (Fin.castSucc_ne_last i),add_zero]
+      ite_eq_right (Fin.castSucc_ne_last i),add_zero]
 
 theorem along_scale (s t : ℝ) : t • WilsonTime.along s = WilsonTime.along (t*s) := by
   ext i
@@ -271,14 +271,14 @@ theorem shifted_word (A : WightmanTheory H L) (u w : FieldWord L) (t : ℝ) :
   rw [List.getElem_ofFn]
   simp only [List.get_eq_getElem,shiftedTests,stepTime]
   by_cases hi : i < u.length
-  · rw [List.getElem_append_left hi,List.getElem_append_left hi,if_pos hi]
+  · rw [List.getElem_append_left hi,List.getElem_append_left hi,ite_eq_left hi]
     have e : WilsonTime.along 0 = 0 := by ext; simp [WilsonTime.along]
     rw [e,smul_zero]
     have q (f : YangMills.TestFunction) : SchwartzMoves.move 0 f = f :=
       SchwartzMap.ext fun x => congrArg f (sub_zero x)
     rw [q]
   · rw [List.getElem_append_right (le_of_not_gt hi),List.getElem_append_right (le_of_not_gt hi),
-      if_neg hi,along_scale,mul_one]
+      ite_eq_right hi,along_scale,mul_one]
     simp only [moveWord,List.getElem_map]
     refine Prod.ext rfl (SchwartzMap.ext fun x => ?_)
     dsimp only

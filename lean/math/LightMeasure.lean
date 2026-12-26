@@ -47,7 +47,7 @@ def point (v : Momentum) : Shell 0 := by
 
 theorem coordinates {v : Momentum} (h : v ∈ domain) :
     (point v).momentum = ![energyOf 0 v,v 0,v 1,v 2] := by
-  rw [point,dif_pos h]
+  rw [point,dite_eq_left h]
 
 theorem spatial_point {v : Momentum} (h : v ∈ domain) :
     spatial (point v).momentum = v := by

@@ -304,12 +304,12 @@ theorem weak_einstein_carries_collision_iff_same_in_sideways_frames (Ea Eb k θ 
     constructor
     · intro h a b p
       by_cases hp : Admissible p
-      · simp only [amp, admissible_shift_iff, if_pos hp]
+      · simp only [amp, admissible_shift_iff, ite_eq_left hp]
         exact h a b p hp
-      · simp only [amp, admissible_shift_iff, if_neg hp]
+      · simp only [amp, admissible_shift_iff, ite_eq_right hp]
     · intro h a b p hp
       have h1 := h a b p
-      simp only [amp, admissible_shift_iff, if_pos hp] at h1
+      simp only [amp, admissible_shift_iff, ite_eq_left hp] at h1
       exact h1
   rw [hsame_iff, hiff,
     ← Links.weak_einstein_carries_collision_iff_same_in_every_frame Ea Eb k θ ga gb hEa hEb hk hθ
@@ -325,13 +325,13 @@ theorem weak_einstein_carries_collision_iff_same_in_sideways_frames (Ea Eb k θ 
         HigherSpin.qUp HigherSpin.pol := by
       intro c
       have h1 := hshift c (HigherSpin.momenta Ea Eb k θ)
-      simp only [amp, if_pos hcoll] at h1
+      simp only [amp, ite_eq_left hcoll] at h1
       exact h1
     have hg := (HigherSpin.spin_two_equivalence_principle Ea Eb k θ ga gb hEa hEb hk hθ).mp hinv
     exact_mod_cast hg
   · rintro rfl c p
     by_cases hp : Admissible p
-    · simp only [amp, if_pos hp]
+    · simp only [amp, ite_eq_left hp]
       obtain ⟨hcons, hpq⟩ := hp
       have hinv := (HigherSpin.spin_two_conditions (HigherSpin.weights ga ga) p Gauge.qC
         Gauge.pol hpq).mpr ⟨?_, ?_⟩
@@ -347,7 +347,7 @@ theorem weak_einstein_carries_collision_iff_same_in_sideways_frames (Ea Eb k θ 
         first
           | linear_combination (ga : ℂ) * (h1 + Complex.I * h2)
           | linear_combination (ga : ℂ) * (h3 - h0)
-    · simp only [amp, if_neg hp]
+    · simp only [amp, ite_eq_right hp]
 
 end
 

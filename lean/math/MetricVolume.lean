@@ -35,9 +35,14 @@ theorem jacobi {g q : Matrix (Fin n) (Fin n) A} (hi : g*q = 1) :
     change (inl (g i j) + inr (T (g i j)) : TrivSqZeroExt A A) =
       inl (g i j) + inr (1 : A) * inl (T (g i j))
     rw [mul_comm (inr (1 : A)),inl_mul_inr,smul_eq_mul,mul_one]
+  have ms (X Y : Matrix (Fin n) (Fin n) (TrivSqZeroExt A A)) : X * (t • Y) = t • (X * Y) := by
+    refine Matrix.ext fun i j => ?_
+    change ∑ k, X i k * (t * Y k j) = t * ∑ k, X i k * Y k j
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun k _ => mul_left_comm _ _ _
   have hf : (jet T).mapMatrix g =
       f.mapMatrix g * (1 + t • f.mapMatrix (q * dMat T g)) := by
-    rw [hj,mul_add,Matrix.mul_smul,mul_one,← map_mul,← Matrix.mul_assoc,hi,one_mul]
+    rw [hj,mul_add,ms,mul_one,← map_mul,← Matrix.mul_assoc,hi,one_mul]
   have tr (M : Matrix (Fin n) (Fin n) A) : (f.mapMatrix M).trace = f M.trace := by
     simp [Matrix.trace,RingHom.mapMatrix_apply]
   have he := (jet T).map_det g

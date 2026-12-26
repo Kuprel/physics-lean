@@ -31,7 +31,7 @@ theorem division {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
 theorem joint : Continuous (fun z : (ℝ × ℝ) × ℝ => regular z.1.1 z.1.2 z.2) := by
   unfold regular C D B A h
   exact Continuous.sub (by fun_prop)
-    (Continuous.div (by fun_prop) (by fun_prop) (fun _ => by positivity))
+    (Continuous.div₀ (by fun_prop) (by fun_prop) (fun _ => by positivity))
 
 def hard (a b : ℝ) := (∫ x in (0:ℝ)..1, regular a b x) / (h a * h b)
 def soft (a b : ℝ) := singular a b (C a b) (D a b) / (h a * h b)

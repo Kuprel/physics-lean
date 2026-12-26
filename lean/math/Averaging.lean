@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Averaging over a group of symmetries
@@ -229,7 +230,7 @@ theorem avg_pos [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSp
     rw [moved_one]
     exact inner_self_ne_zero.mpr hv
   unfold avg
-  exact (moved_continuous ρ hcont v v).integral_pos_of_hasCompactSupport_nonneg_nonzero
+  exact (moved_continuous ρ hcont v v).integral_pos_of_hasCompactSupport_nonneg_ne_zero
     (HasCompactSupport.of_compactSpace _) (fun g => moved_self_nonneg ρ v g) h1
 
 /-- The averaged dot product, packaged as a map that is linear in each of its two slots. -/
@@ -360,7 +361,7 @@ theorem exists_fixed_state [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (hS : ∀ g, ρ g '' S ⊆ S) :
     ∃ c ∈ S, ∀ g, ρ g c = c := by
   borelize G
-  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
   have : IsProbabilityMeasure
       (Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts G)) :=
     ⟨haarMeasure_top_univ⟩

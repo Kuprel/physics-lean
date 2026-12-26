@@ -90,9 +90,9 @@ theorem LocalSum.lower (a : LocalRatio D {i} {i}) (e : LocalSum (insert i B) k f
   · intro j
     dsimp only
     by_cases h : i ∈ s j
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       intro x y h
-      simp only [ContinuousMap.sub_apply,u j x y h, R,update_support μ p i a (u j) x y h]
+      simp only [sub_apply,u j x y h, R,update_support μ p i a (u j) x y h]
     · have z : (↑(s j) : Set I) ⊆ ({i} : Set I)ᶜ := by simpa
       have t : R (φ j) = φ j := resample_fixed μ D p _ ((u j).mono z)
       rw [t,sub_self]
@@ -105,7 +105,7 @@ theorem LocalSum.lower (a : LocalRatio D {i} {i}) (e : LocalSum (insert i B) k f
         by_cases w : x = i <;> simp [w,h]
       have l := d j
       rw [z,Finset.card_insert_of_notMem (by simp [b])] at l
-      rw [if_pos h]
+      rw [ite_eq_left h]
       omega
     simp [h]
   rw [Finset.sum_sub_distrib,← map_sum]
@@ -118,7 +118,7 @@ omit [Fintype I] [Group G] [IsTopologicalGroup G] [CompactSpace G]
 theorem LocalSum.outside (e : LocalSum B 0 f) : Uses (↑B)ᶜ f := by
   obtain ⟨n,s,φ,u,d,rfl⟩ := e
   intro x y b
-  simp only [ContinuousMap.sum_apply]
+  simp only [sum_apply]
   apply Finset.sum_congr rfl
   intro j _
   apply u

@@ -32,7 +32,7 @@ theorem beats {t : ℝ} {c : ℕ} (b : 2*price*t+1 ≤ c * log 2) (j : ℕ) :
     exp (2*price*t*area j) / 2^scale c j ≤ exp (-(j:ℝ)/16)^2 := by
   have q := mul_le_mul_of_nonneg_right b (Nat.cast_nonneg (α := ℝ) (area j))
   have e : (2:ℝ)^scale c j = exp ((scale c j:ℝ) * log 2) := by
-    rw [exp_nat_mul,exp_log (by norm_num : (0:ℝ) < 2)]
+    rw [exp_natCast_mul,exp_log (by norm_num : (0:ℝ) < 2)]
   rw [e,← exp_sub,sq,← exp_add,exp_le_exp,scale,Nat.cast_mul]
   linarith only [q,big j,Nat.cast_nonneg (α := ℝ) j]
 

@@ -51,7 +51,7 @@ theorem Weak.strong (h : Weak B ψ) (d : Dense (D : Set H)) {C : ℝ} (w : ∀ t
   intro t
   apply Metric.tendsto_nhds.mpr
   intro ε e
-  obtain ⟨y,k⟩ := d.denseRange_val.exists_dist_lt (ψ t) (half_pos e)
+  obtain ⟨y,k⟩ := d.denseRange_subtypeVal.exists_dist_lt (ψ t) (half_pos e)
   change dist (ψ t) y.val < ε/2 at k
   filter_upwards [(c y).continuousAt.eventually (gt_mem_nhds k)] with s hs
   have v := dist_triangle_right (ψ s) (ψ t) y.val

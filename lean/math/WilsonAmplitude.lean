@@ -185,7 +185,7 @@ theorem square_bound {c : ℝ} (hc : 0 ≤ c) (b : ∀ z, ‖Λ z‖ ≤ c) (ψ 
   induction n generalizing z with
   | zero => simpa using ψ.norm_coe_le_norm z
   | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,square_apply]
+    rw [pow_succ',mul_apply_eq_comp,square_apply]
     refine (trans_bound hc b' (trans_bound hc b ih) z).trans_eq ?_
     ring
 

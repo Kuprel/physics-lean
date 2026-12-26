@@ -34,7 +34,7 @@ theorem entry (x : ℕ × Index Q) (j : Slot N) :
     (h.pack x).2.val j = (if j = r then x.1 else 0) + x.2.2.val j := rfl
 
 theorem marked (x : ℕ × Index Q) : (h.pack x).2.val r = x.1 := by
-  rw [entry,if_pos rfl,outside x.2 h.apart,add_zero]
+  rw [entry,ite_eq_left rfl,outside x.2 h.apart,add_zero]
 
 theorem number (x : ℕ × Index Q) : (h.pack x).1 = x.1 + x.2.1 := by
   rw [← Pattern.total (h.pack x).2.val]
@@ -63,7 +63,7 @@ theorem pack_bijective : Function.Bijective h.pack := by
     intro j d
     by_cases e : j = r
     · simp [f,e] at d
-    rw [show f j = a.2.val j from if_neg e] at d
+    rw [show f j = a.2.val j from ite_eq_right e] at d
     exact ((h.union j).mp (a.2.property j d)).resolve_left e
   let b : Index Q := ⟨∑ j, f j,⟨f,rfl⟩,t⟩
   refine ⟨(a.2.val r,b),index_ext _ _ fun j => ?_⟩

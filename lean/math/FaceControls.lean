@@ -91,7 +91,7 @@ theorem of_image (model : Subsystem (family k) (family n) p i)
     obtain ⟨f,hf,ext⟩ := model.extendTest (g.comp b.symm.toLinearMap)
       (fun _ hx => (family k).valid _ hg (back hx))
     refine ⟨f,hf,fun x hx => ?_⟩
-    rw [e,ext _ (into hx),LinearMap.comp_apply,LinearEquiv.coe_coe,b.symm_apply_apply]
+    rw [e,ext _ (into hx),LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,b.symm_apply_apply]
   · intro f hf
     obtain ⟨g,hg,res⟩ := model.restrictTest f hf
     exact ⟨g.comp b.toLinearMap,fun _ hx => (family k).valid _ hg (into hx),

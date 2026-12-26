@@ -144,7 +144,7 @@ theorem determined {G : Flow E} (h : F.T 1 = G.T 1) {t : ℝ} (ht : 0 ≤ t) : F
         congr 1
         ring
       have pos (F : Flow E) : 0 ≤ F.T ((1/2)^(k+1)) :=
-        (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (positive F (by positivity))
+        ContinuousLinearMap.nonneg_iff_isPositive.mpr (positive F (by positivity))
       rw [← CFC.sqrt_unique (sq F) (pos F),← CFC.sqrt_unique (sq G) (pos G),ih]
   have mult (F : Flow E) (n : ℕ) {s : ℝ} (hs : 0 ≤ s) : F.T (n*s) = F.T s ^ n := by
     induction n with
@@ -215,7 +215,7 @@ theorem decay {Ω : E} (n : ‖Ω‖ = 1) (v : ∀ t, F.T t Ω = Ω) {m : ℝ}
     have k := mul_le_mul_of_nonneg_left e (Real.exp_pos (-(2*m*t))).le
     rw [← mul_assoc,← Real.exp_add,neg_add_cancel,Real.exp_zero,one_mul] at k
     refine k.trans_eq ?_
-    rw [mul_pow,← Real.exp_nat_mul]
+    rw [mul_pow,← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring
@@ -268,7 +268,7 @@ theorem near_scalar {x s : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) (hs : 0 < s) : |x^
 /-- The power T^(1+s) is within s of T. -/
 theorem near (p : T.IsPositive) (c : ‖T‖ ≤ 1) {s : ℝ} (hs : 0 < s) :
     ‖PositiveStep.flow T (s+1) - T‖ ≤ s := by
-  have n : 0 ≤ T := (ContinuousLinearMap.nonneg_iff_isPositive T).mpr p
+  have n : 0 ≤ T := ContinuousLinearMap.nonneg_iff_isPositive.mpr p
   have h : 0 < s+1 := by positivity
   have a : PositiveStep.flow T (s+1) = cfc (fun x : ℝ => x^(s+1)) T := by
     change T ^ (s+1).toNNReal = _
@@ -287,9 +287,9 @@ theorem near (p : T.IsPositive) (c : ‖T‖ ≤ 1) {s : ℝ} (hs : 0 < s) :
 /-- The powers T^s for s > 0, and 1 for s ≤ 0. -/
 def power (T : E →L[ℂ] E) (s : ℝ) : E →L[ℂ] E := if 0 < s then PositiveStep.flow T s else 1
 
-theorem power_pos {s : ℝ} (hs : 0 < s) : power T s = PositiveStep.flow T s := if_pos hs
+theorem power_pos {s : ℝ} (hs : 0 < s) : power T s = PositiveStep.flow T s := ite_eq_left hs
 
-theorem power_neg {s : ℝ} (hs : s ≤ 0) : power T s = 1 := if_neg hs.not_gt
+theorem power_neg {s : ℝ} (hs : s ≤ 0) : power T s = 1 := ite_eq_right hs.not_gt
 
 theorem power_add {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) : power T (s+t) = power T s * power T t := by
   rcases hs.eq_or_lt with z|z

@@ -65,7 +65,7 @@ theorem wick_factor (l r : List T) (zero : ∀ i ∈ l, ∀ j ∈ r, B i j = 0) 
     wick B (l ++ r) = wick B l * wick B r := by
   generalize hn : l.length = n
   induction n using Nat.strong_induction_on generalizing l with
-  | h n ih =>
+  | ind n ih =>
     cases l with
     | nil => rw [List.nil_append,show wick B [] = 1 from rfl,one_mul]
     | cons i l =>

@@ -246,7 +246,7 @@ theorem mark_first {J r : ℕ} (U : ℕ) : mark J r U J ≤ 2^J := by
 omit [Extra] in
 theorem mark_last {J r : ℕ} (U : ℕ) : r - mark J r U (J+1) ≤ 2^J := by
   unfold mark
-  rw [if_neg (by omega),if_neg (by omega)]
+  rw [ite_eq_right (by omega),ite_eq_right (by omega)]
   split_ifs with a
   · have := place_top (U := U) (show 2*J-(J+1) < J by omega)
     omega
@@ -263,11 +263,11 @@ theorem core_level {J r : ℕ} (hr : 4 * 2^J ≤ r) (U v : ℕ) {i c : ℕ} (hi 
   unfold core
   rcases lt_trichotomy i J with a | a | a
   · have := mark_upto hr U (show i+1 ≤ J by omega) (by omega)
-    rw [if_neg (by omega),if_neg (by omega)]
+    rw [ite_eq_right (by omega),ite_eq_right (by omega)]
   · subst a
-    rw [if_pos ⟨h,h'⟩,if_pos rfl]
+    rw [ite_eq_left ⟨h,h'⟩,ite_eq_left rfl]
   have := mark_upto hr U (show J+1 ≤ i by omega) (by omega)
-  rw [if_neg (by omega),if_neg (by omega)]
+  rw [ite_eq_right (by omega),ite_eq_right (by omega)]
 
 omit [Extra] in
 /-- A sum over the pieces, with a separate bound for the middle one. -/
@@ -279,8 +279,8 @@ theorem ends_sum {J : ℕ} {g W : ℕ → ℝ} {M : ℝ}
     rcases Nat.eq_zero_or_pos J with z | z
     · subst z; simp
     rw [Finset.range_eq_Ico,Finset.sum_eq_sum_Ico_succ_bot z]
-    simp only [w,if_true,zero_add]
-    refine Finset.sum_congr rfl fun j hj => if_neg ?_
+    simp only [w,ite_true,zero_add]
+    refine Finset.sum_congr rfl fun j hj => ite_eq_right ?_
     have := (Finset.mem_Ico.mp hj).1
     omega
   rw [show 2*J+1 = J + (J+1) by ring,Finset.sum_range_add,Finset.sum_range_succ',add_zero]
@@ -354,26 +354,26 @@ theorem block_far (h : Limit R ν β P) {J r : ℕ} (hr : 4 * 2^J ≤ r) (U : �
     (fun i hi c l l' => by
       interval_cases i <;> simp only [b] at l l' <;> norm_num at l l' ⊢
       · have := k c (by omega)
-        rwa [if_neg (by omega),if_neg (by omega)] at this
+        rwa [ite_eq_right (by omega),ite_eq_right (by omega)] at this
       · have := k c (by omega)
-        rwa [if_pos (by omega),if_pos (by omega)] at this
+        rwa [ite_eq_left (by omega),ite_eq_left (by omega)] at this
       have := k c (by omega)
-      rwa [if_neg (by omega),if_neg (by omega)] at this)
+      rwa [ite_eq_right (by omega),ite_eq_right (by omega)] at this)
     (fun i hi c l l' => by
       interval_cases i <;> simp only [b] at l l' <;> norm_num at l l' ⊢
       · have := k' c (by omega)
-        rwa [if_neg (by omega),if_neg (by omega)] at this
+        rwa [ite_eq_right (by omega),ite_eq_right (by omega)] at this
       · have := k' c (by omega)
-        rwa [if_pos (by omega),if_pos (by omega)] at this
+        rwa [ite_eq_left (by omega),ite_eq_left (by omega)] at this
       have := k' c (by omega)
-      rwa [if_neg (by omega),if_neg (by omega)] at this)
+      rwa [ite_eq_right (by omega),ite_eq_right (by omega)] at this)
   refine a.trans ?_
   rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_one]
   have e1 := ends (b 0) (b 1 - b 0) (by simpa [b] using mark_first U)
   have e2 := ends (b 2) (b 3 - b 2) (by simpa [b] using mark_last U)
   have e3 := far_same (R := R) (P := P) (slab (b 1) (b 2 - b 1) s t)
   norm_num only at e1 e2 e3 ⊢
-  simp only [if_true,if_false]
+  simp only [ite_true,ite_false]
   linarith only [e1,e2,e3]
 
 /-! ## The two comparisons -/
@@ -391,8 +391,8 @@ theorem hat_near (h : Limit R ν β P) (hb : 0 ≤ β) {J r : ℕ} (hr : 4 * 2^J
     (s' := fun i => if i = J then S else 0) (t' := fun _ => 0) (n := 1)
     (fun i hi c l l' => ⟨height_level hr S U hi l l',rfl⟩)
     (fun i hi c l l' => ⟨core_level hr U S hi l l',rfl⟩)
-    ⟨by rw [rJ,if_pos rfl,Nat.mod_eq_of_lt hS],rfl⟩ fun i hi ne => by
-      rw [if_neg ne,slab_height h]
+    ⟨by rw [rJ,ite_eq_left rfl,Nat.mod_eq_of_lt hS],rfl⟩ fun i hi ne => by
+      rw [ite_eq_right ne,slab_height h]
       split_ifs with z
       · rw [z,pow_zero,Nat.mod_one,lack_zero h,Real.sqrt_zero,mul_zero]
       rw [one_mul]

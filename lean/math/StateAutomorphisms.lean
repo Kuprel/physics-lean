@@ -155,10 +155,10 @@ theorem ortho_iff_sum (v : ι → ι → ℂ) :
   let U : M := Matrix.of fun i j => v j i
   have left : Uᴴ * U = 1 ↔ ∀ i j, star (v i) ⬝ᵥ v j = if i = j then 1 else 0 := by
     rw [← Matrix.ext_iff]
-    simp [U, mul_apply, one_apply, dotProduct]
+    simp [U, Matrix.mul_apply, Matrix.one_apply, dotProduct]
   have right : U * Uᴴ = ∑ i, ketbra (v i) (v i) := by
     ext i j
-    simp [U, mul_apply, Matrix.sum_apply, ketbra_apply]
+    simp [U, Matrix.mul_apply, Matrix.sum_apply, ketbra_apply]
   rw [← left, ← right, mul_eq_one_comm]
 
 /-- Expand a Hermitian matrix in an orthonormal basis, with real coefficients. -/
@@ -170,12 +170,12 @@ theorem spectral {A : M} (hA : A.IsHermitian) :
   have hU : Uᴴ * U = 1 := Unitary.star_mul_self_of_mem hA.eigenvectorUnitary.2
   refine ⟨fun k i => U i k, hA.eigenvalues, ?_, ?_⟩
   · intro i j
-    simpa [mul_apply, one_apply, dotProduct] using congrArg (fun B : M => B i j) hU
+    simpa [Matrix.mul_apply, Matrix.one_apply, dotProduct] using congrArg (fun B : M => B i j) hU
   · have he : A = U * Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues) * Uᴴ := by
       simpa only [Unitary.conjStarAlgAut_apply, star_eq_conjTranspose] using hA.spectral_theorem
     ext i j
     conv_lhs => rw [he]
-    rw [mul_apply, Matrix.sum_apply]
+    rw [Matrix.mul_apply, Matrix.sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     simp only [mul_diagonal, Function.comp_apply, Matrix.smul_apply, ketbra_apply,
       conjTranspose_apply, Complex.real_smul, RCLike.ofReal_eq_complex_ofReal]
@@ -186,9 +186,9 @@ theorem spectral_mul (v : ι → ι → ℂ) (p : ι → ℝ)
     (∑ i, p i • ketbra (v i) (v i)) * ketbra (v k) (v k) =
       p k • ketbra (v k) (v k) := by
   rw [Finset.sum_mul, Finset.sum_eq_single k]
-  · rw [Matrix.smul_mul, ketbra_mul_ketbra, hv, if_pos rfl, one_smul]
+  · rw [Matrix.smul_mul, ketbra_mul_ketbra, hv, ite_eq_left rfl, one_smul]
   · intro i _ hi
-    rw [Matrix.smul_mul, ketbra_mul_ketbra, hv, if_neg hi, zero_smul, smul_zero]
+    rw [Matrix.smul_mul, ketbra_mul_ketbra, hv, ite_eq_right hi, zero_smul, smul_zero]
   · simp
 
 /-- Pure states detect positivity of a Hermitian matrix. -/
@@ -198,8 +198,8 @@ theorem positive_of_pure {A : M} (hA : A.IsHermitian)
   obtain ⟨v, p, hv, he⟩ := spectral hA
   rw [he]
   refine posSemidef_sum _ fun i _ => (ketbra_posSemidef _).smul ?_
-  have hi := h (v i) (by rw [hv, if_pos rfl])
-  rwa [he, spectral_mul v p hv, trace_smul, ketbra_trace, hv, if_pos rfl,
+  have hi := h (v i) (by rw [hv, ite_eq_left rfl])
+  rwa [he, spectral_mul v p hv, trace_smul, ketbra_trace, hv, ite_eq_left rfl,
     Complex.real_smul, mul_one, Complex.ofReal_re] at hi
 
 
@@ -267,7 +267,7 @@ theorem auto_basis (hΦ : ⇑Φ '' densities ι = densities ι) (v : ι → ι �
     (hv : ∀ i j, star (v i) ⬝ᵥ v j = if i = j then 1 else 0) :
     ∃ w : ι → ι → ℂ, (∀ i j, star (w i) ⬝ᵥ w j = if i = j then 1 else 0) ∧
       ∀ i, Φ (ketbra (v i) (v i)) = ketbra (w i) (w i) := by
-  choose w _ hw using fun i => auto_maps_pure hΦ (v i) (by rw [hv, if_pos rfl])
+  choose w _ hw using fun i => auto_maps_pure hΦ (v i) (by rw [hv, ite_eq_left rfl])
   refine ⟨w, (ortho_iff_sum w).mpr ?_, hw⟩
   simp only [← hw, ← map_sum, (ortho_iff_sum v).mp hv, auto_one hΦ]
 
@@ -323,7 +323,7 @@ theorem linearize_apply (f : M →ᵃ[ℝ] M) {A : M} (ht : A.trace = 1) :
 omit [DecidableEq ι] in
 theorem linearize_onto {f : M →ᵃ[ℝ] M} (hf : ⇑f '' densities ι = densities ι) :
     ⇑(linearize f) '' densities ι = densities ι :=
-  (Set.image_congr (fun _ h => linearize_apply f h.2)).trans hf
+  (Set.image_congr (s := densities ι) (fun _ h => linearize_apply f h.2)).trans hf
 
 /-- W1 for an arbitrary affine map onto the state set. -/
 theorem affine_keeps_overlap {f : M →ᵃ[ℝ] M} (hf : ⇑f '' densities ι = densities ι)

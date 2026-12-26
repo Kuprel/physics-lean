@@ -56,7 +56,7 @@ theorem delta_add (D : WilsonData B C) (N m k i j : ℕ) {w : Raw C} (hw : w ∈
       (insertionDelta D N m k i w).comp (shifted g (delta C N m (k*j))) := by
   apply ContinuousMap.ext
   intro U
-  simp only [insertionDelta,ContinuousMap.sub_apply,ContinuousMap.comp_apply,observable,
+  simp only [insertionDelta,sub_apply,ContinuousMap.comp_apply,observable,
     ContinuousMap.coe_mk]
   rw [show i+j+1 = i+1+j by omega,orbit_add w k (i+1) j,orbit_add w k i j,
     step_value D N m _ (orbit_good hw k (i+1)),step_value D N m _ (orbit_good hw k i)]
@@ -144,7 +144,7 @@ theorem slide_height (c : WilsonTrajectory B C) (N m k : ℕ)
   have z := Nat.mul_lt_mul_of_pos_left v (C.denominator N).pos
   rw [← mul_assoc,mul_comm _ 2,mul_assoc,mul_comm _ (C.period m).val,← PNat.mul_coe] at z
   have t : (delta C N m k timeAxis).val = (C.denominator N).val*k := by
-    simp only [delta,if_true,ZMod.val_natCast,Nat.mod_eq_of_lt (by omega :
+    simp only [delta,ite_true,ZMod.val_natCast,Nat.mod_eq_of_lt (by omega :
       (C.denominator N).val*k < (C.period m * C.denominator N).val)]
   have a : (x timeAxis).val + (delta C N m k timeAxis).val <
       (C.period m * C.denominator N).val := by

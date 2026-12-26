@@ -42,7 +42,7 @@ theorem line_skip {i : ι} {l : List ι} (hi : i ∉ l) (b : Z → G) (p : Box �
   unfold line
   simp only [ContinuousMap.coe_mk]
   congr 1
-  exact List.map_congr_left fun j hj => by rw [read_shift,if_neg (by rintro rfl;contradiction)]
+  exact List.map_congr_left fun j hj => by rw [read_shift,ite_eq_right (by rintro rfl;contradiction)]
 
 omit [Fintype ι] [DecidableEq Z] [Fintype Z] [IsTopologicalGroup E] in
 theorem line_hit {i : ι} {l : List ι} (hl : l.Nodup) (hi : i ∈ l)
@@ -55,7 +55,7 @@ theorem line_hit {i : ι} {l : List ι} (hl : l.Nodup) (hi : i ∈ l)
       line z (u ++ i :: v) q = line z u q * (q.1 i z * line z v q) := by
     simp [line]
   rw [eq,eq p]
-  rw [line_skip z hu,line_skip z hl.2.1.1,read_shift,if_pos rfl,
+  rw [line_skip z hu,line_skip z hl.2.1.1,read_shift,ite_eq_left rfl,
     mul_assoc c,← mul_assoc,← (hc _).eq,mul_assoc]
 
 
@@ -112,7 +112,7 @@ theorem missing (l : List ι) (hl : l.Nodup) (B : C(Box ι Z G E,ℝ))
   rw [List.mem_toFinset] at hi
   apply cancel R z μ l hl hi
   intro p
-  simp only [weighted,ContinuousMap.mul_apply,ContinuousMap.prod_apply,weight_apply,neutral i hi]
+  simp only [weighted,mul_apply,prod_apply,weight_apply,neutral i hi]
   congr 1
   refine Finset.prod_congr rfl fun j hj => ?_
   rw [other R (show j ≠ i by rintro rfl;contradiction)]
@@ -189,11 +189,11 @@ theorem patch (i : ι) (g : G) (p : Box ι Z G E) :
     column R i (single i z g * p) =
       R.χ (g*p.1 i z) + ∑ y ∈ Finset.univ.erase z, R.χ (p.1 i y) := by
   simp only [column,single,ContinuousMap.coe_mk,read_shift,↓reduceIte]
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z),if_pos rfl]
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z),ite_eq_left rfl]
   congr 1
   apply Finset.sum_congr rfl
   intro y hy
-  rw [if_neg (Finset.mem_erase.mp hy).1,one_mul]
+  rw [ite_eq_right (Finset.mem_erase.mp hy).1,one_mul]
 
 theorem peel {i : ι} {l : List ι} (hi : i ∉ l) :
     avg μ (loop R z (i::l) * ∏ j ∈ (i::l).toFinset, column R j) =
@@ -206,7 +206,7 @@ theorem peel {i : ι} {l : List ι} (hi : i ∉ l) :
   filter_upwards with p
   have hd (g : G) : D (single i z g * p) = D p := by
     unfold D
-    rw [ContinuousMap.prod_apply,ContinuousMap.prod_apply]
+    rw [prod_apply,prod_apply]
     exact Finset.prod_congr rfl fun j hj =>
       other R (by rintro rfl;exact hi (List.mem_toFinset.mp hj)) _ _
   have ht (g : G) :
@@ -217,7 +217,7 @@ theorem peel {i : ι} {l : List ι} (hi : i ∉ l) :
   change (∫ g, loop R z (i::l) (single i z g * p) *
       (column R i (single i z g * p) * D (single i z g * p)) ∂ν) = _
   simp only [ht,hd,patch,← mul_assoc,integral_mul_const,tile]
-  rw [ContinuousMap.mul_apply,← mul_assoc]
+  rw [mul_apply,← mul_assoc]
   rfl
 
 

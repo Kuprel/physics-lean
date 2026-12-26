@@ -30,13 +30,16 @@ theorem dilate_homogeneous (z : ℂ) {k : ℕ} {f : Poly ι} (h : f.IsHomogeneou
     rw [map_mul, hf, dilate_X, smul_mul_assoc, mul_smul_comm, smul_smul, pow_succ]
 
 theorem dilate_coeff (z : ℂ) (f : Poly ι) (s : ι →₀ ℕ) :
-    coeff s (dilate z f) = z ^ s.degree * coeff s f := by
+    (dilate z f).coeff s = z ^ s.degree * f.coeff s := by
   classical
   induction f using MvPolynomial.induction_on' with
-  | add f g hf hg => rw [map_add, coeff_add, coeff_add, hf, hg, mul_add]
+  | add f g hf hg =>
+    rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, add_apply, add_apply, hf,
+      hg, mul_add]
   | monomial m c =>
-    rw [dilate_homogeneous z (isHomogeneous_monomial _ rfl), coeff_smul, smul_eq_mul]
-    by_cases e : m = s <;> simp [coeff_monomial, e]
+    rw [dilate_homogeneous z (isHomogeneous_monomial _ rfl), AddMonoidAlgebra.coeff_smul,
+      smul_apply, smul_eq_mul]
+    by_cases e : s = m <;> simp [coeff_monomial, e]
 
 theorem dilate_read (z : ℂ) (A : Mat n) (f : Poly (Entry n)) :
     read A (dilate z f) = read (z • A) f := by

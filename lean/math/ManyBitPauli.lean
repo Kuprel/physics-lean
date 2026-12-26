@@ -30,7 +30,7 @@ theorem piKron_apply (E : Fin m → BitMat) (x y : Bits m) :
 theorem piKron_mul (E F : Fin m → BitMat) :
     piKron E * piKron F = piKron (fun k => E k * F k) := by
   ext x y
-  simp only [mul_apply, piKron_apply, ← Finset.prod_mul_distrib]
+  simp only [Matrix.mul_apply, piKron_apply, ← Finset.prod_mul_distrib]
   exact (Fintype.prod_sum (fun i j => E i (x i) j * F i j (y i))).symm
 
 theorem piKron_trace (E : Fin m → BitMat) :
@@ -44,11 +44,11 @@ theorem piKron_star (E : Fin m → BitMat) :
 
 theorem piKron_one : piKron (fun _ : Fin m => 1) = 1 := by
   ext x y
-  rw [piKron_apply, one_apply]
+  rw [piKron_apply, Matrix.one_apply]
   split_ifs with h
   · subst y; simp
   · obtain ⟨k, hk⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [one_apply, if_neg hk])
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [Matrix.one_apply, ite_eq_right hk])
 
 def pauliString (s : Labels m) : Register m := piKron (fun k => pauli4 (s k))
 
@@ -75,7 +75,7 @@ theorem trace_pauliString_mul (s t : Labels m) :
   split_ifs with h
   · subst t; simp [pauli4_mul_trace]
   · obtain ⟨k, hk⟩ := Function.ne_iff.mp h
-    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [pauli4_mul_trace, if_neg hk])
+    exact Finset.prod_eq_zero (Finset.mem_univ k) (by rw [pauli4_mul_trace, ite_eq_right hk])
 
 theorem string_trace (s : Labels m) :
     (pauliString s).trace = if s = 0 then (2 : ℂ)^m else 0 := by

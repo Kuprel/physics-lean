@@ -66,7 +66,7 @@ theorem heisenberg (A : Module.End ℂ (Fock M)) (f : Fock M) (t : ℝ) :
     unfold observable
     simp only [evolve_monomial, map_smul]
     apply h.congr_deriv
-    simp only [rate, LinearMap.smul_apply, LinearMap.sub_apply, Module.End.mul_apply, algebraic,
+    simp only [rate, LinearMap.smul_apply, LinearMap.sub_apply, mul_apply_eq_comp, algebraic,
       fock_energy_monomial, map_smul, map_sub, one_mul, ofReal_neg]
     module
 

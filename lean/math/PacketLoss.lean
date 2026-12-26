@@ -39,7 +39,7 @@ theorem amplitude (m : Depth) (j : ℕ) :
       if (j:Depth) < m then -Complex.I * ∫ p, g p • channel j p else 0 := by
   rw [excited,← read_basis,linear_read time (device_cont m) time_ground _ hg hk hr hc]
   split_ifs with h
-  · simp_rw [line_at,if_pos h]
+  · simp_rw [line_at,ite_eq_left h]
   simp [line_at,h]
 
 include hr hc in
@@ -58,15 +58,15 @@ theorem strict_excitation (h : Broad g) :
     · obtain ⟨j,rfl⟩ := e
       rw [amplitude hg hk hr hc,amplitude hg hk hr hc]
       by_cases t : (j:Depth) < m
-      · rw [if_pos t,if_pos (t.trans mn)]
+      · rw [ite_eq_left t,ite_eq_left (t.trans mn)]
         exact Or.inr rfl
-      exact Or.inl (if_neg t)
+      exact Or.inl (ite_eq_right t)
     exact Or.inl (absent hg hk hr hc m e)
   obtain ⟨j,a⟩ := WithTop.ne_top_iff_exists.mp mn.ne_top
   have jm : (j:Depth) = m := a
   refine ⟨oneIndex j,?_⟩
-  rw [amplitude hg hk hr hc,amplitude hg hk hr hc,if_neg (not_lt.mpr jm.ge),
-    if_pos (jm.trans_lt mn)]
+  rw [amplitude hg hk hr hc,amplitude hg hk hr hc,ite_eq_right (not_lt.mpr jm.ge),
+    ite_eq_left (jm.trans_lt mn)]
   exact ⟨rfl,mul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) (h j)⟩
 
 def vacuumCoeff (m : Depth) (J : Pulse) (R : ℝ) := ScatteringResponse.coefficient time (smear J (device m)) ground R 2

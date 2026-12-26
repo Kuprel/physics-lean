@@ -113,7 +113,7 @@ omit [IsProbabilityMeasure ν] in
 theorem _root_.Theory.WilsonVacuum.Limit.axial_prob (h : Limit R ν β P) :
     IsProbabilityMeasure (P.map axial) := by
   have := h.prob
-  exact Measure.isProbabilityMeasure_map (axial_cont (G := G)).measurable.aemeasurable
+  infer_instance
 
 theorem _root_.Theory.WilsonVacuum.Limit.axial_shift (h : Limit R ν β P) {a : Axis → ℤ}
     (ha : a 0 = 0) : MeasurePreserving (shift a) (P.map axial) (P.map axial) :=
@@ -256,7 +256,7 @@ theorem _root_.Theory.WilsonVacuum.Limit.pour_mean (h : Limit R ν β P) (e : Ce
   have cm : Continuous fun p : G × (Cell → G) => Function.update p.2 e (p.2 e * p.1) :=
     cs.comp (continuous_snd.prodMk (((continuous_apply e).comp continuous_snd).mul continuous_fst))
   have cF : Continuous (Function.uncurry F) := by
-    refine Continuous.div ?_ (cb.comp continuous_snd) fun p => (b0 _).ne'
+    refine Continuous.div₀ ?_ (cb.comp continuous_snd) fun p => (b0 _).ne'
     exact (cb.comp cm).mul (f.continuous.comp cm)
   have each (g : G) : ∫ x, F g x ∂P = ∫ x, f x ∂P := by
     rw [← h.move (S := {e}) (B := around unit e) (by simp) (fun _ => g) u]

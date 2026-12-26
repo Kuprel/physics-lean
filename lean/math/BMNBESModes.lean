@@ -20,7 +20,7 @@ theorem evenCos_mean (k : ℕ) :
   · subst k
     simp [evenCos,mean,pi_ne_zero]
   unfold evenCos
-  rw [if_neg h,mean,integral_comp_mul_left cos (by positivity),integral_cos]
+  rw [ite_eq_right h,mean,integral_comp_mul_left cos (by positivity),integral_cos]
   rw [show 2*(k:ℝ)*π = (↑(2*k):ℝ)*π by push_cast; rfl,sin_nat_mul_pi]
   simp
 
@@ -46,7 +46,7 @@ theorem sinPair_mean (k : ℕ) :
     rw [(paired_angles k x).1,(paired_angles k x).2]
     ring
   rw [a,mean_mul,mean_sub π (evenCos_cont _) (evenCos_cont _),evenCos_mean,evenCos_mean,
-    if_neg (Nat.succ_ne_zero _)]
+    ite_eq_right (Nat.succ_ne_zero _)]
   split <;> ring
 
 theorem cosPair_mean (k : ℕ) :
@@ -56,7 +56,7 @@ theorem cosPair_mean (k : ℕ) :
     rw [(paired_angles k x).1,(paired_angles k x).2]
     ring
   rw [a,mean_mul,mean_add π (evenCos_cont _) (evenCos_cont _),evenCos_mean,evenCos_mean,
-    if_neg (Nat.succ_ne_zero _)]
+    ite_eq_right (Nat.succ_ne_zero _)]
   split <;> ring
 
 theorem sin_square_mean (k : ℕ) :

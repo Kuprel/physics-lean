@@ -96,7 +96,7 @@ theorem measurable_entropy : Measurable (entropy (I := I) (M := M)) := by
       apply continuous_finsetSum
       intro i _
       apply continuous_negMulLog.comp
-      simp only [readIn,mul_apply,gram,Matrix.sum_apply,ketbra_apply]
+      simp only [readIn,Matrix.mul_apply,gram,Matrix.sum_apply,ketbra_apply]
       fun_prop
     have c₀ : shannon 1 (readIn U (gram x)) < b := by rw [entropy_read_eigen (positive x)]; exact hb
     filter_upwards [c.continuousAt.eventually (gt_mem_nhds c₀)] with y hy
@@ -141,14 +141,14 @@ theorem parts (i : I) (x : Samples) :
     have z : ketbra (0 : M → ℂ) 0 = 0 := by ext; simp [ketbra_apply]
     simp only [erase,ite_true,z,add_zero]
     exact congrArg (· + ketbra (x i) (x i)) (Finset.sum_congr rfl fun j hj => by
-      rw [if_neg (Finset.mem_erase.mp hj).1])
+      rw [ite_eq_right (Finset.mem_erase.mp hj).1])
   unfold total
   rw [← Finset.sum_erase_add _ _ (Finset.mem_univ i),
       ← Finset.sum_erase_add _ (fun j => weight (erase i x j)) (Finset.mem_univ i)]
   have z : weight (0 : M → ℂ) = 0 := by simp [weight]
   simp only [erase,ite_true,z,add_zero]
   exact congrArg (· + weight (x i)) (Finset.sum_congr rfl fun j hj => by
-    rw [if_neg (Finset.mem_erase.mp hj).1])
+    rw [ite_eq_right (Finset.mem_erase.mp hj).1])
 
 /-- A column of squared norm r changes the entropy by at most
 (r/W) log(m n) + 1/n, with W the total squared norm. -/

@@ -111,9 +111,9 @@ theorem continuous : Continuous C.realize := by
   · apply continuous_clm_apply.mpr
     intro y
     exact C.read.linear.continuous_of_finiteDimensional.comp
-      (continuous_subtype_val.clm_apply (continuous_const (y := C.back.linear y)))
+      (continuous_subtypeVal.clm_apply (continuous_const (y := C.back.linear y)))
   · exact C.read.continuous_of_finiteDimensional.comp
-      (continuous_subtype_val.clm_apply (continuous_const (y := C.back 0)))
+      (continuous_subtypeVal.clm_apply (continuous_const (y := C.back 0)))
 
 omit [FiniteDimensional ℝ W] in
 theorem recover (u : range ρ) {x : V} (hx : x ∈ O.states) :
@@ -168,7 +168,7 @@ def controls (full : Submodule.span ℝ O.states = ⊤) :
     have eq : C.realize ∘ e.symm = (Subtype.val : range C.realize → Symmetry K) :=
       funext fun u => congrArg Subtype.val (e.apply_symm_apply u)
     rw [eq]
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 include span in
 theorem paths (u v : range ρ) (p : Path (C.realize u) (C.realize v))
@@ -225,7 +225,7 @@ theorem given_pure_state_reachability (a11 : PureTransport ρ O.states) :
     C.Transitive := by
   refine ⟨?_,C.paths span,C.transitive a11⟩
   rw [← C.pure_image]
-  exact (C.separate.mono fun _ h => h.1).bijOn_image
+  exact (C.separate.mono extremePoints_subset).bijOn_image
 end Chart
 end
 end Theory.AffineControlCharts

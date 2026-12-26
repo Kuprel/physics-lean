@@ -56,18 +56,18 @@ theorem monitor_limit (hq : 0 < q) (p : ℕ) (x y : ℝ) :
   rw [(moment_derivative hq p x y).deriv]
   by_cases e : q = p
   · subst p
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have k := ((Complex.continuous_ofReal.tendsto _).comp (damping_limit q 1)).mul_const
       ((x:ℂ)+y*Complex.I)
     rw [Complex.ofReal_one,one_mul] at k
     apply k.congr'
     filter_upwards [eventually_gt_atTop 0] with Y hY
-    rw [(monitor_derivative hq _ hY x y).deriv,if_pos rfl]
+    rw [(monitor_derivative hq _ hY x y).deriv,ite_eq_left rfl]
     rfl
-  rw [if_neg e]
+  rw [ite_eq_right e]
   apply tendsto_const_nhds.congr'
   filter_upwards [eventually_gt_atTop 0] with Y hY
-  rw [(monitor_derivative hq _ hY x y).deriv,if_neg e]
+  rw [(monitor_derivative hq _ hY x y).deriv,ite_eq_right e]
 
 end
 end Theory.Droplet.Edge

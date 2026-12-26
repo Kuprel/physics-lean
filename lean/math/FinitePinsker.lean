@@ -64,7 +64,7 @@ private theorem scalar {x : ℝ} (hx : 0 ≤ x) :
           (hc.mono (Ici_subset_Ici.mpr zero_le_one)) (f' := slope) ?_ ?_
         · exact fun _ hu => (gap_deriv (zero_lt_one.trans_le (interior_subset hu))).hasDerivWithinAt
         exact fun _ hu => s.ge.trans (increasing (show (1:ℝ) ∈ Ioi 0 by simp)
-          (zero_lt_one.trans_le (interior_subset hu)) (interior_subset hu))
+          (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp (interior_subset hu)))) (mem_Ici.mp (interior_subset hu)))
       exact right (show (1:ℝ) ∈ Ici 1 by simp) h h
   rw [g,gap,sub_nonneg,div_le_iff₀' (by positivity)] at best
   exact best

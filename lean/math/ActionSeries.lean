@@ -170,11 +170,11 @@ theorem tailBound (family_ok : Consistent (family q r)) (symm : symmetric P q r)
   have hs' := hf.sum_add_tsum_compl (s := basis)
   change ‖(∑' w, f w) - ∑ w ∈ basis, f w‖ ≤ (t^5+s^3) * ∑' w, g w
   rw [← hs',add_sub_cancel_left]
-  have hx : Summable (fun w : S => ‖f w.val‖) := (hf.subtype S).norm
+  have hx : Summable (fun w : S => ‖f w.val‖) := (hf.subtype (· ∈ S)).norm
   calc
     _ ≤ ∑' w : S, ‖f w.val‖ := norm_tsum_le_tsum_norm hx
     _ ≤ ∑' w : S, (t^5+s^3) * g w.val :=
-      hx.tsum_le_tsum hb ((hg.subtype S).mul_left _)
+      hx.tsum_le_tsum hb ((hg.subtype (· ∈ S)).mul_left _)
     _ = (t^5+s^3) * ∑' w : S, g w.val := tsum_mul_left
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (hg.tsum_subtype_le g S (fun w => norm_nonneg _)) (by positivity)

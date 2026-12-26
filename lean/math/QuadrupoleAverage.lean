@@ -16,13 +16,13 @@ theorem unit_ray (x : S) : ray x ⬝ᵥ ray x = 1 := by
     (EuclideanSpace.real_norm_sq_eq x.val).symm
 
 theorem along_apply (Q : M) (x : S) : along Q x = value Q (ray x) := by
-  simp only [along,ContinuousMap.sum_apply,ContinuousMap.smul_apply,
-    ContinuousMap.mul_apply,n_apply,smul_eq_mul,value,ray,dotProduct,mulVec,Finset.mul_sum]
+  simp only [along,_root_.sum_apply,_root_.smul_apply,
+    _root_.mul_apply,n_apply,smul_eq_mul,value,ray,dotProduct,mulVec,Finset.mul_sum]
   exact Finset.sum_congr rfl (fun _ _ => Finset.sum_congr rfl (fun _ _ => by ring))
 
 theorem along_avg (Q : M) : average (along Q) = trace Q / 3 := by
   simp only [along,map_sum,map_smul,pair,smul_eq_mul,δ,ite_div,mul_ite,mul_zero,
-    zero_div,Finset.sum_ite_eq,Finset.mem_univ,if_true,trace,diag_apply,Finset.sum_div]
+    zero_div,Finset.sum_ite_eq,Finset.mem_univ,ite_true,trace,diag_apply,Finset.sum_div]
   simp [div_eq_mul_inv]
 
 def pattern (Q : M) : A :=

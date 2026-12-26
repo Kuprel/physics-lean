@@ -94,7 +94,6 @@ theorem read (t : A.Space ⊗[ℝ] B.Space) (e : Module.Dual ℝ A.Space)
     (g : Module.Dual ℝ B.Space) :
     TensorProduct.dualDistrib ℝ _ _ (e ⊗ₜ g) t = g (slice t e) := by
   induction t with
-  | zero => simp [slice]
   | tmul x y => rw [slice_product,TensorProduct.dualDistrib_apply,map_smul,smul_eq_mul]
   | add x y hx hy =>
     rw [map_add,hx,hy]
@@ -105,11 +104,13 @@ theorem dual_limit {t : ℕ → A.Space ⊗[ℝ] B.Space} {w : A.Space ⊗[ℝ] 
       atTop (𝓝 (coords B.Space (slice w e))))
     (L : Module.Dual ℝ (A.Space ⊗[ℝ] B.Space)) :
     Tendsto (fun n => L (t n)) atTop (𝓝 (L w)) := by
-  obtain ⟨v,rfl⟩ := (TensorProduct.dualDistribEquiv ℝ A.Space B.Space).surjective L
+  obtain ⟨v,hv⟩ := (TensorProduct.dualDistribEquiv ℝ A.Space B.Space).surjective L
+  obtain rfl : TensorProduct.dualDistrib ℝ _ _ v = L := by
+    rw [← hv,← LinearEquiv.coe_toLinearMap,TensorProduct.toLinearMap_dualDistribEquiv]
+  clear hv
   change Tendsto (fun n => TensorProduct.dualDistrib ℝ _ _ v (t n))
     atTop (𝓝 (TensorProduct.dualDistrib ℝ _ _ v w))
   induction v with
-  | zero => simp
   | add x y hx hy => simpa only [map_add,LinearMap.add_apply] using hx.add hy
   | tmul e g =>
     simp only [read]

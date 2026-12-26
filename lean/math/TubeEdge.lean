@@ -28,7 +28,7 @@ theorem coords (y : ℝ) (x : Times) :
 
 theorem mem {y : ℝ} (hy : 0 < y) (x : Times) : point y x ∈ tube := by
   rw [coords]
-  change _ < (0:ℝ) ∧ _ < (0:ℝ)
+  change ((x.1:ℂ)-y*I).im < 0 ∧ ((x.2:ℂ)-y*I).im < 0
   simp [hy]
 
 theorem size {y : ℝ} (hy : 0 < y) (x : Times) : ‖point y x‖ ≤ ‖x‖+y := by

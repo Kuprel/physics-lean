@@ -547,7 +547,7 @@ theorem tail_norm (m : ℕ) (x : Register N) : tail m x ≤ ‖x‖ :=
 
 theorem closest (m : ℕ) (x : Register N) :
     ∃ y : Register N, Off 0 m y ∧ ‖x-y‖ = tail m x := by
-  obtain ⟨y,hy,h⟩ := (insideSpace N m).closed_of_finiteDimensional.exists_infDist_eq_dist
+  obtain ⟨y,hy,h⟩ := (insideSpace N m).isClosed_of_finiteDimensional.exists_infDist_eq_dist
     ⟨0,(insideSpace N m).zero_mem⟩ x
   exact ⟨y, hy, by rw [tail_inf,h,dist_eq_norm]⟩
 

@@ -40,11 +40,11 @@ theorem exists_probe {O : Set G} (o : IsOpen O) (c : ∀ z ∈ Subgroup.center G
   obtain ⟨F,hF⟩ := o.isClosed_compl.isCompact.elim_finite_subfamily_closed
     (fun u : G => {h : G | h * u * h⁻¹ = u})
     (fun u => isClosed_eq (by fun_prop) continuous_const) <| by
-    refine Set.eq_empty_iff_forall_notMem.mpr fun h ⟨n,a⟩ => n (c h ?_)
+    refine Set.disjoint_left.mpr fun h n a => n (c h ?_)
     exact Subgroup.mem_center_iff.mpr fun u =>
       (mul_inv_eq_iff_eq_mul.mp (Set.mem_iInter.mp a u)).symm
   refine ⟨F.card,fun i => F.equivFin.symm i,fun h a => by_contra fun n => ?_⟩
-  refine Set.eq_empty_iff_forall_notMem.mp hF h ⟨n,Set.mem_iInter₂.mpr fun u hu => ?_⟩
+  refine Set.disjoint_left.mp hF n (Set.mem_iInter₂.mpr fun u hu => ?_)
   have b := a (F.equivFin ⟨u,hu⟩)
   dsimp only at b
   rwa [Equiv.symm_apply_apply] at b
@@ -186,7 +186,7 @@ theorem exists_covariants [Nonempty I] (ν : Measure G) [IsProbabilityMeasure ν
     fun j h g => congrFun (move h g) j,u,fun zero => ?_⟩
   have zero : gauging (Y u) = 0 := zero
   let t := ∫ h, φ (fun i => h * u i * h⁻¹) ∂ν
-  have t0 : 0 < t := (cφ u).integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 1)
+  have t0 : 0 < t := (cφ u).integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := 1)
     (HasCompactSupport.of_compactSpace _) (fun _ => φ0 _) (by simp [φ1])
   have d : ‖Y u - t • M‖ ≤ t * (ε/2) := by
     rw [← integral_smul_const,← integral_sub (iM u cM) (iM u continuous_const),
@@ -255,10 +255,10 @@ theorem kite_uses {k i : ℕ} (hi : i < k) {x y : Cell → G} (h : ∀ e ∈ kit
 theorem kite_free (u : ℕ → G) : ∃ z : Cell → G, ∀ i, kite i z = u i := by
   let a : ℕ → G := fun n => Nat.rec 1 (fun i b => (u i)⁻¹ * b) n
   let z : Cell → G := fun e => if e.2 = 1 then a (e.1 2).toNat else 1
-  have z2 (v : Axis → ℤ) : z (v,2) = 1 := if_neg axis21
+  have z2 (v : Axis → ℤ) : z (v,2) = 1 := ite_eq_right axis21
   have z1 (i : ℕ) : z (i • unit 2,1) = a i := by
     change (if (1:Axis) = 1 then a ((i • unit 2 : Axis → ℤ) 2).toNat else 1) = a i
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp [unit]
   have p (i : ℕ) : path 2 0 i z = 1 := by
     induction i with
@@ -314,7 +314,7 @@ theorem exists_cover [Nonempty I] (ν : Measure G) [IsProbabilityMeasure ν] [ν
     exact gY j (h 0) _
   obtain ⟨z,hz⟩ := kite_free fun i => if h : i < k then g ⟨i,h⟩ else 1
   refine ⟨z,?_⟩
-  have e : (fun i : Fin k => kite i z) = g := funext fun i => by rw [hz,dif_pos i.2]
+  have e : (fun i : Fin k => kite i z) = g := funext fun i => by rw [hz,dite_eq_left i.2]
   simpa only [e] using live
 
 end

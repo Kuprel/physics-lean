@@ -44,7 +44,7 @@ theorem outside_mean (b : Uses Sᶜ D) {f : C(I → G,ℝ)} (u : Uses S f) :
 
 theorem outside_variance (b : Uses Sᶜ D) {f : C(I → G,ℝ)} (u : Uses S f) :
     (covariance μ D p).pair f f = haarVariance μ f := by
-  have a : Uses S (f*f) := fun x y h => by simp only [ContinuousMap.mul_apply,u _ _ h]
+  have a : Uses S (f*f) := fun x y h => by simp only [mul_apply,u _ _ h]
   change mean μ D (f*f) - mean μ D f * mean μ D f = _
   rw [outside_mean μ p b a,outside_mean μ p b u]
   rfl

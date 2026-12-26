@@ -123,9 +123,9 @@ theorem record_distribution (ρ : Matrix N N ℂ) :
   rw [diagonal_apply]
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact h.branch_trace ρ i
-  rw [if_neg hij]
+  rw [ite_eq_right hij]
   have eq : ptraceA (record P ρ) i j = (P i * ρ * (P j)ᴴ).trace := by
     simp only [ptraceA_apply, record, writer, Matrix.trace, diag_apply, Matrix.mul_apply,
       conjTranspose_apply, Matrix.of_apply]
@@ -161,8 +161,8 @@ theorem repeatable {ρ : Matrix N N ℂ} (hp : ρ.PosSemidef) (i : I)
   · intro j
     by_cases hj : i = j
     · subst j
-      rw [hr, ht, if_pos rfl]
-    rw [if_neg hj, ← hr, Matrix.mul_assoc, h.orthogonal i j hj, Matrix.mul_zero, trace_zero]
+      rw [hr, ht, ite_eq_left rfl]
+    rw [ite_eq_right hj, ← hr, Matrix.mul_assoc, h.orthogonal i j hj, Matrix.mul_zero, trace_zero]
   · rw [h.luders_rule, hr, ht, hl, hr, inv_one, one_smul]
 
 end Projective
@@ -185,7 +185,7 @@ private theorem rank_pos_of_trace_one (E : Matrix (Fin 2) (Fin 2) ℂ) (ht : E.t
     0 < E.rank := by
   by_contra! hz
   have h0 := Nat.eq_zero_of_le_zero hz
-  rw [Matrix.rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
+  rw [← Matrix.finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h0
   have he : E = 0 := by
     apply Matrix.ext_of_mulVec_single
     intro i

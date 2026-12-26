@@ -28,7 +28,7 @@ theorem recognize {V : Unitary G H} (cyc : Cyclic V) (D : G →* Module.End ℂ 
       change (V g * V (g⁻¹*h)) x = _
       rw [← map_mul,mul_inv_cancel_left]
     have b : D g (D (g⁻¹*h) y) = D h y := by
-      rw [← Module.End.mul_apply,← map_mul,mul_inv_cancel_left]
+      rw [← mul_apply_eq_comp,← map_mul,mul_inv_cancel_left]
     rw [← a,← b,(V g).inner_map_map,coeff]
     exact ((W g).inner_map_map y (D (g⁻¹*h) y)).symm
   obtain ⟨F,law⟩ := extension _ _ (cyc x nx) gram
@@ -39,7 +39,7 @@ theorem recognize {V : Unitary G H} (cyc : Cyclic V) (D : G →* Module.End ℂ 
     (B := (W g).comp F) ?_ z
   intro h
   change F ((V g * V h) x) = D g (F (V h x))
-  rw [← map_mul,law,law,map_mul,Module.End.mul_apply]
+  rw [← map_mul,law,law,map_mul,mul_apply_eq_comp]
 
 omit [CompleteSpace K] in
 theorem total_of_cyclic {m : ℝ} {p : Shell m} {D : Little p →* Module.End ℂ K}

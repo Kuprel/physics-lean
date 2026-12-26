@@ -19,11 +19,11 @@ def place (i : Fin m) (U : BitMat) : Register m :=
 theorem place_apply (i : Fin m) (U : BitMat) (x y : Bits m) :
     place i U x y = U (x i) (y i) * ∏ k ∈ Finset.univ.erase i,
       (1 : BitMat) (x k) (y k) := by
-  rw [place,piKron_apply,← Finset.mul_prod_erase _ _ (Finset.mem_univ i),if_pos rfl]
+  rw [place,piKron_apply,← Finset.mul_prod_erase _ _ (Finset.mem_univ i),ite_eq_left rfl]
   congr 1
   apply Finset.prod_congr rfl
   intro k hk
-  rw [if_neg (Finset.mem_erase.mp hk).1]
+  rw [ite_eq_right (Finset.mem_erase.mp hk).1]
 
 theorem place_one (i : Fin m) : place i 1 = 1 := by
   simp only [place,ite_self,piKron_one]
@@ -93,7 +93,7 @@ theorem toggle_twice (h : i ≠ j) (x : Bits m) : toggle i j (toggle i j x) = x 
   funext k
   by_cases e : k = j
   · subst k
-    simp only [toggle,ite_true,if_neg h,add_assoc]
+    simp only [toggle,ite_true,ite_eq_right h,add_assoc]
     have d : x i + x i = 0 := by generalize x i = a; fin_cases a <;> decide
     rw [d,add_zero]
   simp [toggle,e]
@@ -131,7 +131,7 @@ theorem place_z (i : Fin m) :
       fin_cases a <;> fin_cases b <;> simp_all [σz]
     rw [a,zero_mul]
   rw [Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨h,Finset.mem_univ _⟩)
-    (by rw [Matrix.one_apply,if_neg hk]),mul_zero]
+    (by rw [Matrix.one_apply,ite_eq_right hk]),mul_zero]
 
 /-- Conjugation pulls a Z on the target back to the two-site parity. -/
 theorem cnot_z (h : i ≠ j) :

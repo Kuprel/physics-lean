@@ -14,7 +14,7 @@ open UnitarySchur CompactMoments
 noncomputable section
 
 def mode (n : ℤ) : C(Circle,ℂ) :=
-  ⟨fun z => (↑(z^n):ℂ),continuous_subtype_val.comp (continuous_id.zpow n)⟩
+  ⟨fun z => (↑(z^n):ℂ),continuous_subtypeVal.comp (continuous_id.zpow n)⟩
 
 theorem mode_apply (n : ℤ) (z : Circle) : mode n z = (z:ℂ)^n := Circle.coe_zpow _ _
 
@@ -33,7 +33,7 @@ theorem harmonic (f : C(Circle,ℂ)) (h : f 1 ≠ 0) :
     refine ⟨k+j,1,?_⟩
     rw [one_smul]
     ext1 z
-    simp only [ContinuousMap.mul_apply,mode_apply,zpow_add₀ (Circle.coe_ne_zero z)]
+    simp only [mul_apply,mode_apply,zpow_add₀ (Circle.coe_ne_zero z)]
   refine CompactMoments.detect σ mode ⟨0,by ext1; simp [mode_apply]⟩ ?_ f 1 h
   intro x y ne
   have e : star (mode 1) = mode (-1) := by

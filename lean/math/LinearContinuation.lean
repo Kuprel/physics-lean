@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Linear evolution along a finite interval
@@ -24,11 +25,11 @@ theorem join {f : ℝ → E → E} {y z : ℝ → E} {a b c : ℝ}
     (h : z b = y b) :
     ∃ u, u a = y a ∧ Solves f u a c := by
   let u := fun t => if t ≤ b then y t else z t
-  have left (t : ℝ) (ht : t ≤ b) : u t = y t := if_pos ht
+  have left (t : ℝ) (ht : t ≤ b) : u t = y t := ite_eq_left ht
   have right (t : ℝ) (ht : b ≤ t) : u t = z t := by
     rcases ht.eq_or_lt with rfl | hlt
     · exact (left _ le_rfl).trans h.symm
-    · exact if_neg hlt.not_ge
+    · exact ite_eq_right hlt.not_ge
   refine ⟨u, left a hab, ?_⟩
   intro t ht
   rcases lt_trichotomy t b with h₁ | rfl | h₂
@@ -74,7 +75,7 @@ theorem uniform_step (A : ℝ → E →L[ℝ] E) (hc : Continuous A) (K : ℝ≥
   have h : IsPicardLindelof (fun t => A t) t₀ x ‖x‖₊ 0 (2 * K * ‖x‖₊) K := by
     constructor
     · intro t _
-      exact ((A t).lipschitz.weaken (by exact_mod_cast hk t)).lipschitzOnWith
+      exact ((A t).lipschitzWith.weaken (by exact_mod_cast hk t)).lipschitzOnWith
     · intro y _
       exact (hc.clm_apply continuous_const).continuousOn
     · intro t _ y hy

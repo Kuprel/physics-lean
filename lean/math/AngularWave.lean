@@ -37,7 +37,7 @@ theorem commute (hf : ContDiff ℝ ∞ f) (u v : Event) :
     dir u (dir v f) = dir v (dir u f) := by
   funext x
   rw [dir_dir hf,dir_dir hf]
-  exact (hf.contDiffAt.isSymmSndFDerivAt (by simp; exact WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))).eq _ _
+  exact (hf.contDiffAt.isSymmSndFDerivAt (by simp)).eq _ _
 
 theorem cone_smooth (x : Event) (r : ℝ) : ContDiff ℝ ∞ (onCone x r) :=
   by unfold onCone; have h := smooth_shift; fun_prop

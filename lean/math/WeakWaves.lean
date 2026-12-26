@@ -26,12 +26,12 @@ theorem preserving (μ : Measure (Shell m)) : MeasurePreserving freq μ (μ.map 
 include h in
 theorem on_shell_L2 (φ : 𝓢(E, ℂ)) : MemLp (fun q => φ (freq q)) 2 μ := by
   let _ := growth h
-  exact (φ.memLp 2 (μ.map freq)).comp_measurePreserving (preserving μ)
+  exact (φ.memLp 2 two_ne_zero (μ.map freq)).comp_measurePreserving (preserving μ)
 
 include h in
 theorem pair_integrable (a : Lp V 2 μ) (φ : 𝓢(E, ℂ)) :
     Integrable (fun q => φ (freq q) • a q) μ :=
-  memLp_one_iff_integrable.mp ((Lp.memLp a).smul (on_shell_L2 h φ))
+  memLp_one_iff_integrable.mp ((on_shell_L2 h φ).smul (Lp.memLp a))
 
 def restrict (h : Integrable weight μ) : 𝓢(E, ℂ) →L[ℂ] Lp ℂ 2 μ :=
   letI := growth h
@@ -42,7 +42,7 @@ theorem restriction (φ : 𝓢(E, ℂ)) :
     ⇑(restrict h φ) =ᵐ[μ] (fun q => φ (freq q)) := by
   let _ := growth h
   exact (Lp.coeFn_compMeasurePreserving (φ.toLp 2 (μ.map freq)) (preserving μ)).trans
-    ((preserving μ).quasiMeasurePreserving.ae_eq (φ.coeFn_toLp 2 (μ.map freq)))
+    ((preserving μ).quasiMeasurePreserving.ae_eq_comp (φ.coeFn_toLp two_ne_zero (μ.map freq)))
 
 variable [CompleteSpace V]
 

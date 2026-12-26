@@ -51,10 +51,10 @@ theorem fold_join (a b : Cell → G) : fold (join a b) = join b a := by
   simp only [fold,join,opp_opp]
   split_ifs <;> first | rfl | omega
 
-theorem join_up (a b : Cell → G) {e : Cell} (h : 1 ≤ e.1 0) : join a b e = a e := if_pos h
+theorem join_up (a b : Cell → G) {e : Cell} (h : 1 ≤ e.1 0) : join a b e = a e := ite_eq_left h
 
 theorem join_down (a b : Cell → G) {e : Cell} (h : e.1 0 ≤ 0) : join a b e = b (opp e) :=
-  if_neg (by omega)
+  ite_eq_right (by omega)
 
 variable [TopologicalSpace G]
 
@@ -130,13 +130,13 @@ theorem seam_time (hL : L = 2*H) (x y : Link L → G) {v : Axis → ℤ} (h0 : 0
   rw [u] at b
   rw [seam_apply,glue_time]
   change _ = x (wrapSite L v,0)
-  rw [pull,pull,if_neg (show ¬ height (wrapSite L (v + unit 0)) = 0 by omega)]
+  rw [pull,pull,ite_eq_right (show ¬ height (wrapSite L (v + unit 0)) = 0 by omega)]
   by_cases z : v 0 = 0
   · have s0 : height (wrapSite L v) = 0 := by omega
     have f : back (wrapSite L v) = wrapSite L v := fixed_site hL _ (Or.inl s0) apart
-    rw [if_pos s0,if_pos s0,midway_time,f]
+    rw [ite_eq_left s0,ite_eq_left s0,midway_time,f]
     group
-  rw [if_neg (by omega),if_neg (by omega),if_pos (by omega)]
+  rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_left (by omega)]
   group
 
 theorem seam_space (hL : L = 2*H) (x y : Link L → G) {v : Axis → ℤ} {i : Axis} (hi : i ≠ 0)
@@ -144,9 +144,9 @@ theorem seam_space (hL : L = 2*H) (x y : Link L → G) {v : Axis → ℤ} {i : A
   have a := height_up (L := L) (v := v) (by omega) (by omega)
   have u := time_unit hi v
   have b := height_up (L := L) (v := v + unit i) (by omega) (by omega)
-  have p : pull y (wrapSite L v) = 1 := if_neg (by omega)
-  have q : pull y (wrapSite L (v + unit i)) = 1 := if_neg (by omega)
-  rw [seam_apply,glue_space _ _ _ _ hi,p,q,if_pos (by omega)]
+  have p : pull y (wrapSite L v) = 1 := ite_eq_right (by omega)
+  have q : pull y (wrapSite L (v + unit i)) = 1 := ite_eq_right (by omega)
+  rw [seam_apply,glue_space _ _ _ _ hi,p,q,ite_eq_left (by omega)]
   change _ = x (wrapSite L v,i)
   group
 
@@ -159,7 +159,7 @@ theorem seam_low (hL : L = 2*H) (hH : 1 ≤ H) (x y : Link L → G) {v : Axis �
       omega
     have := height_up (L := L) (v := v) (by omega) (by omega)
     omega
-  rw [seam_apply,glue_space _ _ _ _ hi,if_neg a,midway_space _ _ hi,opp_wrap]
+  rw [seam_apply,glue_space _ _ _ _ hi,ite_eq_right a,midway_space _ _ hi,opp_wrap]
   rfl
 
 theorem seam_low_time (hL : L = 2*H) (x y : Link L → G) {v : Axis → ℤ}
@@ -167,8 +167,8 @@ theorem seam_low_time (hL : L = 2*H) (x y : Link L → G) {v : Axis → ℤ}
       (unroll L y (Function.update v 0 (-(v 0)),0))⁻¹ *
         (pull y (wrapSite L (v + unit 0)))⁻¹ := by
   have a := height_down (L := L) h1 (by omega)
-  rw [seam_apply,glue_time,if_neg (by omega),if_neg (by omega),if_neg (by omega),midway_time,
-    back_wrap,pull,if_neg (by omega),one_mul]
+  rw [seam_apply,glue_time,ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega),midway_time,
+    back_wrap,pull,ite_eq_right (by omega),one_mul]
   rfl
 
 theorem line_low (hL : L = 2*H) (x y : Link L → G) (n : ℕ) : ∀ v : Axis → ℤ, v 0 = -(n:ℤ) →
@@ -184,7 +184,7 @@ theorem line_low (hL : L = 2*H) (x y : Link L → G) (n : ℕ) : ∀ v : Axis �
       by_cases h : k = 0
       · subst h; simp [unit,v0]
       simp [unit,h]
-    rw [e,line_step,line_zero _ v0,line_zero _ v0,pull,if_pos (by omega)]
+    rw [e,line_step,line_zero _ v0,line_zero _ v0,pull,ite_eq_left (by omega)]
     rfl
   | succ n ih =>
     intro v hv hn
@@ -205,7 +205,7 @@ theorem line_low (hL : L = 2*H) (x y : Link L → G) (n : ℕ) : ∀ v : Axis �
       · subst h; simp [unit]; ring
       simp [unit,h]
     rw [e] at k
-    rw [e',line_step,← k,pull,if_neg (by omega)]
+    rw [e',line_step,← k,pull,ite_eq_right (by omega)]
     group
 
 /-- **The axial configuration of two halves.** -/
@@ -274,7 +274,7 @@ theorem glue_kickoff (hL : L = 2*H) (k : Site L → G) (x y : Link L → G) :
   have off (z : Link L → G) {e : Link L} (h : ¬ (e.2 = 0 ∧ height e.1 = 0)) :
       kickoff k z e = z e := by
     unfold kickoff
-    rw [if_neg h,one_mul]
+    rw [ite_eq_right h,one_mul]
   funext ⟨s,i⟩
   by_cases hi : i = 0
   · subst hi
@@ -282,11 +282,11 @@ theorem glue_kickoff (hL : L = 2*H) (k : Site L → G) (x y : Link L → G) :
     rw [glue_time,glue_time,midway_time,midway_time]
     by_cases z : height s = 0
     · have f : back s = s := fixed_site hL s (Or.inl z) apart
-      rw [if_pos z,if_pos z,f]
-      simp only [kickoff,z,and_self,if_true]
+      rw [ite_eq_left z,ite_eq_left z,f]
+      simp only [kickoff,z,and_self,ite_true]
       group
     have hl := height_lt s
-    rw [if_neg z] at hb
+    rw [ite_eq_right z] at hb
     rw [off x (fun q => z q.2),off y (e := (back s,0)) (fun q => by
       have : height (back s) = 0 := q.2
       omega)]

@@ -189,7 +189,7 @@ omit [DecidableEq I] [DecidableEq J] in
 theorem born_expand (ρ : Matrix (I × J) (I × J) ℂ) (x : Setting I) (y : Setting J) :
     born ρ x y = ∑ i : I × J, ∑ j : I × J,
       ρ i j * (raw x j.1 i.1 * raw y j.2 i.2) := by
-  simp [born,trace,diag_apply,mul_apply,kroneckerMap_apply]
+  simp [born,trace,diag_apply,Matrix.mul_apply,kroneckerMap_apply]
 
 theorem born_avg (ρ : Matrix (I × J) (I × J) ℂ) :
     (𝔼 x, 𝔼 y, born ρ x y) = 4 * ρ.trace := by

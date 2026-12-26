@@ -27,7 +27,7 @@ def sector (M : Type*) (ε : ℂ) : Submodule ℂ (Full M) where
   zero_mem' := by intro p a b q; simp
   add_mem' {x y} hx hy := by
     intro p a b q
-    simp only [lp.coeFn_add, Pi.add_apply, hx p a b q, hy p a b q, mul_add]
+    simp only [FunLike.coe_add, Pi.add_apply, hx p a b q, hy p a b q, mul_add]
   smul_mem' c x hx := by
     intro p a b q
     change c * x (p ++ a :: b :: q) = _ * (c * _)
@@ -129,8 +129,8 @@ theorem raw_inner [DecidableEq J] (i j : J) :
   rw [coefficient D i _ (belongs D j), amplitude]
   by_cases h : i = j
   · subst j
-    rw [if_pos ((mem D).mpr (List.Perm.refl _)), D.unit, mul_one, if_pos rfl]
-  · rw [if_neg (fun h' => h (D.unique i j ((mem D).mp h'))), mul_zero, mul_zero, if_neg h]
+    rw [ite_eq_left ((mem D).mpr (List.Perm.refl _)), D.unit, mul_one, ite_eq_left rfl]
+  · rw [ite_eq_right (fun h' => h (D.unique i j ((mem D).mp h'))), mul_zero, mul_zero, ite_eq_right h]
 
 def scale (i : J) : ℂ := ↑(Real.sqrt (orbit D i).card)
 
@@ -154,7 +154,7 @@ theorem orthonormal : Orthonormal ℂ (vector D) := by
     show starRingEnd ℂ (scale D i) = scale D i from conj_ofReal _]
   by_cases h : i = j
   · subst j
-    rw [if_pos rfl, if_pos rfl, ← scale_sq, sq, ← mul_assoc, ← mul_inv,
+    rw [ite_eq_left rfl, ite_eq_left rfl, ← scale_sq, sq, ← mul_assoc, ← mul_inv,
       inv_mul_cancel₀ (mul_ne_zero (scale_ne D i) (scale_ne D i))]
   · simp [h]
 

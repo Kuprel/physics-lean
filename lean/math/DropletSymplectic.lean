@@ -62,7 +62,7 @@ theorem planes (hq : 0 < q) (hp : 0 < p) (η x y u v : ℝ) :
   rw [form,wave_pair hq hp,wave_pair hp hq]
   by_cases e : q = p
   · subst p
-    simp only [if_true]
+    simp only [ite_true]
     have := Real.pi_ne_zero
     by_cases z : η = 0
     · simp [z]
@@ -72,11 +72,11 @@ theorem planes (hq : 0 < q) (hp : 0 < p) (η x y u v : ℝ) :
 
 theorem orthogonal_modes (hq : 0 < q) (hp : 0 < p) (d : q ≠ p) (η x y u v : ℝ) :
     form η (wave q x y) (wave p u v) = 0 := by
-  rw [planes hq hp,if_neg d]
+  rw [planes hq hp,ite_eq_right d]
 
 theorem on_plane (hn : 0 < N) (hq : 0 < q) (x y u v : ℝ) :
     form (planck N) (wave q x y) (wave q u v) = (N:ℝ)/q * (y*u-x*v) := by
-  rw [planes hq hq,if_pos rfl,planck]
+  rw [planes hq hq,ite_eq_left rfl,planck]
   field_simp
 
 def poisson (N q : ℕ) : ℝ :=

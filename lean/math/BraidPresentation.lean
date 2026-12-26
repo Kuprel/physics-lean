@@ -27,7 +27,7 @@ theorem same_row (a : Rank n) : forget (row a) = forget (row 1) :=
 
 /-- Forget labels at the ends of a path between two horizontal rows. -/
 def loop (p : Paths (row a) (row b)) : Loops n :=
-  (p.map ⟨forget, covering.continuous⟩).cast (same_row a).symm (same_row b).symm
+  .fromPath ((p.map ⟨forget, covering.continuous⟩).cast (same_row a).symm (same_row b).symm)
 
 theorem loop_trans (p : Paths (row a) (row b)) (q : Paths (row b) (row c)) :
     loop (p.trans q) = loop q * loop p := by
@@ -36,6 +36,7 @@ theorem loop_trans (p : Paths (row a) (row b)) (q : Paths (row b) (row c)) :
     induction q using Path.Homotopic.Quotient.ind with
     | mk q =>
       rw [FundamentalGroup.mul_def]
+      refine congrArg FundamentalGroup.fromPath ?_
       simp only [loop, ← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_map,
         ← Path.Homotopic.Quotient.mk_cast, Path.map_trans]
       apply congrArg mk
@@ -57,7 +58,7 @@ theorem move_relabel (a b s : Rank n) : move (a * s⁻¹) (b * s⁻¹) = move a 
   unfold move
   rw [(positive_in _ _).unique hp]
   simp only [loop, ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast]
-  apply congrArg mk
+  refine congrArg (fun p => FundamentalGroup.fromPath (mk p)) ?_
   apply Path.ext
   funext t
   exact covering.map_smul s

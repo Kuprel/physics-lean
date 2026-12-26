@@ -24,11 +24,11 @@ theorem Model.mixed_bound {C : ℝ} (d : ∀ s, size (J.legs s) (J.amplitude s) 
   induction q with
   | nil =>
     intro k p
-    rw [chain,Module.End.one_apply,List.length_nil,pow_zero,mul_one]
+    rw [chain,one_apply_eq_self,List.length_nil,pow_zero,mul_one]
     exact base m.realizes m.contraction p
   | cons s q ih =>
     intro k p
-    rw [chain,Module.End.mul_apply,Model.test,LinearMap.smul_apply,
+    rw [chain,mul_apply_eq_comp,Model.test,LinearMap.smul_apply,
       lifted _ _ m.total m.realizes,map_smul,norm_smul,Complex.norm_I,one_mul,
       List.length_cons,pow_succ]
     refine (one_step (J.legs s) (J.amplitude s) ih (pow_nonneg a _) m.contraction p).trans ?_

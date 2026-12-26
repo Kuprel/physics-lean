@@ -77,7 +77,7 @@ theorem joint (e : ℝ) (hm : 0 < m) : Continuous (F₂ e m) := by
   refine continuous_const.mul (continuous_of_dominated (meas m) (bound hm)
     (integrable_const (1:ℝ)) ?_)
   filter_upwards [inside] with z hz
-  exact Continuous.div (by fun_prop) (by unfold delta; fun_prop)
+  exact Continuous.div₀ (by fun_prop) (by unfold delta; fun_prop)
     (fun q => (pos hm q.1 q.2 hz.2 hz.1).ne')
 
 theorem at_zero (e : ℝ) (hm : 0 < m) : F₂ e m (0,0) = alpha e/(2*π) := by

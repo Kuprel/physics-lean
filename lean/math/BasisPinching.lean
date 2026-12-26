@@ -24,7 +24,7 @@ def overlap (i j : A) := Complex.normSq (star (col X i) ⬝ᵥ col Z j)
 theorem orthogonal (i j : A) :
     star (col X i) ⬝ᵥ col X j = if i = j then 1 else 0 := by
   have h : X.valᴴ * X.val = 1 := Unitary.coe_star_mul_self X
-  simpa [dotProduct,col,Matrix.mul_apply,one_apply] using congrArg (fun T => T i j) h
+  simpa [dotProduct,col,Matrix.mul_apply,Matrix.one_apply] using congrArg (fun T => T i j) h
 
 theorem complete : ∑ i, atom X i = 1 := by
   have h : X.val * X.valᴴ = 1 := Unitary.coe_mul_star_self X
@@ -34,12 +34,12 @@ theorem complete : ∑ i, atom X i = 1 := by
 
 theorem projective : Projective (atom X) where
   hermitian i := ketbra_conjTranspose _ _
-  idem i := by rw [atom,ketbra_mul_ketbra,orthogonal,if_pos rfl,one_smul]
-  orthogonal i j h := by rw [atom,atom,ketbra_mul_ketbra,orthogonal,if_neg h,zero_smul]
+  idem i := by rw [atom,ketbra_mul_ketbra,orthogonal,ite_eq_left rfl,one_smul]
+  orthogonal i j h := by rw [atom,atom,ketbra_mul_ketbra,orthogonal,ite_eq_right h,zero_smul]
   complete := complete X
 
 theorem tr_atom (i : A) : (atom X i).trace = 1 := by
-  rw [atom,ketbra_trace,orthogonal,if_pos rfl]
+  rw [atom,ketbra_trace,orthogonal,ite_eq_left rfl]
 
 theorem sandwich (i j : A) :
     atom Z j * atom X i * atom Z j = overlap X Z i j • atom Z j := by

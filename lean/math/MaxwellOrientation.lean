@@ -93,9 +93,9 @@ theorem orientation_local {φ : Transition} {p : Event}
       (s.comp continuousAt_snd)
   rcases lt_or_gt_of_ne hn with l|l
   · filter_upwards [c.eventually_lt continuousAt_const l] with q hq
-    simp only [orientation,if_neg (not_lt.mpr hq.le),if_neg (not_lt.mpr l.le)]
+    simp only [orientation,ite_eq_right (not_lt.mpr hq.le),ite_eq_right (not_lt.mpr l.le)]
   filter_upwards [continuousAt_const.eventually_lt c l] with q hq
-  simp only [orientation,if_pos hq,if_pos l]
+  simp only [orientation,ite_eq_left hq,ite_eq_left l]
 
 
 end

@@ -21,6 +21,8 @@ def coord (i : Fin 3) : Space →L[ℝ] ℝ := ContinuousLinearMap.proj i
 def area (i j : Fin 3) : Space →L[ℝ] Space →L[ℝ] ℝ :=
   (coord i).smulRight (coord j) - (coord j).smulRight (coord i)
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 def triple : Space →L[ℝ] Space →L[ℝ] Space →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap {
     toFun := fun x => x 0 • area 1 2 + x 1 • area 2 0 + x 2 • area 0 1

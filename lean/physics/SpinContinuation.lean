@@ -40,7 +40,7 @@ theorem continuation {n : ℕ} {W : ℂ → ℂ} (h : Orbit n W) :
   refine ⟨eq hm, ?_⟩
   rw [eq he]
   dsimp only
-  rw [Complex.exp_nat_mul, endPoint, Complex.exp_neg, Complex.exp_pi_mul_I]
+  rw [Complex.exp_natCast_mul, endPoint, Complex.exp_neg, Complex.exp_pi_mul_I]
   simp
 
 /-- The exchange sign at spacelike separation is fixed by positivity of the sum

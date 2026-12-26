@@ -54,12 +54,12 @@ theorem weight_formula (hk : 0 ≤ k) (hl : 0 ≤ l) (h : X ∈ region k l) :
   have hu : 2*(k*uCoord k l r X.val) = weight k l r X.val - weight (-k) l r X.val := by
     by_cases e : k = 0
     · simp [e]
-    rw [uCoord,if_neg e]
+    rw [uCoord,ite_eq_right e]
     field_simp
   have hv : 2*(l*vCoord k l r X.val) = weight k l r X.val - weight k (-l) r X.val := by
     by_cases e : l = 0
     · simp [e]
-    rw [vCoord,if_neg e]
+    rw [vCoord,ite_eq_right e]
     field_simp
   have hz := weight_identity hk hl h
   dsimp only [r] at *
@@ -83,18 +83,18 @@ theorem uniqueness (hk : 0 ≤ k) (hl : 0 ≤ l) (h : X ∈ region k l) (g : Y �
   have e := from_weight h.2.1 g.2.1 w
   refine frame_unique k l h.2.1 e ?_ ?_
   · by_cases a : k = 0
-    · simp only [uCoord,if_pos a,e,sub_left_inj] at eu
-      exact (div_left_inj' g.2.1.ne').mp eu
-    · simp only [uCoord,if_neg a,w,div_left_inj' (show 2*k ≠ 0 by positivity),
+    · simp only [uCoord,ite_eq_left a,e,sub_left_inj] at eu
+      exact (div_left_inj₀ g.2.1.ne').mp eu
+    · simp only [uCoord,ite_eq_right a,w,div_left_inj₀ (show 2*k ≠ 0 by positivity),
         sub_right_inj] at eu
       have d := from_weight h.2.2.1 g.2.2.1 eu
       apply mul_left_cancel₀ a
       unfold beam at e d
       linarith
   · by_cases a : l = 0
-    · simp only [vCoord,if_pos a,e,sub_left_inj] at ev
-      exact (div_left_inj' g.2.1.ne').mp ev
-    · simp only [vCoord,if_neg a,w,div_left_inj' (show 2*l ≠ 0 by positivity),
+    · simp only [vCoord,ite_eq_left a,e,sub_left_inj] at ev
+      exact (div_left_inj₀ g.2.1.ne').mp ev
+    · simp only [vCoord,ite_eq_right a,w,div_left_inj₀ (show 2*l ≠ 0 by positivity),
         sub_right_inj] at ev
       have d := from_weight h.2.2.2 g.2.2.2 ev
       apply mul_left_cancel₀ a

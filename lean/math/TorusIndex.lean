@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Counting chiral zero modes with magnetic gluing
@@ -62,7 +63,6 @@ theorem differential (k : ℤ) (x : ℝ) :
     unfold gaussian
     convert (((((hasDerivAt_id' x).const_mul (N:ℝ)).const_sub (k:ℝ)).pow 2).const_mul
       (-(A/(2*N)))).exp using 1
-    · rfl
     simp only [Pi.pow_apply]
     have hn' : (N : ℝ) ≠ 0 := by positivity
     field_simp

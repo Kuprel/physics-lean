@@ -40,7 +40,7 @@ theorem no_isometry {R : Type} [Fintype R] (hd : 2 ≤ d) (V : Matrix R (Fin d) 
     have hz' : X.diag = 0 := by
       funext k
       simp only [diag_apply, X, single_apply, Pi.zero_apply]
-      exact if_neg fun h => hij (h.1.trans h.2.symm)
+      exact ite_eq_right fun h => hij (h.1.trans h.2.symm)
     simp [dephase, hz']
   have hx := congrArg (fun Y : Matrix R R ℂ => Wᴴ * Y * W) (h X)
   change Wᴴ * (V * dephase X * Vᴴ) * W = Wᴴ * (W * X * Wᴴ) * W at hx

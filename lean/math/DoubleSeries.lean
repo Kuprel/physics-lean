@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Formal power series in two variables and their sums
@@ -25,11 +26,11 @@ def T : Formal := PowerSeries.X
 def Y : Formal := PowerSeries.C PowerSeries.X
 
 /-- The formal derivative in `t`. -/
-def dt (U : Formal) : Formal := PowerSeries.derivative (PowerSeries ℝ) U
+def dt (U : Formal) : Formal := PowerSeries.derivative (R := (PowerSeries ℝ)) U
 
 /-- The formal derivative in `y`, taken in each coefficient of `tᵐ`. -/
 def dy (U : Formal) : Formal :=
-  PowerSeries.mk fun m => PowerSeries.derivative ℝ (PowerSeries.coeff m U)
+  PowerSeries.mk fun m => PowerSeries.derivative (R := ℝ) (PowerSeries.coeff m U)
 
 /-- The sum of the series at the point `(t, y)`. It is zero if the terms are not summable. -/
 def eval (U : Formal) (z : ℝ × ℝ) : ℝ :=

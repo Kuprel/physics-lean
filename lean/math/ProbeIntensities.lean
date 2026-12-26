@@ -22,6 +22,7 @@ theorem shift (A : ArrayProbe) (l : List Kind) (u : ℝ) (n : ℕ) (c : ℂ) :
     intensity (A.detector n) (charge A l u n) (A.offset n) c =
       ‖baseline A l u n + c * ∑ i, charge A l u n i‖^2 := by
   rw [intensity,shifted,baseline]
+  dsimp only
   congr 2
   abel
 

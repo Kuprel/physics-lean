@@ -53,10 +53,10 @@ theorem splice_cont (a : ℕ) : Continuous (splice (X := X) (l := l) a) := by
   · apply continuous_pi
     intro k
     by_cases b : k.val < a <;> by_cases e : k.val = a <;>
-      simp only [b,e,lt_self_iff_false,if_true,if_false] <;> fun_prop
+      simp only [b,e,lt_self_iff_false,ite_true,ite_false] <;> fun_prop
   · apply continuous_pi
     intro k
-    by_cases b : k.val < a <;> simp only [b,if_true,if_false] <;> fun_prop
+    by_cases b : k.val < a <;> simp only [b,ite_true,ite_false] <;> fun_prop
 
 theorem splice_onto {a : ℕ} (h : a < l.val) :
     Function.Surjective (splice (X := X) (l := l) a) := by
@@ -115,7 +115,7 @@ theorem average_sub (w v : Weight X l) :
     average μ (w-v) = average μ w - average μ v := by
   apply ContinuousMap.ext
   intro p
-  simp only [average_apply,ContinuousMap.sub_apply]
+  simp only [average_apply,sub_apply]
   exact integral_sub (WilsonGluing.compact_int (show Continuous (fun z => w (p,z)) by fun_prop))
     (WilsonGluing.compact_int (show Continuous (fun z => v (p,z)) by fun_prop))
 
@@ -153,10 +153,10 @@ theorem pinned_cont (a : ℕ) :
   · apply continuous_pi
     intro k
     by_cases d : k.val = 0
-    · simp only [pinned,fixEnds,if_pos d]; fun_prop
+    · simp only [pinned,fixEnds,ite_eq_left d]; fun_prop
     by_cases b : k.val = a
-    · simp only [pinned,fixEnds,if_neg d,if_pos b]; fun_prop
-    simp only [pinned,fixEnds,if_neg d,if_neg b]
+    · simp only [pinned,fixEnds,ite_eq_right d,ite_eq_left b]; fun_prop
+    simp only [pinned,fixEnds,ite_eq_right d,ite_eq_right b]
     fun_prop
   exact continuous_snd.comp continuous_snd
 
@@ -166,7 +166,7 @@ theorem first_space (h : a+b < l.val) (t : 0 < b) (x y z : X) (p q : Rows X l)
     (e : k ≤ a) :
     (pinned (a+b) x y (splice a (z,p,q))).1 (index l k) = (pinned a x z p).1 (index l k) := by
   have u : k ≠ a+b := by omega
-  simp only [pinned,fixEnds,splice,index_eq (show k < l.val by omega),if_neg u]
+  simp only [pinned,fixEnds,splice,index_eq (show k < l.val by omega),ite_eq_right u]
   split_ifs <;> first | omega | rfl
 
 theorem second_space (h : a+b < l.val) (t : 0 < a) (u : 0 < b) (x y z : X) (p q : Rows X l)
@@ -178,11 +178,11 @@ theorem second_space (h : a+b < l.val) (t : 0 < a) (u : 0 < b) (x y z : X) (p q 
 
 theorem first_link (h : a+b < l.val) (z : X) (p q : Rows X l) (e : k < a) :
     (splice a (z,p,q)).2 (index l k) = p.2 (index l k) := by
-  simp only [splice,index_eq (show k < l.val by omega),if_pos e]
+  simp only [splice,index_eq (show k < l.val by omega),ite_eq_left e]
 
 theorem second_link (h : a+b < l.val) (z : X) (p q : Rows X l) (e : k < b) :
     (splice a (z,p,q)).2 (index l (a+k)) = q.2 (index l k) := by
-  simp only [splice,index_eq (show a+k < l.val by omega),if_neg (show ¬ a+k < a by omega),
+  simp only [splice,index_eq (show a+k < l.val by omega),ite_eq_right (show ¬ a+k < a by omega),
     Nat.add_sub_cancel_left]
 
 end
@@ -259,7 +259,7 @@ theorem bill_one (b : 1 < l.val) (c : X → X → X → ℝ) (x y : X) (p : Rows
     bill c 1 (pinned 1 x y p) = c x y (p.2 (index l 0)) := by
   rw [bill,Finset.sum_range_one,stepPrice]
   simp only [pinned,fixEnds,index_eq (show 0 < l.val from l.pos),
-    Nat.zero_add,index_eq b,if_true,one_ne_zero,if_false]
+    Nat.zero_add,index_eq b,ite_true,one_ne_zero,ite_false]
 
 theorem empty_one {c : X → X → X → ℝ} (b : 1 < l.val) (e : ContinuousPrice c)
     (β : ℝ) (x y : X) :
@@ -272,7 +272,7 @@ theorem empty_one {c : X → X → X → ℝ} (b : 1 < l.val) (e : ContinuousPri
       (Continuous.comp e (show Continuous (fun z => (x,y,z)) by fun_prop))).rexp
   have r := integral_map (μ := bothLaw μ l) m.measurable.aemeasurable i.aestronglyMeasurable
   rw [m.map_eq] at r
-  simp only [amplitude_apply,ContinuousMap.one_apply,mul_one,bill_one b]
+  simp only [amplitude_apply,one_apply,mul_one,bill_one b]
   exact r.symm
 
 theorem empty_power [Group X] [IsTopologicalGroup X] [μ.IsHaarMeasure]

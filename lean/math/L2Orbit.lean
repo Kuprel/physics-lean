@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # From pointwise continuity to strong continuity on an L² sphere
@@ -25,7 +26,7 @@ theorem continuous (V : X → Lp H 2 μ) (f : X → P → H)
     (norm : ∀ x y, ‖V x‖^2 = ‖V y‖^2) : Continuous V := by
   have mem (x) : MemLp (f x) 2 μ := (Lp.memLp _).ae_eq (rep x)
   have sq (x) : Integrable (fun p => ‖f x p‖^2) μ :=
-    (memLp_two_iff_integrable_sq_norm (mem x).1).mp (mem x)
+    (memLp_two_iff_integrable_sq_norm (mem x).aestronglyMeasurable).mp (mem x)
   have size (x) : (∫ p, ‖f x p‖^2 ∂μ) = ‖V x‖^2 := by
     rw [norm_square]
     exact integral_congr_ae ((rep x).mono fun _ e => congrArg (fun z => ‖z‖^2) e.symm)
@@ -35,10 +36,10 @@ theorem continuous (V : X → Lp H 2 μ) (f : X → P → H)
   let w (x) (p) := min (‖f x p + f a p‖^2) (b p)
   have hi : Integrable b μ := (sq a).const_mul 4
   have sum (x) : MemLp (fun p => f x p + f a p) 2 μ := (mem x).add (mem a)
-  have sqsum (x) := (memLp_two_iff_integrable_sq_norm (sum x).1).mp (sum x)
+  have sqsum (x) := (memLp_two_iff_integrable_sq_norm (sum x).aestronglyMeasurable).mp (sum x)
   have wi (x) : Integrable (w x) μ := (sqsum x).inf hi
   have cw : Continuous (fun x => ∫ p, w x p ∂μ) := by
-    refine continuous_of_dominated (bound := b) (fun x => (wi x).1) ?_ hi ?_
+    refine continuous_of_dominated (bound := b) (fun x => (wi x).aestronglyMeasurable) ?_ hi ?_
     · intro x
       filter_upwards with p
       have pos : 0 ≤ w x p := by unfold w b; positivity

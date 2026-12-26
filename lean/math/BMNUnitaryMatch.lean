@@ -71,7 +71,7 @@ theorem band_dictionary (M : ℕ) (hg : 0 < g) :
       (∀ i j : Gap M, |difference M g i j| ≤ g^3*i.val^6/8) := by
   have s := generator_skew M hg.le
   exact ⟨rotate (generator M g),rotation_zero _,rotation_unitary s,(aligned_iff hg s).mpr rfl,
-    fun i j h => by rw [diagonal_difference,if_neg h],cubic_bound hg.le⟩
+    fun i j h => by rw [diagonal_difference,ite_eq_right h],cubic_bound hg.le⟩
 
 end
 end Theory.PlaneWave.Comparison

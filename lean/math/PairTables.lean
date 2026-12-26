@@ -139,6 +139,9 @@ theorem readings_injective : Function.Injective (readings C L K) := by
   obtain ⟨f, rfl⟩ := ho q
   obtain ⟨u, rfl⟩ := (ruleOf K).surjective e
   obtain ⟨v, rfl⟩ := (ruleOf K).surjective f
+  change TensorProduct.dualDistribEquiv ℝ A.Space A.Space (homog C (ruleOf K u) ⊗ₜ homog C (ruleOf K v)) (L.table x) =
+    TensorProduct.dualDistribEquiv ℝ A.Space A.Space (homog C (ruleOf K u) ⊗ₜ homog C (ruleOf K v)) (L.table y)
+  rw [← LinearEquiv.coe_toLinearMap, TensorProduct.toLinearMap_dualDistribEquiv]
   exact DFunLike.congr_fun (DFunLike.congr_fun h u) v
 
 theorem pairTriple_injOn : InjOn (pairTriple C L K) (normalized C L) := by
@@ -222,7 +225,7 @@ theorem shared_iff {z : P.Space} (hz : z ∈ normalized C L) :
   have hm : pairTriple C L K z ∈ pairStates C L K := mem_image_of_mem _ hz
   rw [mem_sharedBit_iff_odds, and_iff_right hm, odds_pairTriple C L K hz.2,
     odds_pairTriple C L K hz.2, hy, hn, D.mismatch]
-  exact (add_eq_zero_iff_of_nonneg (hp z hz.1 _ _ D.valid hv)
+  exact (add_eq_zero_iff_of_nonneg_left (hp z hz.1 _ _ D.valid hv)
     (hp z hz.1 _ _ hv D.valid)).symm
 
 include hK hp hpole in

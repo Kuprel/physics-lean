@@ -160,7 +160,7 @@ theorem excited [Nontrivial G] : ∃ F : Half G, ∫ x, F.1 x ∂state R ν β =
       rw [h1 rfl,Pi.one_apply] at v
       linarith only [u,v]
     rcases a with a|a <;>
-    exact ψ.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+    exact ψ.continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (HasCompactSupport.of_compactSpace _) (fun g => sq_nonneg _) a
   let F : Half G := ⟨⟨fun x => ((φ (x e) - c : ℝ) : ℂ),by fun_prop⟩,{e},by simp [e],
     fun x y q => by simp only [ContinuousMap.coe_mk,q e (Finset.mem_singleton_self e)]⟩
@@ -172,7 +172,7 @@ theorem excited [Nontrivial G] : ∃ F : Half G, ∫ x, F.1 x ∂state R ν β =
     simp [flip,e]
   have re (x : Cell → G) : reflect x e = x e := by
     change (if (1 : Axis) = 0 then _ else _) = _
-    rw [if_neg one_ne_zero,fe]
+    rw [ite_eq_right one_ne_zero,fe]
   have ri {f : (Cell → G) → ℝ} (h : Continuous f) : Integrable f (state R ν β) :=
     h.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   refine ⟨F,?_,?_⟩

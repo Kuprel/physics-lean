@@ -40,7 +40,7 @@ theorem mirror_time (x : Spacetime) : time (mirror x) = -time x := by simp [mirr
 theorem mirror_space (x : Spacetime) : spatial (mirror x) = spatial x := by
   ext i
   change (if i.castSucc = Fin.last 3 then -x i.castSucc else x i.castSucc) = _
-  rw [if_neg (Fin.castSucc_ne_last i)]
+  rw [ite_eq_right (Fin.castSucc_ne_last i)]
   rfl
 
 theorem reflect (h : allowed δ S w) : allowed δ S (reflected D w) := by

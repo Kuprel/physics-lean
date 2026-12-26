@@ -64,7 +64,7 @@ theorem from_covariant_derivative {A : Type*} [CommRing A] [Algebra ℝ A]
         ι e • mode ι (perturb m q a (incoming p u) (p+q)) (h * f)) := by
   have hshift : perturb m q a (incoming p u) (p+q) = Soft.slash Soft.gam a *ᵥ u := by
     change insertion m (p+q-q) a *ᵥ incoming p u (p+q-q) = _
-    rw [add_sub_cancel_right, vertex, incoming, if_pos rfl]
+    rw [add_sub_cancel_right, vertex, incoming, ite_eq_left rfl]
   rw [hshift]
   exact on_mode δ ι hι e m p a u f h hf
 
@@ -80,7 +80,7 @@ theorem ordered (m : ℝ) (G : Operator) (hG : Green m G) (p q r a b : Four) (u 
   change insertion m (p + q) b *ᵥ (electron m (p + q) *ᵥ
     (insertion m (p + q - q) a *ᵥ incoming p u (p + q - q))) = _
   rw [add_sub_cancel_right, vertex, vertex,
-    mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, incoming, if_pos rfl]
+    mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc, incoming, ite_eq_left rfl]
 
 theorem tree_of_dyson (T : Operator → PowerSeries Operator) (m : ℝ)
     (G : Operator) (hG : Green m G) (hT : ∀ V, Dyson V G (T V)) (p k k' : Four) (u v : Spinor)

@@ -287,9 +287,9 @@ theorem Calibrated.local_probability (h : S.Calibrated) (n : ℕ) (t : ℝ) (ψ 
   symm
   refine (Finset.sum_congr rfl (g := fun j => ‖S.inventory.localized n x (some j)‖ ^ 2)
     (fun j hj => ?_)).trans (Finset.sum_subset (Finset.subset_univ _) ?_)
-  · rw [((h n x).2.2 j).1, if_pos hj]
+  · rw [((h n x).2.2 j).1, ite_eq_left hj]
   · intro j _ hj
-    rw [((h n x).2.2 j).1, if_neg hj, norm_zero, zero_pow (by norm_num : 2 ≠ 0)]
+    rw [((h n x).2.2 j).1, ite_eq_right hj, norm_zero, zero_pow (by norm_num : 2 ≠ 0)]
 
 theorem Calibrated.residual_energy (h : S.Calibrated) (n : ℕ) (t : ℝ) (ψ : H) :
     S.D.reading n t ψ (S.inventory.residual n) = ((S.D.emission (n,t)).residual ψ : ℂ) := by

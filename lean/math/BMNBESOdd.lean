@@ -31,7 +31,7 @@ theorem gap_cont : Continuous gap := by unfold gap; fun_prop
 theorem coeff_cont (j l : ℕ) : Continuous (fun h => coeff h j l) := by
   apply square_cont π (H := fun h p => harmonicS (j+l) p.1*harmonicS l p.2*argument (h*gap p))
   simp only [harmonicS,gap]
-  exact Continuous.mul (by fun_prop) (argument_cont.comp (by fun_prop))
+  exact Continuous.fun_mul (by fun_prop) (argument_cont.comp (by fun_prop))
 
 def mixed (h : ℝ) (j l : ℕ) (p : ℝ × ℝ) :=
   harmonicC (j+l) p.1 * harmonicC l p.2 * argument (h*gap p)
@@ -41,11 +41,11 @@ def paired (h : ℝ) (j l : ℕ) (p : ℝ × ℝ) :=
 
 theorem paired_cont (h : ℝ) (j l : ℕ) : Continuous (paired h j l) := by
   unfold paired harmonicS gap
-  exact Continuous.mul (by fun_prop) (argument_cont.comp (by fun_prop))
+  exact Continuous.fun_mul (by fun_prop) (argument_cont.comp (by fun_prop))
 
 theorem mixed_cont (h : ℝ) (j l : ℕ) : Continuous (mixed h j l) := by
   unfold mixed harmonicC gap
-  exact Continuous.mul (by fun_prop) (argument_cont.comp (by fun_prop))
+  exact Continuous.fun_mul (by fun_prop) (argument_cont.comp (by fun_prop))
 
 theorem mixed_zero (h : ℝ) (j l : ℕ) : square (2*π) (mixed h j l) = 0 := by
   have e (x : ℝ) : mean (2*π) (fun y => mixed h j l (x,y)) = 0 := by

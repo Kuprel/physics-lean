@@ -123,7 +123,7 @@ theorem size_bound {t : ℝ} (t0 : 0 ≤ t) (t1 : t ≤ 1) (T : ℕ) :
   calc _ ≤ Real.exp t * Real.exp (24 * t^2)^(T/2) := by
         rw [Real.cosh_add_sinh]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) s2 _) (Real.exp_pos _).le
-    _ = Real.exp (t + (T/2 : ℕ) * (24 * t^2)) := by rw [← Real.exp_nat_mul,← Real.exp_add]
+    _ = Real.exp (t + (T/2 : ℕ) * (24 * t^2)) := by rw [← Real.exp_natCast_mul,← Real.exp_add]
     _ ≤ _ := by
       refine Real.exp_le_exp.mpr ?_
       nlinarith only [t1,mul_le_mul_of_nonneg_right k (sq_nonneg t)]

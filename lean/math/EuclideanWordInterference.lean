@@ -30,7 +30,7 @@ theorem rotate (n : ℕ) (t : ℝ) :
 
 theorem at_pi (n : ℕ) : (evolution n).U π excited = (-1:ℂ)^n • excited := by
   rw [rotate,show -(I * (n:ℂ) * π) = n * (-(π:ℂ) * I) by ring,
-    exp_nat_mul,neg_mul,exp_neg,exp_pi_mul_I,inv_neg,inv_one]
+    exp_natCast_mul,neg_mul,exp_neg,exp_pi_mul_I,inv_neg,inv_one]
 
 theorem prepared : click ground = (1/2:ℂ) • (ground + excited) := by
   rw [ground,excited,read]

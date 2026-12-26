@@ -80,17 +80,18 @@ theorem slice_pair (i : ι) (z : ℂ) (p : Fock ι) (k : ℕ) (t : ι →₀ ℕ
     split <;> simp
   | monomial s a =>
     rw [slice_monomial, mul_smul_comm, map_smul, map_smul, inner_smul_left, inner_smul_left,
-      X_pow_eq_monomial, monomial_mul, against_monomial, against_monomial, one_mul,
+      X_pow_eq_monomial, monomial_mul_monomial, against_monomial, against_monomial, one_mul,
       coeff_monomial, coeff_monomial]
     by_cases h : t = Finsupp.single i k + s.erase i
     · obtain ⟨e,g⟩ := (reinsert i k s t).mp h
-      rw [if_pos h, if_pos e, if_pos g, ← h, weight_split i t, g, Complex.ofReal_mul,
-        Complex.ofReal_natCast]
+      rw [ite_eq_left h.symm, ite_eq_left e, ite_eq_left g.symm, ← h, weight_split i t, g,
+        Complex.ofReal_mul, Complex.ofReal_natCast]
       ring
-    · rw [if_neg h, mul_zero, mul_zero]
+    · rw [ite_eq_right (Ne.symm h), mul_zero, mul_zero]
       split
       · next e =>
-        rw [if_neg (fun g => h ((reinsert _ _ _ _).mpr ⟨e,g⟩)), mul_zero, mul_zero, mul_zero]
+        rw [ite_eq_right (fun g => h ((reinsert _ _ _ _).mpr ⟨e,g.symm⟩)), mul_zero, mul_zero,
+          mul_zero]
       · rfl
 
 theorem reproduce (i : ι) (z : ℂ) (d : ℕ) (p q : Fock ι) (h : q.degreeOf i ≤ d) :
@@ -101,7 +102,7 @@ theorem reproduce (i : ι) (z : ℂ) (d : ℕ) (p q : Fock ι) (h : q.degreeOf i
   have e : t i ∈ Finset.range (d+1) :=
     Finset.mem_range.mpr (Nat.lt_succ_of_le ((monomial_le_degreeOf i ht).trans h))
   simp only [component, coherent, Finset.sum_mul, smul_mul_assoc, map_sum, sum_inner,
-    map_smul, inner_smul_left, slice_pair, mul_ite, mul_zero, Finset.sum_ite_eq', if_pos e,
+    map_smul, inner_smul_left, slice_pair, mul_ite, mul_zero, Finset.sum_ite_eq', ite_eq_left e,
     map_div₀, map_pow, starRingEnd_self_apply, map_natCast, slice_monomial, inner_smul_right]
   have hn : ((t i).factorial:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
   field_simp

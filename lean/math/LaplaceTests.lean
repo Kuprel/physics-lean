@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A positive extension of data on exponential functions
@@ -42,7 +43,7 @@ def cone : PointedCone ℝ Space where
     intro c x h E
     change 0 ≤ atEnergy E (c.val • x.1) + c.val * x.2 E
     rw [map_smul,smul_eq_mul,← mul_add]
-    exact mul_nonneg c.property (h E)
+    exact mul_nonneg c.val_nonneg (h E)
 
 def domain : Submodule ℝ Space := LinearMap.ker (LinearMap.snd ℝ Combo C_c(ℝ,ℝ))
 

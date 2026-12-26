@@ -31,7 +31,7 @@ def D (m : ℝ) (x : Event) :=
   if 0 < interval x then radial m (Real.sqrt (interval x)) else 0
 
 theorem nonzero (m : ℝ) {x : Event} (hx : 0 < interval x) : D m x ≠ 0 := by
-  rw [D, if_pos hx, radial]
+  rw [D, ite_eq_left hx, radial]
   apply div_ne_zero (Complex.ofReal_ne_zero.mpr (positive m (Real.sqrt_pos.mpr hx)).ne')
   unfold normFactor
   exact mul_ne_zero (by norm_num) (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
@@ -49,10 +49,10 @@ theorem limit (m : ℝ) (κ lam : ℂ) (ζ : ℝ) {x : Event} (hx : 0 < interval
   have h₂ := boundary m hr.ne'
   rw [abs_neg,abs_of_pos hr] at h₁
   rw [abs_of_pos hr] at h₂
-  rw [even, D, if_pos hx]
+  rw [even, D, ite_eq_left hx]
   refine ((h₁.const_mul _).add (h₂.const_mul _)).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ε he
-  rw [regulated,dif_pos (show 0 < ε from he),ScalarField.value_eq,packet_inner,packet_inner,
+  rw [regulated,dite_eq_left (show 0 < ε from he),ScalarField.value_eq,packet_inner,packet_inner,
     zero_sub,sub_zero]
   rfl
 
@@ -60,7 +60,7 @@ theorem given_field (m : ℝ) (κ lam : ℂ) (hw : κ ≠ 0 ∨ lam ≠ 0) (ζ :
     GivenField (C m κ lam ζ) (D m) κ lam 1 ζ := by
   refine ⟨hw, fun x => ?_, ?_⟩
   · by_cases hx : 0 < interval x
-    · rw [C, if_pos hx, (limit m κ lam ζ hx).limUnder_eq, mul_one]
+    · rw [C, ite_eq_left hx, (limit m κ lam ζ hx).limUnder_eq, mul_one]
     · simp [C, D, interval_neg, hx]
   · have h : 0 < interval ![0, 1, 0, 0] := by simp [interval]
     exact ⟨_, h, nonzero m h⟩

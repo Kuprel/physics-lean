@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A positive-frequency coefficient cannot vanish on an open interval
@@ -116,7 +117,7 @@ theorem edge {F V : ℂ → ℂ} (hf : ∀ z ∈ upper, HasDerivWithinAt F (V z)
   let g := fun z => if z ∈ upper then F z else 0
   have lower (z : ℂ) (hz : z.im < 0) : g =ᶠ[𝓝 z] fun _ => 0 := by
     filter_upwards [continuous_im.continuousAt.eventually (gt_mem_nhds hz)] with w hw
-    exact if_neg (not_le.mpr hw)
+    exact ite_eq_right (not_le.mpr hw)
   have ho : IsOpen inside := isOpen_lt continuous_const continuous_im
   let U := Metric.ball (0:ℂ) r ∪ inside
   have hg : AnalyticOnNhd ℂ g U := by
@@ -135,13 +136,13 @@ theorem edge {F V : ℂ → ℂ} (hf : ∀ z ∈ upper, HasDerivWithinAt F (V z)
       have hu : z ∈ upper := he.ge
       have d : HasDerivWithinAt g 0 upper z := by
         rw [← h2]
-        exact (hf z hu).congr (fun w hw => if_pos hw) (if_pos hu)
+        exact (hf z hu).congr (fun w hw => ite_eq_left hw) (ite_eq_left hu)
       have e : HasDerivWithinAt g 0 upperᶜ z :=
         (hasDerivAt_const z (0:ℂ)).hasDerivWithinAt.congr
-          (fun w hw => if_neg hw) ((if_pos hu).trans h1)
+          (fun w hw => ite_eq_right hw) ((ite_eq_left hu).trans h1)
       exact ((d.union e).hasDerivAt (by simp)).differentiableAt
     · have hu : z ∈ upper := hp.le
-      have d := (hf z hu).congr (f₁ := g) (fun w hw => if_pos hw) (if_pos hu)
+      have d := (hf z hu).congr (f₁ := g) (fun w hw => ite_eq_left hw) (ite_eq_left hu)
       exact (d.hasDerivAt (mem_of_superset (ho.mem_nhds (show z ∈ inside from hp)) subset)).differentiableAt
   let p : ℂ := ((r/2:ℝ):ℂ) * I
   have pn : p.im = r/2 := by simp [p]
@@ -166,7 +167,7 @@ theorem edge {F V : ℂ → ℂ} (hf : ∀ z ∈ upper, HasDerivWithinAt F (V z)
     apply tendsto_nhds_unique hb
     refine tendsto_const_nhds.congr' (he.mono ?_)
     intro u hu
-    exact (zg (Or.inr hu)).symm.trans (if_pos (subset hu))
+    exact (zg (Or.inr hu)).symm.trans (ite_eq_left (subset hu))
   intro t
   exact (real_derivative hf t).unique
     ((hasDerivAt_const t (0:ℂ)).congr_of_eventuallyEq (Eventually.of_forall zero))

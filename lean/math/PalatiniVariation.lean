@@ -22,9 +22,9 @@ private theorem correction_eq (ht : TorsionFree Γ) (b d : Fin n) :
     (∑ a, (correction Γ (current P) a) b d) =
     product Γ P b d + product P Γ b d := by
   simp only [correction,current,product,Matrix.sub_apply,of_apply,Matrix.smul_apply,
-    smul_eq_mul, Matrix.trace,diag_apply,mul_apply,transpose_apply,sub_mul,mul_sub,
+    smul_eq_mul, Matrix.trace,diag_apply,Matrix.mul_apply,transpose_apply,sub_mul,mul_sub,
     Finset.sum_sub_distrib,mul_ite,ite_mul,zero_mul,mul_zero,Finset.sum_ite_eq,
-    Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   have h₁ : (∑ x, (∑ i, Γ x i i) * P d x b) = ∑ x, ∑ j, Γ x x j * P d j b := by
     simp only [Finset.sum_mul]
     rw [Finset.sum_comm]
@@ -35,7 +35,7 @@ private theorem correction_eq (ht : TorsionFree Γ) (b d : Fin n) :
   have h₃ : (∑ x, ∑ j, if x = d then Γ x j b * ∑ r, P r r j else 0) =
       ∑ x, ∑ j, P x x j * Γ d j b := by
     rw [Finset.sum_eq_single d]
-    · simp only [if_true,Finset.mul_sum]
+    · simp only [ite_true,Finset.mul_sum]
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_comm _ _
     · intro x _ hx
@@ -59,7 +59,7 @@ theorem variation (ht : TorsionFree Γ) :
 
 omit [Algebra ℝ A] in
 private theorem move_left (X H M : Mat n A) : pair H (Xᵀ * M) = pair (X * H) M := by
-  simp only [pair,mul_apply,transpose_apply,Finset.mul_sum,Finset.sum_mul]
+  simp only [pair,Matrix.mul_apply,transpose_apply,Finset.mul_sum,Finset.sum_mul]
   rw [Finset.sum_comm (f := fun i k => ∑ j, (X i j * H j k) * M i k)]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -68,7 +68,7 @@ private theorem move_left (X H M : Mat n A) : pair H (Xᵀ * M) = pair (X * H) M
 
 omit [Algebra ℝ A] in
 private theorem move_right (X H M : Mat n A) : pair H (M * X) = pair (H * Xᵀ) M := by
-  simp only [pair,mul_apply,transpose_apply,Finset.mul_sum,Finset.sum_mul]
+  simp only [pair,Matrix.mul_apply,transpose_apply,Finset.mul_sum,Finset.sum_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring

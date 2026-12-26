@@ -1,7 +1,7 @@
 /-
 Adapted from The Omega Institute's trureturing project (Apache-2.0).
 Modified by extracting the relevant lemmas, changing imports and
-namespaces, and porting to Lean 4.33. See ../licenses/NOTICE and ../licenses/Apache-2.0.txt.
+namespaces, and porting to Lean 4.38. See ../licenses/NOTICE and ../licenses/Apache-2.0.txt.
 Sources: TorusOrbitClosure, WeightedPhaseRelationLattice, PositiveTimeConvexity, PositiveOrbitTransfer.
 -/
 import Mathlib.Analysis.Real.Cardinality
@@ -45,7 +45,7 @@ theorem result {I : Type*} [Fintype I] (g z : I → Circle) :
       map_zero_eq_one' := by simp [mFourier]
       map_add_eq_mul' := by
         intro x y
-        simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply,
+        simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply,
           zsmul_add, AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib] }
     have hc (k : I → ℤ) : Continuous (χ k) := (mFourier k).continuous
     constructor
@@ -73,9 +73,9 @@ theorem result {I : Type*} [Fintype I] (g z : I → Circle) :
         change L1.integralCLM' ℂ (ContinuousMap.toLp 1 μ ℂ f) = _
         rw [← L1.integral_eq', L1.integral_eq_integral]
         exact integral_congr_ae (ContinuousMap.coeFn_toLp μ f)
-      let incl : C(G, UnitAddTorus I) := ⟨Subtype.val, continuous_subtype_val⟩
+      let incl : C(G, UnitAddTorus I) := ⟨Subtype.val, continuous_subtypeVal⟩
       let shift : C(G, UnitAddTorus I) :=
-        ⟨fun x => z + (x : UnitAddTorus I), continuous_const.add continuous_subtype_val⟩
+        ⟨fun x => z + (x : UnitAddTorus I), continuous_const.add continuous_subtypeVal⟩
       let A : C(UnitAddTorus I, ℂ) →L[ℂ] ℂ := av.comp (ContinuousMap.compCLM ℂ ℂ incl)
       let B : C(UnitAddTorus I, ℂ) →L[ℂ] ℂ := av.comp (ContinuousMap.compCLM ℂ ℂ shift)
       have hAB : A = B := by
@@ -137,7 +137,7 @@ theorem result {I : Type*} [Fintype I] (g z : I → Circle) :
     simp [e, AddCircle.homeomorphCircle_apply, AddCircle.toCircle_nsmul]
   have echar (k : I → ℤ) (a : UnitAddTorus I) :
       mFourier k a = ((∏ i, (e a i) ^ (k i) : Circle) : ℂ) := by
-    simp only [mFourier, ContinuousMap.coe_mk, fourier_apply,
+    simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_apply,
       AddCircle.toCircle_zsmul]
     change (∏ i, Circle.coeHom ((AddCircle.toCircle (a i)) ^ k i)) =
       Circle.coeHom (∏ i, (e a i) ^ k i)
@@ -281,7 +281,7 @@ theorem intrinsicInterior_closure_convex_eq {E : Type*}
   have hA : affineSpan ℝ (closure C) = affineSpan ℝ C :=
     le_antisymm
       (affineSpan_le.mpr (closure_minimal (subset_affineSpan ℝ C)
-        (affineSpan ℝ C).closed_of_finiteDimensional))
+        (affineSpan ℝ C).isClosed_of_finiteDimensional))
       (affineSpan_mono ℝ subset_closure)
   have hcl : ((↑) : affineSpan ℝ C → E) ⁻¹' closure C =
       closure (((↑) : affineSpan ℝ C → E) ⁻¹' C) := by
@@ -435,8 +435,8 @@ theorem zero_mem_intrinsicInterior_of_integral_eq_zero
     let F (x : G) : A := ⟨f x, show f x ∈ A.toAffineSubspace from
       hA ▸ subset_affineSpan ℝ C (hfC x)⟩
     have hFc : Continuous F := hf.subtype_mk _
-    have hFi : Integrable F μ := (A.subtypeₗᵢ.lipschitz.integrable_comp_iff_of_antilipschitz
-      A.subtypeₗᵢ.antilipschitz (map_zero _)).mp hfi
+    have hFi : Integrable F μ := (A.subtypeₗᵢ.lipschitzWith.integrable_comp_iff_of_antilipschitz
+      A.subtypeₗᵢ.antilipschitzWith (map_zero _)).mp hfi
     have hFzero : (∫ x, F x ∂μ) = 0 := by
       apply Subtype.val_injective
       change A.subtypeL (∫ x, F x ∂μ) = A.subtypeL 0
@@ -448,12 +448,12 @@ theorem zero_mem_intrinsicInterior_of_integral_eq_zero
       rw [integral_neg, g.integral_comp_comm hFi, hFzero, map_zero, neg_zero]
     have hvanish (x : G) : g (F x) = 0 := by
       by_contra hnx
-      have hpos := integral_pos_of_integrable_nonneg_nonzero
+      have hpos := integral_pos_of_integrable_nonneg_ne_zero
         ((g.continuous.comp hFc).neg) (g.integrable_comp hFi).neg
         (fun y => neg_nonneg.mpr (hgF y)) (x := x) (neg_ne_zero.mpr hnx)
       exact hpos.ne' hI
     let K : AffineSubspace ℝ E := (g.ker.toAffineSubspace).map A.subtype.toAffineMap
-    have hK : IsClosed (K : Set E) := K.closed_of_finiteDimensional
+    have hK : IsClosed (K : Set E) := K.isClosed_of_finiteDimensional
     have hCK : C ⊆ K := by
       rw [show C = closure (convexHull ℝ (range f)) from closedConvexHull_eq_closure_convexHull]
       apply closure_minimal _ hK

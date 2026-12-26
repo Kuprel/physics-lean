@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Symmetric forms on a two-dimensional timelike boundary

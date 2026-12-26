@@ -194,9 +194,9 @@ def twinNodes (C : WilsonFamily g) (A : ℕ) : Nodes :=
 theorem twin_approx (C : WilsonFamily g) (A : ℕ) : Approx C (twinNodes C A) := by
   intro x i
   by_cases h : (A:ℝ) < time x
-  · simp only [twinNodes,if_pos h]
+  · simp only [twinNodes,ite_eq_left h]
     exact Approx.moved (symmetric_approx C) _ _ _
-  simp only [twinNodes,if_neg h]
+  simp only [twinNodes,ite_eq_right h]
   exact symmetric_approx C _ _
 
 theorem twin_value (D : WilsonData B C) {w : Raw C} (hw : w ∈ Future C)
@@ -210,7 +210,7 @@ theorem twin_value (D : WilsonData B C) {w : Raw C} (hw : w ∈ Future C)
   have t := (twin_inside D hw u z.1 (List.mem_map_of_mem hz)).2
   have r : node C (twinNodes C A) N m z.1 = node C (symmetric C) N m z.1 := by
     funext i
-    simp only [node,twinNodes,if_neg (not_lt.mpr t.le)]
+    simp only [node,twinNodes,ite_eq_right (not_lt.mpr t.le)]
   exact congrArg (fun p => C.insertion N m z.2 p U) r
 
 theorem twin_moved (D : WilsonData B C) {w : Raw C} (hw : w ∈ Future C)
@@ -233,7 +233,7 @@ theorem twin_moved (D : WilsonData B C) {w : Raw C} (hw : w ∈ Future C)
     have r : node C (twinNodes C A) N m (v.1 + b) =
         node C (moved b (symmetric C)) N m (v.1+b) := by
       funext i
-      simp only [node,twinNodes,if_pos e]
+      simp only [node,twinNodes,ite_eq_left e]
       rfl
     exact congrArg (fun p => C.insertion N m v.2 p U) r
   have y := step_node C N m (2*A) 0 (by simp [time])

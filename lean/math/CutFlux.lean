@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Finite field energy and flux through successive cuts
@@ -39,7 +40,6 @@ theorem necessary {q : V} (hq : q ≠ 0) (h : Tendsto (flux F) atTop (𝓝 q))
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
   by_cases z : k n = 0
   · simp [z,energy]
-    positivity
   have s : 0 < (k n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero z
   rw [div_le_div_iff₀ s (sq_pos_of_pos pos),one_mul,mul_comm (energy F n)]
   exact le_trans (pow_le_pow_left₀ pos.le hn.le 2) (cut F n)

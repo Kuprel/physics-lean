@@ -51,7 +51,7 @@ def u1Colour : WilsonTransfer.Colour Circle Unit where
   cont := by
     refine continuous_pi fun i => continuous_pi fun j => ?_
     show Continuous fun z : Circle => (z : ℂ)
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   unitary z := by
     ext i j
     cases i; cases j
@@ -171,7 +171,7 @@ theorem cos_natAbs (m : ℤ) (θ : ℝ) : Real.cos ((m.natAbs : ℝ) * θ) = Rea
   · rw [e, neg_mul, Real.cos_neg]
 
 theorem integrand (β : ℝ) (m : ℤ) (θ : ℝ) :
-    (weight β (θ : 𝕋) : ℂ) * fourier m (θ : 𝕋) =
+    (weight β (θ : 𝕋) : ℂ) * AddCircle.fourier m (θ : 𝕋) =
       ((Bessel.w β θ * Real.cos ((m.natAbs : ℝ) * θ) : ℝ) : ℂ) +
         ((Bessel.w β θ * Real.sin (m * θ) : ℝ) : ℂ) * Complex.I := by
   have e : 2 * (π : ℂ) * Complex.I * (m : ℂ) * (θ : ℂ) / ((2 * π : ℝ) : ℂ) =
@@ -179,7 +179,7 @@ theorem integrand (β : ℝ) (m : ℤ) (θ : ℝ) :
     rw [div_eq_iff (by exact_mod_cast Real.two_pi_pos.ne' : ((2 * π : ℝ) : ℂ) ≠ 0)]
     push_cast
     ring
-  rw [weight_coe, fourier_coe_apply, e, Complex.exp_mul_I, cos_natAbs, ← Complex.ofReal_cos,
+  rw [weight_coe, AddCircle.fourier_coe_apply, e, Complex.exp_mul_I, cos_natAbs, ← Complex.ofReal_cos,
     ← Complex.ofReal_sin]
   push_cast
   ring
@@ -187,7 +187,7 @@ theorem integrand (β : ℝ) (m : ℤ) (θ : ℝ) :
 /-- The eigenvalue of the Fourier mode `m` is `c β |m|/(2π)`, the Bessel coefficient
 `I_m(β) e^{-β}`. -/
 theorem eigen_eq (β : ℝ) (m : ℤ) :
-    ∫ z, (weight β z : ℂ) * fourier m z ∂μ𝕋 = ((Bessel.c β m.natAbs / (2 * π) : ℝ) : ℂ) := by
+    ∫ z, (weight β z : ℂ) * AddCircle.fourier m z ∂μ𝕋 = ((Bessel.c β m.natAbs / (2 * π) : ℝ) : ℂ) := by
   rw [AddCircle.integral_haarAddCircle, ← AddCircle.intervalIntegral_preimage (2 * π) (-π),
     show -π + 2 * π = π by ring]
   simp_rw [integrand]
@@ -206,21 +206,21 @@ theorem eigen_eq (β : ℝ) (m : ℤ) :
   push_cast
   ring
 
-theorem fourier_shift (m : ℤ) (x z : 𝕋) : fourier m (x + z) = fourier m x * fourier m z := by
-  rw [fourier_apply, fourier_apply, fourier_apply, smul_add, AddCircle.toCircle_add,
+theorem fourier_shift (m : ℤ) (x z : 𝕋) : AddCircle.fourier m (x + z) = AddCircle.fourier m x * AddCircle.fourier m z := by
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply, AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add,
     Circle.coe_mul]
 
 theorem kfun_fourier (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
-    kfun (wstep β hb) (ℓ[wstep β hb] (fourier m)) =
-      ((Bessel.c β m.natAbs / (2 * π) : ℝ) : ℂ) • fourier m := by
+    kfun (wstep β hb) (ℓ[wstep β hb] (AddCircle.fourier m)) =
+      ((Bessel.c β m.natAbs / (2 * π) : ℝ) : ℂ) • AddCircle.fourier m := by
   ext x
-  rw [kfun_vec, ContinuousMap.smul_apply, smul_eq_mul]
-  change ∫ y, ((wstep β hb).K x y : ℂ) * fourier m y ∂μ𝕋 = _
-  have h1 : ∫ y, ((wstep β hb).K x y : ℂ) * fourier m y ∂μ𝕋 =
-      ∫ z, ((wstep β hb).K x (x + z) : ℂ) * fourier m (x + z) ∂μ𝕋 :=
-    (integral_add_left_eq_self (fun y => ((wstep β hb).K x y : ℂ) * fourier m y) x).symm
-  have h2 : ∀ z, ((wstep β hb).K x (x + z) : ℂ) * fourier m (x + z) =
-      fourier m x * ((weight β z : ℂ) * fourier m z) := by
+  rw [kfun_vec, smul_apply, smul_eq_mul]
+  change ∫ y, ((wstep β hb).K x y : ℂ) * AddCircle.fourier m y ∂μ𝕋 = _
+  have h1 : ∫ y, ((wstep β hb).K x y : ℂ) * AddCircle.fourier m y ∂μ𝕋 =
+      ∫ z, ((wstep β hb).K x (x + z) : ℂ) * AddCircle.fourier m (x + z) ∂μ𝕋 :=
+    (integral_add_left_eq_self (fun y => ((wstep β hb).K x y : ℂ) * AddCircle.fourier m y) x).symm
+  have h2 : ∀ z, ((wstep β hb).K x (x + z) : ℂ) * AddCircle.fourier m (x + z) =
+      AddCircle.fourier m x * ((weight β z : ℂ) * AddCircle.fourier m z) := by
     intro z
     have hk : (wstep β hb).K x (x + z) = weight β z := by
       show u1Colour.kernel β (link x) (link (x + z)) = _
@@ -234,14 +234,14 @@ theorem kfun_fourier (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
 
 theorem act_one (β : ℝ) (hb : 0 ≤ β) (x : 𝕋) :
     (wstep β hb).act 1 x = Bessel.c β 0 / (2 * π) * (1 : C(𝕋, ℝ)) x := by
-  have e : cplx (1 : C(𝕋, ℝ)) = fourier 0 := by
+  have e : cplx (1 : C(𝕋, ℝ)) = AddCircle.fourier 0 := by
     ext y
     simp [cplx]
   have h := DFunLike.congr_fun (kfun_real (wstep β hb) 1) x
-  rw [e, kfun_fourier, ContinuousMap.smul_apply, fourier_zero, smul_eq_mul, mul_one,
+  rw [e, kfun_fourier, smul_apply, AddCircle.fourier_zero, smul_eq_mul, mul_one,
     Int.natAbs_zero] at h
   have h3 : Bessel.c β 0 / (2 * π) = (wstep β hb).act 1 x := Complex.ofReal_injective h
-  rw [ContinuousMap.one_apply, mul_one]
+  rw [one_apply, mul_one]
   exact h3.symm
 
 /-- Haar measure is invariant under rotations, so the constant function is the positive ground
@@ -259,7 +259,7 @@ def wground (β : ℝ) (hb : 0 ≤ β) : Ground (wstep β hb) where
 def probeMap : C(ℝ × 𝕋, ℝ) :=
   ⟨fun p => (1 + ((AddCircle.toCircle p.2 : ℂ) * phase p.1).re) / 2, by
     have h1 : Continuous fun p : ℝ × 𝕋 => (AddCircle.toCircle p.2 : ℂ) :=
-      continuous_subtype_val.comp (AddCircle.continuous_toCircle.comp continuous_snd)
+      continuous_subtypeVal.comp (AddCircle.continuous_toCircle.comp continuous_snd)
     have h2 : Continuous fun p : ℝ × 𝕋 => phase p.1 := phase_cont.comp continuous_fst
     exact (continuous_const.add (Complex.continuous_re.comp (h1.mul h2))).div_const 2⟩
 
@@ -278,16 +278,16 @@ theorem wprobe_unit (x : ℝ) (θ : 𝕋) : 0 ≤ wprobe x θ ∧ wprobe x θ �
 
 /-- A probe moves each Fourier mode up or down by one unit. -/
 theorem probe_fourier (x : ℝ) (m : ℤ) :
-    cplx (wprobe x) * fourier m = (1/2 : ℂ) • fourier m + (phase x / 4) • fourier (m + 1) +
-      (conj (phase x) / 4) • fourier (m - 1) := by
+    cplx (wprobe x) * AddCircle.fourier m = (1/2 : ℂ) • AddCircle.fourier m + (phase x / 4) • AddCircle.fourier (m + 1) +
+      (conj (phase x) / 4) • AddCircle.fourier (m - 1) := by
   ext θ
-  have h1 : fourier (m + 1) θ = fourier m θ * (AddCircle.toCircle θ : ℂ) := by
-    rw [fourier_add, fourier_one]
-  have h2 : fourier (m - 1) θ = fourier m θ * conj (AddCircle.toCircle θ : ℂ) := by
-    rw [sub_eq_add_neg, fourier_add, fourier_neg, fourier_one]
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  have h1 : AddCircle.fourier (m + 1) θ = AddCircle.fourier m θ * (AddCircle.toCircle θ : ℂ) := by
+    rw [AddCircle.fourier_add, AddCircle.fourier_one]
+  have h2 : AddCircle.fourier (m - 1) θ = AddCircle.fourier m θ * conj (AddCircle.toCircle θ : ℂ) := by
+    rw [sub_eq_add_neg, AddCircle.fourier_add, AddCircle.fourier_neg, AddCircle.fourier_one]
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, h1, h2]
-  change (((1 + ((AddCircle.toCircle θ : ℂ) * phase x).re) / 2 : ℝ) : ℂ) * fourier m θ = _
+  change (((1 + ((AddCircle.toCircle θ : ℂ) * phase x).re) / 2 : ℝ) : ℂ) * AddCircle.fourier m θ = _
   rw [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.re_eq_add_conj, map_mul]
   push_cast
   ring
@@ -315,9 +315,9 @@ theorem wilson_table (β : ℝ) (hb : 0 ≤ β) : (wilson β hb).table = (wsampl
 /-- **The flux form of the transfer matrix, derived.** The normalized transfer step multiplies
 the Fourier mode `m` by the Bessel ratio `I_m(β)/I_0(β)`. -/
 theorem T_fourier (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
-    (wsample β hb).T (ℓ[wstep β hb] (fourier m)) =
-      (Bessel.r β m.natAbs : ℂ) • ℓ[wstep β hb] (fourier m) := by
-  change ((Bessel.c β 0 / (2 * π) : ℝ) : ℂ)⁻¹ • op (wstep β hb) (ℓ[wstep β hb] (fourier m)) = _
+    (wsample β hb).T (ℓ[wstep β hb] (AddCircle.fourier m)) =
+      (Bessel.r β m.natAbs : ℂ) • ℓ[wstep β hb] (AddCircle.fourier m) := by
+  change ((Bessel.c β 0 / (2 * π) : ℝ) : ℂ)⁻¹ • op (wstep β hb) (ℓ[wstep β hb] (AddCircle.fourier m)) = _
   rw [op_apply, kfun_fourier, map_smul, smul_smul]
   congr 1
   have e : (Bessel.c β 0 / (2 * π))⁻¹ * (Bessel.c β m.natAbs / (2 * π)) =
@@ -327,10 +327,10 @@ theorem T_fourier (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
   rw [← Complex.ofReal_inv, ← Complex.ofReal_mul, e]
 
 theorem A_fourier (β : ℝ) (hb : 0 ≤ β) (x : ℝ) (m : ℤ) :
-    (wsample β hb).A x (ℓ[wstep β hb] (fourier m)) =
-      (1/2 : ℂ) • ℓ[wstep β hb] (fourier m) + (phase x / 4) • ℓ[wstep β hb] (fourier (m + 1)) +
-        (conj (phase x) / 4) • ℓ[wstep β hb] (fourier (m - 1)) := by
-  change mult (wstep β hb) (wprobe x) (ℓ[wstep β hb] (fourier m)) = _
+    (wsample β hb).A x (ℓ[wstep β hb] (AddCircle.fourier m)) =
+      (1/2 : ℂ) • ℓ[wstep β hb] (AddCircle.fourier m) + (phase x / 4) • ℓ[wstep β hb] (AddCircle.fourier (m + 1)) +
+        (conj (phase x) / 4) • ℓ[wstep β hb] (AddCircle.fourier (m - 1)) := by
+  change mult (wstep β hb) (wprobe x) (ℓ[wstep β hb] (AddCircle.fourier m)) = _
   rw [mult_vec, probe_fourier, map_add, map_add, map_smul, map_smul, map_smul]
 
 /-! ## The dictionary -/
@@ -338,19 +338,19 @@ theorem A_fourier (β : ℝ) (hb : 0 ≤ β) (x : ℝ) (m : ℤ) :
 /-- The Fourier series: a unitary map from the flux space onto the square-integrable functions
 of the angle, sending the flux `m` to the mode `e^{imθ}`. -/
 def fourierU (β : ℝ) (hb : 0 ≤ β) : L2 ℤ ≃ₗᵢ[ℂ] Lp ℂ 2 (wstep β hb).μ :=
-  (fourierBasis (T := 2 * π)).repr.symm
+  (AddCircle.fourierBasis (T := 2 * π)).repr.symm
 
 theorem U_single (β : ℝ) (hb : 0 ≤ β) (m : ℤ) (z : ℂ) :
-    fourierU β hb (lp.single 2 m z) = z • ℓ[wstep β hb] (fourier m) := by
+    fourierU β hb (lp.single 2 m z) = z • ℓ[wstep β hb] (AddCircle.fourier m) := by
   have e : (lp.single 2 m z : L2 ℤ) = z • (lp.single 2 m (1 : ℂ) : L2 ℤ) := by
     rw [← lp.single_smul, smul_eq_mul, mul_one]
-  have h : fourierU β hb (lp.single 2 m (1 : ℂ)) = ℓ[wstep β hb] (fourier m) :=
-    ((fourierBasis (T := 2 * π)).repr_symm_single m).trans (congrFun coe_fourierBasis m)
+  have h : fourierU β hb (lp.single 2 m (1 : ℂ)) = ℓ[wstep β hb] (AddCircle.fourier m) :=
+    ((AddCircle.fourierBasis (T := 2 * π)).repr_symm_single m).trans (congrFun AddCircle.coe_fourierBasis m)
   rw [e, map_smul]
   exact congrArg (fun v => z • v) h
 
 theorem U_ket (β : ℝ) (hb : 0 ≤ β) (m : ℤ) :
-    fourierU β hb (ket m) = ℓ[wstep β hb] (fourier m) :=
+    fourierU β hb (ket m) = ℓ[wstep β hb] (AddCircle.fourier m) :=
   (U_single β hb m 1).trans (one_smul ℂ _)
 
 /-- Two bounded operators on the flux space that agree on every flux basis vector are equal. -/
@@ -380,10 +380,10 @@ theorem probe_ket' (q : ℂ) (m : ℤ) :
 
 /-- The vacua correspond: flux zero is the constant function. -/
 theorem U_vac (β : ℝ) (hb : 0 ≤ β) : fourierU β hb (u1 β hb 1).Ω = (wsample β hb).Ω := by
-  have e : cplx (1 : C(𝕋, ℝ)) = fourier 0 := by
+  have e : cplx (1 : C(𝕋, ℝ)) = AddCircle.fourier 0 := by
     ext y
     simp [cplx]
-  have hn : ‖ℓ[wstep β hb] (fourier 0)‖ = 1 := (orthonormal_fourier (T := 2 * π)).1 0
+  have hn : ‖ℓ[wstep β hb] (AddCircle.fourier 0)‖ = 1 := (AddCircle.orthonormal_fourier (T := 2 * π)).1 0
   change fourierU β hb (lp.single 2 0 1) =
     ((‖ℓ[wstep β hb] (cplx 1)‖ : ℂ)⁻¹) • ℓ[wstep β hb] (cplx 1)
   rw [e, hn, U_single, Complex.ofReal_one, inv_one]

@@ -18,8 +18,8 @@ variable {N k q : ℕ} {K : ℕ → ℕ} {a : ℝ}
 
 theorem cell_total (N q : ℕ) : Cell.total (Cell.filled N) q = bare N q := by
   rcases q.eq_zero_or_pos with e|d
-  · rw [e,(Cell.filling N).count,bare,if_pos rfl]
-  rw [(Cell.filling N).occupied_trace d,bare,if_neg d.ne']
+  · rw [e,(Cell.filling N).count,bare,ite_eq_left rfl]
+  rw [(Cell.filling N).occupied_trace d,bare,ite_eq_right d.ne']
 
 theorem cell_weight (N q : ℕ) : Cell.centered N q = lightWeight N q := by
   rw [Cell.centered,Cell.shift,lightWeight]

@@ -87,7 +87,7 @@ theorem ordered {E : I → ℝ} (h : Passive (diagR E) ρ)
     by_cases c : k = j
     · subst k; simp [p,e,hij.symm]; ring
     simp [e, Equiv.swap_apply_of_ne_of_ne a c, a,c]
-  simp only [diff,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true] at b
+  simp only [diff,Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true] at b
   change p j ≤ p i
   apply le_of_mul_le_mul_left _ (sub_pos.mpr lt)
   linarith only [b]

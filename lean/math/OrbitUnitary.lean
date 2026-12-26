@@ -85,7 +85,7 @@ theorem constant_zero (f : Waves L) (orth : ∀ i, inner ℂ (modelVector L i) f
   filter_upwards [all] with p hp
   have c : Continuous (fun A => wave L (act O A x) p) := by
     have eq (A : Spinor) : wave L (act O A x) p = evaluate L (act O ((L.frame p)⁻¹ * A) x) := by
-      rw [map_mul,Module.End.mul_apply]
+      rw [map_mul,mul_apply_eq_comp]
       rfl
     simp_rw [eq]
     exact (continuous_vector L x).comp (continuous_const.mul continuous_id)
@@ -94,7 +94,7 @@ theorem constant_zero (f : Waves L) (orth : ∀ i, inner ℂ (modelVector L i) f
       continuous_const (funext hp)
   have r := congrFun eq (L.frame p)
   change inner ℂ (evaluate L (act O (L.frame p)⁻¹ (act O (L.frame p) x))) (f p) = 0 at r
-  rwa [← Module.End.mul_apply,← map_mul,inv_mul_cancel,map_one,Module.End.one_apply] at r
+  rwa [← mul_apply_eq_comp,← map_mul,inv_mul_cancel,map_one,one_apply_eq_self] at r
 
 theorem target : Total (modelVector L) := by
   intro f orth
@@ -102,7 +102,7 @@ theorem target : Total (modelVector L) := by
     let : IsFiniteMeasure (O.measure.restrict s) := isFiniteMeasure_restrict.mpr fin.ne
     exact ((Lp.memLp f).restrict s).integrable (by norm_num)
   apply Lp.eq_zero_iff_ae_eq_zero.mpr
-  apply Lp.ae_eq_zero_of_forall_setIntegral_eq_zero _ (by norm_num) (by norm_num) int
+  apply Lp.ae_eq_zero_of_forall_setIntegral_eq_zero _ (by norm_num) int
   intro s hs fin
   apply GramCompletion.total (model L)
   intro x

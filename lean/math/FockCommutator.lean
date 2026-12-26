@@ -81,7 +81,7 @@ theorem Leading.const (e : ι → ι) (c : ℂ) : Leading e 0 (C c) := by
       ← MvPolynomial.smul_eq_C_mul, map_smul, sub_self]
   · intro u v
     simp [iter_zero, dagger_C, ← MvPolynomial.smul_eq_C_mul, scale]
-    exact mul_comm _ _
+    rw [inner_smul_right, inner_smul_left]
 
 theorem Leading.add {k : ℕ} {f g : Poly ι} (hf : Leading e k f) (hg : Leading e k g) :
     Leading e k (f+g) := by

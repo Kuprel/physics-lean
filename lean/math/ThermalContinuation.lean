@@ -22,11 +22,11 @@ theorem interval (h : Continuous A) (x : E) {L : ℝ} (l : 0 < L) :
   have hc : Continuous (fun t => -A (-t)) := (h.comp continuous_neg).neg
   obtain ⟨b,hb,db⟩ := LinearContinuation.solve l.le hc.continuousOn x
   let y (t : ℝ) := if 0 ≤ t then a t else b (-t)
-  have r (t) (ht : 0 ≤ t) : y t = a t := if_pos ht
+  have r (t) (ht : 0 ≤ t) : y t = a t := ite_eq_left ht
   have s (t) (ht : t ≤ 0) : y t = b (-t) := by
     rcases ht.eq_or_lt with rfl|ht
     · simp [y,ha,hb]
-    exact if_neg ht.not_ge
+    exact ite_eq_right ht.not_ge
   have d (t) (ht : t ∈ Icc (-L) 0) :
       HasDerivAt (fun u => b (-u)) (A t (b (-t))) t := by
     simpa [Function.comp_def] using (db (-t) ⟨by linarith [ht.2],by linarith [ht.1]⟩).scomp t
@@ -55,7 +55,7 @@ theorem shared (h : Continuous A) {r : ℝ} (hr : 0 < r) {y z : ℝ → E}
   obtain ⟨C,hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
     (h.continuousOn : ContinuousOn A (Icc (-r) r))
   have b (t : ℝ) (ht : t ∈ Ioo (-r) r) : LipschitzWith C.toNNReal (A t) := by
-    apply (A t).lipschitz.weaken
+    apply (A t).lipschitzWith.weaken
     exact_mod_cast (hC t (Ioo_subset_Icc_self ht)).trans (Real.le_coe_toNNReal C)
   exact ODE_solution_unique_of_mem_Ioo (v:=fun t => A t) (s:=fun _ => univ)
     (fun t ht => (b t ht).lipschitzOnWith)

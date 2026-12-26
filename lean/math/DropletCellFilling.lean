@@ -55,10 +55,10 @@ theorem penalty (p : ∀ j, w j ∈ Set.Icc (0:ℝ) 1) (N j : ℕ) :
     0 ≤ (energy j - N) * (w j - filled N j) := by
   by_cases d : j < N
   · have s : (j:ℝ)+1 ≤ N := by exact_mod_cast d
-    rw [filled,if_pos d,energy]
+    rw [filled,ite_eq_left d,energy]
     exact mul_nonneg_of_nonpos_of_nonpos (by linarith) (sub_nonpos.mpr (p j).2)
   have s : (N:ℝ) ≤ j := by exact_mod_cast Nat.le_of_not_gt d
-  rw [filled,if_neg d,sub_zero,energy]
+  rw [filled,ite_eq_right d,sub_zero,energy]
   exact mul_nonneg (by linarith) (p j).1
 
 theorem Disk.unique (h : Disk N w) : w = filled N := by

@@ -17,7 +17,7 @@ open Submodule
 def embed : Packet →L[ℂ] Space := toLpCLM ℂ S 2 volume
 
 theorem embed_ae (φ : Packet) : (embed φ : X → S) =ᵐ[volume] φ :=
-  φ.coeFn_toLp 2 volume
+  φ.coeFn_toLp two_ne_zero volume
 
 def operator (A : Coeff) : Packet →L[ℂ] Packet :=
   postcompCLM A.mass + ∑ i, (-I) •
@@ -76,11 +76,11 @@ theorem test_all {A : Coeff} {x y : Space} (hp : (x,y) ∈ (graph A).adjoint)
     (φ : Packet) : ⟪embed (h A φ),x⟫_ℂ = ⟪embed φ,y⟫_ℂ := by
   have he (n : ℕ) := sub_eq_zero.mp ((mem_adjoint_iff _ _).mp hp _ _
     (member A (cut φ n) (compact_cut φ n)))
-  have hy := weak_limit φ (cut φ) y (φ.memLp 2 volume).norm (cut_le φ)
+  have hy := weak_limit φ (cut φ) y (φ.memLp 2 two_ne_zero volume).norm (cut_le φ)
     (fun q => (stable φ q).mono fun _ hn => hn.eq_of_nhds)
   obtain ⟨M,hM⟩ := h_le A
   have hx := weak_limit (h A φ) (fun n => h A (cut φ n)) x
-    (((h A φ).memLp 2 volume).norm.add ((φ.memLp 2 volume).norm.const_mul M))
+    (((h A φ).memLp 2 two_ne_zero volume).norm.add ((φ.memLp 2 two_ne_zero volume).norm.const_mul M))
     (hM φ) (stable_h A φ)
   exact tendsto_nhds_unique (hx.congr' (Eventually.of_forall he)) hy
 

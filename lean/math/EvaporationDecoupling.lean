@@ -191,7 +191,7 @@ theorem norm_smul_direction [Fintype J] (z : Hidden J) : (‖z‖ : ℂ) • dir
 private theorem direction_inner [Fintype J] {z : Hidden J} (hz : z ≠ 0) (w : Hidden J) :
     (⟪direction z, w⟫_ℂ).re = ‖z‖⁻¹ * (⟪z, w⟫_ℂ).re := by
   classical
-  rw [direction, if_neg hz, inner_smul_left, map_inv₀, Complex.conj_ofReal,
+  rw [direction, ite_eq_right hz, inner_smul_left, map_inv₀, Complex.conj_ofReal,
     ← Complex.ofReal_inv]
   simp [Complex.mul_re]
 

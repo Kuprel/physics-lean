@@ -24,7 +24,7 @@ def expand (D : Matrix M (O × H) ℂ) : Matrix (O × M) H ℂ :=
 theorem cut [Fintype M] [Fintype O] (Q : Matrix (O × M) H ℂ) :
     ptraceA ((flatten Q)ᴴ * flatten Q) = Qᴴ * Q := by
   ext i j
-  simp [ptraceA_apply, mul_apply, Fintype.sum_prod_type, flatten]
+  simp [ptraceA_apply, Matrix.mul_apply, Fintype.sum_prod_type, flatten]
 
 def inc [DecidableEq N] (f : M → N) : Matrix N M ℂ :=
   of fun n m => if n = f m then 1 else 0
@@ -32,7 +32,7 @@ def inc [DecidableEq N] (f : M → N) : Matrix N M ℂ :=
 theorem inc_iso [Fintype N] [DecidableEq N] [DecidableEq M]
     {f : M → N} (hf : Function.Injective f) : (inc f)ᴴ * inc f = 1 := by
   ext i j
-  simp [inc, mul_apply, one_apply, hf.eq_iff, eq_comm]
+  simp [inc, Matrix.mul_apply, Matrix.one_apply, hf.eq_iff, eq_comm]
 
 theorem lift_iso [Fintype M] [Fintype I] [DecidableEq I]
     (P : Matrix M H ℂ) :
@@ -48,7 +48,7 @@ theorem flat_pad [Fintype M] [Fintype O] [DecidableEq O]
     (K : Matrix N M ℂ) (Q : Matrix (O × M) H ℂ) :
     flatten (((1 : Matrix O O ℂ) ⊗ₖ K) * Q) = K * flatten Q := by
   ext i j
-  simp [flatten,mul_apply,Fintype.sum_prod_type,one_apply]
+  simp [flatten,Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply]
 
 /-- The causal trace rule, beginning with the empty history. -/
 inductive Normal : {H : Type} → [Fintype H] → [DecidableEq H] → Matrix H H ℂ → Prop

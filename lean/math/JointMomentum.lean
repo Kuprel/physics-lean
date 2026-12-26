@@ -44,7 +44,7 @@ theorem measurable_frequency (L : Parameter) : Measurable (frequency T L) :=
   measurable_re.comp ((b T L).continuous.measurable.div (r T L).continuous.measurable)
 
 theorem measurable : Measurable (momentum T) :=
-  measurable_pi_lambda _ fun i => measurable_frequency T (coord i)
+  Measurable.of_eval fun i => measurable_frequency T (coord i)
 
 theorem sum_law (f : Fin 4 → Parameter) (s : Finset (Fin 4)) (u : Spectrum T) :
     wave T (∑ i ∈ s, f i) u = ∏ i ∈ s, wave T (f i) u := by
@@ -56,7 +56,7 @@ theorem sum_law (f : Fin 4 → Parameter) (s : Finset (Fin 4)) (u : Spectrum T) 
       exact ContinuousLinearMap.ext T.zero
     simp [hz]
   | @insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi, wave_add, ContinuousMap.mul_apply, ih]
+    rw [Finset.sum_insert hi, Finset.prod_insert hi, wave_add, mul_apply, ih]
 
 def Regular (u : Spectrum T) := ∀ i, r T (coord i) u ≠ 0
 

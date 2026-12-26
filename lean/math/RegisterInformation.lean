@@ -76,7 +76,7 @@ theorem profile_submodular (k : ℝ) (hk : 0 ≤ k) (hp : ρ.PosSemidef) :
     (by rw [Finset.disjoint_left]; simp; tauto)
   rwa [show (a ∩ b) ∪ (b \ a) = b by ext; simp; tauto,
     show a \ b ∪ b = a ∪ b by ext; simp,
-    show a \ b ∪ a ∩ b = a by ext; simp; tauto] at h
+    show a \ b ∪ a ∩ b = a by ext; simp] at h
 
 omit [∀ i, Nonempty (D i)] [∀ i, DecidableEq (D i)] in
 theorem reduced_trace {A B : Type} [Fintype A] [Fintype B]

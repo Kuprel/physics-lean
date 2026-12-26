@@ -30,12 +30,12 @@ theorem initial : R.U 0 g = 0 := value (R.cont g) (R.cont _) (R.source g)
 
 def delta (g : 𝓢(X, ℝ)) (t : ℝ) := if 0 ≤ t then R.U t g else -B.U (-t) g
 
-theorem forward {t : ℝ} (ht : 0 ≤ t) : delta R B g t = R.U t g := if_pos ht
+theorem forward {t : ℝ} (ht : 0 ≤ t) : delta R B g t = R.U t g := ite_eq_left ht
 
 theorem backward {t : ℝ} (ht : t ≤ 0) : delta R B g t = -B.U (-t) g := by
   rcases ht.eq_or_lt with rfl | h
   · rw [forward _ _ _ le_rfl, neg_zero, initial, initial, neg_zero]
-  exact if_neg (not_le.mpr h)
+  exact ite_eq_right (not_le.mpr h)
 
 theorem zero : delta R B g 0 = 0 := (forward _ _ _ le_rfl).trans (initial R g)
 

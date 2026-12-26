@@ -67,7 +67,7 @@ theorem joint_charge (h : H.KBound p w) (U V : Config G c) (x : Site c) :
         if x ∈ (H.forced i).support then p.mass (H.forced i).support (b i) else 0 := by
     by_cases a : x ∈ (H.forced i).support
     · have g : x ∈ footprint H i := a
-      rw [joint,visit,visit,if_pos g,if_pos g,if_pos a,charge,charge,
+      rw [joint,visit,visit,ite_eq_left g,ite_eq_left g,ite_eq_left a,charge,charge,
         Complex.norm_real,Complex.norm_real]
       exact mul_le_mul_of_nonneg_left (max_le ((z i).2 U) ((z i).2 V)) (exp_pos _).le
     simp [joint,visit,footprint,a]

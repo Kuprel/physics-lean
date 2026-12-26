@@ -20,7 +20,7 @@ def pauli (j : Fin 4) : Mat :=
 theorem unit (j : Fin 4) : (pauli j)ᴴ * pauli j = 1 := by
   ext a b
   fin_cases j <;> fin_cases a <;> fin_cases b <;>
-    norm_num [pauli,Matrix.mul_apply,Fin.sum_univ_two,one_apply]
+    norm_num [pauli,Matrix.mul_apply,Fin.sum_univ_two,Matrix.one_apply]
 
 end
 end Theory.BellTransfer

@@ -15,9 +15,9 @@ open scoped SchwartzMap ComplexConjugate InnerProductSpace
 abbrev H := Lp ℂ 2 (volume : Measure ℝ)
 
 def particle (g : Test) : H :=
-  (show MemLp (upper g) 2 volume from ((spec g).memLp 2 volume).indicator measurableSet_Ioi).toLp (upper g)
+  (show MemLp (upper g) 2 volume from ((spec g).memLp 2 two_ne_zero volume).indicator measurableSet_Ioi.nullMeasurableSet).toLp (upper g)
 def hole (g : Test) : H :=
-  (show MemLp (lower g) 2 volume from ((spec g).memLp 2 volume).indicator measurableSet_Iic).toLp (lower g)
+  (show MemLp (lower g) 2 volume from ((spec g).memLp 2 two_ne_zero volume).indicator measurableSet_Iic.nullMeasurableSet).toLp (lower g)
 def mode (h : Test) : H := (spec h).toLp 2
 
 theorem particle_ae (g : Test) : ⇑(particle g) =ᵐ[volume] upper g :=
@@ -30,7 +30,7 @@ theorem overlap (h : Test) {f : ℝ → ℂ} {u : H} (hi : Integrable f) (he : �
   rw [L2.inner_def]
   trans ∫ ξ, ⟪spec h ξ,f ξ⟫_ℂ
   · apply integral_congr_ae
-    filter_upwards [(spec h).coeFn_toLp 2,he] with ξ hξ h'ξ
+    filter_upwards [(spec h).coeFn_toLp two_ne_zero,he] with ξ hξ h'ξ
     rw [mode,hξ,h'ξ]
   simpa [spec,SchwartzMap.fourier_coe,wave,RCLike.inner_apply,mul_comm (conj _)] using!
     VectorFourier.integral_sesq_fourierIntegral_eq_neg_flip (innerSL ℂ (E := ℂ))

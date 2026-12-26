@@ -42,7 +42,7 @@ theorem derivative {S : Gates E} {A : Module.End ℂ E} (p : pulse S A) :
     exact Submodule.smul_mem _ _ (Submodule.sub_mem _ (hu _) (hu _))
   · intro x y
     simpa only [Function.comp_def,zero_add,LinearMap.smul_apply,LinearMap.sub_apply,
-      LinearEquiv.coe_coe,inner_smul_right,inner_sub_right,Complex.real_smul,
+      LinearEquiv.coe_toLinearMap,inner_smul_right,inner_sub_right,Complex.real_smul,
       Complex.ofReal_inv] using (h x y).tendsto_slope_zero.comp ht
 
 /-- A pair can be reconstructed from the first variations of two

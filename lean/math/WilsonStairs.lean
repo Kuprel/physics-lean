@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Random staircases with small overlap
@@ -56,13 +57,13 @@ theorem digit_sum (S m : ℕ) : ∑ i ∈ range m, digit S i = S % 2^m := by
 variable {J R : ℕ}
 
 theorem height_zero (S U : ℕ) : height J R S U 0 = 0 := by
-  refine sum_eq_zero fun i _ => if_neg fun h => ?_
+  refine sum_eq_zero fun i _ => ite_eq_right fun h => ?_
   have := place_ge U i
   have : 0 < 2^i := by positivity
   omega
 
 theorem height_end (S U : ℕ) : height J R S U R = 0 :=
-  sum_eq_zero fun i _ => if_neg fun h => by omega
+  sum_eq_zero fun i _ => ite_eq_right fun h => by omega
 
 /-- The digits with number less than m are visible in the height. -/
 theorem height_mod {m c : ℕ} (hm : m ≤ J) (h : ∀ i < m, 2^(i+1) ≤ c+1 ∧ 2^(i+1) + c ≤ R)
@@ -72,7 +73,7 @@ theorem height_mod {m c : ℕ} (hm : m ≤ J) (h : ∀ i < m, 2^(i+1) ≤ c+1 �
   have a : ∑ i ∈ range m, (if place U i ≤ c ∧ place U i + c < R then digit S i else 0) =
       S % 2^m := by
     rw [← digit_sum]
-    refine sum_congr rfl fun i hi => if_pos ?_
+    refine sum_congr rfl fun i hi => ite_eq_left ?_
     have := h i (mem_range.mp hi)
     have := place_lt U i
     omega
@@ -222,9 +223,9 @@ theorem level_sum (J R : ℕ) : ∑ c ∈ range R, 2^(J - level J R c) ≤ R + 2
       simp
     have p : min c (R-1-c) + 1 < 2^J := Nat.lt_pow_of_log_lt one_lt_two h
     rcases min_choice c (R-1-c) with q | q <;> rw [q] at p ⊢
-    · have : rare J c = 2^(J - Nat.log 2 (c+1)) := if_pos p
+    · have : rare J c = 2^(J - Nat.log 2 (c+1)) := ite_eq_left p
       omega
-    have : rare J (R-1-c) = 2^(J - Nat.log 2 (R-1-c+1)) := if_pos p
+    have : rare J (R-1-c) = 2^(J - Nat.log 2 (R-1-c+1)) := ite_eq_left p
     omega
   refine (sum_le_sum a).trans ?_
   rw [sum_add_distrib,sum_add_distrib,sum_range_reflect (rare J) R]
@@ -328,12 +329,12 @@ theorem shared_sum (hR : 4 * 2^J ≤ R) (S U : ℕ) :
               have top := place_top (U := U) hi
               by_cases q : place U i = c+1
               · have n : place U i + (c+1) ≠ R := by omega
-                rw [if_pos q,if_neg n]
+                rw [ite_eq_left q,ite_eq_right n]
                 have g := Nat.mul_le_mul_left (2^i) (count_jump hR U hi (Or.inl q))
                 rw [p] at g
                 simpa [G] using g
               by_cases q' : place U i + (c+1) = R
-              · rw [if_neg q,if_pos q']
+              · rw [ite_eq_right q,ite_eq_left q']
                 have g := Nat.mul_le_mul_left (2^i) (count_jump hR U hi (Or.inr q'))
                 rw [p] at g
                 simpa [G] using g
@@ -368,7 +369,7 @@ theorem mark_zero (J R U : ℕ) : mark J R U 0 = 0 := rfl
 
 theorem mark_end (J R U : ℕ) : mark J R U (2*J+1) = R := by
   unfold mark
-  rw [if_neg (by omega),if_neg (by omega),if_neg (by omega)]
+  rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_right (by omega)]
 
 theorem place_le (U : ℕ) {i k : ℕ} (h : i ≤ k) : place U i ≤ place U k := by
   rcases h.eq_or_lt with rfl | h
@@ -381,30 +382,30 @@ theorem mark_visible (hR : 4 * 2^J ≤ R) (U : ℕ) {i c k : ℕ} (hi : i ≤ 2*
   have top := place_top (U := U) hk
   unfold mark at h h'
   unfold rank
-  rw [if_neg (by omega)] at h'
+  rw [ite_eq_right (by omega)] at h'
   simp only [Nat.add_sub_cancel] at h'
   by_cases a : i + 1 ≤ J
-  · rw [if_pos a] at h'
+  · rw [ite_eq_left a] at h'
     have t := place_top (U := U) (show i < J by omega)
     by_cases b : k < i
-    · rw [if_neg (by omega),if_pos (by omega)] at h
+    · rw [ite_eq_right (by omega),ite_eq_left (by omega)] at h
       have := place_le U (show k ≤ i-1 by omega)
       omega
     have := place_le U (show i ≤ k by omega)
     omega
-  rw [if_neg a] at h'
+  rw [ite_eq_right a] at h'
   by_cases b : i = J
   · subst b
     by_cases z : i = 0
     · omega
-    rw [if_neg z,if_pos le_rfl] at h
-    rw [if_pos (by omega),show 2*i-(i+1) = i-1 by omega] at h'
+    rw [ite_eq_right z,ite_eq_left le_rfl] at h
+    rw [ite_eq_left (by omega),show 2*i-(i+1) = i-1 by omega] at h'
     have := place_le U (show k ≤ i-1 by omega)
     omega
-  rw [if_neg (by omega),if_neg (by omega),if_pos hi] at h
+  rw [ite_eq_right (by omega),ite_eq_right (by omega),ite_eq_left hi] at h
   have t := place_top (U := U) (show 2*J-i < J by omega)
   by_cases e : k < 2*J-i
-  · rw [if_pos (by omega)] at h'
+  · rw [ite_eq_left (by omega)] at h'
     have := place_le U (show k ≤ 2*J-(i+1) by omega)
     omega
   have := place_le U (show 2*J-i ≤ k by omega)
@@ -429,21 +430,21 @@ theorem height_level (hR : 4 * 2^J ≤ R) (S U : ℕ) {i c : ℕ} (hi : i ≤ 2*
 theorem mark_mono (hR : 4 * 2^J ≤ R) (U : ℕ) {i : ℕ} (hi : i ≤ 2*J) :
     mark J R U i ≤ mark J R U (i+1) := by
   unfold mark
-  rw [if_neg (show i+1 ≠ 0 by omega)]
+  rw [ite_eq_right (show i+1 ≠ 0 by omega)]
   simp only [Nat.add_sub_cancel]
   by_cases z : i = 0
-  · rw [if_pos z]; exact Nat.zero_le _
-  rw [if_neg z]
+  · rw [ite_eq_left z]; exact Nat.zero_le _
+  rw [ite_eq_right z]
   by_cases a : i + 1 ≤ J
-  · rw [if_pos (by omega),if_pos a]
+  · rw [ite_eq_left (by omega),ite_eq_left a]
     exact place_le U (by omega)
-  rw [if_neg a]
+  rw [ite_eq_right a]
   by_cases b : i = J
-  · rw [if_pos (by omega),if_pos (by omega)]
+  · rw [ite_eq_left (by omega),ite_eq_left (by omega)]
     have := place_top (U := U) (show i-1 < J by omega)
     have := place_top (U := U) (show 2*J-(i+1) < J by omega)
     omega
-  rw [if_neg (by omega),if_pos hi]
+  rw [ite_eq_right (by omega),ite_eq_left hi]
   split_ifs with c
   · have := place_le U (show 2*J-(i+1) ≤ 2*J-i by omega)
     omega
@@ -453,12 +454,12 @@ theorem mark_mono (hR : 4 * 2^J ≤ R) (U : ℕ) {i : ℕ} (hi : i ≤ 2*J) :
 theorem mark_length (hR : 4 * 2^J ≤ R) (U : ℕ) {i : ℕ} (hi : i ≤ 2*J) (ne : i ≠ J) :
     mark J R U (i+1) - mark J R U i ≤ 2^(rank J i + 1) := by
   unfold mark rank
-  rw [if_neg (show i+1 ≠ 0 by omega)]
+  rw [ite_eq_right (show i+1 ≠ 0 by omega)]
   simp only [Nat.add_sub_cancel]
   by_cases a : i + 1 ≤ J
-  · rw [if_pos a,min_eq_left (by omega)]
+  · rw [ite_eq_left a,min_eq_left (by omega)]
     exact (Nat.sub_le _ _).trans (place_lt U i).le
-  rw [if_neg a,if_neg (show ¬ i = 0 by omega),if_neg (show ¬ i ≤ J by omega),if_pos hi,
+  rw [ite_eq_right a,ite_eq_right (show ¬ i = 0 by omega),ite_eq_right (show ¬ i ≤ J by omega),ite_eq_left hi,
     min_eq_right (show 2*J-i ≤ i by omega)]
   have t := place_top (U := U) (show 2*J-i < J by omega)
   have p := place_lt U (2*J-i)

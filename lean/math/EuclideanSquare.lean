@@ -14,12 +14,12 @@ noncomputable section
 
 theorem square_gamma (i : Fin 4) : γ i * γ i = 1 := by
   have h := clifford i i
-  rw [if_pos rfl,two_smul] at h
+  rw [ite_eq_left rfl,two_smul] at h
   apply smul_right_injective SpinMatrix (two_ne_zero' ℂ)
   simpa only [two_smul] using h
 
 theorem reverse_gamma {i j : Fin 4} (h : i ≠ j) : γ j * γ i = -(γ i * γ j) :=
-  eq_neg_of_add_eq_zero_left ((clifford j i).trans (if_neg h.symm))
+  eq_neg_of_add_eq_zero_left ((clifford j i).trans (ite_eq_right h.symm))
 
 theorem split_square {M : Type*} [AddCommMonoid M] (f : Fin 4 → Fin 4 → M) :
     ∑ i, ∑ j, f i j = (∑ i, f i i) +
@@ -37,7 +37,7 @@ theorem split_square {M : Type*} [AddCommMonoid M] (f : Fin 4 → Fin 4 → M) :
     _ = _ := by
       have h (i j : Fin 4) : (if i < j then f i j + f j i else 0) =
           (if i < j then f i j else 0) + (if i < j then f j i else 0) := by split <;> simp
-      simp only [h,Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+      simp only [h,Finset.sum_add_distrib,Finset.sum_ite_eq,Finset.mem_univ,ite_true]
       rw [Finset.sum_comm (f := fun i j => if j < i then f i j else 0)]
 
 variable {K : Type*}

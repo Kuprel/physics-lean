@@ -39,7 +39,7 @@ theorem lift_central {f g : Ring N} (c : Central f)
   conv_lhs => simp only [slot_right c,right]
   conv_rhs => simp only [slot,left]
   simp only [mul_add,sum_add_distrib,mul_ite,mul_zero,sum_ite_eq,sum_ite_eq',
-    mem_univ,if_true,mul_sum]
+    mem_univ,ite_true,mul_sum]
   rw [sum_comm (f := fun r t => X (j,r) * (C s * (X (t,i) * pderiv (t,r) f)))]
   simp only [mul_left_comm,mul_comm]
 
@@ -67,7 +67,7 @@ theorem lower (h : s*s = 1) (N n : ℕ) :
     gradient (family N s (n+1)) =
     C ((N:ℂ)+s*n) * family N s n := by
   unfold Minor.gradient
-  simp only [partial_family h,slot,if_true,sum_add_distrib,sum_const,card_univ,
+  simp only [partial_family h,slot,ite_true,sum_add_distrib,sum_const,card_univ,
     Fintype.card_fin,nsmul_eq_mul,← mul_sum]
   have a (f : Ring N) : ∑ i, left f i i = count f := rfl
   rw [a,(regular h N n).2.2,map_add,map_mul,map_natCast,map_natCast]

@@ -38,7 +38,7 @@ theorem symbol (c : ℝ) (f : 𝓢(X, ℂ)) (ξ : X) :
 theorem spatial_toLp (c : ℝ) (f : 𝓢(X, ℂ)) :
     (spatial c f).toLp 2 volume = (-(c : ℂ)) • (Δ f).toLp 2 volume := by
   apply Lp.ext
-  filter_upwards [(spatial c f).coeFn_toLp 2 volume,(Δ f).coeFn_toLp 2 volume,
+  filter_upwards [(spatial c f).coeFn_toLp two_ne_zero volume,(Δ f).coeFn_toLp two_ne_zero volume,
     Lp.coeFn_smul (-(c : ℂ)) ((Δ f).toLp 2 volume)] with x a b d
   rw [a,d,Pi.smul_apply,b,spatial,smul_apply,← Complex.coe_smul,ofReal_neg]
 

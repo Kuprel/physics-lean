@@ -31,7 +31,7 @@ def pair (K V : Curv) := ∑ a, ∑ b, ∑ i, ∑ j, K a b i j * V a b i j
 theorem pair_plane (K : Curv) (H : Index → Index → ℝ) :
     pair K (plane H) = ∑ i, ∑ j, (K 0 1 i j - K 1 0 i j) * H i j := by
   simp only [pair,plane,mul_sub,mul_ite,mul_zero,sub_mul,Finset.sum_sub_distrib,
-    ← Finset.ite_sum_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    ← Finset.ite_sum_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
 
 /-- Differential in the curvature slot, keeping the other fields fixed. -/
 def Gradient (f : Curv → ℝ) (R K : Curv) : Prop :=
@@ -69,8 +69,10 @@ theorem Fixed.normal (h : p.Fixed κ) (i j : Index) :
   have k := h.killing i j
   have t (u : Index) : p.velocity u ⟨2,by decide⟩ = 0 := h.tangent u 2 (by decide)
   have s (u : Index) : p.velocity u ⟨3,by decide⟩ = 0 := h.tangent u 3 (by decide)
+  have t' (u : Index) : p.velocity u 2 = 0 := t u
+  have s' (u : Index) : p.velocity u 3 = 0 := s u
   fin_cases i <;> fin_cases j <;>
-    norm_num [sign,boost,t,s,h.gravity] at k ⊢ <;> linarith
+    norm_num [sign,boost,t,s,t',s',h.gravity] at k ⊢ <;> linarith
 
 variable [Fintype ι] (p)
 

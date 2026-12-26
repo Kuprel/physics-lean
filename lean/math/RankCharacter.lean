@@ -45,9 +45,9 @@ theorem rank_step (n : ℕ) : finite (n+2) * factor (n+2) = finite (n+1) := by
   ext p
   rw [multiply_factor]
   by_cases h : n+2 ≤ p
-  · simp only [finite,coeff_mk,if_pos h]
+  · simp only [finite,coeff_mk,ite_eq_left h]
     rw [count_split h,Nat.cast_add,add_sub_cancel_right]
-  · simp only [finite,coeff_mk,if_neg h,sub_zero,count_stable (lt_of_not_ge h)]
+  · simp only [finite,coeff_mk,ite_eq_right h,sub_zero,count_stable (lt_of_not_ge h)]
 
 theorem product_formula (n : ℕ) :
     finite (n+1) * (∏ i ∈ range n, factor (i+2)) = 1 := by

@@ -77,7 +77,6 @@ theorem swap_table (hn : 1 ≤ n) (axes : Coherent b)
   change _ = split T n ((split T n).symm t)
   rw [LinearEquiv.apply_symm_apply]
   induction t with
-  | zero => simp
   | add u v hu hv => simp only [map_add,hu,hv]
   | tmul x y =>
     rw [← LinearEquiv.eq_symm_apply]

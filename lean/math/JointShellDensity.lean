@@ -72,7 +72,7 @@ theorem shells_supported (d : MassUV.Law F μ) : Supported (shells μ) := by
   filter_upwards [v] with y h
   intro b
   refine ⟨h,le_of_not_gt fun e => b ?_⟩
-  rw [density,if_neg e.not_gt,ENNReal.ofReal_zero]
+  rw [density,ite_eq_right e.not_gt,ENNReal.ofReal_zero]
 
 end
 end Theory.JointShell

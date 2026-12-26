@@ -121,7 +121,7 @@ theorem rate_position (K : Matrix X X ℝ) (q p : X → R)
     rw [commWith_apply, mul_assoc, hqq z x, ← mul_assoc, hqq y x, mul_assoc, sub_self]
   rw [rate_eq, hamiltonian, map_add, map_smul, map_smul, map_sum, map_sum]
   simp only [map_sum, map_smul, h1, h2, smul_zero, Finset.sum_const_zero, add_zero,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true, smul_smul]
+    Finset.sum_ite_eq, Finset.mem_univ, ite_true, smul_smul]
   have hI : I * (1 / 2 * -(2 * I)) = 1 := by
     have h := Complex.I_mul_I
     linear_combination -h
@@ -149,7 +149,7 @@ theorem rate_momentum (K : Matrix X X ℝ) (hK : ∀ x y, K x y = K y x) (q p : 
       = (2 * I) • ∑ y, (K x y : ℂ) • q y := by
     simp only [h2, smul_add, Finset.sum_add_distrib, smul_ite, smul_zero]
     rw [Finset.sum_comm (f := fun y z => if y = x then (K y z : ℂ) • I • q z else 0)]
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [← Finset.sum_add_distrib, Finset.smul_sum]
     refine Finset.sum_congr rfl fun y _ => ?_
     rw [hK y x]
@@ -202,7 +202,7 @@ theorem klein_gordon_on_a_ring (N : ℕ) [NeZero N] (m : ℝ) (q p : ZMod N → 
     intro y
     simp only [ringK]
     split_ifs <;> push_cast <;> module
-  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   module
 
 end Canonical
@@ -269,7 +269,7 @@ theorem normal_commutator {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq
     split_ifs <;> simp
   unfold normal
   rw [sum_smul_commutator]
-  simp only [hqp, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [hqp, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   rw [← Finset.sum_smul, hO']
   split_ifs <;> simp
 
@@ -370,13 +370,13 @@ theorem mode_commutator {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M
   by_cases hkl : k = l
   · subst hkl
     obtain ⟨hαβ, -, -⟩ := mode_scalars_complex (ω k) (hω k)
-    rw [if_pos rfl, if_pos rfl, smul_smul, smul_smul, ← sub_smul]
+    rw [ite_eq_left rfl, ite_eq_left rfl, smul_smul, smul_smul, ← sub_smul]
     generalize ((√(ω k / 2) : ℝ) : ℂ) = α at hαβ ⊢
     generalize ((√(2 * ω k) : ℝ) : ℂ)⁻¹ = β at hαβ ⊢
     have hs : α * -(I * β) * I - I * β * α * I = 1 := by
       linear_combination (2 : ℂ) * hαβ - (2 * α * β) * Complex.I_mul_I
     rw [hs, one_smul]
-  · rw [if_neg hkl, if_neg hkl, if_neg (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
+  · rw [ite_eq_right hkl, ite_eq_right hkl, ite_eq_right (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
 
 /-- The lowering operators of the modes commute with each other. -/
 theorem lower_comm {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M]
@@ -390,11 +390,11 @@ theorem lower_comm {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M]
     sub_self, sub_self, smul_zero, smul_zero, zero_add, add_zero]
   by_cases hkl : k = l
   · subst hkl
-    rw [if_pos rfl, smul_smul, smul_smul, ← sub_smul]
+    rw [ite_eq_left rfl, smul_smul, smul_smul, ← sub_smul]
     have hs : ((√(ω k / 2) : ℝ) : ℂ) * (I * ((√(2 * ω k) : ℝ) : ℂ)⁻¹) * I
         - I * ((√(2 * ω k) : ℝ) : ℂ)⁻¹ * ((√(ω k / 2) : ℝ) : ℂ) * I = 0 := by ring
     rw [hs, zero_smul]
-  · rw [if_neg hkl, if_neg (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
+  · rw [ite_eq_right hkl, ite_eq_right (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
 
 /-- The raising operators of the modes commute with each other. -/
 theorem raise_comm {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M]
@@ -408,11 +408,11 @@ theorem raise_comm {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M]
     sub_self, sub_self, smul_zero, smul_zero, zero_add, add_zero]
   by_cases hkl : k = l
   · subst hkl
-    rw [if_pos rfl, smul_smul, smul_smul, ← sub_smul]
+    rw [ite_eq_left rfl, smul_smul, smul_smul, ← sub_smul]
     have hs : ((√(ω k / 2) : ℝ) : ℂ) * -(I * ((√(2 * ω k) : ℝ) : ℂ)⁻¹) * I
         - -(I * ((√(2 * ω k) : ℝ) : ℂ)⁻¹) * ((√(ω k / 2) : ℝ) : ℂ) * I = 0 := by ring
     rw [hs, zero_smul]
-  · rw [if_neg hkl, if_neg (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
+  · rw [ite_eq_right hkl, ite_eq_right (Ne.symm hkl), smul_zero, smul_zero, sub_zero]
 
 /-- The energy of one mode, in normal coordinates: `ω (a† a + 1/2) = (ω² Q² + P²) / 2`. -/
 theorem raise_mul_lower {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M]
@@ -422,7 +422,7 @@ theorem raise_mul_lower {X M : Type*} [Fintype X] [DecidableEq X] [DecidableEq M
       = ((ω k : ℂ) ^ 2 / 2) • (normal O q k * normal O q k)
         + (1 / 2 : ℂ) • (normal O p k * normal O p k) := by
   have hc := normal_commutator O hO q p hqp k k
-  rw [if_pos rfl] at hc
+  rw [ite_eq_left rfl] at hc
   obtain ⟨hαβ, hαα, hββ⟩ := mode_scalars_complex (ω k) (hω k)
   have hω0 : (ω k : ℂ) ≠ 0 := by exact_mod_cast (hω k).ne'
   rw [raise_eq, lower_eq, ladder_product _ _ _ _ hc, hαβ, hαα, hββ]
@@ -473,7 +473,7 @@ theorem hamiltonian_eq_modes {X M : Type*} [Fintype X] [DecidableEq X] [Fintype 
   unfold hamiltonian
   simp only [raise_mul_lower O hO ω hω q p hqp, Finset.sum_add_distrib]
   rw [sum_normal_mul O (fun k => (ω k : ℂ) ^ 2 / 2) q, sum_normal_mul O (fun _ => (1 / 2 : ℂ)) p]
-  simp only [hKK, hOO, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true, mul_smul,
+  simp only [hKK, hOO, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_smul,
     Finset.smul_sum]
   rw [add_comm]
 
@@ -639,7 +639,7 @@ theorem two_source_energy {X : Type*} [Fintype X] [DecidableEq X] (K G : Matrix 
   have hs := green_symm K G hK hG y x
   simp only [sourceEnergy, twoSources, dotProduct, Matrix.mulVec, mul_add, add_mul,
     Finset.sum_add_distrib, mul_ite, ite_mul, mul_zero, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, add_zero, zero_add]
+    Finset.mem_univ, ite_true, add_zero, zero_add]
   rw [hs]
   ring
 
@@ -749,7 +749,7 @@ theorem energy_commutator_raise [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω 
     abel
   rw [e]
   simp only [number_commutator_raise a ad hcomm hadd, smul_ite, smul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-- **Lowering a mode removes its energy.** `H a - a H = -ω a`. -/
 theorem energy_commutator_lower [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω : M → ℝ)
@@ -766,7 +766,7 @@ theorem energy_commutator_lower [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω 
     abel
   rw [e]
   simp only [number_commutator_lower a ad hcomm haa, smul_ite, smul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, smul_neg, neg_smul]
+    Finset.mem_univ, ite_true, smul_neg, neg_smul]
 
 end Quanta
 
@@ -787,12 +787,12 @@ theorem energy_ladder [Fintype M] [DecidableEq M] (ω : M → ℝ) (a ad : M →
       ∧ modeEnergy ω a ad (a j v) = (E - ω j) • a j v := by
   constructor
   · have h := congrArg (fun T : Module.End ℂ V => T v) (energy_commutator_raise ω a ad hcomm hadd j)
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, hv,
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply, hv,
       map_smul] at h
     rw [add_smul, ← h]
     abel
   · have h := congrArg (fun T : Module.End ℂ V => T v) (energy_commutator_lower ω a ad hcomm haa j)
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, hv,
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply, hv,
       map_smul] at h
     rw [sub_smul, sub_eq_add_neg, ← neg_smul, ← h]
     abel
@@ -803,7 +803,7 @@ def quanta (ad : M → Module.End ℂ V) (Ω : V) (ks : List M) : V := (ks.map a
 /-- Making one more quantum. -/
 theorem quanta_cons (ad : M → Module.End ℂ V) (Ω : V) (k : M) (ks : List M) :
     quanta ad Ω (k :: ks) = ad k (quanta ad Ω ks) := by
-  simp [quanta, Module.End.mul_apply]
+  simp [quanta, mul_apply_eq_comp]
 
 /-- **The empty state has the sum of the zero-point energies.** Positivity and uniqueness
 of the ground state on polynomials are proved separately. -/
@@ -811,7 +811,7 @@ theorem vacuum_energy [Fintype M] (ω : M → ℝ) (a ad : M → Module.End ℂ 
     (hΩ : ∀ k, a k Ω = 0) :
     modeEnergy ω a ad Ω = (∑ k, (ω k : ℂ) / 2) • Ω := by
   rw [modeEnergy_eq]
-  simp [number, Module.End.mul_apply, hΩ, LinearMap.add_apply, LinearMap.sum_apply]
+  simp [number, mul_apply_eq_comp, hΩ, LinearMap.add_apply, LinearMap.sum_apply]
 
 /-- **Energies add.** A state with quanta in the modes `ks` has the energy of the empty
 state plus `ω k` for each quantum. Each quantum carries its own energy, as a particle does. -/
@@ -846,7 +846,7 @@ theorem quanta_are_bosons (ad : M → Module.End ℂ V) (hadd : ∀ k l, ad k * 
   | cons k _ ih => rw [quanta_cons, quanta_cons, ih]
   | swap k l ks =>
     have h := congrArg (fun T : Module.End ℂ V => T (quanta ad Ω ks)) (hadd l k)
-    simp only [Module.End.mul_apply] at h
+    simp only [mul_apply_eq_comp] at h
     rw [quanta_cons, quanta_cons, quanta_cons, quanta_cons, h]
   | trans _ _ ih₁ ih₂ => rw [ih₁, ih₂]
 
@@ -861,19 +861,19 @@ theorem number_reads_count [DecidableEq M] (a ad : M → Module.End ℂ V)
   induction ks with
   | nil =>
     have h : quanta ad Ω [] = Ω := by simp [quanta]
-    simp [h, number, Module.End.mul_apply, hΩ]
+    simp [h, number, mul_apply_eq_comp, hΩ]
   | cons k ks ih =>
     have h := congrArg (fun T : Module.End ℂ V => T (quanta ad Ω ks))
       (number_commutator_raise a ad hcomm hadd j k)
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, ih, map_smul] at h
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, ih, map_smul] at h
     rw [quanta_cons, eq_add_of_sub_eq h]
     by_cases hjk : j = k
     · subst hjk
-      rw [if_pos rfl, List.count_cons_self]
+      rw [ite_eq_left rfl, List.count_cons_self]
       push_cast
       rw [add_smul, one_smul]
       exact add_comm _ _
-    · rw [if_neg hjk, List.count_cons_of_ne (Ne.symm hjk)]
+    · rw [ite_eq_right hjk, List.count_cons_of_ne (Ne.symm hjk)]
       simp
 
 end States
@@ -909,7 +909,7 @@ theorem fermi_number_idempotent [Algebra ℂ R] [DecidableEq M] (c cd : M → R)
     (cd k * c k) * (cd k * c k) = cd k * c k := by
   have h1 : c k * cd k = 1 - cd k * c k := by
     have h := hcd k k
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     exact eq_sub_of_add_eq h
   have h2 := exclusion cd hdd k
   calc (cd k * c k) * (cd k * c k) = cd k * (c k * cd k) * c k := by noncomm_ring
@@ -923,7 +923,7 @@ theorem occupation_zero_or_one [DecidableEq M] {V : Type*} [AddCommGroup V] [Mod
     (hdd : ∀ k l, cd k * cd l + cd l * cd k = 0) (k : M) (v : V) (hv : v ≠ 0) (n : ℂ)
     (hn : (cd k * c k) v = n • v) : n = 0 ∨ n = 1 := by
   have h := congrArg (fun T : Module.End ℂ V => T v) (fermi_number_idempotent c cd hcd hdd k)
-  simp only [Module.End.mul_apply] at h hn
+  simp only [mul_apply_eq_comp] at h hn
   rw [hn, map_smul, map_smul, hn, smul_smul] at h
   have h3 : (n * n - n) • v = 0 := by rw [sub_smul, h, sub_self]
   have h4 : n * n - n = 0 := (smul_eq_zero.1 h3).resolve_right hv
@@ -954,7 +954,7 @@ theorem fermi_energy_ladder [Algebra ℂ R] [Fintype M] [DecidableEq M] (ω : M 
   unfold fermiEnergy
   rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
   simp only [smul_mul_assoc, mul_smul_comm, ← smul_sub, hk, smul_ite, smul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- **Two different modes can both be full.** With an empty state `Ω` that is not zero, the
 state with one quantum in each of two different modes is not zero. So exclusion forbids only
@@ -967,13 +967,13 @@ theorem fermi_two_quanta_ne_zero [DecidableEq M] {V : Type*} [AddCommGroup V] [M
   have ap : ∀ (i j : M) (v : V), c i (cd j v) = (if i = j then v else 0) - cd j (c i v) := by
     intro i j v
     have h := congrArg (fun T : Module.End ℂ V => T v) (hcd i j)
-    simp only [LinearMap.add_apply, Module.End.mul_apply] at h
+    simp only [LinearMap.add_apply, mul_apply_eq_comp] at h
     rw [eq_sub_iff_add_eq, h]
     split_ifs <;> simp
   intro h0
   have h1 : c l (c k (cd k (cd l Ω))) = Ω := by
-    rw [ap k k, if_pos rfl, ap k l, if_neg hkl, hΩ k, map_zero, sub_zero, map_zero, sub_zero,
-      ap l l, if_pos rfl, hΩ l, map_zero, sub_zero]
+    rw [ap k k, ite_eq_left rfl, ap k l, ite_eq_right hkl, hΩ k, map_zero, sub_zero, map_zero, sub_zero,
+      ap l l, ite_eq_left rfl, hΩ l, map_zero, sub_zero]
   rw [h0, map_zero, map_zero] at h1
   exact hΩ0 h1.symm
 
@@ -1012,28 +1012,28 @@ theorem fock_commutator [DecidableEq M] (i j : M) :
   refine LinearMap.ext fun f => ?_
   have e : (fockLower i * fockRaise j - fockRaise j * fockLower i) f
       = MvPolynomial.pderiv i (MvPolynomial.X j) * f := by
-    simp only [LinearMap.sub_apply, Module.End.mul_apply, fockRaise_apply, fockLower_apply,
+    simp only [LinearMap.sub_apply, mul_apply_eq_comp, fockRaise_apply, fockLower_apply,
       Derivation.leibniz, smul_eq_mul]
     ring
   rw [e]
   by_cases h : i = j
   · subst h
-    rw [MvPolynomial.pderiv_X_self, if_pos rfl, one_mul]
+    rw [MvPolynomial.pderiv_X_self, ite_eq_left rfl, one_mul]
     rfl
-  · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), if_neg h, zero_mul]
+  · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), ite_eq_right h, zero_mul]
     rfl
 
 /-- Raising two modes can be done in either order. -/
 theorem fockRaise_comm (i j : M) : fockRaise i * fockRaise j = fockRaise j * fockRaise i := by
   refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, fockRaise_apply]
+  simp only [mul_apply_eq_comp, fockRaise_apply]
   ring
 
 /-- Lowering two modes can be done in either order. -/
 theorem fockLower_comm (i j : M) : fockLower i * fockLower j = fockLower j * fockLower i := by
   classical
   refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, fockLower_apply]
+  simp only [mul_apply_eq_comp, fockLower_apply]
   by_cases h : i = j
   · rw [h]
   · ext m
@@ -1077,7 +1077,7 @@ theorem fock_linear_commutator [DecidableEq M] (i j : M) (a b c d : ℂ) :
   rw [fockLower_comm i j, fockRaise_comm i j, sub_self, sub_self,
     fock_commutator, fock_commutator, smul_zero, smul_zero, zero_add, add_zero]
   by_cases h : i = j
-  · rw [if_pos h, if_pos h.symm, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h.symm, ite_eq_left h]
     exact (sub_smul (a * d) (b * c) (1 : Module.End ℂ (Fock M))).symm
   · simp [h, Ne.symm h]
 
@@ -1131,8 +1131,8 @@ theorem fock_energy_monomial [Fintype M] (ω : M → ℝ) (s : M →₀ ℕ) (c 
       = ((level ω s : ℝ) : ℂ) • MvPolynomial.monomial s c := by
   unfold modeEnergy level
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.add_apply,
-    Module.End.mul_apply, fockRaise_apply, fockLower_apply, MvPolynomial.X_mul_pderiv_monomial,
-    Module.End.one_apply]
+    mul_apply_eq_comp, fockRaise_apply, fockLower_apply, MvPolynomial.X_mul_pderiv_monomial,
+    one_apply_eq_self]
   push_cast
   rw [Finset.sum_smul]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -1141,8 +1141,8 @@ theorem fock_energy_monomial [Fintype M] (ω : M → ℝ) (s : M →₀ ℕ) (c 
 
 /-- The energy acts on each coefficient of a polynomial by the level of its monomial. -/
 theorem fock_energy_coeff [Fintype M] (ω : M → ℝ) (f : Fock M) (s : M →₀ ℕ) :
-    MvPolynomial.coeff s (modeEnergy ω fockLower fockRaise f)
-      = ((level ω s : ℝ) : ℂ) * MvPolynomial.coeff s f := by
+    (modeEnergy ω fockLower fockRaise f).coeff s
+      = ((level ω s : ℝ) : ℂ) * f.coeff s := by
   classical
   induction f using MvPolynomial.induction_on' with
   | monomial t c =>
@@ -1162,7 +1162,7 @@ theorem fock_levels [Fintype M] (ω : M → ℝ) (E : ℂ) :
   · rintro ⟨f, hf, h⟩
     obtain ⟨s, hs⟩ := MvPolynomial.ne_zero_iff.1 hf
     refine ⟨s, ?_⟩
-    have h2 := congrArg (MvPolynomial.coeff s) h
+    have h2 := congrArg (fun q : MvPolynomial _ _ => q.coeff s) h
     rw [fock_energy_coeff, MvPolynomial.coeff_smul, smul_eq_mul] at h2
     exact (mul_right_cancel₀ hs h2).symm
   · rintro ⟨s, rfl⟩
@@ -1191,18 +1191,18 @@ theorem fock_energy_floor [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (
 polynomial is the only state whose energy is the lowest level. -/
 theorem fock_vacuum_unique [Fintype M] (ω : M → ℝ) (hω : ∀ k, 0 < ω k) (f : Fock M)
     (h : modeEnergy ω fockLower fockRaise f = ((level ω 0 : ℝ) : ℂ) • f) :
-    f = MvPolynomial.C (MvPolynomial.coeff 0 f) := by
+    f = MvPolynomial.C (f.coeff 0) := by
   classical
   ext s
   rw [MvPolynomial.coeff_C]
   split_ifs with hs
   · rw [← hs]
-  · have h2 := congrArg (MvPolynomial.coeff s) h
+  · have h2 := congrArg (fun q : MvPolynomial _ _ => q.coeff s) h
     rw [fock_energy_coeff, MvPolynomial.coeff_smul, smul_eq_mul] at h2
     by_contra hne
     have h3 : ((level ω s : ℝ) : ℂ) = ((level ω 0 : ℝ) : ℂ) := mul_right_cancel₀ hne h2
     have h4 : level ω s = level ω 0 := by exact_mod_cast h3
-    exact hs ((fock_energy_floor ω hω s).2.1 h4).symm
+    exact hs ((fock_energy_floor ω hω s).2.1 h4)
 
 /-- **Below any energy there are only finitely many levels.** With every `ω` positive, only
 finitely many counts of quanta have energy at most `E`. -/
@@ -1304,7 +1304,7 @@ noncomputable def fermiLower (i : M) : Module.End ℂ (FermiSpace M) :=
 theorem fermiRaise_anticomm (i j : M) :
     fermiRaise i * fermiRaise j + fermiRaise j * fermiRaise i = 0 := by
   refine LinearMap.ext fun f => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiRaise, LinearMap.mulLeft_apply,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fermiRaise, LinearMap.mulLeft_apply,
     ← mul_assoc, ← add_mul, ExteriorAlgebra.ι_add_mul_swap, zero_mul, LinearMap.zero_apply]
 
 omit [DecidableEq M] in
@@ -1312,14 +1312,14 @@ omit [DecidableEq M] in
 theorem fermiLower_anticomm (i j : M) :
     fermiLower i * fermiLower j + fermiLower j * fermiLower i = 0 := by
   refine LinearMap.ext fun f => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiLower, LinearMap.zero_apply]
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fermiLower, LinearMap.zero_apply]
   exact add_eq_zero_iff_eq_neg.mpr (CliffordAlgebra.contractLeft_comm _ _ _)
 
 /-- Multiplication and contraction anticommute except in the same mode. -/
 theorem fermi_mixed (i j : M) :
     fermiLower i * fermiRaise j + fermiRaise j * fermiLower i = if i = j then 1 else 0 := by
   refine LinearMap.ext fun f => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fermiLower, fermiRaise,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fermiLower, fermiRaise,
     LinearMap.mulLeft_apply, ExteriorAlgebra.ι, CliffordAlgebra.contractLeft_ι_mul,
     sub_add_cancel, LinearMap.proj_apply, Pi.single_apply]
   split <;> simp
@@ -1406,7 +1406,7 @@ theorem fermi_exchange_sign (i j : M) (hij : i ≠ j) :
       fermiRaise j (fermiRaise i (1 : FermiSpace M)) := fermiSwap_two i j
   have hex := congrArg (fun T : Module.End ℂ (FermiSpace M) => T (1 : FermiSpace M))
     (fermi_exchange fermiRaise fermiRaise_anticomm j i)
-  simp only [Module.End.mul_apply, LinearMap.neg_apply] at hex
+  simp only [mul_apply_eq_comp, LinearMap.neg_apply] at hex
   have hact : fermiSwap i j ψ = (-1 : ℂ) • ψ := by
     rw [htwo, hex, ← neg_one_smul ℂ ψ]
   rcases Exchange.exchange_sign (fermiSwap i j) hP ψ hψ (-1) hact with h | _
@@ -1441,7 +1441,7 @@ theorem normal_inverse [Fintype X] [Fintype M] [DecidableEq M]
   simp only [normal, Matrix.transpose_apply, Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
   simp only [← Finset.sum_smul, hc, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 /-- Scaling each value and inversely scaling its partner preserves the canonical rule. -/
 theorem scale_canonical [DecidableEq M] (q p : M → R)
@@ -1603,7 +1603,7 @@ theorem ring_factorization (N : ℕ) [NeZero N] (m : ℝ) :
   simp only [ringK, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply,
     Matrix.mul_apply, Matrix.transpose_apply, ringDiff, hs, mul_sub, sub_mul,
     Finset.sum_sub_distrib, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true, sub_add_cancel, eq_comm (a := x)]
+    Finset.mem_univ, ite_true, sub_add_cancel, eq_comm (a := x)]
   split_ifs <;> ring
 
 /-- A nonzero mass removes the uniform zero-frequency mode on every finite ring. -/
@@ -2112,7 +2112,7 @@ theorem sourced_site_levels {M : Type*} [Fintype M] [DecidableEq M] (K : Matrix 
       (modeEnergy ω fockLower fockRaise + ((sourceEnergy G J : ℝ) : ℂ) • 1) f = E • f
         ↔ modeEnergy ω fockLower fockRaise f = (E - ((sourceEnergy G J : ℝ) : ℂ)) • f := by
     intro f
-    rw [LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply, sub_smul,
+    rw [LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self, sub_smul,
       eq_sub_iff_add_eq]
   simp only [key]
   rw [fock_levels]
@@ -2266,7 +2266,7 @@ theorem ringK_waves :
         - (if y = x - 1 then ZMod.stdAddChar (y * n) else 0) := by
     intro y
     split_ifs <;> push_cast <;> ring
-  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have e1 : ZMod.stdAddChar ((x + 1) * n) = ZMod.stdAddChar (x * n) * ZMod.stdAddChar n := by
     rw [add_mul, one_mul, AddChar.map_add_eq_mul]
   have e2 : ZMod.stdAddChar ((x - 1) * n)
@@ -2482,7 +2482,7 @@ theorem ringK_mul_ringG (hm : m ≠ 0) : ringK N m * ringG N m = 1 := by
   have hsum : (ringK N m * ringG N m) x y = (m ^ 2 + 2) * ringG N m x y
       - ringG N m (x + 1) y - ringG N m (x - 1) y := by
     simp only [Matrix.mul_apply, ringK, sub_mul, ite_mul, zero_mul, one_mul,
-      Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [hsum, Matrix.one_apply]
   simp only [ringG]
   have e1 : y - (x + 1) = (y - x) - 1 := by ring
@@ -2507,7 +2507,7 @@ theorem ringK_mul_ringG (hm : m ≠ 0) : ringK N m * ringG N m = 1 := by
     have hminus : ringProfile N m (w - 1).val = ringProfile N m (N - 1 : ℕ) :=
       ringProfile_of_cast N m _ (N - 1) (Nat.sub_le N 1)
         (by rw [hw0, Nat.cast_sub NeZero.one_le, ZMod.natCast_self]; simp)
-    rw [hminus, if_pos (hxy.2 hw0), h0, Nat.cast_sub NeZero.one_le, ringProfile_reflect]
+    rw [hminus, ite_eq_left (hxy.2 hw0), h0, Nat.cast_sub NeZero.one_le, ringProfile_reflect]
     push_cast
     have hz := ringProfile_zero N m
     rw [show (m ^ 2 + 2) * ringProfile N m 0 - ringProfile N m 1 - ringProfile N m 1
@@ -2518,7 +2518,7 @@ theorem ringK_mul_ringG (hm : m ≠ 0) : ringK N m * ringG N m = 1 := by
     have hminus : ringProfile N m (w - 1).val = ringProfile N m (w.val - 1 : ℕ) :=
       ringProfile_of_cast N m _ (w.val - 1) (by omega)
         (by rw [Nat.cast_sub h1, hwv]; simp)
-    rw [hminus, if_neg (fun h => hw0 (hxy.1 h)), Nat.cast_sub h1]
+    rw [hminus, ite_eq_right (fun h => hw0 (hxy.1 h)), Nat.cast_sub h1]
     push_cast
     have := ringProfile_step N m (w.val : ℝ)
     rw [show (m ^ 2 + 2) * ringProfile N m (w.val : ℝ) - ringProfile N m ((w.val : ℝ) - 1)

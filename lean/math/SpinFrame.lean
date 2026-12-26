@@ -128,16 +128,19 @@ open scoped ComplexOrder in
 theorem future (A : Spinor) : 0 < matrix A 0 0 := by
   have nn (i : Fin 2) : 0 ≤ ((mat A * (mat A)ᴴ) i i).re :=
     (Complex.nonneg_iff.mp (posSemidef_self_mul_conjTranspose (mat A)).diag_nonneg).1
-  have e := congrFun (LinearMap.toMatrix'_mulVec (change A) (Pi.single 0 1)) 0
-  rw [← matrix, mulVec_single_one] at e
-  change matrix A 0 0 = unpack (mat A * pack (Pi.single 0 1) * (mat A)ᴴ) 0 at e
-  rw [pack_time, mul_one] at e
+  have e : matrix A 0 0 = unpack (mat A * (mat A)ᴴ) 0 := by
+    have a := congrFun (congrArg unpack (covariance A (Pi.single 0 1))) 0
+    rwa [unpack_pack, mulVec_single_one, Matrix.col_apply, pack_time, mul_one] at a
   have n : 0 ≤ matrix A 0 0 := by
     rw [e]
     exact div_nonneg (add_nonneg (nn 0) (nn 1)) (by norm_num)
   have h := congrFun (congrFun (frame A).row 0) 0
   rw [Wigner.row_entry, show Gauge.metric 0 0 = -1 by simp [Gauge.metric]] at h
-  nlinarith [sq_nonneg (matrix A 0 1), sq_nonneg (matrix A 0 2), sq_nonneg (matrix A 0 3)]
+  generalize matrix A 0 0 = a at h n ⊢
+  generalize matrix A 0 1 = b at h
+  generalize matrix A 0 2 = c at h
+  generalize matrix A 0 3 = d at h
+  nlinarith [sq_nonneg b, sq_nonneg c, sq_nonneg d]
 
 /-- The determinant is an abelian character on a perfect group. -/
 theorem proper (A : Spinor) : (matrix A).det = 1 := by

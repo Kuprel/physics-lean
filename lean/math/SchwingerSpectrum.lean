@@ -82,7 +82,7 @@ theorem positive (x : (Stone.generator F).domain) :
   have h (y : M.F) : 0 ≤ (⟪(e.symm y).val.1,(e.symm y).val.2⟫_ℂ).re := by
     refine M.dense.induction_on (p := fun z =>
         0 ≤ (⟪(e.symm z).val.1,(e.symm z).val.2⟫_ℂ).re) y ?_ ?_
-    · have ht := continuous_subtype_val.comp hc
+    · have ht := continuous_subtypeVal.comp hc
       exact isClosed_le continuous_const (Complex.continuous_re.comp
         (ht.fst.inner ht.snd))
     · intro f

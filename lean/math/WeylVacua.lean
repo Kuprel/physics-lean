@@ -76,7 +76,7 @@ theorem projection_positive (hr : S.Regular) (h : Symplectic F M)
     positivity
   change 0 < (⟪u,T.projection u⟫_ℂ).re
   rw [← eq,← RCLike.re_to_complex,← integral_re fi]
-  exact integral_pos_of_integrable_nonneg_nonzero (continuous_re.comp c) fi.re (fun z => (pos z).le)
+  exact integral_pos_of_integrable_nonneg_ne_zero (continuous_re.comp c) fi.re (fun z => (pos z).le)
     (pos 0).ne'
 
 theorem projection_ne (hr : S.Regular) (h : Symplectic F M)

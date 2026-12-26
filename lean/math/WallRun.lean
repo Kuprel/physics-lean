@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # An arbitrary detector on a row of adjacent slabs

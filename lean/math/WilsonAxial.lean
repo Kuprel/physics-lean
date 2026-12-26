@@ -97,7 +97,7 @@ theorem line_step (x : Cell → G) (v : Axis → ℤ) :
       by_cases k : i = 0
       · subst k; rw [Pi.add_apply,base_zero,tick_self,zero_add,hn]
       rw [Pi.add_apply,base_ne _ k,tick_ne n k,add_zero]
-    rw [line,line,if_pos (by omega),if_pos h,base_up,c,hn,Int.toNat_natCast,
+    rw [line,line,ite_eq_left (by omega),ite_eq_left h,base_up,c,hn,Int.toNat_natCast,
       show ((n:ℤ)+1).toNat = n+1 by omega,path,e]
   obtain ⟨n,hn⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ -(v 0) - 1 by omega)
   have t : (-(v 0)).toNat = 1+n := by omega
@@ -106,9 +106,9 @@ theorem line_step (x : Cell → G) (v : Axis → ℤ) :
   by_cases k : v 0 = -1
   · have n0 : n = 0 := by omega
     subst n0
-    rw [line_zero x (by omega),line,if_neg (by omega),t,p]
+    rw [line_zero x (by omega),line,ite_eq_right (by omega),t,p]
     simp [path]
-  rw [line,line,if_neg (by omega),if_neg (by omega),c,t,show (-(v 0 + 1)).toNat = n by omega,p]
+  rw [line,line,ite_eq_right (by omega),ite_eq_right (by omega),c,t,show (-(v 0 + 1)).toNat = n by omega,p]
   group
 
 theorem line_unique (x : Cell → G) (g : (Axis → ℤ) → G) (z : ∀ v, v 0 = 0 → g v = 1)
@@ -212,9 +212,9 @@ theorem axial_reflect (x : Cell → G) : axial (reflect x) = reflect (axial x) :
     rw [show WilsonVacuum.flip (v,(0:Axis)) = ((WilsonVacuum.flip (v,(0:Axis))).1,0) from rfl,
       axial_time,inv_one]
   have f : reflect x (v,i) = x (Function.update v 0 (-(v 0)),i) := by
-    simp only [reflect,WilsonVacuum.flip,if_neg h]
+    simp only [reflect,WilsonVacuum.flip,ite_eq_right h]
   have g : reflect (axial x) (v,i) = axial x (Function.update v 0 (-(v 0)),i) := by
-    simp only [reflect,WilsonVacuum.flip,if_neg h]
+    simp only [reflect,WilsonVacuum.flip,ite_eq_right h]
   rw [g,axial,axial,regauge_apply,regauge_apply,f,line_reflect]
   change _ * _ * (line x (Function.update (v + unit i) 0 (-((v + unit i) 0))))⁻¹ = _
   rw [time_unit h,update_unit h]
@@ -231,7 +231,7 @@ theorem line_along {a : Axis} (h : a ≠ 0) (x : Cell → G) :
     · subst k; simp [unit,h]
     simp [k]
   rw [e,line_step]
-  simp only [reflectAlong,if_neg h.symm]
+  simp only [reflectAlong,ite_eq_right h.symm]
 
 theorem axial_along {a : Axis} (h : a ≠ 0) (x : Cell → G) :
     axial (reflectAlong a x) = reflectAlong a (axial x) := by
@@ -249,7 +249,7 @@ theorem axial_along {a : Axis} (h : a ≠ 0) (x : Cell → G) :
       by_cases q : j = i
       · subst q; simp [unit]
       simp [unit,q]
-    simp only [axial,regauge_apply,reflectAlong,if_true,line_along h,e,e']
+    simp only [axial,regauge_apply,reflectAlong,ite_true,line_along h,e,e']
     group
   have e : Function.update (v + unit i) a (-((v + unit i) a)) =
       Function.update v a (-(v a)) + unit i := by
@@ -257,7 +257,7 @@ theorem axial_along {a : Axis} (h : a ≠ 0) (x : Cell → G) :
     by_cases q : j = a
     · subst q; simp [unit,Ne.symm k]
     simp [q]
-  simp only [axial,regauge_apply,reflectAlong,if_neg k,line_along h,e]
+  simp only [axial,regauge_apply,reflectAlong,ite_eq_right k,line_along h,e]
 
 /-! ## The links which are read -/
 

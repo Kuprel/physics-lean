@@ -90,9 +90,9 @@ theorem swapOp_pow_apply {n : ℕ} (k : ℕ) (φ : Perm (Fin n) → ℚ) (σ : P
       ∑ t ∈ Fintype.piFinset fun _ : Fin k => swaps n, φ ((List.ofFn t).prod * σ) := by
   induction k generalizing φ with
   | zero =>
-    rw [pow_zero, Module.End.one_apply, sum_piFinset_zero, List.ofFn_zero, List.prod_nil, one_mul]
+    rw [pow_zero, one_apply_eq_self, sum_piFinset_zero, List.ofFn_zero, List.prod_nil, one_mul]
   | succ k ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, sum_piFinset_cons]
+    rw [pow_succ, mul_apply_eq_comp, ih, sum_piFinset_cons]
     refine Finset.sum_congr rfl fun s _ => ?_
     rw [swapOp_apply]
     refine Finset.sum_congr rfl fun τ _ => ?_
@@ -203,8 +203,8 @@ theorem factorial_mul_trace_avg (n k : ℕ) :
   rw [conjAvg_apply, ← mul_assoc, mul_inv_cancel₀ hn, one_mul]
   refine Finset.sum_congr rfl fun x _ => ?_
   by_cases h : x * ((List.ofFn t).prod * g) * x⁻¹ = g
-  · rw [if_pos h, h, Pi.single_eq_same]
-  · rw [if_neg h, Pi.single_eq_of_ne h]
+  · rw [ite_eq_left h, h, Pi.single_eq_same]
+  · rw [ite_eq_right h, Pi.single_eq_of_ne h]
 
 /-! ## The count -/
 

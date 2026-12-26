@@ -126,7 +126,7 @@ def phi (G M : ℝ) (x : Space) := -(4 * π * G * M) * YukawaSource.kernel 0 x
 
 theorem time_component (G M : ℝ) (φ : Test) :
     metric G M 0 0 φ = ∫ x, (-2 * phi G M x) • φ x := by
-  rw [isotropic, if_pos rfl, LinearMap.smul_apply]
+  rw [isotropic, ite_eq_left rfl, LinearMap.smul_apply]
   change (8 * π * G * M) • (∫ x, YukawaSource.kernel 0 x • φ x) = _
   rw [← integral_smul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)

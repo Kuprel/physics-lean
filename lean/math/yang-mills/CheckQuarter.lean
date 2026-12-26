@@ -55,7 +55,7 @@ theorem arc_sub (ν : Measure g.image) [IsProbabilityMeasure ν] (L : ℕ) (β :
   have e : dress L β (a-b) = dress L β a - dress L β b := by
     apply ContinuousMap.ext
     intro U
-    simp only [dress,ContinuousMap.coe_mk,ContinuousMap.sub_apply,mul_sub]
+    simp only [dress,ContinuousMap.coe_mk,sub_apply,mul_sub]
   rw [arc,arc,arc,e,sheet_sub]
 
 theorem copies_sub (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure]
@@ -98,7 +98,7 @@ theorem advance_mirror (s : ℕ) (U : Configuration g l) :
     funext i
     by_cases hi : i = timeAxis
     · subst i
-      simp only [timeMirror,Pi.add_apply,Pi.sub_apply,if_true,sub_eq_add_neg,neg_add_rev,add_comm]
+      simp only [timeMirror,Pi.add_apply,Pi.sub_apply,ite_true,sub_eq_add_neg,neg_add_rev,add_comm]
     · simp [timeMirror,hi,d,jump,Pi.single_eq_of_ne hi]
   have j (x : Site l) (i : Axis) :
       timeMirror (x+d) - Pi.single i 1 + d = timeMirror x - Pi.single i 1 := by
@@ -131,15 +131,15 @@ theorem advance_back_height {x : Site l} {i : Axis} {t : ℕ} (h : l.val = 4*L)
     have a := (temporal_closed _ _).mp e
     have r := origin_height h x
     unfold height at r a ⊢
-    rw [if_pos rfl,Pi.add_apply,ZMod.val_add_of_le (by rw [b]; omega),b]
+    rw [ite_eq_left rfl,Pi.add_apply,ZMod.val_add_of_le (by rw [b]; omega),b]
     omega
-  rw [if_neg z,show origin i x = timeMirror x from if_neg z]
+  rw [ite_eq_right z,show origin i x = timeMirror x from ite_eq_right z]
   have a := (spatial_closed _ _ z).mp e
   by_cases w : height x = 0
   · rw [advance_height (by rw [mirror_height,w]; simp [ht]),mirror_height,w]
     simp
   have r := mirror_height x
-  rw [if_neg w] at r
+  rw [ite_eq_right w] at r
   unfold height at r a w ⊢
   rw [Pi.add_apply,ZMod.val_add_of_le (by rw [b]; omega),b]
   omega
@@ -158,9 +158,9 @@ theorem InSlab.reversed (h : l.val = 4*L) {a : C(Configuration g l,ℂ)} (u : In
     have m := advance_back_height h (show L < l.val by omega) hx
     by_cases v : i = timeAxis
     · subst i
-      rw [temporal_closed,m,if_pos rfl]
+      rw [temporal_closed,m,ite_eq_left rfl]
       omega
-    rw [spatial_closed _ _ v,m,if_neg v]
+    rw [spatial_closed _ _ v,m,ite_eq_right v]
     omega
   change timeMirrorLinks (advance g l L U) (x,i) = timeMirrorLinks (advance g l L V) (x,i)
   have w : advance g l L U (bonds l (x,i)) = advance g l L V (bonds l (x,i)) := e j
@@ -302,9 +302,9 @@ theorem matched_inside (h : l.val = 4*L) {s t : ℕ} (u : s ≤ t) (v : t+s ≤ 
     have r : (origin i x + jump l t,i) ∈ front l (2*L) ∪ walls l (2*L) := by
       by_cases z : i = timeAxis
       · subst i
-        rw [temporal_closed,b,if_pos rfl]
+        rw [temporal_closed,b,ite_eq_left rfl]
         omega
-      rw [spatial_closed _ _ z,b,if_neg z]
+      rw [spatial_closed _ _ z,b,ite_eq_right z]
       omega
     have y : advance g l t U (bonds l (x,i)) = advance g l t V (bonds l (x,i)) := e r
     rw [mirror_link,mirror_link,y]

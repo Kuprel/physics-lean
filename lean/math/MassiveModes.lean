@@ -78,7 +78,7 @@ theorem positive (m : ℝ) {r : ℝ} (hr : 0 < r) : 0 < mass (spectrum m) r := b
   rw [LocalSpin.nonvanishing _ hr]
   apply mt (congrArg (fun μ : Measure Mom => μ univ))
   change volume.restrict (region m) univ ≠ (0 : Measure Mom) univ
-  rw [Measure.restrict_apply_univ, Measure.coe_zero,Pi.zero_apply]
+  rw [Measure.restrict_apply_univ, FunLike.coe_zero,Pi.zero_apply]
   apply ((isOpen_region m).measure_pos volume _).ne'
   refine ⟨(|m|+1,|m|+1), by positivity, by positivity, ?_⟩
   dsimp

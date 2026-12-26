@@ -63,7 +63,7 @@ theorem transpose_not_unitary {ι : Type*} [Fintype ι] [DecidableEq ι] [Nontri
   obtain ⟨v,p,hv,rfl⟩ := spectral ha
   simp only [map_sum,map_smul,transpose_sum,transpose_smul]
   exact Finset.sum_congr rfl fun i _ => congrArg (p i • ·) (h _ (ketbra_mem
-    (show star (v i) ⬝ᵥ v i = 1 by rw [hv,if_pos rfl])))
+    (show star (v i) ⬝ᵥ v i = 1 by rw [hv,ite_eq_left rfl])))
 
 theorem no_flip [Nontrivial (Fin k)] {g} (hg : g ∈ (family k).changes) :
     ¬ ∀ x ∈ (family k).states, g x = flip k x := by

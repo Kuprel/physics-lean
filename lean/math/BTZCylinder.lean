@@ -96,7 +96,7 @@ theorem properly_discontinuous (hk : 0 ≤ k) (hl : 0 ≤ l)
     {K : Set (region k l)} (hc : IsCompact K) :
     {j : ℤ | ∃ X ∈ K, turn hk hl X (j*(2*π)) ∈ K}.Finite := by
   have h := hc.image (show Continuous (liftedAngle hk hl) from
-    (continuous_subtype_val.comp (exteriorChart hk hl).symm.continuous).fst)
+    (continuous_subtypeVal.comp (exteriorChart hk hl).symm.continuous).fst)
   obtain ⟨A,hA⟩ := h.bddBelow
   obtain ⟨B,hB⟩ := h.bddAbove
   have bounds (X) (hX : X ∈ K) : A ≤ liftedAngle hk hl X ∧ liftedAngle hk hl X ≤ B :=

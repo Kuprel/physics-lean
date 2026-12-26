@@ -27,7 +27,6 @@ theorem flip (g : Module.End ℝ V) (t : V ⊗[ℝ] V) :
     TensorProduct.comm ℝ V V (TensorProduct.map g LinearMap.id (TensorProduct.comm ℝ V V t)) =
       TensorProduct.map LinearMap.id g t := by
   induction t with
-  | zero => simp
   | tmul u v => simp
   | add a b ha hb => simp only [map_add,ha,hb]
 
@@ -35,7 +34,6 @@ theorem combine (g h : Module.End ℝ V) (t : V ⊗[ℝ] V) :
     TensorProduct.map g LinearMap.id (TensorProduct.map LinearMap.id h t) =
       TensorProduct.map g h t := by
   induction t with
-  | zero => simp
   | tmul u v => simp
   | add a b ha hb => simp only [map_add,ha,hb]
 

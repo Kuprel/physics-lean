@@ -41,7 +41,7 @@ include u in
 theorem infinitesimal (hp : ContDiff ℂ 1 P) (hq : ContDiff ℂ 1 Q)
     {K : Op} (hk : star K = -K) :
     (∫ z, act P K z * star (Q z) ∂μ) + (∫ z, P z * star (act Q K z) ∂μ) = 0 := by
-  let : CompleteSpace V := FiniteDimensional.complete ℂ V
+  let : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
   let +nondep : NormedAlgebra ℚ (Op) := .restrictScalars ℚ ℂ _
   let U := fun t : ℝ => exp (t • K)
   have du (t : ℝ) : HasDerivAt U (U t * K) t := hasDerivAt_exp_smul_const K t

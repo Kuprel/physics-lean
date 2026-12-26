@@ -17,7 +17,7 @@ def integrand (R v w : ℝ) :=
 
 theorem regular_cont (R : ℝ) {d : ℝ} (hd : 0 < d) : Continuous (regular R d) := by
   unfold regular
-  refine Continuous.div ((atten_cont.comp ?_).mul continuous_id) (by fun_prop) (fun t => ?_)
+  refine Continuous.div₀ ((atten_cont.comp ?_).mul continuous_id) (by fun_prop) (fun t => ?_)
   · fun_prop
   · positivity
 

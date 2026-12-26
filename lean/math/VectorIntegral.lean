@@ -29,16 +29,16 @@ theorem analytic_integral {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     refine aestronglyMeasurable_of_tendsto_ae (𝓝[≠] 0) (f := q)
       (fun t => ?_) (Eventually.of_forall fun x => ?_)
     · by_cases a : z+t ∈ S
-      · simp only [q,if_pos a]
+      · simp only [q,ite_eq_left a]
         exact ((hm _ a).sub (hm z hz)).const_smul (t⁻¹ : ℂ)
-      · simp only [q,if_neg a]
+      · simp only [q,ite_eq_right a]
         exact aestronglyMeasurable_const
     · apply (hd x z hz).hasDerivAt.tendsto_slope_zero.congr'
       have h : Tendsto (fun t => z+t) (𝓝[≠] (0:ℂ)) (𝓝 z) := by
         simpa using (tendsto_const_nhds (x := z)).add
           (tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto id (𝓝[≠] (0:ℂ)) (𝓝 0))
       filter_upwards [h hs] with t ht
-      exact (if_pos ht).symm
+      exact (ite_eq_left ht).symm
   have hr := half_pos hR
   have cover (w : ℂ) (hw : w ∈ ball z (R/2)) : closedBall w (R/2) ⊆ S := by
     intro u hu

@@ -95,7 +95,7 @@ theorem purification {Φ : Choi.Map D D} (hΦ : IsChannel Φ) (V : Matrix D K �
       star v ⬝ᵥ (((1 : Matrix K K ℂ) ⊗ₖ A) *ᵥ v) = (V * Vᴴ * A).trace := by
     rw [Matrix.mul_assoc,trace_mul_comm V,Matrix.mul_assoc]
     simp [dotProduct,Matrix.mulVec,Fintype.sum_prod_type,kroneckerMap_apply,
-      one_apply,Matrix.trace,Matrix.mul_apply,v]
+      Matrix.one_apply,Matrix.trace,Matrix.mul_apply,v]
   obtain ⟨A,_,ha⟩ := hΦ.kraus
   have hA : Φ = operation A := LinearMap.ext ha
   dsimp only

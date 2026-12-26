@@ -45,7 +45,7 @@ theorem attenuation_exp (c : Side) {R : ℕ} (r : 0 < R) {η β : ℝ}
     rw [factor,chance,sub_eq_add_neg,add_comm]
     exact add_one_le_exp _
   apply (pow_le_pow_left₀ f.1 j (n/R)).trans
-  rw [← exp_nat_mul,exp_le_exp]
+  rw [← exp_natCast_mul,exp_le_exp]
   have g := mul_le_mul_of_nonneg_left (enough_layers r l)
     (show 0 ≤ (1/9:ℝ)^R * η / (2*R) / β by positivity)
   have y : (0:ℝ) < R := by positivity

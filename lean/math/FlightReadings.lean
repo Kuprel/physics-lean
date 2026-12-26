@@ -46,9 +46,9 @@ theorem Budget.of_local {μ : Measure P} {w : P → ℝ} {F : ℝ → P → ℝ}
       if AEStronglyMeasurable (f (t+z)) μ then z⁻¹ • (f (t+z) q - f t q) else 0
     refine aestronglyMeasurable_of_tendsto_ae (𝓝[≠] 0) (f := slope) (fun z => ?_) ?_
     · by_cases e : AEStronglyMeasurable (f (t+z)) μ
-      · simp only [slope,if_pos e]
+      · simp only [slope,ite_eq_left e]
         exact (e.sub read.self_of_nhds).const_smul (z⁻¹ : ℝ)
-      · simp only [slope,if_neg e]
+      · simp only [slope,ite_eq_right e]
         exact aestronglyMeasurable_const
     · filter_upwards [pu,dv] with q hp hd
       have de : HasDerivAt (fun r => f r q) (integrand w F t q) t :=
@@ -58,7 +58,7 @@ theorem Budget.of_local {μ : Measure P} {w : P → ℝ} {F : ℝ → P → ℝ}
         simpa using (tendsto_const_nhds (x := t)).add
           (tendsto_id.mono_left nhdsWithin_le_nhds : Tendsto id (𝓝[≠] (0:ℝ)) (𝓝 0))
       filter_upwards [lim.eventually read] with z hz
-      exact (if_pos (show AEStronglyMeasurable (f (t+z)) μ from hz)).symm
+      exact (ite_eq_left (show AEStronglyMeasurable (f (t+z)) μ from hz)).symm
   · filter_upwards [pu,dv,bk] with q hp hd hq r hr
     exact ⟨hp r hr.1.1,hd r hr.1.2,hq r hr.2⟩
 

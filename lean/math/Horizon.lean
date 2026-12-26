@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The algebra inside Jacobson's argument
@@ -284,7 +285,7 @@ theorem redshifted_limit (c rs : ℝ) (hrs : 0 < rs) :
     Filter.Tendsto (fun r : ℝ => c ^ 2 * rs / (2 * r ^ 2))
       (nhdsWithin rs (Set.Ioi rs)) (nhds (c ^ 2 / (2 * rs))) := by
   have hca : ContinuousAt (fun r : ℝ => c ^ 2 * rs / (2 * r ^ 2)) rs :=
-    continuousAt_const.div (by fun_prop) (by positivity)
+    ContinuousAt.div₀ (f := fun _ => c ^ 2 * rs) (g := fun r => 2 * r ^ 2) continuousAt_const (by fun_prop) (by positivity)
   have hv : c ^ 2 * rs / (2 * rs ^ 2) = c ^ 2 / (2 * rs) := by
     field_simp
   rw [← hv]

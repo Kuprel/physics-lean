@@ -65,16 +65,16 @@ theorem SpinSpace.square (h : SpinSpace x y z s) :
   have test (u : V) : u ∈ W ↔ C u = c • u := by
     unfold W
     rw [LinearMap.mem_ker,LinearMap.sub_apply,LinearMap.smul_apply,
-      Module.End.one_apply,sub_eq_zero]
+      one_apply_eq_self,sub_eq_zero]
   have htop : v ∈ W := by
     rw [test]
     unfold C c
-    rw [factor h.xy,LinearMap.add_apply,LinearMap.add_apply,Module.End.mul_apply,h0,map_zero,
-      zero_add,Module.End.mul_apply,he,map_smul,he]
+    rw [factor h.xy,LinearMap.add_apply,LinearMap.add_apply,mul_apply_eq_comp,h0,map_zero,
+      zero_add,mul_apply_eq_comp,he,map_smul,he]
     module
   have stable (T : Module.End ℂ V) (ht : T*C = C*T) : ∀ u ∈ W, T u ∈ W := by
     intro u hu
-    rw [test,← Module.End.mul_apply,← ht,Module.End.mul_apply,(test u).mp hu,map_smul]
+    rw [test,← mul_apply_eq_comp,← ht,mul_apply_eq_comp,(test u).mp hu,map_smul]
   have hy : y*C = C*y := by rw [show C = casimir y z x from cyclic _ _ _]; exact comm_aux h.yz h.xy
   have hz : z*C = C*z := by rw [show C = casimir z x y from (cyclic _ _ _).symm]; exact comm_aux h.zx h.yz
   rcases h.irreducible W (stable x (comm_aux h.xy h.zx)) (stable y hy) (stable z hz) with hn|hn

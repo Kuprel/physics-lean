@@ -203,7 +203,7 @@ theorem steps_path (a : Axis) (y : Site L) (T : ℕ) (x : Link L → G) (k l : n
     simp only [ordered,path,map_one,Matrix.one_apply]
     split <;> rfl
   | succ T ih =>
-    simp only [ordered,path,map_mul,Matrix.mul_apply,ContinuousMap.sum_apply,ContinuousMap.mul_apply,ih]
+    simp only [ordered,path,map_mul,Matrix.mul_apply,sum_apply,mul_apply,ih]
     rfl
 
 theorem steps_uses {a j : Axis} (h : j ≠ a) (y : Site L) (T : ℕ) (k l : n) :
@@ -225,7 +225,7 @@ theorem reading_eq (a j : Axis) (y : Site L) (r T : ℕ) (x : Link L → G) :
     reading σ a j y r T x = (σ.ρ (loop a j y r T x)).trace := by
   have e := ordered_kronecker (steps σ a y) (steps σ a (y + r • side L j)) T
   rw [loop,σ.trace_loop,reading,e]
-  simp only [ContinuousMap.sum_apply,ContinuousMap.mul_apply,steps_path]
+  simp only [sum_apply,mul_apply,steps_path]
   refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
   change ordered (steps σ a y) T p.1 q.1 x *
     ordered (steps σ a (y + r • side L j)) T p.2 q.2 x * _ = _
@@ -416,7 +416,7 @@ theorem area_perimeter {z : G} (hz : ∀ g, z*g = g*z) (hu : IsUnit (1 - R.ρ z)
       8 * (Fintype.card N : ℝ)^3 * (32 * (Fintype.card N : ℝ)^2)^T * exp (-log 2 * (r*T : ℕ)) := by
   refine (area_law R ν hb hs hz hu h y r T hr hT).trans_eq ?_
   have e : exp (-log 2 * (r*T : ℕ)) = ((1/2 : ℝ)^r)^T := by
-    rw [mul_comm,exp_nat_mul,exp_neg,exp_log two_pos,← pow_mul,one_div]
+    rw [mul_comm,exp_natCast_mul,exp_neg,exp_log two_pos,← pow_mul,one_div]
   rw [e,mul_pow]
   ring
 

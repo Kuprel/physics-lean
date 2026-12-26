@@ -28,14 +28,14 @@ theorem mode (S : Site) {Q : Mat} (o : Aligned Q) : Mode (S.experiment Q) S.vert
     rw [show R = S.rotate t * Q from rfl,transpose_mul,← Matrix.mul_assoc,
       Matrix.mul_assoc (S.rotate t) Q,o.1,mul_one,S.orthogonal]
   have z : R 0 1 = 0 ∧ R 2 1 = 0 := by
-    simp only [R,mul_apply,Fin.sum_univ_three,o.2.1,o.2.2]
+    simp only [R,Matrix.mul_apply,Fin.sum_univ_three,o.2.1,o.2.2]
     simp [Site.rotate]
   have b (i : Fin 3) : (Rᵀ*S.tides) 1 i = S.vertical * Rᵀ 1 i := by
     fin_cases i <;> simp [Site.tides,z.1,z.2,mul_comm]
   change (Rᵀ * S.tides * R * M) 1 j = _
   conv_rhs =>
     rw [← Matrix.one_mul M,← w,Matrix.mul_assoc]
-  rw [Matrix.mul_assoc,mul_apply,mul_apply,Finset.mul_sum]
+  rw [Matrix.mul_assoc,Matrix.mul_apply,Matrix.mul_apply,Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [b,mul_assoc]
 
 def osc (v t : ℝ) := cos (√v*t)
@@ -78,7 +78,7 @@ theorem Mode.transfer {F : Tidal 3} {v : ℝ} (m : Mode F v) (p : 0 < v)
       (fun u => (hasDerivAt_matrix_iff _ _ _).mp (deviation F.cont 0 z u).velocity 1 j)
       (fun u => by
         have w := (hasDerivAt_matrix_iff _ _ _).mp (deviation F.cont 0 z u).law 1 j
-        rw [neg_apply,m] at w
+        rw [Matrix.neg_apply,m] at w
         exact w) t
   have a := pair (1,0)
   have b := pair (0,1)

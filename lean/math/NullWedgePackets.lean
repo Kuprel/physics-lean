@@ -24,7 +24,7 @@ def advance (b : ℝ≥0) (f : Test) : Test := by
   have h : x - offset b ∈ wedge := localize f
     (tsupport_comp_subset_preimage f.val (continuous_id.sub continuous_const) hx)
   simp only [wedge,Set.mem_ofPred_eq,Prod.fst_sub,Prod.snd_sub,offset,sub_zero] at h
-  exact ⟨lt_of_le_of_lt b.property (sub_pos.mp h.1),h.2⟩
+  exact ⟨lt_of_le_of_lt b.val_nonneg (sub_pos.mp h.1),h.2⟩
 
 theorem advance_apply (b : ℝ≥0) (f : Test) (x : X) :
     (advance b f).val x = f.val (x - offset b) := rfl

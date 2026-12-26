@@ -38,7 +38,7 @@ variable {m : ℕ}
 theorem row_sum (X : Screen m) (i : Fin m) : ∑ j, |X i j| ≤ ‖X‖ := by
   have h := Finset.le_sup (f := fun i => ∑ j, ‖X i j‖₊) (Finset.mem_univ i)
   rw [Matrix.linfty_opNorm_def]
-  simpa only [NNReal.coe_sum,coe_nnnorm,Real.norm_eq_abs] using NNReal.coe_le_coe.mpr h
+  simpa only [NNReal.coe_sum,coe_nnNorm,Real.norm_eq_abs] using NNReal.coe_le_coe.mpr h
 
 theorem norm_bound (X : Screen m) (b : 0 ≤ e) (k : ∀ i j, |X i j| ≤ e) :
     ‖X‖ ≤ m*e := by
@@ -49,7 +49,7 @@ theorem norm_bound (X : Screen m) (b : 0 ≤ e) (k : ∀ i j, |X i j| ≤ e) :
   apply Finset.sup_le
   intro i _
   apply NNReal.coe_le_coe.mp
-  simp only [NNReal.coe_sum,coe_nnnorm,Real.norm_eq_abs]
+  simp only [NNReal.coe_sum,coe_nnNorm,Real.norm_eq_abs]
   exact (Finset.sum_le_sum (fun j _ => k i j)).trans (by simp [r]; exact le_rfl)
 
 structure Nearby (d e : ℝ) (p q : Report m) : Prop where

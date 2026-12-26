@@ -68,7 +68,7 @@ theorem norm_moment (n : ℕ) :
   rfl
 
 theorem var_eq : ((var a : ℝ) : ℂ) = cov a a := by
-  rw [var,NNReal.coe_pow,coe_nnnorm,Complex.ofReal_pow,norm_moment]
+  rw [var,NNReal.coe_pow,coe_nnNorm,Complex.ofReal_pow,norm_moment]
   norm_num [scalar_step,zeroth]
 
 theorem norm_step (n : ℕ) : ‖embed (iterateVac a (n+1))‖^2 =

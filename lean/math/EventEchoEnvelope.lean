@@ -86,7 +86,7 @@ theorem contact (i : I) : touches P i = {(f.flash i).x} := by
   constructor
   · rintro ⟨a,e⟩
     rw [f.profile a,(f.fits i).normalized] at e
-    have v := (div_left_inj' (G.rising _ G.hp.le).ne').mp e
+    have v := (div_left_inj₀ (G.rising _ G.hp.le).ne').mp e
     rcases lt_trichotomy x (f.flash i).x with b|b|b
     · exact False.elim ((G.strict_support (G.hp.le.trans a) b).2.ne v)
     · exact b

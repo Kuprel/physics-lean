@@ -78,7 +78,7 @@ theorem mean_cont (a : Axis) (m j : ℕ) (X : Axis → ℤ) (s : ℤ) :
   simp only [expect]
   refine Continuous.const_smul (M := ℚ≥0) (α := Matrix N N ℂ)
     (continuous_finsetSum _ fun b _ => ?_) _
-  exact (continuous_subtype_val.comp (slack_cont a m j X b s)).sub continuous_const
+  exact (continuous_subtypeVal.comp (slack_cont a m j X b s)).sub continuous_const
 
 theorem mean_zero : mean a m j y X 0 = 0 := by
   simp only [mean,slack_zero,Submonoid.coe_one,sub_self,expect_const_zero]
@@ -129,8 +129,8 @@ theorem norm_half (n : ℕ) : ‖half a m j n y‖ = ‖mean a m j y 0 n‖ := b
 
 theorem half_cont (a : Axis) (m j n : ℕ) : Continuous (half (N := N) a m j n) := by
   have c := poles_cont (N := N) a m (j+1) 0 n
-  exact ((continuous_subtype_val.comp c).mul (mean_cont a m j 0 n)).mul
-    (continuous_subtype_val.comp c.inv)
+  exact ((continuous_subtypeVal.comp c).mul (mean_cont a m j 0 n)).mul
+    (continuous_subtypeVal.comp c.inv)
 
 /-- The mirror image consists of the loops on the other side. -/
 theorem half_reflect (n : ℕ) : half a m j n (reflectAlong a y) = 𝔼 b ∈ brick (others a) m,

@@ -112,7 +112,7 @@ theorem scores_max (i j : ℕ) (q : ℝ) (a : Visible C w k (p b.1) b.2)
   have d := best_score C.haar β (even_period c N m) (f (i+2*j) - q • f i) (by
     intro U V e
     have t := e.mono subset_union_left
-    simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,vis _ h U V t,
+    simp only [sub_apply,smul_apply,vis _ h U V t,
       vis i (by omega) U V t])
   have z := mixed_increment D hw k p b c i j a (by omega)
   have u := increment_norm D hw k p b c (i+2*j) a h

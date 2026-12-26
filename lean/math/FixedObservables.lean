@@ -33,7 +33,7 @@ theorem scalar_of_motion {X : A} (hx : X.IsHermitian)
     let P (j) := ketbra (v j) (v j)
     have pure (j) : P j ∈ (densities α).extremePoints ℝ := by
       rw [extremePoints_densities]
-      exact ⟨v j,by rw [hv,if_pos rfl],rfl⟩
+      exact ⟨v j,by rw [hv,ite_eq_left rfl],rfl⟩
     have eig : X * P i = p i • P i := by rw [e]; exact spectral_mul v p hv i
     have same (j) : X * P j = p i • P j := by
       obtain ⟨U,hu,fix,act⟩ := move _ (pure i) _ (pure j)

@@ -63,7 +63,6 @@ theorem previous_entry (n : ℕ) (axes : b (n+2) = b (n+1))
   dsimp only
   obtain ⟨q,rfl⟩ := (split T n).symm.surjective x
   induction q with
-  | zero => simp
   | add u v hu hv =>
     simp only [map_add,TensorProduct.add_tmul,Matrix.add_apply,hu,hv,add_mul]
   | tmul u v =>

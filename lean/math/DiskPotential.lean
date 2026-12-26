@@ -24,7 +24,7 @@ theorem move_center (h : x = ((1+B:ℝ) : ℂ) * a) (q : (1+B)*‖a‖^2 = 1-A)
   have k : (((1+B:ℝ) : ℂ) * a) * conj a = 1 - (A:ℂ) := by
     rw [mul_assoc, mul_comm a (conj a), ← normSq_eq_conj_mul_self, normSq_eq_norm_sq,
       ← Complex.ofReal_mul, q, Complex.ofReal_sub, Complex.ofReal_one]
-  rw [move, div_sub' hd, div_left_inj' hd, h, denom]
+  rw [move, div_sub' hd, div_left_inj₀ hd, h, denom]
   push_cast at *
   linear_combination -w * k
 

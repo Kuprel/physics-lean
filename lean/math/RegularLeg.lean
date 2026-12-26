@@ -32,7 +32,7 @@ structure Leg (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
 theorem second_of_analytic {f : ℝ → Op X} (h : AnalyticAt ℝ f 0) :
     DifferentiableAt ℝ (dslope f 0) 0 := by
   obtain ⟨_, hp⟩ := h
-  exact (AnalyticAt.differentiableAt ⟨_, hp.has_fpower_series_dslope_fslope⟩)
+  exact (AnalyticAt.differentiableAt ⟨_, hp.dslope_fslope⟩)
 
 /-- Real differentiation of the action of a complex operator. -/
 theorem apply_diff {A : ℝ → Op X} {x : ℝ → X}

@@ -34,7 +34,7 @@ theorem index_axes (H : AddSubgroup (ℤ × ℤ)) :
     mul_comm, ← AddSubgroup.relIndex_sup_left, AddSubgroup.relIndex_mul_index le_sup_left]
 
 private theorem axis_mem (K : AddSubgroup ℤ) (z : ℤ) : z ∈ K ↔ (K.index : ℤ) ∣ z := by
-  obtain ⟨g, rfl⟩ := K.isAddCyclic_iff_exists_zmultiples_eq_top.mp inferInstance
+  obtain ⟨g, rfl⟩ := K.isAddCyclic_iff_exists_zmultiples_eq.mp inferInstance
   rw [Int.index_zmultiples, ← Int.mem_zmultiples_iff, Int.zmultiples_natAbs]
 
 /-- A pair of integer generators in Hermite normal form when a,d > 0 and b < d. -/

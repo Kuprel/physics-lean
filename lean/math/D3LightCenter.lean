@@ -38,11 +38,11 @@ theorem raw_iter (N : ℕ) (h : r ≤ q) :
   | succ r ih =>
     have e : fall N 1 (rawTrace N (q-r)) = ((q-r:ℕ):ℂ) • rawTrace N (q-(r+1)) := by
       simpa only [show q-(r+1)+1 = q-r by omega] using raw_step N (q-(r+1))
-    rw [pow_succ',Module.End.mul_apply,ih (by omega),map_smul,e,smul_smul,
+    rw [pow_succ',mul_apply_eq_comp,ih (by omega),map_smul,e,smul_smul,
       Nat.descFactorial_succ,Nat.cast_mul,mul_comm]
 
 theorem raw_after (N q : ℕ) : (fall N 1 ^ (q+1)) (rawTrace N q) = 0 := by
-  rw [pow_succ',Module.End.mul_apply,raw_iter N le_rfl,map_smul,Nat.sub_self]
+  rw [pow_succ',mul_apply_eq_comp,raw_iter N le_rfl,map_smul,Nat.sub_self]
   have e : fall N 1 (rawTrace N 0) = 0 := by
     apply faithful
     rw [fall_formula,raw_expand,map_zero,power,Finset.sum_mul,map_sum]
@@ -58,7 +58,7 @@ theorem raw_projection (N q : ℕ) :
   rw [eliminate,LinearMap.sum_apply,map_sum,inner_sum,lightWeight,Complex.ofReal_sum]
   apply sum_congr rfl
   intro r hr
-  rw [LinearMap.smul_apply,Module.End.mul_apply,map_smul,inner_smul_right,reverse_rises,
+  rw [LinearMap.smul_apply,mul_apply_eq_comp,map_smul,inner_smul_right,reverse_rises,
     raw_iter N (Nat.le_of_lt_succ (mem_range.mp hr)),map_smul,inner_smul_left,
     inner_smul_right,bare_norm,map_natCast,Sea.coefficient]
   push_cast

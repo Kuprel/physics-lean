@@ -26,7 +26,7 @@ def lookup (index value : E → ℝ) (x : ℝ) : ℝ := by
 theorem lookup_eq {index value : E → ℝ} {x c : ℝ} (m : x ∈ range index)
     (h : ∀ e, index e = x → value e = c) : lookup index value x = c := by
   have a : ∃ e, index e = x := m
-  rw [lookup,dif_pos a]
+  rw [lookup,dite_eq_left a]
   exact h _ a.choose_spec
 
 def weight (P : E → Record) :=

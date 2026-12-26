@@ -41,7 +41,7 @@ theorem fundamental [Nontrivial I] (K : Mat I) :
       by_cases ho : o=i
       · rw [ho]
       · simpa using row o i i ho
-    simp [row i j l hi,diag,one_apply]
+    simp [row i j l hi,diag,Matrix.one_apply]
   · rintro ⟨c,rfl⟩ i j _
     simp
 
@@ -140,7 +140,7 @@ theorem adjoint [Nontrivial I] (h : invariant B) :
     change B (E i j) Y = _
     by_cases hij : i=j
     · subst j
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       by_cases hi : o=i
       · subst i
         unfold d
@@ -150,7 +150,7 @@ theorem adjoint [Nontrivial I] (h : invariant B) :
         simp [GaugeCurvature.comm,unit_mul,left_entry,right_entry] at u
         unfold d
         linear_combination u
-    · rw [if_neg hij,add_zero,extract h hij,same i j hij]
+    · rw [ite_eq_right hij,add_zero,extract h hij,same i j hij]
   simpa [ht] using expand (B.flip Y) Y c d col X
 
 /-- The surviving trace contraction really is invariant. -/

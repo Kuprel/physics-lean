@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Removing the vector-dependent prefactor in Euclidean decay

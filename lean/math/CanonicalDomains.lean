@@ -130,7 +130,7 @@ theorem phase_shifts (v : X) (t : ℝ) (u : Space X) :
 
 theorem position_test (v : X) (f : 𝓢(X,ℂ)) : (wave f,wave (position v f)) ∈ (Q v).graph := by
   apply (position_maximal _ _ _).mpr
-  filter_upwards [(position v f).coeFn_toLp 2 volume,f.coeFn_toLp 2 volume] with x h k
+  filter_upwards [(position v f).coeFn_toLp two_ne_zero volume,f.coeFn_toLp two_ne_zero volume] with x h k
   rw [h,k,position_apply]
 
 theorem position_closure (v : X) :
@@ -139,7 +139,7 @@ theorem position_closure (v : X) :
   intro f t
   let g := smulLeftCLM ℂ (fun x => Multiplier.phase (symbol v x) t) f
   refine ⟨g,Lp.ext ?_⟩
-  filter_upwards [g.coeFn_toLp 2 volume,f.coeFn_toLp 2 volume,
+  filter_upwards [g.coeFn_toLp two_ne_zero volume,f.coeFn_toLp two_ne_zero volume,
     phase_shifts v t (wave f)] with x h k a
   rw [h,a,k]
   exact smulLeftCLM_apply_apply (multiplier_temperate (symbol_growth v) t) f x
@@ -242,8 +242,8 @@ theorem translations (scale : ℝ) (v : X) (t : ℝ) (u : Space X) :
     rw [shift_test]
     apply Lp.ext
     filter_upwards [Weyl.Model.translate_ae a (wave f),
-      Weyl.Model.shifted a (f.coeFn_toLp 2 volume),
-      (compSubConstCLM ℂ a f).coeFn_toLp 2 volume] with x ha hb hc
+      Weyl.Model.shifted a (f.coeFn_toLp two_ne_zero volume),
+      (compSubConstCLM ℂ a f).coeFn_toLp two_ne_zero volume] with x ha hb hc
     exact hc.trans (hb.symm.trans ha.symm)
   rw [e]
   exact Weyl.Model.translate_ae a u

@@ -27,7 +27,7 @@ def bundle (a : C(Configuration g l,ℂ)) (w k : ℕ) :=
 
 theorem bundle_wall (u : OnWalls T a) (w k : ℕ) : OnWalls T (bundle z a w k) := by
   intro U V e
-  simp only [bundle,ContinuousMap.sum_apply,fun i => copies_wall z u i U V e]
+  simp only [bundle,sum_apply,fun i => copies_wall z u i U V e]
 
 theorem shift_bundle (a : C(Configuration g l,ℂ)) (w k j : ℕ) :
     copiesAt z (bundle z a w k) j = ∑ i : Fin k, copiesAt z a (i.val*w+j) := by
@@ -37,7 +37,7 @@ theorem shift_bundle (a : C(Configuration g l,ℂ)) (w k j : ℕ) :
     rw [copiesAt,ih]
     apply ContinuousMap.ext
     intro U
-    simp only [copiesAt,moved,ContinuousMap.comp_apply,ContinuousMap.sum_apply]
+    simp only [copiesAt,moved,ContinuousMap.comp_apply,sum_apply]
     rfl
 
 omit [ν.IsHaarMeasure] in

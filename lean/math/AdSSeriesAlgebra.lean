@@ -126,19 +126,19 @@ theorem coeff₂_const (c : ℝ) (m n : ℕ) :
   unfold coeff₂
   rw [coeff_const]
   by_cases hm : m = 0
-  · rw [if_pos hm, PowerSeries.coeff_C]
+  · rw [ite_eq_left hm, PowerSeries.coeff_C]
     by_cases hn : n = 0
-    · rw [if_pos hn, if_pos (And.intro hm hn)]
-    · rw [if_neg hn, if_neg fun h : m = 0 ∧ n = 0 => hn h.2]
-  · rw [if_neg hm, map_zero, if_neg fun h : m = 0 ∧ n = 0 => hm h.1]
+    · rw [ite_eq_left hn, ite_eq_left (And.intro hm hn)]
+    · rw [ite_eq_right hn, ite_eq_right fun h : m = 0 ∧ n = 0 => hn h.2]
+  · rw [ite_eq_right hm, map_zero, ite_eq_right fun h : m = 0 ∧ n = 0 => hm h.1]
 
 /-- The terms without `y` of a constant. -/
 theorem coeff₂_const_zero (c : ℝ) (m : ℕ) :
     coeff₂ (const c) m 0 = if m = 0 then c else 0 := by
   rw [coeff₂_const]
   by_cases hm : m = 0
-  · rw [if_pos hm, if_pos (And.intro hm rfl)]
-  · rw [if_neg hm, if_neg fun h : m = 0 ∧ 0 = 0 => hm h.1]
+  · rw [ite_eq_left hm, ite_eq_left (And.intro hm rfl)]
+  · rw [ite_eq_right hm, ite_eq_right fun h : m = 0 ∧ 0 = 0 => hm h.1]
 
 /-- The coefficients of `1`. -/
 theorem coeff₂_one (m n : ℕ) : coeff₂ (1 : Formal) m n = if m = 0 ∧ n = 0 then 1 else 0 := by
@@ -201,7 +201,7 @@ theorem coeff_Y_pow_mul (k : ℕ) (U : Formal) (m : ℕ) :
 theorem coeff₂_Y_pow_mul_of_lt (U : Formal) (m : ℕ) {n k : ℕ} (h : n < k) :
     coeff₂ (Y ^ k * U) m n = 0 := by
   unfold coeff₂
-  rw [coeff_Y_pow_mul, PowerSeries.coeff_X_pow_mul', if_neg (not_le.mpr h)]
+  rw [coeff_Y_pow_mul, PowerSeries.coeff_X_pow_mul', ite_eq_right (not_le.mpr h)]
 
 /-- A series without terms free of `y` is `y` times another series. -/
 theorem eq_Y_mul_of_coeff₂_zero {U : Formal} (hU : ∀ m, coeff₂ U m 0 = 0) :
@@ -222,7 +222,7 @@ theorem coeff₂_pow_of_lt {U : Formal} (hU : ∀ m, coeff₂ U m 0 = 0) (m : �
 
 /-- `dy` differentiates each coefficient of `tᵐ`. -/
 theorem coeff_dy (U : Formal) (m : ℕ) :
-    PowerSeries.coeff m (dy U) = PowerSeries.derivative ℝ (PowerSeries.coeff m U) := by
+    PowerSeries.coeff m (dy U) = PowerSeries.derivative (R := ℝ) (PowerSeries.coeff m U) := by
   unfold dy
   rw [PowerSeries.coeff_mk]
 
@@ -254,8 +254,8 @@ theorem dy_sub (U V : Formal) : dy (U - V) = dy U - dy V := by
 
 /-- The Leibniz rule for power series in one variable, written with products. -/
 theorem derivative_mul (f h : PowerSeries ℝ) :
-    PowerSeries.derivative ℝ (f * h) =
-      PowerSeries.derivative ℝ f * h + f * PowerSeries.derivative ℝ h := by
+    PowerSeries.derivative (R := ℝ) (f * h) =
+      PowerSeries.derivative (R := ℝ) f * h + f * PowerSeries.derivative (R := ℝ) h := by
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
   ring
 
@@ -272,8 +272,8 @@ theorem dy_const (c : ℝ) : dy (const c) = 0 := by
   refine PowerSeries.ext fun m => ?_
   rw [coeff_dy, coeff_const, map_zero]
   by_cases hm : m = 0
-  · rw [if_pos hm, PowerSeries.derivative_C]
-  · rw [if_neg hm, map_zero]
+  · rw [ite_eq_left hm, PowerSeries.derivative_C]
+  · rw [ite_eq_right hm, map_zero]
 
 /-- The derivative in `y` of `1` is zero. -/
 theorem dy_one : dy 1 = 0 := by
@@ -290,8 +290,8 @@ theorem dy_Y : dy Y = 1 := by
   unfold Y
   rw [PowerSeries.coeff_C]
   by_cases hm : m = 0
-  · rw [if_pos hm, if_pos hm, PowerSeries.derivative_X]
-  · rw [if_neg hm, if_neg hm, map_zero]
+  · rw [ite_eq_left hm, ite_eq_left hm, PowerSeries.derivative_X]
+  · rw [ite_eq_right hm, ite_eq_right hm, map_zero]
 
 /-- A constant factor can be taken out of `dy`. -/
 theorem dy_const_mul (c : ℝ) (U : Formal) : dy (const c * U) = const c * dy U := by
@@ -335,12 +335,12 @@ theorem coeff₂_J1 (U : Formal) (m n : ℕ) :
 
 /-- `J1 U` has no terms without `y`. -/
 theorem coeff₂_J1_zero (U : Formal) (m : ℕ) : coeff₂ (J1 U) m 0 = 0 := by
-  rw [coeff₂_J1, if_pos rfl]
+  rw [coeff₂_J1, ite_eq_left rfl]
 
 /-- `J1` moves the coefficient of `yⁿ` to `yⁿ⁺¹` and divides it by `n + 1`. -/
 theorem coeff₂_J1_succ (U : Formal) (m n : ℕ) :
     coeff₂ (J1 U) m (n + 1) = coeff₂ U m n / ((n : ℝ) + 1) := by
-  rw [coeff₂_J1, if_neg (by omega : ¬(n + 1 = 0)), Nat.add_sub_cancel, Nat.cast_add,
+  rw [coeff₂_J1, ite_eq_right (by omega : ¬(n + 1 = 0)), Nat.add_sub_cancel, Nat.cast_add,
     Nat.cast_one]
 
 /-- `J2` divides the coefficient of `yⁿ` by `n + 2`. -/

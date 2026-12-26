@@ -180,7 +180,7 @@ theorem alphabet (hp : p ∈ Set.Icc (0:ℝ) 1) (k r g : ℕ) (hn : k + 2*r ≤ 
       risk p f ≤ d * (tail N p r g + 2/2^g) := by
   have ht : 0 ≤ tail N p r g + 2/2^g := add_nonneg (tail_nonneg _ hp _ _) (by positivity)
   induction d using Nat.strong_induction_on generalizing Q with
-  | h d ih =>
+  | ind d ih =>
     by_cases h : Nat.Prime d
     · let : Fact (Nat.Prime d) := ⟨h⟩
       let e : ZMod d ≃ Q := Fintype.equivOfCardEq ((ZMod.card d).trans hq.symm)

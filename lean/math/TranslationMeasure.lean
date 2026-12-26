@@ -28,7 +28,7 @@ def truncate (d : ℝ) (hd : 0 < d) : C(X,ℂ) :=
 omit [T2Space X] [MeasurableSpace X] [BorelSpace X] in
 theorem trunc_eq {d : ℝ} (hd : 0 < d) (z : X) :
     (M.r * truncate M d hd) z = (↑(‖M.r z‖^2/(‖M.r z‖^2+d)):ℂ) := by
-  rw [ContinuousMap.mul_apply,ofReal_div]
+  rw [mul_apply,ofReal_div]
   change M.r z * (conj (M.r z) / _) = _
   rw [← mul_div_assoc,mul_conj,normSq_eq_norm_sq]
 
@@ -58,14 +58,15 @@ theorem characteristic (x : H) (t : ℝ) :
       refine tendsto_integral_filter_of_dominated_convergence (fun _ => 2^2)
         (.of_forall fun n => ((g n - 1).continuous.norm.pow 2).aestronglyMeasurable)
         (.of_forall fun n => ae_of_all _ fun z => ?_) (integrable_const _) ?_
-      · rw [Real.norm_of_nonneg (sq_nonneg _),ContinuousMap.sub_apply,ContinuousMap.one_apply]
+      · rw [Real.norm_of_nonneg (sq_nonneg _),sub_apply,one_apply]
         apply pow_le_pow_left₀ (norm_nonneg _)
         exact (norm_sub_le _ _).trans ((add_le_add (trunc_le M (pos n) z)
           (norm_one (α:=ℂ)).le).trans_eq (by norm_num))
       filter_upwards [l] with z hz
       simpa using! ((hz.sub_const 1).norm.pow 2)
     unfold μ at h
-    simp only [integral_zero,← SpectralPhases.square,map_sub,sub_apply,map_one,
+    simp only [integral_zero,← SpectralPhases.square] at h
+    simp only [map_sub,sub_apply,map_one,
       one_apply_eq_self,← dist_eq_norm] at h
     exact tendsto_iff_dist_tendsto_zero.mpr (by
       simpa only [Real.sqrt_sq dist_nonneg,Real.sqrt_zero] using h.sqrt)
@@ -76,7 +77,7 @@ theorem characteristic (x : H) (t : ℝ) :
     apply integral_congr_ae
     refine ae_of_all _ fun z => ?_
     dsimp only
-    rw [ContinuousMap.mul_apply,ContinuousMap.mul_apply,mode_at,osc,SpectralPhases.wave,
+    rw [mul_apply,mul_apply,mode_at,osc,SpectralPhases.wave,
       ofReal_mul]
     ring_nf
   have h := (tendsto_const_nhds (x:=x)).inner (𝕜:=ℂ)

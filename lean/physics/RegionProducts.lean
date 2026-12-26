@@ -293,7 +293,7 @@ theorem split (f : Test) (r : ℝ) :
 theorem front_allowed (f : Test) (r : ℝ) : Allowed ht (field ht (front_bound f r)) := by
   refine ⟨_,r,_,front_bound f r,?_,rfl⟩
   intro n i h
-  exact le_of_not_gt (fun p => h (if_neg p.not_ge))
+  exact le_of_not_gt (fun p => h (ite_eq_right p.not_ge))
 
 end
 end Theory.RegionProducts

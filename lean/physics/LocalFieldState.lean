@@ -173,7 +173,7 @@ def weight (ht : 0 ≤ t) : observables := by
     (show (0:ℝ) < 2 by norm_num)
   refine ⟨Z,fun n => ?_⟩
   have e (a : ℝ) : (exp (-t*a)^k)^2 = exp (-(k*2*t)*a) := by
-    rw [← pow_mul,← exp_nat_mul]
+    rw [← pow_mul,← exp_natCast_mul]
     push_cast
     ring_nf
   unfold model free

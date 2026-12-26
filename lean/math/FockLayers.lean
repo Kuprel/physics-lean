@@ -57,7 +57,7 @@ theorem closed (M : Type*) (ε : ℂ) (n : ℕ) :
     rfl
   rw [e]
   exact isClosed_iInter fun w => isClosed_iInter fun _ =>
-    isClosed_eq ((eval_cont w).comp continuous_subtype_val) continuous_const
+    isClosed_eq ((eval_cont w).comp continuous_subtypeVal) continuous_const
 
 instance (M : Type*) (ε : ℂ) (n : ℕ) : CompleteSpace (layer M ε n) :=
   (closed M ε n).completeSpace_coe

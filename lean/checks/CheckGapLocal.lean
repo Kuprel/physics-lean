@@ -82,7 +82,7 @@ theorem charge_paired (h : T.Reconstructed) (P : Phases T) (s : ℝ) (n : ℕ) :
     rw [inner_conj_symm]
     exact j _ _
   intro v w
-  simp only [charge,LinearMap.sub_apply,LinearMap.smul_apply,Module.End.one_apply,
+  simp only [charge,LinearMap.sub_apply,LinearMap.smul_apply,one_apply_eq_self,
     Submodule.coe_sub,Submodule.coe_smul,inner_sub_left,inner_sub_right,inner_smul_left,
     inner_smul_right,e,j v w]
 

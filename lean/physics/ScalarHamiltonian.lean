@@ -74,7 +74,7 @@ private theorem centered {E : Type} [NormedAddCommGroup E] [InnerProductSpace �
     {v x y : E} (n : ‖v‖ = 1) (h : ⟪v,y⟫_ℂ = 0) :
     ⟪v,x-⟪v,x⟫_ℂ • v⟫_ℂ = 0 ∧ ⟪x-⟪v,x⟫_ℂ • v,y⟫_ℂ = ⟪x,y⟫_ℂ := by
   constructor
-  · simp [inner_self_eq_norm_sq_to_K,n]
+  · simp [inner_sub_right, inner_smul_right, inner_self_eq_norm_sq_to_K,n]
   rw [inner_sub_left,inner_smul_left,h,mul_zero,sub_zero]
 
 theorem energy {x y : K A} (p : (x,y) ∈ (H A).graph) :
@@ -122,7 +122,7 @@ theorem euclidean (x y : words ht) {s r u : ℝ} (hs : 0 < s) (hr : 0 < r) (hu :
   change (⟪P A s (A.j x),P A u (P A r (A.j y))⟫_ℝ : ℂ) = _
   rw [TransferSupport.symmetric,← TransferSupport.chain A hu hr.le,
     ← TransferSupport.chain A hs.le (add_nonneg hu hr.le),P,
-    dif_pos (add_pos hs (add_pos_of_nonneg_of_pos hu hr)),transfer,A.action,A.gram]
+    dite_eq_left (add_pos hs (add_pos_of_nonneg_of_pos hu hr)),transfer,A.action,A.gram]
   rfl
 
 def realTime := StoneConverse.evolutionOf (HeatGenerator.self_adjoint (flow A))

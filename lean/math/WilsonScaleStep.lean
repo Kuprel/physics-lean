@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Induction over scales for the loss of a rectangular loop
@@ -172,10 +173,10 @@ theorem size (s : ℕ) : (8^(s+1) * ((s+1 : ℕ)+1) *
     nlinarith only [a,b,mul_pos (exp_pos (1:ℝ)) (exp_pos (1:ℝ))]
   have p8 : (8:ℝ)^(s+1) ≤ exp (21/10*(s+1)) := by
     calc (8:ℝ)^(s+1) ≤ exp (21/10)^(s+1) := by gcongr
-      _ = _ := by rw [← exp_nat_mul]; push_cast; ring_nf
+      _ = _ := by rw [← exp_natCast_mul]; push_cast; ring_nf
   have p2 : (2:ℝ)^(s+2) ≤ exp (s+2) := by
     calc (2:ℝ)^(s+2) ≤ exp 1^(s+2) := by gcongr
-      _ = _ := by rw [← exp_nat_mul]; push_cast; ring_nf
+      _ = _ := by rw [← exp_natCast_mul]; push_cast; ring_nf
   have a1 : ((s+1 : ℕ)+1 : ℝ) ≤ exp (s+1) := by push_cast; linarith only [e (s+1)]
   have a2 : ((s+2 : ℕ) : ℝ) ≤ exp (s+1) := by push_cast; linarith only [e (s+1)]
   have a3 : ((s+1 : ℕ) : ℝ) ≤ exp s := by push_cast; linarith only [e s]

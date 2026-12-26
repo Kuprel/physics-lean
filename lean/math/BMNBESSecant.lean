@@ -45,7 +45,7 @@ theorem intermediate (J : ℕ) (hg : 0 ≤ g) (hx : x ∈ Ioo 0 (π/2)) (hy : y 
     · subst y; exact ⟨x,by simp [Intermediate]⟩
     obtain ⟨z,hz,e⟩ := increasing_mean J hg hy.1 hx.2 c
     exact ⟨z,by rw [uIcc_comm]; exact hz, by linear_combination -e⟩
-  rw [middle,dif_pos a]
+  rw [middle,dite_eq_left a]
   exact a.choose_spec
 
 theorem middle_mem (J : ℕ) (g x y : ℝ) : middle J g x y ∈ uIcc x y := by

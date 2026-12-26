@@ -35,7 +35,7 @@ theorem norm (hp : p ∈ Set.Icc (0:ℝ) 1) :
   ext i j
   by_cases h : i = j <;>
     simp only [Matrix.mul_apply,Fintype.sum_prod_type,Fintype.sum_option,conjTranspose_apply,
-      split,of_apply] <;> simp [one_apply,h]
+      split,of_apply] <;> simp [Matrix.one_apply,h]
   · rw [square hp.1,square (sub_nonneg.mpr hp.2)]
     push_cast
     ring

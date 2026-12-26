@@ -101,7 +101,7 @@ theorem cover (u : ℝ → ℕ → E) {δ : ℝ} (pos : 0 < δ) :
   choose r hr using fun n => (TopologicalSpace.denseSeq (range u) n).property
   refine ⟨r,fun t => ?_⟩
   have c : Continuous (fun x : range u => contrast (u t) x.val) :=
-    continuous_contrast.comp (continuous_const.prodMk continuous_subtype_val)
+    continuous_contrast.comp (continuous_const.prodMk continuous_subtypeVal)
   obtain ⟨n,h⟩ := (TopologicalSpace.denseRange_denseSeq (range u)).exists_mem_open
     (isOpen_lt c (continuous_const (y := δ))) ⟨⟨u t,mem_range_self t⟩,
        (contrast_self (u t)).trans_lt pos⟩

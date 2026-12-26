@@ -84,7 +84,7 @@ theorem spatial_bound {T : ℕ} (e : l.val = 2*T) (z : Offset l)
     apply reflection_positive ν β e
     intro U V j
     have x := j.mono subset_union_left
-    simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,v U V x,b U V x]
+    simp only [sub_apply,smul_apply,v U V x,b U V x]
   have : IsProbabilityMeasure (wilsonLaw g l β ν) := by
     rw [law_eq]
     exact WilsonResampling.tilt_prob _ _ (WilsonResampling.density_pos _)

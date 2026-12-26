@@ -191,7 +191,7 @@ theorem bargmann_lift (U : ℝ → Matrix (Fin N) (Fin N) ℂ) (hunit : ∀ t, (
     fun_prop
   have hψdet : ∀ t, ψ t ^ N * (U t).det = 1 := by
     intro t
-    rw [hψ, ← Complex.exp_nat_mul, mul_div_cancel₀ _ hN0, ← hexp t, ← Complex.exp_add,
+    rw [hψ, ← Complex.exp_natCast_mul, mul_div_cancel₀ _ hN0, ← hexp t, ← Complex.exp_add,
       neg_add_cancel, Complex.exp_zero]
   have hψn : ∀ t, ‖ψ t‖ = 1 := by
     intro t

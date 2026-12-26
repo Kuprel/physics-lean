@@ -34,6 +34,14 @@ theorem entry_smooth (h : T.Reconstructed) (p : z ≠ 0) (i j : Axis) :
       ((smooth_pair h p i j).comp z placeFirst.contDiff.contDiffAt)
   exact c.of_le (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))
 
+/-- The chain rule for general normed spaces. Lean needs too long for it directly on `Points 2`. -/
+theorem real_chain {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (P : X →L[ℝ] Y) (f : Y → ℂ) (y : X)
+    (h : DifferentiableAt ℝ f (P y)) (v : X) :
+    fderiv ℝ (Complex.reCLM ∘ f ∘ P) y v = (fderiv ℝ f (P y) (P v)).re := by
+  rw [(Complex.reCLM.hasFDerivAt.comp y (h.hasFDerivAt.comp y P.hasFDerivAt)).fderiv]
+  rfl
+
 theorem derivative (h : T.Reconstructed) (W : T.StressWardLaws) (p : z ≠ 0) (i : Axis) :
     WardRadial.partialEntry (G T) i z =
       (T.correlation (some T.selected)
@@ -46,13 +54,9 @@ theorem derivative (h : T.Reconstructed) (W : T.StressWardLaws) (p : z ≠ 0) (i
     (placeFirst z) (placeFirst_separated p) v
   rw [e,e] at a
   have d := (smooth_pair h p i timeAxis).differentiableAt (by simp)
-  have u := Complex.reCLM.hasFDerivAt.comp z (d.hasFDerivAt.comp z placeFirst.hasFDerivAt)
   change fderiv ℝ (Complex.reCLM ∘ T.correlation (some T.selected) (pair T i timeAxis) ∘
     placeFirst) z (axis i) = _
-  rw [u.fderiv]
-  change (fderiv ℝ (T.correlation (some T.selected) (pair T i timeAxis)) (placeFirst z)
-    (placeFirst (axis i))).re = _
-  rw [placeFirst_eq (axis i)]
+  rw [real_chain placeFirst _ z d,placeFirst_eq (axis i)]
   exact congrArg Complex.re a.symm
 
 theorem divergence (h : T.Reconstructed) (a : TableLaws T)

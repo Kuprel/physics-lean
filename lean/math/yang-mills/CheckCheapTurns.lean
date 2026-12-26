@@ -54,8 +54,8 @@ theorem chosen_step (b : 4 ∣ c.val) (U : Config G c) (e : Bond c)
   have w := t.trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (G.chord_nonneg _) (q i) 2) (by norm_num))
   rcases r with rfl|rfl
-  · exact ⟨some (i,false),Or.inl (if_pos w)⟩
-  · exact ⟨some (i,true),Or.inr (if_pos w)⟩
+  · exact ⟨some (i,false),Or.inl (ite_eq_left w)⟩
+  · exact ⟨some (i,true),Or.inr (ite_eq_left w)⟩
 
 theorem displacement_inv (g : G.El) (v : G.Color) :
     ‖G.adjoint g⁻¹ v-v‖ = ‖G.adjoint g v-v‖ := by

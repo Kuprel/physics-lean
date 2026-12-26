@@ -107,6 +107,8 @@ structure Semigroup (f : ℝ → Op n) : Prop where
   add : ∀ s t, 0 ≤ s → 0 ≤ t → f (s+t) = f s * f t
   channel : ∀ t, 0 ≤ t → IsChannel (f t).toLinearMap
 
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1000000 in
 theorem exponential (L : Op n) (h : GKSL L) : Semigroup (fun t : ℝ => exp (t • L)) := by
   let := NormedAlgebra.restrictScalars ℚ ℝ (Op n)
   refine ⟨(exp_continuous.comp (continuous_id.smul continuous_const)).continuousOn,

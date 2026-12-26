@@ -143,8 +143,8 @@ def shared : PairFaceIsBit C L where
 instance rotationTopology : IsTopologicalGroup G where
   continuous_mul := by
     apply Continuous.subtype_mk
-    exact (continuous_subtype_val.comp continuous_fst).mul
-      (continuous_subtype_val.comp continuous_snd)
+    exact (continuous_subtypeVal.comp continuous_fst).mul
+      (continuous_subtypeVal.comp continuous_snd)
   continuous_inv := by
     apply Continuous.subtype_mk
     change Continuous fun A : G => A.valᵀ
@@ -291,7 +291,7 @@ theorem local_changes (hint : (interior S).Nonempty) :
 theorem rotate_cont (x : E) : Continuous fun A : G => rotate A x := by
   change Continuous fun A : G => labels.symm (A.val *ᵥ labels x)
   exact labels.symm.toLinearMap.continuous_of_finiteDimensional.comp
-    (continuous_subtype_val.matrix_mulVec continuous_const)
+    (continuous_subtypeVal.matrix_mulVec continuous_const)
 
 theorem rotate_stable (A : G) : rotate A '' S ⊆ S := by
   rintro _ ⟨x,hx,rfl⟩

@@ -56,15 +56,15 @@ theorem three_axes (dim : Extra.D = 0) (i : Axis) : i = 0 ∨ i = 1 ∨ i = 2 :=
 def site (j : ℕ) (u v : ℤ) : Axis → ℤ := j • unit 0 + u • unit 1 + v • unit 2
 
 theorem site_zero (j : ℕ) (u v : ℤ) : site j u v 0 = j := by
-  simp only [site,Pi.add_apply,natural_steps,integer_steps,if_neg axis10.symm,if_neg axis20.symm,
-    if_true,add_zero]
+  simp only [site,Pi.add_apply,natural_steps,integer_steps,ite_eq_right axis10.symm,ite_eq_right axis20.symm,
+    ite_true,add_zero]
 
 theorem site_one (j : ℕ) (u v : ℤ) : site j u v 1 = u := by
-  simp only [site,Pi.add_apply,natural_steps,integer_steps,if_neg axis10,if_neg axis21.symm,
-    if_true,add_zero,zero_add]
+  simp only [site,Pi.add_apply,natural_steps,integer_steps,ite_eq_right axis10,ite_eq_right axis21.symm,
+    ite_true,add_zero,zero_add]
 
 theorem site_two (j : ℕ) (u v : ℤ) : site j u v 2 = v := by
-  simp only [site,Pi.add_apply,natural_steps,integer_steps,if_neg axis20,if_neg axis21,if_true,
+  simp only [site,Pi.add_apply,natural_steps,integer_steps,ite_eq_right axis20,ite_eq_right axis21,ite_true,
     zero_add]
 
 theorem site_eq (dim : Extra.D = 0) {j : ℕ} {y : Axis → ℤ} (h : y 0 = j) :

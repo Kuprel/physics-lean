@@ -31,12 +31,12 @@ theorem flat (h : Patch p s φ) : Flat p φ :=
   ⟨h.toSmooth,fun i => ⟨_,h.localValue i⟩⟩
 
 theorem near_one (h : Patch p s φ) (k : i ∈ s) : φ =ᶠ[𝓝 (p i)] (fun _ => 1) := by
-  simpa only [if_pos k] using h.localValue i
+  simpa only [ite_eq_left k] using h.localValue i
 
 theorem off (h : Patch p s φ) (k : i ∉ s) : p i ∉ tsupport φ := by
   rw [notMem_tsupport_iff_eventuallyEq]
   change φ =ᶠ[𝓝 (p i)] (fun _ => 0)
-  simpa only [if_neg k] using h.localValue i
+  simpa only [ite_eq_right k] using h.localValue i
 
 theorem remove (h : Patch p (insert i s) φ) (a : i ∉ s) (k : Patch p {i} ψ) :
     Patch p s (φ-ψ) := by
@@ -60,14 +60,14 @@ theorem single [Finite I] (e : Injective p) (i : I) : ∃ φ, Patch p {i} φ := 
   intro j
   by_cases k : j = i
   · subst j
-    simp only [Finset.mem_singleton,if_true]
+    simp only [Finset.mem_singleton,ite_true]
     exact b.eventuallyEq_one_of_mem_ball (Metric.mem_ball_self b.rIn_pos)
   have a : r ≤ dist (p j) (p i) :=
     le_of_not_gt fun q => d (Metric.mem_ball.mpr q) (mem_image_of_mem _ k)
   have f : b.rOut < dist (p j) (p i) := by change r/2 < _; linarith
   filter_upwards [(continuousAt_id.dist (continuousAt_const (y:=p i))).eventually
     (lt_mem_nhds f)] with y hy
-  simp only [Finset.mem_singleton,if_neg k]
+  simp only [Finset.mem_singleton,ite_eq_right k]
   exact b.zero_of_le_dist (le_of_lt hy)
 
 end Patch
@@ -122,8 +122,8 @@ theorem cutoff_patch (l : 0 < L) (i : ∀ j ∈ s, ‖p j‖ < L/16)
   refine ⟨smooth_cutoff l,?_⟩
   intro j
   by_cases b : j ∈ s
-  · simpa only [if_pos b] using inside l (i j b)
-  simpa only [if_neg b] using outside l (o j b)
+  · simpa only [ite_eq_left b] using inside l (i j b)
+  simpa only [ite_eq_right b] using outside l (o j b)
 
 omit [DecidableEq I] in
 theorem balance_bound (l : 0 < L) (h : Flat p (cutoff L)) (u : ∀ a, Regular p (F a))

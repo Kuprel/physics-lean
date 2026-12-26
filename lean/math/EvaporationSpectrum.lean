@@ -349,7 +349,7 @@ theorem unit (i : Bool) :
   have ht := (Complex.continuous_re.tendsto _).comp (h.gram i i)
   have he (n : ℕ) : (⟪excitation p A i n,excitation p A i n⟫_ℂ).re =
       ‖excitation p A i n‖ ^ 2 := inner_self_eq_norm_sq (𝕜 := ℂ) _
-  simpa only [Function.comp_def, if_true, Complex.one_re, he] using ht
+  simpa only [Function.comp_def, ite_true, Complex.one_re, he] using ht
 
 theorem pair_limit {a b : ℕ → ℂ} {c d : ℂ}
     (ha : Tendsto a atTop (𝓝 c)) (hb : Tendsto b atTop (𝓝 d)) :

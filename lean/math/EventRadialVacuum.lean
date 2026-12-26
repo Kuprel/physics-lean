@@ -35,7 +35,7 @@ theorem equality (n : U.Dominant) (p : √G.h < r) :
     have v : HasDerivWithinAt (fun _ => √G.h) (U.density y) (Ioc (√G.h) r) y :=
       (U.mass_change b.1).hasDerivWithinAt.congr_of_mem w b
     have q := v.derivWithin (uniqueDiffOn_Ioc _ _ _ b)
-    rw [derivWithin_fun_const,Pi.zero_apply] at q
+    rw [derivWithin_fun_const] at q
     exact q.symm
   · intro e
     have k : ∀ᶠ y in 𝓝[>] (√G.h), U.mass y = U.mass r := by

@@ -30,16 +30,16 @@ theorem zero_gap (p : ℂ) (z : Points (k+1)) : gaps p z 0 = z 0 - p := by
 theorem next_gap (p : ℂ) (z : Points (k+1)) (i : Fin k) :
     gaps p z i.succ = z i.succ - z i.castSucc := by
   unfold gaps previous
-  rw [dif_pos (by simp)]
+  rw [dite_eq_left (by simp)]
   rfl
 
 theorem tail_gap (p : ℂ) (z : Points (k+1)) (i : Fin k) :
     gaps p z i.succ = gaps (z 0) (fun j : Fin k => z j.succ) i := by
   rw [next_gap,gaps,previous]
   by_cases h : 0 < i.val
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     exact congrArg (fun j => z i.succ - z j) (Fin.ext (by simp; omega))
-  rw [dif_neg h]
+  rw [dite_eq_right h]
   exact congrArg (fun j => z i.succ - z j) (Fin.ext (by simp; omega))
 
 def sequence (z : Points k) (g : Profiles k) : Row :=

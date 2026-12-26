@@ -35,12 +35,12 @@ theorem front_in (q : 2*(L*R) < l.val) (u : InSlab (L*R) a) :
     rw [← Nat.add_mul,← Nat.mul_assoc]
     exact Nat.mul_le_mul_right _ (by omega)
   intro U V e
-  simp only [frontSum,ContinuousMap.sum_apply,fun j => w j U V e]
+  simp only [frontSum,sum_apply,fun j => w j U V e]
 
 theorem front_frame (e : z.val = sites σ l (jump l R)) (L : ℕ) (a : C(Configuration g l,ℂ)) :
     (frontSum L R a).comp (frame σ g y) = collect z (L+1) (a.comp (frame σ g y)) := by
   ext U
-  simp only [collect,frontSum,ContinuousMap.comp_apply,ContinuousMap.sum_apply,moved_copies σ y z e]
+  simp only [collect,frontSum,ContinuousMap.comp_apply,sum_apply,moved_copies σ y z e]
 
 variable (ν : Measure g.image) [IsProbabilityMeasure ν] [ν.IsHaarMeasure] (β : ℝ)
 

@@ -39,7 +39,7 @@ def action (G T : Type*) [Group G] [MulAction G T] : G →* Module.End ℂ (Word
     | zero => simp
     | add x y hx hy => simp only [map_add,hx,hy]
     | smul a x he => simp only [map_smul,he]
-    | word x => simp [Module.End.mul_apply,transform_ket,List.map_map,Function.comp_def,mul_smul]
+    | word x => simp [mul_apply_eq_comp,transform_ket,List.map_map,Function.comp_def,mul_smul]
 
 variable {w : Moments T} (M : Model w.core)
 

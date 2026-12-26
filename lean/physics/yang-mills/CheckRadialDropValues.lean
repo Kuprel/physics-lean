@@ -53,11 +53,11 @@ theorem crossing_of_drop (h : M.RadialDrop D n) :
   obtain ⟨i,a⟩ := Finset.card_pos.mp (by rw [card_side]; decide : 0 < (side timeAxis).card)
   obtain ⟨s,v,r⟩ := M.drop_negative a p q k
   have u : Tendsto (fun b => M.lateral b n i s) latticeLimit (𝓝 (M.offAxis i n s)) := by
-    simp only [lateral,dif_pos a]
+    simp only [lateral,dite_eq_left a]
     exact M.response_limit n _
   filter_upwards [u.eventually (gt_mem_nhds r)] with b e
   change M.lateral b n i s < 0 at e
-  rw [lateral,dif_pos a] at e
+  rw [lateral,dite_eq_left a] at e
   refine ⟨_,_,?_,e.le⟩
   rw [norm_smul,axis_norm,mul_one,Real.norm_eq_abs,sq_abs,div_le_iff₀ (stamp_pos _)]
   exact (pow_le_pow_left₀ v.1.le v.2.le 2).trans d

@@ -31,7 +31,7 @@ theorem LocalCost.expectation (h : LocalCost D A K) (p : ∀ x, 0 < D x)
   have m : (∫ x, F x * E x ∂μ) = q * ∫ x, E x ∂μ := by
     change (∫ x, (F * E) x ∂μ) = _
     rw [← prior_integral μ A,prior_product μ A l,e,smul_mul_assoc,one_mul]
-    simp only [ContinuousMap.smul_apply,smul_eq_mul,integral_const_mul]
+    simp only [smul_apply,smul_eq_mul,integral_const_mul]
   rw [mul_assoc]
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (integral_mono (int_cont μ D) (int_cont μ E) y) z) (exp_pos _).le).trans
@@ -53,7 +53,7 @@ omit [Fintype I] [Group G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
     [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] in
 theorem tilt_positive (p : ∀ x, 0 < D x) (l : ∀ i x, exp (-a) ≤ F i x) (s : Finset J)
     (x : I → G) : 0 < tilted F s D x := by
-  rw [tilted,ContinuousMap.mul_apply,ContinuousMap.prod_apply]
+  rw [tilted,mul_apply,prod_apply]
   exact mul_pos (Finset.prod_pos fun i _ => (exp_pos _).trans_le (l i x)) (p x)
 
 omit [Fintype I] [Group G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
@@ -65,22 +65,22 @@ theorem tilt_cost {m : ℕ} (h : LocalCost D A K) (p : ∀ x, 0 < D x)
     LocalCost (tilted F s D) A (K + m*a) := by
   intro x y e
   have g : (∏ i ∈ s, F i x) ≤ ∏ i ∈ s, (if i ∈ t then exp a else 1) * F i y := by
-    apply Finset.prod_le_prod (fun i _ => (exp_pos _).le.trans (l i x))
+    apply Finset.prod_le_prod₀ (fun i _ => (exp_pos _).le.trans (l i x))
     intro i j
     by_cases b : i ∈ t
-    · rw [if_pos b]
+    · rw [ite_eq_left b]
       apply (u i x).trans
       have v := l i y
       rw [exp_neg] at v
       rw [mul_comm]
       exact (inv_le_iff_one_le_mul₀ (exp_pos _)).mp v
-    rw [if_neg b,one_mul,r i j b _ _ e]
-  rw [Finset.prod_mul_distrib,← Finset.prod_filter,Finset.prod_const,← exp_nat_mul] at g
+    rw [ite_eq_right b,one_mul,r i j b _ _ e]
+  rw [Finset.prod_mul_distrib,← Finset.prod_filter,Finset.prod_const,← exp_natCast_mul] at g
   have k : (s.filter (· ∈ t)).card ≤ m :=
     (Finset.card_le_card (show s.filter (· ∈ t) ⊆ t from fun _ b => (Finset.mem_filter.mp b).2)).trans d
   have m' := exp_le_exp.mpr (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr k : (_:ℝ) ≤ _) z)
   have v := Finset.prod_nonneg (s:=s) (fun i _ => (exp_pos _).le.trans (l i y))
-  simp only [tilted,ContinuousMap.mul_apply,ContinuousMap.prod_apply,exp_add]
+  simp only [tilted,mul_apply,prod_apply,exp_add]
   apply (mul_le_mul (g.trans (mul_le_mul_of_nonneg_right m' v)) (h _ _ e)
     (p x).le (mul_nonneg (exp_pos _).le v)).trans_eq
   ring

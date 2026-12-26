@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The spherical Einstein–scalar system of U32 in the regular variable y = sin² x

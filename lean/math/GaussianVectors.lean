@@ -33,7 +33,7 @@ theorem coordinate (X : I → StrongDual ℝ D) (x : D) (i : I) :
     vector X x i = X i x := rfl
 
 def joint (X : I → StrongDual ℝ D) : ProbabilityMeasure (Vec I) :=
-  ⟨μ.map (vector X),Measure.isProbabilityMeasure_map (vector X).measurable.aemeasurable⟩
+  ⟨μ.map (vector X),inferInstance⟩
 
 theorem characteristic (h : Centered μ) (X : I → StrongDual ℝ D) (t : Vec I) :
     charFun (joint μ X : Measure (Vec I)) t = gaussian (fun i j => cov[X i,X j; μ]) t := by

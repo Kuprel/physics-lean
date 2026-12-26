@@ -31,10 +31,10 @@ theorem below_sea (x : ParticleSpace n) {s : Fin n →₀ ℕ} (hs : s.degree < 
     x.val s = 0 := by
   let L := lp.evalCLM ℂ (fun _ : Fin n →₀ ℕ => ℂ) 2 s
   have c : Continuous (fun x : ParticleSpace n => x.val s) :=
-    L.continuous.comp continuous_subtype_val
+    L.continuous.comp continuous_subtypeVal
   refine (particle_dense n).induction_on x (isClosed_eq c continuous_const) ?_
   intro p
-  have e : coeff s p.val = 0 := by
+  have e : p.val.coeff s = 0 := by
     by_contra ne
     exact hs.not_ge (support_floor p.property.1 (mem_support_iff.mpr ne))
   change unitFactor n * (embed p.val s) = 0

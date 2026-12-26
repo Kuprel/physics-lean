@@ -35,14 +35,14 @@ variable {Q : QuadraticForm ℝ Mat}
 theorem FrameLaw.first_null (h : FrameLaw Q) (x y : ℝ) : Q (first x y) = 0 := by
   have f := h.2 !![2,0;0,1/2] (first x y) (by norm_num [det_fin_two])
   rw [show !![(2:ℝ),0;0,1/2] * first x y = (2:ℝ) • first x y by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [first,mul_apply,Fin.sum_univ_two],
+    ext i j; fin_cases i <;> fin_cases j <;> simp [first,Matrix.mul_apply,Fin.sum_univ_two],
     QuadraticMap.map_smul,smul_eq_mul] at f
   linarith
 
 theorem FrameLaw.second_null (h : FrameLaw Q) (x y : ℝ) : Q (second x y) = 0 := by
   have f := h.2 !![1/2,0;0,2] (second x y) (by norm_num [det_fin_two])
   rw [show !![(1/2:ℝ),0;0,2] * second x y = (2:ℝ) • second x y by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [second,mul_apply,Fin.sum_univ_two],
+    ext i j; fin_cases i <;> fin_cases j <;> simp [second,Matrix.mul_apply,Fin.sum_univ_two],
     QuadraticMap.map_smul,smul_eq_mul] at f
   linarith
 
@@ -50,7 +50,7 @@ theorem FrameLaw.alternating (h : FrameLaw Q) (x y : ℝ) :
     polar Q (first x y) (second x y) = 0 := by
   have a := h.2 !![1,0;1,1] (first x y) (by norm_num [det_fin_two])
   rw [show !![(1:ℝ),0;1,1] * first x y = first x y + second x y by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [first,second,mul_apply,Fin.sum_univ_two],
+    ext i j; fin_cases i <;> fin_cases j <;> simp [first,second,Matrix.mul_apply,Fin.sum_univ_two],
     QuadraticMap.map_add Q,h.second_null,add_zero,add_eq_left] at a
   exact a
 

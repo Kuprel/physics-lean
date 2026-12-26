@@ -96,7 +96,7 @@ decreasing_by
   rw [overlaps_perm vel hp]
   have hi' := cost_mono vel hi r
   have hj' := cost_mono vel hj r
-  simp only [overlaps, cost_cons, clash, if_pos hij, if_neg ha]
+  simp only [overlaps, cost_cons, clash, ite_eq_left hij, ite_eq_right ha]
   omega
 
 theorem elementary {x : Full M} (hz : ∀ l : List I, ⟪tensor (l.map v), x⟫_ℂ = 0)

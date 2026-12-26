@@ -87,7 +87,7 @@ theorem derivative (c : Path D p) :
   apply w.congr'
   filter_upwards with t
   simp only [Function.comp_apply,zero_add,c.through,map_zero,smul_zero,sub_zero,slope,
-    J,LinearMap.comp_apply,LinearEquiv.coe_coe,map_smul,map_sub,project_base,locate,position]
+    J,LinearMap.comp_apply,LinearEquiv.coe_toLinearMap,map_smul,map_sub,project_base,locate,position]
   rw [smul_comm]
 
 theorem localTest (C : Patch D p W) : LocalTest D p (F.locate h A) := by

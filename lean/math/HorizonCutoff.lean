@@ -54,7 +54,7 @@ theorem ratio_iff (hc : 0 < c) (hr : 0 < rs) (hw : 0 < ω) (hg : g ≠ 0) (N : �
     Regular c rs P ↔ exp (-(P*ω)) ^ (N+1) = q₀ ^ (N+1) := by
   have ha := gravity_pos hc hr
   rw [regular_iff hc hr,(rates hc ha hw hg).2.2 _ (least_period hc ha),
-    ← exp_nat_mul,← exp_nat_mul,exp_injective.eq_iff,
+    ← exp_natCast_mul,← exp_natCast_mul,exp_injective.eq_iff,
     mul_right_inj' (by positivity : ((N+1:ℕ):ℝ) ≠ 0),neg_inj,mul_left_inj' hw.ne']
 
 theorem thermometer_iff (hh : 0 < h) (hk : 0 < k) (hc : 0 < c) (hr : 0 < rs)

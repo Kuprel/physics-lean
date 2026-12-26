@@ -51,10 +51,9 @@ theorem evolution (ω : ι → ℝ) (B : Op ι) (t : ℝ) :
   ring
 
 theorem column (A : Op ι) : (∑ j, ‖A j none‖^2) ≤ ‖A‖^2 := by
-  have e := A.l2_opNorm_mulVec (EuclideanSpace.single none 1)
-  rw [EuclideanSpace.single,PiLp.norm_single,norm_one,mul_one] at e
-  have eq : (EuclideanSpace.single (ι:=Option ι) none (1:ℂ)).ofLp = Pi.single none 1 := rfl
-  rw [eq, Matrix.mulVec_single_one] at e
+  have e : ‖WithLp.toLp 2 (A.mulVec (Pi.single none 1))‖ ≤
+      ‖A‖ * ‖EuclideanSpace.single (none : Option ι) (1:ℂ)‖ := A.l2_opNorm_mulVec _
+  rw [EuclideanSpace.single,PiLp.norm_single,norm_one,mul_one,Matrix.mulVec_single_one] at e
   have he := pow_le_pow_left₀ (norm_nonneg _) e 2
   rw [EuclideanSpace.norm_sq_eq] at he
   exact he

@@ -186,7 +186,7 @@ theorem spin_reflect (e : Axis) :
       have e1 : ((turnBox e).prodCongr (Equiv.neg ℤ) i).1 = negate e i.1 := rfl
       have e2 : ((turnBox e).prodCongr (Equiv.neg ℤ) i).2 = -i.2 := rfl
       have e3 : wide m ^ j * negate e i.1 e + -i.2 = -(wide m ^ j * i.1 e + i.2) := by
-        rw [negate_apply,if_pos rfl]
+        rw [negate_apply,ite_eq_left rfl]
         ring
       rw [e1,e2,e3,poles_reflect_same,trail_reflect,poles_reflect_same,ih,WilsonFat.shift_reflect,
         knits_reflect,way_reflect,negate_zero,negate_add,negate_smul,negate_unit_self,smul_neg,
@@ -210,7 +210,7 @@ theorem spin_reflect (e : Axis) :
       have k' : a ≠ e := fun t => k t.symm
       have e1 : ((turnBox e).prodCongr (Equiv.refl ℤ) i).1 = negate e i.1 := rfl
       have e2 : ((turnBox e).prodCongr (Equiv.refl ℤ) i).2 = i.2 := rfl
-      have e3 : negate e i.1 a = i.1 a := by rw [negate_apply,if_neg k']
+      have e3 : negate e i.1 a = i.1 a := by rw [negate_apply,ite_eq_right k']
       rw [e1,e2,e3,poles_reflect_other _ _ _ _ k',trail_reflect,poles_reflect_other _ _ _ _ k',ih,
         WilsonFat.shift_reflect,knits_reflect,way_reflect,negate_zero,negate_add,negate_smul,
         negate_unit k',negate_add,negate_smul,negate_update]

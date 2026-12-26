@@ -63,7 +63,7 @@ theorem common_test {ι : Type*} [Nonempty ι] [Countable ι] {u v : ι → X �
   have d (i : ι) : F.curve (u i) ≠ F.curve (v i) := by
     obtain ⟨n,rfl⟩ := hj i
     apply AnalyticSelection.ne_of_coeff (F.expansion hk (ha _)) (F.expansion hk (hb _)) (i := n)
-    rw [Family.coefficient, Family.coefficient, Ne, div_left_inj' (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n) : (n.factorial:ℂ) ≠ 0)]
+    rw [Family.coefficient, Family.coefficient, Ne, div_left_inj₀ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n) : (n.factorial:ℂ) ≠ 0)]
     exact hn n
   obtain ⟨t,_,ht⟩ := AnalyticSelection.common
     (fun i => AnalyticSelection.all_of_series (F.expansion hk (ha i)))

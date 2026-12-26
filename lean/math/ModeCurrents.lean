@@ -71,7 +71,7 @@ theorem CurrentLaw.moves (h : D.CurrentLaw) (i j k l : M) :
 /-- Measurements on disjoint modes commute even for the exterior algebra. -/
 theorem CurrentLaw.locality (h : D.CurrentLaw) (i j k l : M) (hjk : j ≠ k) (hil : i ≠ l) :
     Commute (D.move i j) (D.move k l) := by
-  exact sub_eq_zero.mp (by rw [h.moves, if_neg hjk, if_neg hil, sub_zero])
+  exact sub_eq_zero.mp (by rw [h.moves, ite_eq_right hjk, ite_eq_right hil, sub_zero])
 
 variable [Fintype M] (D)
 
@@ -83,7 +83,7 @@ def lift : Matrix M M ℂ →ₗ[ℂ] Module.End ℂ V where
 theorem lift_apply (A : Matrix M M ℂ) (v : M → ℂ) :
     D.lift A (D.one v) = D.one (A *ᵥ v) := by
   change (∑ i, ∑ j, A i j • D.move i j : Module.End ℂ V) (D.one v) = _
-  simp only [LinearMap.sum_apply, LinearMap.smul_apply, move, Module.End.mul_apply,
+  simp only [LinearMap.sum_apply, LinearMap.smul_apply, move, mul_apply_eq_comp,
     lower, map_smul, smul_smul]
   simp only [one, LinearMap.coe_mk, AddHom.coe_mk, mulVec,
     dotProduct, Finset.sum_smul]

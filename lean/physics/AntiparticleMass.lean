@@ -25,7 +25,7 @@ theorem along_axis (h : Microcausal (bracket m n a b z)) (r : ℝ) (hr : 0 < r) 
   have h' := h (axis r) hx
   have hd : MassiveScalar.normFactor ≠ 0 :=
     mul_ne_zero (by norm_num) (pow_ne_zero _ (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
-  rw [bracket,MassiveScalar.even,MassiveScalar.D,MassiveScalar.D,if_pos hx,if_pos hx,
+  rw [bracket,MassiveScalar.even,MassiveScalar.D,MassiveScalar.D,ite_eq_left hx,ite_eq_left hx,
     he,Real.sqrt_sq hr.le,MassiveScalar.radial,MassiveScalar.radial,← mul_div_assoc,
     ← mul_div_assoc,← add_div,div_eq_zero_iff] at h'
   exact_mod_cast h'.resolve_right hd
@@ -65,7 +65,7 @@ theorem scalar (hm : 0 ≤ m) (hn : 0 ≤ n) (hw : κ ≠ 0 ∨ lam ≠ 0) (hz :
       bracket m n (‖κ‖^2) (‖lam‖^2) z := by
     funext x
     by_cases hx : 0 < interval x
-    · rw [MassiveScalar.C,MassiveScalar.C,if_pos hx,if_pos hx,
+    · rw [MassiveScalar.C,MassiveScalar.C,ite_eq_left hx,ite_eq_left hx,
         (MassiveScalar.limit m κ 0 z hx).limUnder_eq,(MassiveScalar.limit n 0 lam z hx).limUnder_eq]
       simp [bracket]
     · simp [MassiveScalar.C,bracket,MassiveScalar.D,hx,interval_neg]
@@ -81,7 +81,7 @@ theorem spinor (hm : 0 < m) (hn : 0 < n) (hw : κ ≠ 0 ∨ lam ≠ 0)
       bracket m n (m*‖κ‖^2) (n*‖lam‖^2) (-z) := by
     funext x
     by_cases hx : 0 < interval x
-    · rw [MassiveSpinorField.C,MassiveSpinorField.C,if_pos hx,if_pos hx,
+    · rw [MassiveSpinorField.C,MassiveSpinorField.C,ite_eq_left hx,ite_eq_left hx,
         (MassiveSpinorField.limit hm κ 0 z i hx).limUnder_eq,
         (MassiveSpinorField.limit hn 0 lam z i hx).limUnder_eq]
       simp [bracket,MassiveSpinorField.D]

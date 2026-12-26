@@ -53,7 +53,7 @@ theorem ward (h : D.Channel) (hc : D.Conserved) {t : ℝ} (ht : t ≠ 0)
   have hr : (D.charge 3 : ℂ) - D.charge 1 = D.G := by exact_mod_cast hc.2
   simp only [D.longitudinal h _ ht, Fin.sum_univ_four, weights, side, sign,
     show (0 : Leg) ≠ 2 by decide, show (1 : Leg) ≠ 2 by decide, show (3 : Leg) ≠ 2 by decide,
-    one_ne_zero, show (3 : Leg) ≠ 0 by decide, if_true, if_false, or_true, or_false, D.denom_fixed]
+    one_ne_zero, show (3 : Leg) ≠ 0 by decide, ite_true, ite_false, or_true, or_false, D.denom_fixed]
   simp
   linear_combination -(D.left * D.right / D.denom (-1) t / t) * hl +
     (D.left * D.right / D.denom 0 0 / t) * hr

@@ -59,7 +59,7 @@ theorem angular_sum (a b : Fin (N+1) → ℂ) {x : ℝ} (hx : x ∈ Ioo (0:ℝ) 
   intro j _
   rw [integral_finsetSum _ (fun l _ => hi j l)]
   simp only [integral_const_mul,angular,sub_eq_zero,Int.natCast_inj,Fin.val_inj,
-    mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   unfold P R powerWeight
   have e := density_power (N := N) (k := j.val) (Nat.le_of_lt_succ j.isLt) hx 0
   rw [metric_size N hx 0, sq (Real.sqrt (modulus x) ^ j.val),← mul_assoc] at e

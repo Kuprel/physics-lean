@@ -29,8 +29,8 @@ theorem total (p : 0 < m) (n : ℕ) : ∑ i : Site n, weight m i = 1 := by
 def row (p : 0 < m) (n : ℕ) : ProbabilityMeasure E :=
   ⟨∑ i : Site n, ENNReal.ofReal (weight m i) • Measure.dirac (location i),by
     constructor
-    rw [Measure.finsetSum_apply]
-    simp only [Measure.smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),
+    rw [_root_.sum_apply]
+    simp only [smul_apply,Measure.dirac_apply_of_mem (Set.mem_univ _),
       smul_eq_mul,mul_one,← ENNReal.ofReal_sum_of_nonneg (fun i _ => pos p i),total p,ENNReal.ofReal_one]⟩
 
 theorem integrate (p : 0 < m) (n : ℕ) {B : Type} [NormedAddCommGroup B]

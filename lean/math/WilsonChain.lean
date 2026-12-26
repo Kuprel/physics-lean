@@ -328,7 +328,7 @@ def SameBase (i : Fin 4) (x y : Shape) := ∀ j, j ≠ i → y j = x j
 theorem SameBase.self (i : Fin 4) (x : Shape) : SameBase i x x := fun _ _ => rfl
 
 theorem SameBase.up (i : Fin 4) (x : Shape) : SameBase i x (WilsonBootstrap.up i x) :=
-  fun _ h => if_neg h
+  fun _ h => ite_eq_right h
 
 theorem SameBase.twice (i : Fin 4) (x : Shape) :
     SameBase i x (WilsonBootstrap.up i (WilsonBootstrap.up i x)) := by
@@ -361,7 +361,7 @@ theorem of_coordinate {f : Shape → ℝ}
         have v : j.val ≠ n := fun u => hj (Fin.ext u)
         unfold step
         split_ifs <;> first | omega | rfl
-      · simpa only [step,lt_self_iff_false,if_false,Nat.lt_succ_self,if_true] using e ⟨n,by omega⟩
+      · simpa only [step,lt_self_iff_false,ite_false,Nat.lt_succ_self,ite_true] using e ⟨n,by omega⟩
   simpa only [o,d] using t 4 le_rfl
 
 section

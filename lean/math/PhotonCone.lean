@@ -140,7 +140,6 @@ theorem off_meridian : ∀ᵐ v : Momentum ∂volume, v 1 ≠ 0 := by
 theorem cover : into '' patch =ᵐ[volume] LightMeasure.domain := by
   have nz := off_meridian
   filter_upwards [nz] with v hv
-  apply propext
   exact ⟨by rintro ⟨x,hx,rfl⟩;exact maps hx,fun _ => onto hv⟩
 
 end

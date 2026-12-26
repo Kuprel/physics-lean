@@ -54,7 +54,7 @@ theorem isometry (h : Recovers word ∅) (hp : ∀ u, 0 ≤ p u) (ht : ∑ u, p 
   by_cases e : a = b
   · subst b
     simp [apply_ite star, ite_mul, he, root_sq p hp, ← Complex.ofReal_sum, ht]
-  · simp [apply_ite star, ite_mul, he, e, Ne.symm e, one_apply]
+  · simp [apply_ite star, ite_mul, he, e, Ne.symm e, Matrix.one_apply]
 
 /-- The distribution of the visible symbols, for one column. -/
 def law (s : Finset (Fin n)) (a : I) (x : View s B) : ℝ :=
@@ -96,13 +96,13 @@ private theorem overlap (s : Finset (Fin n)) (h : Recovers word s)
         simp [pair, hv]
     by_cases hxy : x = y
     · subst y
-      rw [if_pos ⟨rfl,rfl⟩, law, Complex.ofReal_sum]
+      rw [ite_eq_left ⟨rfl,rfl⟩, law, Complex.ofReal_sum]
       refine Finset.sum_congr rfl fun u _ => ?_
       change (if (e (word a u)).1 = x then _ else _) =
         ((if (e (word a u)).1 = x then p u else 0 : ℝ) : ℂ)
       by_cases hux : (e (word a u)).1 = x <;>
         simp [hit, hux, root_sq p hp]
-    · rw [if_neg (fun h => hxy h.2)]
+    · rw [ite_eq_right (fun h => hxy h.2)]
       refine Finset.sum_eq_zero fun u _ => ?_
       split
       · next hu =>

@@ -20,7 +20,7 @@ noncomputable section
 abbrev Bits (k : ℕ) := Fin k → Bool
 
 theorem dimension (k : ℕ) : (Fintype.card (Bits k) : ℝ) = exp (k * log 2) := by
-  simp [Bits,exp_nat_mul,exp_log (show (0:ℝ) < 2 by norm_num)]
+  simp [Bits,exp_natCast_mul,exp_log (show (0:ℝ) < 2 by norm_num)]
 
 theorem log_two : 0 < log 2 := log_pos (by norm_num)
 

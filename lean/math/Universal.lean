@@ -173,7 +173,7 @@ theorem pauli4_conjTranspose (a : Fin 4) : (pauli4 a)ᴴ = pauli4 a := by
 theorem pauli4_trace (a : Fin 4) : (pauli4 a).trace = if a = 0 then 2 else 0 := by
   rcases Fin.eq_zero_or_eq_succ a with rfl | ⟨b, rfl⟩
   · simp [pauli4_zero]
-  · rw [pauli4_succ, pauli_trace, if_neg (Fin.succ_ne_zero b)]
+  · rw [pauli4_succ, pauli_trace, ite_eq_right (Fin.succ_ne_zero b)]
 
 /-- Two different Pauli matrices can be turned into each other by a commutator with the
 third one. -/
@@ -463,9 +463,9 @@ theorem exists_real_coefficients {X : M4} (hX : Xᴴ = -X) :
 theorem trace_combination (r : Fin 4 × Fin 4 → ℝ) :
     (∑ i, (r i : ℂ) • (I • P i)).trace = (r (0, 0) : ℂ) * (I * 4) := by
   rw [Matrix.trace_sum, Finset.sum_eq_single (0, 0)]
-  · rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, if_pos rfl, smul_eq_mul, smul_eq_mul]
+  · rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, ite_eq_left rfl, smul_eq_mul, smul_eq_mul]
   · intro i _ hi
-    rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, if_neg hi, smul_zero, smul_zero]
+    rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, ite_eq_right hi, smul_zero, smul_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- A combination with trace zero has no part along the identity. -/
@@ -496,7 +496,7 @@ theorem antiHermitian_traceless_iff_combination (X : M4) :
         Complex.star_def, Complex.conj_ofReal, Complex.conj_I, neg_smul, smul_neg]
     · rw [Matrix.trace_sum]
       refine Finset.sum_eq_zero fun i hi => ?_
-      rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, if_neg (Finset.ne_of_mem_erase hi),
+      rw [Matrix.trace_smul, Matrix.trace_smul, P_trace, ite_eq_right (Finset.ne_of_mem_erase hi),
         smul_zero, smul_zero]
 
 namespace GeneratedBy
@@ -634,12 +634,12 @@ theorem exists_real_coefficients_qubit {A : M2} (hA : Aᴴ = -A) (htr : A.trace 
   rw [real_coefficients pauli4 pauli4_conjTranspose c hA] at htr ⊢
   have h0 : (c 0).im = 0 := by
     rw [Matrix.trace_sum, Finset.sum_eq_single 0] at htr
-    · rw [Matrix.trace_smul, Matrix.trace_smul, pauli4_trace, if_pos rfl, smul_eq_mul,
+    · rw [Matrix.trace_smul, Matrix.trace_smul, pauli4_trace, ite_eq_left rfl, smul_eq_mul,
         smul_eq_mul] at htr
       have h2 : (I * 2 : ℂ) ≠ 0 := mul_ne_zero Complex.I_ne_zero (by norm_num)
       exact_mod_cast (mul_eq_zero.mp htr).resolve_right h2
     · intro a _ ha
-      rw [Matrix.trace_smul, Matrix.trace_smul, pauli4_trace, if_neg ha, smul_zero, smul_zero]
+      rw [Matrix.trace_smul, Matrix.trace_smul, pauli4_trace, ite_eq_right ha, smul_zero, smul_zero]
     · intro h; exact absurd (Finset.mem_univ _) h
   refine ⟨fun a => (c a.succ).im, ?_⟩
   rw [Fin.sum_univ_succ, h0, Complex.ofReal_zero, zero_smul, zero_add]
@@ -721,14 +721,14 @@ theorem conj_pauli4 (c : Fin 3) (a : Fin 4) :
     (2 : ℂ) • (pauli c * pauli4 a * pauli c) - (2 : ℂ) • pauli4 a
       = ((μ c a : ℤ) : ℂ) • pauli4 a := by
   rcases Fin.eq_zero_or_eq_succ a with rfl | ⟨a', rfl⟩
-  · rw [pauli4_zero, mul_one, pauli_mul_self, sub_self, μ, if_pos (Or.inl rfl), Int.cast_zero,
+  · rw [pauli4_zero, mul_one, pauli_mul_self, sub_self, μ, ite_eq_left (Or.inl rfl), Int.cast_zero,
       zero_smul]
   · rw [pauli4_succ]
     by_cases h : c = a'
     · subst h
-      rw [pauli_mul_self, one_mul, sub_self, μ, if_pos (Or.inr rfl), Int.cast_zero, zero_smul]
+      rw [pauli_mul_self, one_mul, sub_self, μ, ite_eq_left (Or.inr rfl), Int.cast_zero, zero_smul]
     · have hμ : μ c a'.succ = -4 := by
-        rw [μ, if_neg]
+        rw [μ, ite_eq_right]
         rintro (h1 | h1)
         · exact Fin.succ_ne_zero _ h1
         · exact h (Fin.succ_injective _ h1).symm
@@ -888,17 +888,17 @@ theorem exists_product (hH : Hᴴ = H)
     rw [h3, h1, h2]
     by_cases ha : a = a₀.succ
     · by_cases hb : b = b₀.succ
-      · rw [if_pos ha, if_pos hb, if_pos (by rw [ha, hb]), ha, hb]
+      · rw [ite_eq_left ha, ite_eq_left hb, ite_eq_left (by rw [ha, hb]), ha, hb]
         ring
-      · rw [if_neg hb, mul_zero, if_neg (fun h => hb (Prod.ext_iff.mp h).2)]
-    · rw [if_neg ha, mul_zero, zero_mul, if_neg (fun h => ha (Prod.ext_iff.mp h).1)]
+      · rw [ite_eq_right hb, mul_zero, ite_eq_right (fun h => hb (Prod.ext_iff.mp h).2)]
+    · rw [ite_eq_right ha, mul_zero, zero_mul, ite_eq_right (fun h => ha (Prod.ext_iff.mp h).1)]
   have hsum : comb (fun i =>
       r i * (μ c₁ i.1 : ℝ) * (μ c₂ i.1 : ℝ) * (μ d₁ i.2 : ℝ) * (μ d₂ i.2 : ℝ))
       = ((256 * r (a₀.succ, b₀.succ) : ℝ) : ℂ) • (I • P (a₀.succ, b₀.succ)) := by
     rw [comb, Finset.sum_eq_single (a₀.succ, b₀.succ)]
-    · rw [hcoef, if_pos rfl]
+    · rw [hcoef, ite_eq_left rfl]
     · intro i _ hi
-      rw [hcoef, if_neg hi, Complex.ofReal_zero, zero_smul]
+      rw [hcoef, ite_eq_right hi, Complex.ofReal_zero, zero_smul]
     · intro h; exact absurd (Finset.mem_univ _) h
   have h5 : GeneratedBy H
       (((256 * r (a₀.succ, b₀.succ) : ℝ) : ℂ) • (I • P (a₀.succ, b₀.succ))) := by
@@ -1386,7 +1386,7 @@ theorem mixture_of_pure_states (ρ : Matrix n n ℂ) (hρ : ρ.PosSemidef) (htr 
     ∃ (p : n → ℝ) (ψ : n → n → ℂ), (∀ k, 0 ≤ p k) ∧ ∑ k, p k = 1 ∧
       (∀ k, star (ψ k) ⬝ᵥ ψ k = 1) ∧ ρ = ∑ k, (p k : ℂ) • ketbra (ψ k) (ψ k) := by
   obtain ⟨p, ψ, hp, hsum, hψ, h⟩ := mixture_of_orthogonal_pure_states ρ hρ htr
-  exact ⟨p, ψ, hp, hsum, fun k => by rw [hψ k k, if_pos rfl], h⟩
+  exact ⟨p, ψ, hp, hsum, fun k => by rw [hψ k k, ite_eq_left rfl], h⟩
 
 omit [DecidableEq n] in
 /-- A pure state is a state: it is positive. -/

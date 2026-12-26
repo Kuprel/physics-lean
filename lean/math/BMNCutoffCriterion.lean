@@ -49,15 +49,15 @@ theorem sufficient (hg : 0 ≤ g) (hn : n ≤ M) (reg : Regular g n e)
   · intro y
     have b := congrFun y (⟨n,by omega⟩ : Gap M)
     apply d
-    simpa only [v,reconstruct,if_true,Pi.zero_apply] using b
+    simpa only [v,reconstruct,ite_true,Pi.zero_apply] using b
   intro i
   rw [a.1,a.2]
   by_cases hi : i.val = n
-  · simp only [v,reconstruct,hi,if_true]
+  · simp only [v,reconstruct,hi,ite_true]
     change (e-bulkEnergy g n)*K.det - z*(l*P-k*Q) = 0 at h
     change (bulkEnergy g n-e)*K.det = z*(k*Q-l*P)
     linear_combination -h
-  simp only [v,reconstruct,if_neg hi]
+  simp only [v,reconstruct,ite_eq_right hi]
   exact mul_div_cancel₀ _ (reg i.val hi)
 
 end

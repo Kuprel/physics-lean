@@ -189,7 +189,7 @@ theorem norm_walk_pow {s : State A} (m : Mirror s) {u f : A} (o : m.Odd u f) (sa
 theorem exp_const : Real.exp (19/4) ≤ 120 := by
   refine le_of_pow_le_pow_left₀ (n := 4) (by norm_num) (by norm_num) ?_
   have e : Real.exp (19/4)^4 = Real.exp 1^19 := by
-    rw [← Real.exp_nat_mul,← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul,← Real.exp_natCast_mul]
     norm_num
   rw [e]
   exact (pow_le_pow_left₀ (Real.exp_pos _).le Real.exp_one_lt_d9.le _).trans (by norm_num)
@@ -223,7 +223,7 @@ theorem _root_.Theory.TraceState.Mirror.walk_bounded {s : State A} (m : Mirror s
       rw [hQ]
       exact_mod_cast this
     have E : Real.exp (1 + 17 * (r / (2 * δ) * δ)^2 * T) ≤ Real.exp (19/4)^2^(n+1) := by
-      rw [← Real.exp_nat_mul,αδ]
+      rw [← Real.exp_natCast_mul,αδ]
       refine Real.exp_le_exp.mpr ?_
       push_cast
       rw [← hQ]

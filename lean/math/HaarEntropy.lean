@@ -94,7 +94,7 @@ theorem comparison :
   apply ColumnVariance.deletion (column M) h (fun j x => entropy (erase j x))
   · intro j
     have me : Measurable (erase (M := M) j) :=
-      measurable_pi_lambda _ fun i => by
+      Measurable.of_eval fun i => by
         by_cases e : i = j
         · simp [erase,e,measurable_const]
         simpa [erase,e] using (measurable_pi_apply i (X := fun _ : I => M → ℂ))
@@ -138,11 +138,13 @@ def haar := (samples M I).map (direction M I)
 omit [Nonempty M] [Nonempty I] [DecidableEq M] [DecidableEq I] in
 theorem direction_measurable : Measurable (direction M I) := by
   have h := (array_gaussian M I).measurable
-  unfold direction NormedSpace.normalize
-  exact h.norm.inv.smul h
+  have line {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+      [BorelSpace E] [SecondCountableTopology E] : Measurable fun v : E => ‖v‖⁻¹ • v :=
+    measurable_norm.inv.smul measurable_id
+  exact line.comp h
 
 instance : IsProbabilityMeasure (haar M I) :=
-  Measure.isProbabilityMeasure_map (direction_measurable M I).aemeasurable
+  by unfold haar; infer_instance
 omit [DecidableEq M] [DecidableEq I] in
 theorem on_sphere : ∀ᵐ z ∂haar M I, ‖z‖ = 1 := by
   apply (ae_map_iff (direction_measurable M I).aemeasurable

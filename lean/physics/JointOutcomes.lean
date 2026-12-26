@@ -44,8 +44,8 @@ theorem of_full (full : ∀ g : Module.Dual ℝ (F (a*b)).Space,
         · exact (L.tests b).complement _ hf
     have total : ∑ i, q i x = 1 := by
       rw [Fintype.sum_prod_type]
-      simp only [read,t,diagonal,Fintype.sum_bool,answer,if_true,Bool.false_eq_true,
-        if_false,LinearMap.sub_apply,map_sub]
+      simp only [read,t,diagonal,Fintype.sum_bool,answer,ite_true,Bool.false_eq_true,
+        ite_false,LinearMap.sub_apply,map_sub]
       linarith [u.total x,show (L.tests (a*b)).total x = 1 from hx.2]
     simp only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
     constructor

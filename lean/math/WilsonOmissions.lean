@@ -52,8 +52,8 @@ theorem sector_omit (h : Eligible S A D f) (e : T ⊆ D) :
     have m : x ∈ D \ T := r.2 ▸ (show x ∈ b.biUnion A from mem_biUnion.mpr ⟨i,v,g⟩)
     exact (mem_sdiff.mp m).2 u
   by_cases g : Outside S A D T b
-  · rw [entry,ordinary,if_pos g,if_pos (a.mp g)]
-  rw [entry,ordinary,if_neg g,if_neg (mt a.mpr g)]
+  · rw [entry,ordinary,ite_eq_left g,ite_eq_left (a.mp g)]
+  rw [entry,ordinary,ite_eq_right g,ite_eq_right (mt a.mpr g)]
 
 omit [DecidableEq I] [DecidableEq X] in
 theorem toll_lower (p : 0 ≤ τ) (δ : ℝ) (T : Finset X) (k : ℕ) :

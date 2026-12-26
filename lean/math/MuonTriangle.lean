@@ -31,7 +31,7 @@ theorem inner_swap (G m ε r : ℝ) :
       ∫ u in Ioo m (m+ε), ∫ s in Ioo 0 (m+ε), slice G m r s u := by
   let A := {p : ℝ × ℝ | p.2 ∈ triangle r p.1}
   have h : MeasurableSet A := by
-    simp only [A,triangle,ofPred_and]
+    simp only [A,triangle,mem_inter_iff,mem_ofPred_eq,ofPred_and]
     repeat' first | apply MeasurableSet.inter | apply measurableSet_lt | fun_prop
   exact swap A h (fun p => density G m r p.2) (by unfold density weight; fun_prop)
 
@@ -47,7 +47,7 @@ theorem inner (G : ℝ) {m ε r u : ℝ} (hr : 0 < r) (hu : u ∈ Ioo m (m+ε)) 
       exact Ioo_subset_Ioo (by linarith) (by linarith [hu.2])
     rw [e,setIntegral_indicator measurableSet_Ioo,inter_eq_self_of_subset_right sub,
       ← integral_Ioc_eq_integral_Ioo,← intervalIntegral.integral_of_le (by linarith),
-      intervalIntegral.integral_const,smul_eq_mul,strip,if_pos h]
+      intervalIntegral.integral_const,smul_eq_mul,strip,ite_eq_left h]
     ring
   · simp [slice,triangle,Set.indicator,h,strip]
 

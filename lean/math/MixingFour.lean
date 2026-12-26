@@ -56,6 +56,7 @@ theorem full : Full S := by
     fin_cases i <;> fin_cases j <;>
       simp [layer,block,Matrix.mul_apply,Fin.sum_univ_four] <;> ring
 
+set_option maxRecDepth 4000 in
 theorem integral : integralPart S = S := by
   refine le_antisymm (integralPart_le S) ?_
   rintro _ ⟨z,rfl⟩
@@ -76,6 +77,7 @@ theorem loops : Loops S 0 2 := by
   rintro _ ⟨z,rfl⟩
   fin_cases i <;> simp [layer,block]
 
+set_option maxRecDepth 4000 in
 def T : Table I where
   layers := ⟨S,mem_spaces integral⟩
   a := 0
@@ -100,14 +102,18 @@ theorem valid : T.Valid := by
     subst w
     rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem covers : T.Covers := by
   intro i j
   refine ⟨layer (fun _ => 1),⟨_,rfl⟩,?_⟩
   fin_cases i <;> fin_cases j <;> norm_num [layer,block]
 
+set_option backward.isDefEq.respectTransparency false in
 def X : T.Free := ⟨(0,1),by decide⟩
+set_option backward.isDefEq.respectTransparency false in
 def Y : T.Free := ⟨(0,2),by decide⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem completed (w : T.Bits) :
     valid.complete w = block 0 0 (T.bits w X) (T.bits w Y) := by
   obtain ⟨z,hz⟩ := valid.in_space w
@@ -116,11 +122,11 @@ theorem completed (w : T.Bits) :
   have h2 : z 2 = T.bits w X := by
     change layer z 0 1 = _
     rw [hz,valid.at_pair w ⟨(0,1),by decide⟩]
-    exact dif_pos X.property
+    exact dite_eq_left X.property
   have h3 : z 3 = T.bits w Y := by
     change layer z 0 2 = _
     rw [hz,valid.at_pair w ⟨(0,2),by decide⟩]
-    exact dif_pos Y.property
+    exact dite_eq_left Y.property
   rw [← hz]
   change block (z 0) (z 1) (z 2) (z 3) = _
   rw [h0,h1,h2,h3]
@@ -173,6 +179,7 @@ private theorem cycle_local : Local S (block 0 0 0 1) := by
     simp [d,t,a,b,x,y,layer,block,I,Fin.ext_iff,Matrix.mul_apply,
       Fin.sum_univ_four] <;> ring
 
+set_option backward.isDefEq.respectTransparency false in
 theorem word_iff (w : T.Bits) :
     valid.rules.Accept w ↔ w X = false ∧ w Y = true := by
   rw [← valid.rules_spec.1,Table.Valid.Keep,completed]
@@ -183,6 +190,7 @@ theorem word_iff (w : T.Bits) :
   intro i j
   fin_cases i <;> fin_cases j <;> norm_num [block]
 
+set_option backward.isDefEq.respectTransparency false in
 def word : T.Bits := fun k => decide (k.val = ((0,2) : I × I))
 
 def exampleCode : Code I := ⟨T,valid,covers,word,(word_iff word).mpr (by decide)⟩
@@ -198,6 +206,7 @@ theorem example_cycle : Nonempty (exampleCode.graph ≃g SimpleGraph.cycleGraph 
       (Equiv.swap (1 : I) 2 j) ↔ _
   fin_cases i <;> fin_cases j <;> norm_num [block] <;> decide
 
+set_option backward.isDefEq.respectTransparency false in
 theorem unique_word (w : T.Bits) : valid.rules.Accept w ↔ w = word := by
   constructor
   · intro h

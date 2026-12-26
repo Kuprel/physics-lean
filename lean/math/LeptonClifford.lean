@@ -49,7 +49,7 @@ theorem resolve (a : Four) :
 def wrap (M : SpinMatrix) : SpinMatrix := ∑ i, sign i • (γ i * M * γ i)
 
 theorem wrap_id : wrap 1 = (4:ℂ) • (1:SpinMatrix) := by
-  simp only [wrap,mul_one,γ,square,metric,if_true,smul_smul,sign_sq,one_smul]
+  simp only [wrap,mul_one,γ,square,metric,ite_true,smul_smul,sign_sq,one_smul]
   rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin]
   module
 

@@ -24,7 +24,7 @@ def component (f : Test) (b : Bool) :=
   (MaxwellPackets.μ.withDensity (intensity f b)).map cone
 
 instance finite_component (f : Test) (b : Bool) : IsFiniteMeasure (component f b) := by
-  have i := (memLp_two_iff_integrable_sq_norm (amplitude_mem f b).1).mp (amplitude_mem f b)
+  have i := (memLp_two_iff_integrable_sq_norm (amplitude_mem f b).aestronglyMeasurable).mp (amplitude_mem f b)
   let _ : IsFiniteMeasure (MaxwellPackets.μ.withDensity (intensity f b)) :=
     isFiniteMeasure_withDensity ((lintegral_ofReal_ne_top_iff_integrable
       i.aestronglyMeasurable (ae_of_all _ fun _ => sq_nonneg _)).mpr i)

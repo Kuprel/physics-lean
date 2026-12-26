@@ -51,7 +51,7 @@ theorem FiniteAt.of_le (ha : ‖a‖ = 1) (cyc : Cyclic N.toStarSubalgebra a) (h
   let inc : Monotone (fun _ : ℝ => N.toStarSubalgebra) := monotone_const
   let G := family (A:=fun _ => N) inc a ha (fun _ => cyc)
   have c : Continuous (density N.toStarSubalgebra a y) :=
-    spectral_continuity inc a ha (fun _ => cyc) continuous_subtype_val
+    spectral_continuity inc a ha (fun _ => cyc) continuous_subtypeVal
       (fun z : States H => z.property) ⟨y,hy⟩ 0
   refine Integrable.mono' i c.aestronglyMeasurable (.of_forall fun r => ?_)
   exact (Real.norm_of_nonneg (G.nonneg ⟨y,hy⟩ 0 r)).le.trans (h r)
@@ -86,12 +86,12 @@ theorem FiniteAt.prepared (ha : ‖a‖ = 1) (cyc : Cyclic M.toStarSubalgebra a)
   let C := max 1 (‖B.val‖^2)
   let G := family (A:=fun _ => M) inc a ha (fun _ => cyc)
   have c : Continuous (density M.toStarSubalgebra a x.val) :=
-    spectral_continuity inc a ha (fun _ => cyc) continuous_subtype_val
+    spectral_continuity inc a ha (fun _ => cyc) continuous_subtypeVal
       (fun z : States H => z.property) x 0
   refine (integral_bound C).mono' c.aestronglyMeasurable (.of_forall fun r => ?_)
   rw [← div_eq_mul_inv]
   refine (Real.norm_of_nonneg (G.nonneg x 0 r)).le.trans ?_
-  refine le_trans (deficit_le inc a ha (fun _ => cyc) continuous_subtype_val
+  refine le_trans (deficit_le inc a ha (fun _ => cyc) continuous_subtypeVal
     (fun z : States H => z.property) (t:=0) (le_max_left 1 (‖B.val‖^2)) B h (le_max_right _ _) r) ?_
   exact div_le_div_of_nonneg_left (by positivity) (by positivity)
     (by nlinarith only [show 0 < (r:ℝ) from r.property])

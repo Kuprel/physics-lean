@@ -70,7 +70,7 @@ theorem grad_raw (h : k+1 ≤ N) :
   rw [← linear_move,move,shifted_raw _ _ h]
   simp only [neg_neg,Polynomial.CAlgHom_apply,← map_natCast Polynomial.C,
     ← map_mul,Polynomial.finsetSum_coeff,Polynomial.coeff_C_mul_X_pow,
-    sum_ite_eq,mem_range,if_pos (show 1 < k+1+1 by omega),Nat.add_sub_cancel,
+    sum_ite_eq,mem_range,ite_eq_left (show 1 < k+1+1 by omega),Nat.add_sub_cancel,
     show N-(k+1)+1 = N-k by omega,Nat.choose_one_right]
 
 theorem raw_zero (N : ℕ) : raw N 0 = 1 := by

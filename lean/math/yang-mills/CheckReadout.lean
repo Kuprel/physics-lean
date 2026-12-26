@@ -72,7 +72,7 @@ theorem tick_eq : node (wilsonFamily C) (symmetric (wilsonFamily C)) N p
   by_cases h : j = YangMills.timeAxis
   · subst j
     simp [node,symmetric,place,tick,WilsonTime.along,YangMills.timeAxis,wrap,wilsonFamily,add_comm]
-    rw [if_neg (not_lt.mpr (by positivity)),← Nat.cast_add_one,← Nat.cast_mul,round_natCast]
+    rw [ite_eq_right (not_lt.mpr (by positivity)),← Nat.cast_add_one,← Nat.cast_mul,round_natCast]
     change (↑((↑((C.S.denominator N).val * (i+1)) : ℤ)) : Per (C.side N p)) =
       ↑(C.S.denominator N).val * (↑i+1)
     push_cast

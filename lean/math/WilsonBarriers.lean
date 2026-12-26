@@ -58,7 +58,7 @@ theorem Layers.cross (c : Layers μ height δ D η) (s : B.Slow height)
     F w n x ≤ factor B R η ^ j * μ.mean w := by
   have z := (factor_range B R p q).1
   induction n using Nat.strong_induction_on generalizing j w x with
-  | h n ih =>
+  | ind n ih =>
     have u := c.positive _ _ h
     by_cases v : n < height x
     · rw [far w n x v]
@@ -124,8 +124,8 @@ theorem walkMap_apply (g : X → C(Ω,ℝ)) (n : ℕ) (x : X) (ω : Ω) :
   induction n generalizing x with
   | zero => rfl
   | succ n ih =>
-    simp only [walkMap,Board.walk,Board.average,ContinuousMap.smul_apply,
-      ContinuousMap.sum_apply,smul_eq_mul,ih]
+    simp only [walkMap,Board.walk,Board.average,smul_apply,
+      _root_.sum_apply,smul_eq_mul,ih]
 
 theorem walkMap_mean (g : X → C(Ω,ℝ)) (n : ℕ) (x : X) (w : C(Ω,ℝ)) :
     μ.mean (w * walkMap B g n x) = B.walk (fun y => μ.mean (w*g y)) n x := by
@@ -161,7 +161,7 @@ theorem cost_step (w : C(Ω,ℝ)) (z : ∀ ω, 0 ≤ w ω) (n : ℕ) (x : X) :
   apply le_trans _ (walkMap_mean (μ:=μ) (B:=B) (fieldNorm f u n) 1 x w).le
   apply law_order
   intro ω
-  rw [ContinuousMap.mul_apply,ContinuousMap.mul_apply,walkMap_apply]
+  rw [mul_apply,mul_apply,walkMap_apply]
   apply mul_le_mul_of_nonneg_left _ (z ω)
   exact (T ω).advance_norm ((T ω).flow (fun y => f y ω) n) x
 
@@ -174,7 +174,7 @@ theorem cost_layer (a : ∀ x ω, Turns (T ω) x R (δ x ω))
       μ.mean (w*walkMap B g R x - (B.chance^R) • (w*g x - (w-w*δ x)*g x)) := by
     apply law_order
     intro ω
-    simp only [ContinuousMap.sub_apply,ContinuousMap.smul_apply,ContinuousMap.mul_apply,
+    simp only [sub_apply,smul_apply,mul_apply,
       smul_eq_mul,walkMap_apply,g,fieldNorm,ContinuousMap.coe_mk,Rotation.flow_add]
     linarith only [mul_le_mul_of_nonneg_left
       ((a x ω).loss ((T ω).flow (fun y => f y ω) n)) (z ω)]

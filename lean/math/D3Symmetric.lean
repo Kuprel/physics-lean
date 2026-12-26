@@ -90,7 +90,7 @@ theorem unique_coeffs : Function.Injective (symmetrize (N := N) (m := m)) := by
   have d := faithful e
   funext p
   obtain ⟨a,rfl⟩ := onto p
-  exact (div_left_inj' (divisor_ne _)).mp (congrFun d a)
+  exact (div_left_inj₀ (divisor_ne _)).mp (congrFun d a)
 
 theorem symmetric_basis (N : ℕ) (f : Config m → ℂ) :
     Regular N f ∧ Symmetric f ↔ ∃! b : Profile N m → ℂ, symmetrize b = f := by

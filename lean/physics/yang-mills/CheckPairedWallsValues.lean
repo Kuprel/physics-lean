@@ -48,7 +48,7 @@ theorem paired_finite (a : i ∈ side timeAxis) (p : 0 < c) (e : c ≤ 1) (n d :
     (Spatial.increment_norm M.data.lattice M.probe_future 1 M.data.periods b
       M.data.trajectory n x y).symm
   have k (u : ℕ) : M.lateral b n i u = P f (moved f (M.gridStep b a u)) := by
-    rw [lateral,dif_pos a,response,two_mul,Spatial.move _ M.probe_future _ _ _ _ n 0 n,
+    rw [lateral,dite_eq_left a,response,two_mul,Spatial.move _ M.probe_future _ _ _ _ n 0 n,
       zero_add]
     rfl
   have w : (2:ℝ)*d = ((2*d:ℕ):ℝ) := by push_cast; rfl

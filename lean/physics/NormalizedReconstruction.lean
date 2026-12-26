@@ -29,7 +29,7 @@ separation test and sequential closure of the reference bit. -/
 theorem comparison_laws : BitCoordinates E₀ p ∧ A6 E₀ p := by
   let r := D.trial 2 2 (by decide) (by decide)
   let e : (observed D₀ 2).states ≃ (O 2).states :=
-    Equiv.setCongr (D.weighted 2).2.1.symm
+    Set.equivOfEq (D.weighted 2).2.1.symm
   have eq (x : (observed D₀ 2).states) :
       StateFromTests.coords E₀ p x = StateFromTests.coords r.E p (e x) := by
     funext i

@@ -28,15 +28,15 @@ def free (D : Finset X) (x : X) : ℂ := if x ∈ D then 0 else 1
 theorem marked_visit (r : Outside S A D T b) (h : i ∈ b) (l : x ∈ S i) (f : I → ℂ) :
     marked b f (visit S f x) = ∏ j ∈ b, f j := by
   rw [marked,sum_eq_single_of_mem i h]
-  · rw [visit,if_pos l,mul_prod_erase _ _ h]
+  · rw [visit,ite_eq_left l,mul_prod_erase _ _ h]
   intro j q n
-  rw [visit,if_neg (disjoint_left.mp (r.1.1 h q n.symm) l),zero_mul]
+  rw [visit,ite_eq_right (disjoint_left.mp (r.1.1 h q n.symm) l),zero_mul]
 
 theorem differentiate_site (d : ∀ i, A i ⊆ S i) (z : x ∉ T) (f : I → ℂ) (b : Finset I) :
     entry S A D T f b - free D x * entry S A D (insert x T) f b =
       derivative S A D T f (visit S f x) b := by
   by_cases h : x ∈ D
-  · rw [free,if_pos h,zero_mul,sub_zero,entry,derivative]
+  · rw [free,ite_eq_left h,zero_mul,sub_zero,entry,derivative]
     split
     next u =>
       have k : x ∈ D \ T := mem_sdiff.mpr ⟨h,z⟩
@@ -44,15 +44,15 @@ theorem differentiate_site (d : ∀ i, A i ⊆ S i) (z : x ∉ T) (f : I → ℂ
       obtain ⟨i,g,a⟩ := mem_biUnion.mp k
       exact (marked_visit u g (d i a) f).symm
     next => rfl
-  rw [free,if_neg h,one_mul,entry,entry,derivative]
+  rw [free,ite_eq_right h,one_mul,entry,entry,derivative]
   simp only [outside_skip h]
   by_cases q : Outside S A D T b
-  · rw [if_pos q,if_pos q]
+  · rw [ite_eq_left q,ite_eq_left q]
     by_cases a : ∀ i ∈ b, x ∉ S i
-    · rw [if_pos ⟨q,a⟩,sub_self,marked]
+    · rw [ite_eq_left ⟨q,a⟩,sub_self,marked]
       symm
-      exact sum_eq_zero fun i t => by rw [visit,if_neg (a i t),zero_mul]
-    rw [if_neg (fun r => a r.2),sub_zero]
+      exact sum_eq_zero fun i t => by rw [visit,ite_eq_right (a i t),zero_mul]
+    rw [ite_eq_right (fun r => a r.2),sub_zero]
     push Not at a
     obtain ⟨i,g,k⟩ := a
     exact (marked_visit q g k f).symm
@@ -99,8 +99,8 @@ theorem split_close (m : ∀ y ∈ S i, y ∈ D ↔ y ∈ E) (e : f i = g i) :
   have l : live S A E T (visit S g x) i = live S A D T (visit S f x) i := by
     have b : Fits S A E T i ↔ Fits S A D T i := by simp [Fits,u]
     by_cases a : Fits S A E T i
-    · rw [live,live,if_pos a,if_pos (b.mp a),visit,visit,e]
-    rw [live,live,if_neg a,if_neg (mt b.mpr a)]
+    · rw [live,live,ite_eq_left a,ite_eq_left (b.mp a),visit,visit,e]
+    rw [live,live,ite_eq_right a,ite_eq_right (mt b.mpr a)]
   rw [splitRow,row,row,l,minor]
   ring
 

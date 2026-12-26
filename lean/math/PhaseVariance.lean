@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A second moment detects variation across a full-support mixture
@@ -48,7 +49,7 @@ theorem constant [μ.IsOpenPosMeasure] (c : Continuous f)
   have r := identity μ c
   rw [h,sub_self,eq_comm,Complex.ofReal_eq_zero] at r
   by_contra e
-  have z := ((c.sub (continuous_const (y := ∫ y, f y ∂μ))).norm.pow 2).integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := μ) (.of_compactSpace _)
+  have z := ((c.sub (continuous_const (y := ∫ y, f y ∂μ))).norm.pow 2).integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := μ) (.of_compactSpace _)
       (fun _ => sq_nonneg _) (x := x) (pow_ne_zero _ (norm_ne_zero_iff.mpr (sub_ne_zero.mpr e)))
   exact z.ne' r
 

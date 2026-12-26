@@ -141,9 +141,9 @@ theorem retrieve_op (O : Probes K J) (n : ℕ) (y : Spatial) (i j : Axis) (b : B
   simp only [decorated]
   rw [sandwich]
   rcases lt_or_ge j i with h|h
-  · simp only [min_eq_right h.le,max_eq_left h.le,pick,decide_eq_true h,if_true]
+  · simp only [min_eq_right h.le,max_eq_left h.le,pick,decide_eq_true h,ite_true]
   · simp only [min_eq_left h,max_eq_right h,pick,decide_eq_false (not_lt.mpr h),
-      Bool.false_eq_true,if_false]
+      Bool.false_eq_true,ite_false]
 
 theorem retrieve_far {s : ℝ} {y : Spatial} (hy : exterior s y) (i j : Axis) (b : Bool) :
     (retrieve y i j b).Far s :=

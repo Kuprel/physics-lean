@@ -92,7 +92,7 @@ theorem creation {s : ℝ} (hs : 0 < s) :
     β s ^ 2 = 1/(exp (2*π*s)-1) := by
   have he : 1 < exp (2*π*s) := one_lt_exp_iff.mpr (by positivity)
   have heq : β s ^ 2 * exp (2*π*s) = α s ^ 2 := by
-    rw [β,mul_pow,RindlerWaves.ratio,← exp_nat_mul,mul_assoc,← exp_add]
+    rw [β,mul_pow,RindlerWaves.ratio,← exp_natCast_mul,mul_assoc,← exp_add]
     push_cast
     rw [show (2:ℝ)*-(π*s) + 2*π*s = 0 by ring,exp_zero,mul_one]
   rw [eq_div_iff (sub_pos.mpr he).ne',mul_sub,heq,mul_one,RindlerMixing.norm hs]

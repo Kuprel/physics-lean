@@ -337,7 +337,7 @@ theorem model_entropy_pos {G ℏ L : ℝ} (hG : 0 < G) (hh : 0 < ℏ) (hL0 : 0 <
   unfold Beam.entropy
   simp only [model_area]
   apply intervalIntegral.intervalIntegral_pos_of_pos_on _ _ hL0
-  · exact (by fun_prop : Continuous fun x => (modelBeam G ℏ).s x * Real.cos x ^ 2)
+  · exact (by simp only [modelBeam]; fun_prop : Continuous fun x => (modelBeam G ℏ).s x * Real.cos x ^ 2)
       |>.intervalIntegrable _ _
   · intro x hx
     have : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo

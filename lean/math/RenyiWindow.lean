@@ -37,7 +37,7 @@ theorem inner_edge (p : 0 < s) (u : 0 < f) (r : f ≤ 1) (h : f < v) :
 
 theorem inner_iff (p : 0 < s) (q : s < 1) (u : 0 < f) :
     allowed s 1 (v/f) (1/f) ↔ window s f v := by
-  rw [window,if_pos q,allowed,div_eq_one_iff_eq u.ne',div_eq_one_iff_eq u.ne',one_lt_div u]
+  rw [window,ite_eq_left q,allowed,div_eq_one_iff_eq u.ne',div_eq_one_iff_eq u.ne',one_lt_div u]
   constructor
   · rintro (⟨e,g⟩|⟨h,d⟩)
     · exact Or.inl ⟨g.symm,e.trans g.symm⟩
@@ -50,7 +50,7 @@ theorem inner_iff (p : 0 < s) (q : s < 1) (u : 0 < f) :
 
 theorem outer_iff (q : 1 < s) (u : 0 < f) :
     allowed 1 s (1/f) (v/f) ↔ window s f v := by
-  rw [window,if_neg q.not_gt,allowed,div_eq_one_iff_eq u.ne',div_eq_one_iff_eq u.ne',
+  rw [window,ite_eq_right q.not_gt,allowed,div_eq_one_iff_eq u.ne',div_eq_one_iff_eq u.ne',
     one_lt_div u,le_div_iff₀ u,boundary,div_one,mul_comm _ f,limitValue]
   constructor
   · rintro (⟨e,g⟩|h)

@@ -41,12 +41,12 @@ theorem extend {S : Set (Module.End ℂ E)} {A B C : Module.End ℂ E}
   intro v
   apply ext_inner_left ℂ
   intro u
-  rw [Module.End.mul_apply,Module.End.mul_apply,hb]
+  rw [mul_apply_eq_comp,mul_apply_eq_comp,hb]
   apply tendsto_nhds_unique (lim u (B v))
   apply (lim (C u) v).congr'
   refine Eventually.of_forall fun k => ?_
   dsimp only
-  rw [← hb,← Module.End.mul_apply,← span _ (mem k),Module.End.mul_apply]
+  rw [← hb,← mul_apply_eq_comp,← span _ (mem k),mul_apply_eq_comp]
 
 /-- Extend causal locality first through the tests, then through the operations.
 Only the remote limiting operator needs a domain adjoint. -/
@@ -141,7 +141,7 @@ theorem exchange (move : movable φ) (s2 : causal φ D) :
   have e := congrArg (fun A : Module.End ℂ (H ⊗[ℂ] H) =>
     inner ℂ (x ⊗ₜ[ℂ] T w) (A (y ⊗ₜ[ℂ] T v)))
     (doubled φ D s2 i j k l f g c d h hcd hfd hcg)
-  simp only [map_tmul,inner_tmul,Module.End.mul_apply,hb,ha,iso] at e
+  simp only [map_tmul,inner_tmul,mul_apply_eq_comp,hb,ha,iso] at e
   rw [LinearMap.smul_apply,inner_smul_right,div_mul_eq_mul_div,eq_div_iff hw,mul_comm
     (inner ℂ w (φ.X l b (φ.X k a v)))]
   exact e

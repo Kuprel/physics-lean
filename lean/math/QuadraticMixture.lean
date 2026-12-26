@@ -28,12 +28,12 @@ theorem Model.product_bound (q : List (Z × ℝ)) :
   induction q with
   | nil =>
     intro k p
-    rw [Galerkin.product,Module.End.one_apply,List.length_nil,pow_zero,mul_one]
+    rw [Galerkin.product,one_apply_eq_self,List.length_nil,pow_zero,mul_one]
     exact base m.realizes m.contraction p
   | cons z q ih =>
     intro k p
     obtain ⟨i,s⟩ := z
-    rw [Galerkin.product,Module.End.mul_apply,Model.test,LinearMap.smul_apply,
+    rw [Galerkin.product,mul_apply_eq_comp,Model.test,LinearMap.smul_apply,
       lifted _ _ m.total m.realizes,map_smul,norm_smul,Complex.norm_I,one_mul,
       List.length_cons,pow_succ]
     refine (one_step ((J i).legs s) ((J i).amplitude s) ih (pow_nonneg c _)

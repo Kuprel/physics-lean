@@ -26,7 +26,7 @@ variable {g : GaugeGroup} {C : WilsonFamily g}
   {p : ℕ → ℕ} {V : PeriodPointTable C} {n : ℕ}
 
 theorem coeff_zero {B : Maxwell.Reference g} (u : B.sector 0)
-    {s : B.Key →₀ ℕ} (h : s ≠ 0) : MvPolynomial.coeff s u.val = 0 := by
+    {s : B.Key →₀ ℕ} (h : s ≠ 0) : u.val.coeff s = 0 := by
   by_contra b
   have t := (MvPolynomial.mem_restrictSupport_iff ℂ).mp
     (((B.sector_iff 0 u.val).mp u.property).1) (MvPolynomial.mem_support_iff.mpr b)
@@ -41,17 +41,17 @@ theorem coeff_zero {B : Maxwell.Reference g} (u : B.sector 0)
 /-- Every nonzero element of the free grade zero spans the grade. -/
 theorem constant_span {B : Maxwell.Reference g} (u : B.sector 0) (h : u ≠ 0)
     (v : B.sector 0) : ∃ c : ℂ, v = c • u := by
-  have k : MvPolynomial.coeff 0 u.val ≠ 0 := by
+  have k : u.val.coeff 0 ≠ 0 := by
     intro z
     apply h
     apply Subtype.ext
     apply MvPolynomial.ext
     intro s
-    rw [Submodule.coe_zero,MvPolynomial.coeff_zero]
+    rw [Submodule.coe_zero,MvPolynomial.coeff_zero,zero_apply]
     by_cases e : s = 0
     · exact e.symm ▸ z
     exact coeff_zero u e
-  refine ⟨MvPolynomial.coeff 0 v.val / MvPolynomial.coeff 0 u.val,?_⟩
+  refine ⟨v.val.coeff 0 / u.val.coeff 0,?_⟩
   apply Subtype.ext
   apply MvPolynomial.ext
   intro s

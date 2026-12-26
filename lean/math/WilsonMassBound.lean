@@ -310,7 +310,7 @@ theorem Limit.tube (h : Limit R ν β P) (f g : C(G,ℝ)) (hg : ∀ u a, g (u * 
   rw [torus_integral,torus_integral]
   have a := torus_tube (L := 2*n+1+1) R β ν (by omega) f g hg
   have b := torus_tube (L := 2*n+1+1) R β ν (by omega) 1 1 (fun _ _ => rfl)
-  simp only [ContinuousMap.mul_apply]
+  simp only [mul_apply]
   rw [a,b]
   ring
 
@@ -434,7 +434,7 @@ theorem Realizes.floor_variance (r : Realizes P vec T) (h : Limit R ν β P) (h�
     linarith only [main,b',p',x,y]
   have fl := (tube_floor R ν hβ).trans total
   have es : s^4 = Real.exp (136*β) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

@@ -36,7 +36,7 @@ theorem scan_control (h : k ≤ N) (d : q ≤ k) (u : 2 ≤ q) (hy : 0 < y) :
       (measured N k q h y - (gain N k q (q+2) y:ℂ) * rawAmplitude N k q) /
         ((b * ‖light N q‖:ℝ):ℂ) := by
     unfold scan prediction extremal b
-    simp only [dif_pos (show 0 < N ∧ k ≤ N from ⟨hn,h⟩),← giant_boundary,← quantum_light,
+    simp only [dite_eq_left (show 0 < N ∧ k ≤ N from ⟨hn,h⟩),← giant_boundary,← quantum_light,
       LinearIsometryEquiv.norm_map,signed_three_point h d (by omega : 0 < q),rawAmplitude]
     have p := Complex.ofReal_ne_zero.mpr (positive_dressing u N).ne'
     simp only [div_eq_mul_inv]

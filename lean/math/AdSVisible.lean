@@ -34,7 +34,7 @@ def closedChart (n : ℕ) (h : 0 < L) : Ici (0:ℝ) × Boundary n ≃ₜ closure
     rw [quad_section h,sq_sqrt (neg_nonneg.mpr x.2.2),neg_neg]
   continuous_toFun := by
     exact Continuous.subtype_mk ((section_continuous L).comp
-      (continuous_fst.subtype_val.prodMk continuous_snd)) _
+      (continuous_fst.subtypeVal.prodMk continuous_snd)) _
   continuous_invFun := by fun_prop
 
 theorem boundary_limit (h : 0 < L) (q : Boundary n) :
@@ -92,7 +92,7 @@ theorem continuous_lift : Continuous (liftPatch n L) := by
   refine continuous_iff_continuousAt.mpr fun x => ?_
   have hq : quad x.val ≤ 0 := x.2.1.trans_le (neg_nonpos.mpr (sq_nonneg _))
   exact ((Complex.continuousAt_arg (time_slit hq x.2.2)).comp
-    (f := fun p : patch n L => p.val.1) (continuous_subtype_val.fst.continuousAt)).prodMk_nhds continuous_subtype_val.snd.continuousAt
+    (f := fun p : patch n L => p.val.1) (continuous_subtypeVal.fst.continuousAt)).prodMk_nhds continuous_subtypeVal.snd.continuousAt
 
 theorem projects_lift (h : 0 < L) (x : patch n L) :
     (projection n h (liftPatch n L x)).val = x.val := by

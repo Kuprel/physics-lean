@@ -82,11 +82,11 @@ theorem isometry (m : ℝ) (i j : Site n) :
     by_cases he : e.2 = 0
     · have h : neighbor (flip n (neighbor e.1 e.2)) e.2 = flip n e.1 := by
         simp [neighbor,he,flip]
-      simp only [QuarticLattice.gradient,Matrix.of_apply,reflectBond,if_pos he,h,Equiv.apply_eq_iff_eq]
+      simp only [QuarticLattice.gradient,Matrix.of_apply,reflectBond,ite_eq_left he,h,Equiv.apply_eq_iff_eq]
       ring
     · have h : neighbor (flip n e.1) e.2 = flip n (neighbor e.1 e.2) := by
         simp [neighbor,he,flip]
-      simp only [QuarticLattice.gradient,Matrix.of_apply,reflectBond,if_neg he,h,Equiv.apply_eq_iff_eq]
+      simp only [QuarticLattice.gradient,Matrix.of_apply,reflectBond,ite_eq_right he,h,Equiv.apply_eq_iff_eq]
   simp only [precision,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,Equiv.apply_eq_iff_eq,
     Matrix.mul_apply,conjTranspose_apply,star_trivial]
   congr 1
@@ -102,12 +102,12 @@ private theorem arithmetic {N : ℕ} [NeZero N] (h : Even N) (x y : Fin N)
   have a : 0 < N := NeZero.pos _
   have x0 : x ≠ 0 := by intro e; simp [e] at hx
   have y0 : y ≠ 0 := by intro e; simp [e] at hy
-  rw [Fin.val_neg,if_neg x0] at hx
-  rw [Fin.val_neg,if_neg y0] at hy
+  rw [Fin.val_neg,ite_eq_right x0] at hx
+  rw [Fin.val_neg,ite_eq_right y0] at hy
   intro e
   have p := congrArg Fin.val e
   rw [Fin.val_add,Fin.val_one',Nat.mod_eq_of_lt (show 1 < N by omega),
-    Nat.mod_eq_of_lt (show x.val + 1 < N by omega),Fin.val_neg,if_neg y0] at p
+    Nat.mod_eq_of_lt (show x.val + 1 < N by omega),Fin.val_neg,ite_eq_right y0] at p
   omega
 
 theorem no_bond (h : Even ((n+1)*(n+1))) (i j : Half n) (d : Fin 2) :
@@ -136,9 +136,9 @@ theorem no_bond (h : Even ((n+1)*(n+1))) (i j : Half n) (d : Fin 2) :
       have hi := i.property
       have hj := j.property
       have y0 : j.val.1 ≠ 0 := by intro e; simp [e] at hj
-      rw [Fin.val_neg,if_neg x0] at hi
-      rw [Fin.val_neg,if_neg y0] at hj
-      rw [Fin.val_add,Fin.val_neg,if_neg y0,Fin.val_one'] at u
+      rw [Fin.val_neg,ite_eq_right x0] at hi
+      rw [Fin.val_neg,ite_eq_right y0] at hj
+      rw [Fin.val_add,Fin.val_neg,ite_eq_right y0,Fin.val_one'] at u
       let N := (n+1)*(n+1)
       have hx : i.val.1.val ≠ 0 := fun e => x0 (Fin.ext e)
       have hy : j.val.1.val ≠ 0 := fun e => y0 (Fin.ext e)
@@ -152,7 +152,7 @@ theorem no_bond (h : Even ((n+1)*(n+1))) (i j : Half n) (d : Fin 2) :
 
 theorem separated (m : ℝ) (h : Even ((n+1)*(n+1))) (i j : Half n) :
     precision n m i.val (other j) = 0 := by
-  simp only [precision,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,if_neg (distinct i j),
+  simp only [precision,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,ite_eq_right (distinct i j),
     smul_zero,zero_add,Matrix.mul_apply,conjTranspose_apply,star_trivial]
   apply Finset.sum_eq_zero
   rintro ⟨v,d⟩ _

@@ -26,12 +26,12 @@ theorem total_level (h : k ≤ N) :
   rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => if N-k ≤ i then (1:ℂ) else 0)]
   let f := fun i : ℕ => if N-k ≤ i then (1:ℂ) else 0
   have z : ∑ i ∈ range (N-k), f i = 0 := by
-    refine sum_eq_zero fun i hi => if_neg (not_le.mpr (mem_range.mp hi))
+    refine sum_eq_zero fun i hi => ite_eq_right (not_le.mpr (mem_range.mp hi))
   have t := sum_range_add f (N-k) k
   rw [Nat.sub_add_cancel h,z,zero_add] at t
   change ∑ i ∈ range N, f i = _
   rw [t]
-  have e (x : ℕ) : f (N-k+x) = 1 := if_pos (by omega)
+  have e (x : ℕ) : f (N-k+x) = 1 := ite_eq_left (by omega)
   simp [e]
 
 theorem no_jump (h : k ≤ N) :
@@ -68,13 +68,13 @@ theorem step (h : k ≤ N) (d : q ≤ k) {r : ℕ} (b : r ≤ q) :
   rw [weight]
   rcases b.eq_or_lt with eq|lt
   · subst r
-    rw [if_pos rfl,Nat.sub_self,zero_add,iterated_fall h d,map_smul,map_smul,no_jump,
+    rw [ite_eq_left rfl,Nat.sub_self,zero_add,iterated_fall h d,map_smul,map_smul,no_jump,
       smul_smul,Nat.cast_sub d]
     congr 1
     ring
-  rw [if_neg lt.ne]
+  rw [ite_eq_right lt.ne]
   have s := mixed_fall h d (by omega : q-r ≤ q)
-  rw [show q-(q-r) = r by omega,Module.End.mul_apply,jumpSign,if_neg (by omega : q-r ≠ 0)] at s
+  rw [show q-(q-r) = r by omega,mul_apply_eq_comp,jumpSign,ite_eq_right (by omega : q-r ≠ 0)] at s
   have t : jet N (q-r+1) (liftPlane N ((fall N 1 ^ r) (columnTable N k h))) =
       (((N-(k-r)+(q-r):ℕ):ℂ)+1) •
         liftPlane N (fall N (q-r) ((fall N 1 ^ r) (columnTable N k h))) := by

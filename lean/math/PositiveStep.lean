@@ -32,8 +32,8 @@ variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSp
 /-- A positive operator is the square of a positive operator. -/
 theorem half (p : T.IsPositive) :
     ∃ S : H →L[ℂ] H, S.IsPositive ∧ S * S = T ∧ ‖S‖^2 = ‖T‖ := by
-  have n : 0 ≤ T := (ContinuousLinearMap.nonneg_iff_isPositive T).mpr p
-  refine ⟨CFC.sqrt T,(ContinuousLinearMap.nonneg_iff_isPositive _).mp (CFC.sqrt_nonneg T),
+  have n : 0 ≤ T := ContinuousLinearMap.nonneg_iff_isPositive.mpr p
+  refine ⟨CFC.sqrt T,ContinuousLinearMap.nonneg_iff_isPositive.mp (CFC.sqrt_nonneg T),
     CFC.sqrt_mul_sqrt_self T n,?_⟩
   rw [CFC.norm_sqrt T n,Real.sq_sqrt (norm_nonneg T)]
 
@@ -184,7 +184,7 @@ theorem spectrum_unit (p : T.IsPositive) (c : ‖T‖ ≤ 1) :
 def flow (T : H →L[ℂ] H) (s : ℝ) : H →L[ℂ] H := CFC.nnrpow T s.toNNReal
 
 theorem flow_positive (T : H →L[ℂ] H) (s : ℝ) : (flow T s).IsPositive :=
-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp CFC.nnrpow_nonneg
+  ContinuousLinearMap.nonneg_iff_isPositive.mp CFC.nnrpow_nonneg
 
 theorem flow_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) :
     flow T (s+t) = flow T s * flow T t := by
@@ -195,7 +195,7 @@ theorem flow_add {s t : ℝ} (hs : 0 < s) (ht : 0 < t) :
 theorem flow_one (p : T.IsPositive) : flow T 1 = T := by
   unfold flow
   rw [Real.toNNReal_one]
-  exact CFC.nnrpow_one T ((ContinuousLinearMap.nonneg_iff_isPositive T).mpr p)
+  exact CFC.nnrpow_one T (ContinuousLinearMap.nonneg_iff_isPositive.mpr p)
 
 /-- At integer times these are the powers of T. -/
 theorem flow_nat (p : T.IsPositive) {n : ℕ} (hn : 0 < n) : flow T n = T^n := by
@@ -209,7 +209,7 @@ theorem flow_nat (p : T.IsPositive) {n : ℕ} (hn : 0 < n) : flow T n = T^n := b
 
 theorem flow_norm (p : T.IsPositive) (c : ‖T‖ ≤ 1) {s : ℝ} (hs : 0 < s) : ‖flow T s‖ ≤ 1 := by
   have a := CFC.norm_nnrpow T (Real.toNNReal_pos.mpr hs)
-    ((ContinuousLinearMap.nonneg_iff_isPositive T).mpr p)
+    (ContinuousLinearMap.nonneg_iff_isPositive.mpr p)
   exact a.trans_le (Real.rpow_le_one (norm_nonneg _) c (NNReal.coe_nonneg _))
 
 theorem flow_double {s : ℝ} (hs : 0 < s) (ψ : H) :
@@ -283,7 +283,7 @@ theorem flow_gap (p : T.IsPositive) (c : ‖T‖ ≤ 1) {w : H} (fix : T w = w) 
       · subst z
         simp [f]
       have hn : 0 < (n:ℝ)*s := mul_pos (Nat.cast_pos.mpr z) hs
-      simp only [f,if_neg z.ne',if_neg (show 2*n ≠ 0 by omega)]
+      simp only [f,ite_eq_right z.ne',ite_eq_right (show 2*n ≠ 0 by omega)]
       have e : ((2*n : ℕ) : ℝ)*s = n*s + n*s := by push_cast; ring
       have a : ‖flow T (n*s) ψ‖^2 ≤ ‖ψ‖ * ‖flow T (n*s + n*s) ψ‖ := by
         have b := norm_inner_le_norm (𝕜 := ℂ) ψ (flow T (n*s + n*s) ψ)
@@ -294,16 +294,16 @@ theorem flow_gap (p : T.IsPositive) (c : ‖T‖ ≤ 1) {w : H} (fix : T w = w) 
     have bdd (n : ℕ) : f n ≤ ‖ψ‖ / r := by
       rcases Nat.eq_zero_or_pos n with z|z
       · subst z
-        simp only [f,if_true]
+        simp only [f,ite_true]
         positivity
       have hn : 0 < (n:ℝ)*s := mul_pos (Nat.cast_pos.mpr z) hs
-      simp only [f,if_neg z.ne']
+      simp only [f,ite_eq_right z.ne']
       rw [div_le_iff₀ (Real.rpow_pos_of_pos h0 _)]
       refine (rough hn).trans_eq ?_
       rw [Real.rpow_sub h0,Real.rpow_one]
       ring
     have t := ReflectionGap.doubling (norm_nonneg ψ) dbl bdd 1
-    simp only [f,if_neg one_ne_zero,Nat.cast_one,one_mul] at t
+    simp only [f,ite_eq_right one_ne_zero,Nat.cast_one,one_mul] at t
     rw [div_le_iff₀ (Real.rpow_pos_of_pos h0 _)] at t
     rwa [mul_comm] at t
   rcases le_or_gt q 1 with h1|h1

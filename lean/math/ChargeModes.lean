@@ -51,8 +51,8 @@ theorem tensor {U : ℝ → Module.End ℂ V} {S : ℝ → Module.End ℂ W}
   induction z using TensorProduct.induction_on with
   | zero => simpa using (hasDerivAt_const (0:ℝ) (0 : V ⊗[ℂ] W))
   | tmul x y =>
-    simp only [joint,LinearMap.add_apply,map_tmul,Module.End.one_apply,smul_add]
-    simpa only [TensorProduct.mk_apply,hu.1,hs.1,Module.End.one_apply,tmul_smul,smul_tmul'] using!
+    simp only [joint,LinearMap.add_apply,map_tmul,one_apply_eq_self,smul_add]
+    simpa only [TensorProduct.mk_apply,hu.1,hs.1,one_apply_eq_self,tmul_smul,smul_tmul'] using!
       bilinear_rate (TensorProduct.mk ℂ V W) (norm_tmul (𝕜 := ℂ)) (hu.2 x) (hs.2 y)
   | add x y hx hy =>
     simp only [map_add,smul_add]
@@ -61,7 +61,7 @@ theorem tensor {U : ℝ → Module.End ℂ V} {S : ℝ → Module.End ℂ W}
 theorem add_eigenvalues {Q : Module.End ℂ V} {R : Module.End ℂ W}
     {x : V} {y : W} {q r : ℝ} (hx : Q x = (q:ℂ) • x) (hy : R y = (r:ℂ) • y) :
     joint Q R (x ⊗ₜ[ℂ] y) = ((q+r:ℝ):ℂ) • (x ⊗ₜ[ℂ] y) := by
-  simp only [joint,LinearMap.add_apply,map_tmul,Module.End.one_apply,hx,hy,
+  simp only [joint,LinearMap.add_apply,map_tmul,one_apply_eq_self,hx,hy,
     Complex.ofReal_add,add_smul,tmul_smul,smul_tmul']
 
 /-- Evaluate the generator on a one-dimensional phase orbit. -/

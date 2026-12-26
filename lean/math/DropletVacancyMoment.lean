@@ -37,7 +37,7 @@ theorem moment_state (N m q : ℕ) :
   apply sum_congr rfl
   intro r d
   have h := mem_range_succ_iff.mp d
-  rw [LinearMap.smul_apply,Module.End.mul_apply,shift_state,jump_scalar,smul_smul,
+  rw [LinearMap.smul_apply,mul_apply_eq_comp,shift_state,jump_scalar,smul_smul,
     Nat.add_assoc,Nat.add_sub_of_le h]
   congr 1
   ring

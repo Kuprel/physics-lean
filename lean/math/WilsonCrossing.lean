@@ -203,9 +203,11 @@ theorem negative_linear (h : 20 ≤ t)
     apply (sq_le_sq₀ q.le (radius_pos q y).le).mp
     rw [radius_sq]
     exact le_add_of_nonneg_right (sq_nonneg y)
-  have l := (mul_le_mul_of_nonneg_left (A.second_falls (radius_pos p x) d f)
+  have l : 3/7 * A.second (3/2*t) ≤ A.curvature t x :=
+    (mul_le_mul_of_nonneg_left (A.second_falls (radius_pos p x) d f)
     (by norm_num : (0:ℝ) ≤ 3/7)).trans (A.curvature_lower p a.1.le)
-  have r := ((A.curvature_upper q y).trans (A.second_falls q (radius_pos q y) g)).trans
+  have r : A.curvature (32*t) y ≤ (3/2*t / (32*t))^6 * A.second (3/2*t) :=
+    ((A.curvature_upper q y).trans (A.second_falls q (radius_pos q y) g)).trans
     (A.second_power d k (power _ _ d k))
   apply A.sign_of_mass_drop p p (by linarith : t < 32*t)
   rw [b,e]

@@ -82,8 +82,8 @@ theorem sharp (hx : 0 < ε/(k*T)) (N : ℕ) :
     refine ⟨f,hf,?_⟩
     have top : ∑ j : Fin (N+1), levels ε k T N j * f j = 1 := by
       refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) mass
-      rw [show f i = 1 from if_pos i.isLt,mul_one]
-    have bottom (i : ℕ) : f (i+(N+1)) = 0 := if_neg (by omega)
+      rw [show f i = 1 from ite_eq_left i.isLt,mul_one]
+    have bottom (i : ℕ) : f (i+(N+1)) = 0 := ite_eq_right (by omega)
     rw [split hx N f (bd f hf).1,top]
     simp only [bottom,mul_zero,tsum_zero,add_zero,mul_one,sub_sub_cancel]
     exact (abs_of_pos (tail_pos _ _)).symm

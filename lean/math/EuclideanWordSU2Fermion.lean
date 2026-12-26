@@ -46,10 +46,10 @@ instance haar_regular : (μ𝕋).Regular :=
 theorem neg_preserving : MeasurePreserving (Neg.neg : 𝕋 → 𝕋) μ𝕋 μ𝕋 :=
   Measure.measurePreserving_neg _
 
-theorem fourier_comp_neg (m : ℤ) : (fourier m).comp negMap = fourier (-m) := by
+theorem fourier_comp_neg (m : ℤ) : (AddCircle.fourier m).comp negMap = AddCircle.fourier (-m) := by
   ext θ
-  show fourier m (-θ) = fourier (-m) θ
-  rw [fourier_apply, fourier_apply, smul_neg, neg_smul]
+  show AddCircle.fourier m (-θ) = AddCircle.fourier (-m) θ
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply, smul_neg, neg_smul]
 
 section Odd
 variable {τ : ℝ} (hτ : 0 < τ)
@@ -74,13 +74,13 @@ theorem mirror_vec (g : C(𝕋, ℂ)) :
   exact h1.trans (h2.trans h3.symm)
 
 theorem mirror_fourier (m : ℤ) :
-    mirror hτ (ℓ[windStep τ hτ] (fourier m)) = ℓ[windStep τ hτ] (fourier (-m)) := by
+    mirror hτ (ℓ[windStep τ hτ] (AddCircle.fourier m)) = ℓ[windStep τ hτ] (AddCircle.fourier (-m)) := by
   rw [mirror_vec, fourier_comp_neg]
 
 /-- Two bounded operators that agree on the Fourier modes are equal. -/
 theorem ext_fourier {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (L₁ L₂ : Lp ℂ 2 (windStep τ hτ).μ →L[ℂ] E)
-    (h : ∀ m : ℤ, L₁ (ℓ[windStep τ hτ] (fourier m)) = L₂ (ℓ[windStep τ hτ] (fourier m))) :
+    (h : ∀ m : ℤ, L₁ (ℓ[windStep τ hτ] (AddCircle.fourier m)) = L₂ (ℓ[windStep τ hτ] (AddCircle.fourier m))) :
     L₁ = L₂ := by
   have e := Abelian.ext_single (L₁.comp (windU τ hτ).toLinearIsometry.toContinuousLinearMap)
     (L₂.comp (windU τ hτ).toLinearIsometry.toContinuousLinearMap) (fun m => by
@@ -93,7 +93,7 @@ theorem ext_fourier {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 theorem mirror_mirror (f : Lp ℂ 2 (windStep τ hτ).μ) : mirror hτ (mirror hτ f) = f := by
   have h := ext_fourier hτ ((mirror hτ).comp (mirror hτ)) (ContinuousLinearMap.id ℂ _)
     fun m => by
-      show mirror hτ (mirror hτ (ℓ[windStep τ hτ] (fourier m))) = ℓ[windStep τ hτ] (fourier m)
+      show mirror hτ (mirror hτ (ℓ[windStep τ hτ] (AddCircle.fourier m))) = ℓ[windStep τ hτ] (AddCircle.fourier m)
       rw [mirror_fourier, mirror_fourier, neg_neg]
   exact DFunLike.congr_fun h f
 
@@ -114,8 +114,8 @@ theorem oddPart_apply (f : Lp ℂ 2 (windStep τ hτ).μ) :
     oddPart hτ f = (1/2 : ℂ) • (f - mirror hτ f) := rfl
 
 theorem oddPart_fourier (m : ℤ) :
-    oddPart hτ (ℓ[windStep τ hτ] (fourier m)) =
-      (1/2 : ℂ) • (ℓ[windStep τ hτ] (fourier m) - ℓ[windStep τ hτ] (fourier (-m))) := by
+    oddPart hτ (ℓ[windStep τ hτ] (AddCircle.fourier m)) =
+      (1/2 : ℂ) • (ℓ[windStep τ hτ] (AddCircle.fourier m) - ℓ[windStep τ hτ] (AddCircle.fourier (-m))) := by
   rw [oddPart_apply, mirror_fourier]
 
 theorem conj_half : conj (1/2 : ℂ) = 1/2 := by
@@ -176,12 +176,12 @@ theorem oddStep_norm : ‖oddStep hτ‖ ≤ 1 := by
   exact mul_le_one₀ (diag_norm _ _) (norm_nonneg _) (LinearIsometry.norm_toContinuousLinearMap_le _)
 
 theorem oddStep_fourier (m : ℤ) :
-    oddStep hτ (ℓ[windStep τ hτ] (fourier m)) =
-      ((oddFactor τ m : ℝ) : ℂ) • ℓ[windStep τ hτ] (fourier m) := by
-  have h : (windU τ hτ).symm (ℓ[windStep τ hτ] (fourier m)) = lp.single 2 m 1 := by
+    oddStep hτ (ℓ[windStep τ hτ] (AddCircle.fourier m)) =
+      ((oddFactor τ m : ℝ) : ℂ) • ℓ[windStep τ hτ] (AddCircle.fourier m) := by
+  have h : (windU τ hτ).symm (ℓ[windStep τ hτ] (AddCircle.fourier m)) = lp.single 2 m 1 := by
     rw [LinearIsometryEquiv.symm_apply_eq, windU_single, one_smul]
   show windU τ hτ (diag (oddFactor τ) (oddFactor_abs hτ)
-    ((windU τ hτ).symm (ℓ[windStep τ hτ] (fourier m)))) = _
+    ((windU τ hτ).symm (ℓ[windStep τ hτ] (AddCircle.fourier m)))) = _
   rw [h, diag_single, map_smul, windU_single, one_smul]
 
 /-- On odd wavefunctions, `e^{τ/2}` times the winding step is the operator of odd factors. -/
@@ -195,7 +195,7 @@ theorem step_odd :
   · subst hm
     simp
   · rw [map_smul, map_sub, T_fourier hτ, T_fourier hτ, map_smul, map_sub, oddStep_fourier,
-      oddStep_fourier, oddFactor, oddFactor, if_neg hm, if_neg (neg_ne_zero.mpr hm)]
+      oddStep_fourier, oddFactor, oddFactor, ite_eq_right hm, ite_eq_right (neg_ne_zero.mpr hm)]
     push_cast
     module
 
@@ -231,8 +231,8 @@ theorem sqrt_two_ne : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 := by
   positivity
 
 theorem inner_fourier (a b : ℤ) :
-    ⟪ℓ[windStep τ hτ] (fourier a), ℓ[windStep τ hτ] (fourier b)⟫_ℂ = if a = b then 1 else 0 :=
-  orthonormal_iff_ite.mp (orthonormal_fourier (T := 2 * π)) a b
+    ⟪ℓ[windStep τ hτ] (AddCircle.fourier a), ℓ[windStep τ hτ] (AddCircle.fourier b)⟫_ℂ = if a = b then 1 else 0 :=
+  orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := 2 * π)) a b
 
 end Odd
 
@@ -243,7 +243,7 @@ end Odd
 def fprobeMap : C(ℝ × 𝕋, ℝ) :=
   ⟨fun p => (1 + Real.cos p.1 * (AddCircle.toCircle p.2 : ℂ).re) / 2, by
     have h1 : Continuous fun p : ℝ × 𝕋 => (AddCircle.toCircle p.2 : ℂ) :=
-      continuous_subtype_val.comp (AddCircle.continuous_toCircle.comp continuous_snd)
+      continuous_subtypeVal.comp (AddCircle.continuous_toCircle.comp continuous_snd)
     exact (continuous_const.add ((Real.continuous_cos.comp continuous_fst).mul
       (Complex.continuous_re.comp h1))).div_const 2⟩
 
@@ -264,16 +264,16 @@ theorem fprobe_unit (x : ℝ) (θ : 𝕋) : 0 ≤ fprobe x θ ∧ fprobe x θ �
   constructor <;> linarith [(abs_le.mp h3).1, (abs_le.mp h3).2]
 
 theorem fprobe_fourier (x : ℝ) (m : ℤ) :
-    cplx (fprobe x) * fourier m = (1/2 : ℂ) • fourier m +
-      ((Real.cos x : ℂ) / 4) • (fourier (m + 1) + fourier (m - 1)) := by
+    cplx (fprobe x) * AddCircle.fourier m = (1/2 : ℂ) • AddCircle.fourier m +
+      ((Real.cos x : ℂ) / 4) • (AddCircle.fourier (m + 1) + AddCircle.fourier (m - 1)) := by
   ext θ
-  have h1 : fourier (m + 1) θ = fourier m θ * (AddCircle.toCircle θ : ℂ) := by
-    rw [fourier_add, fourier_one]
-  have h2 : fourier (m - 1) θ = fourier m θ * conj (AddCircle.toCircle θ : ℂ) := by
-    rw [sub_eq_add_neg, fourier_add, fourier_neg, fourier_one]
-  simp only [ContinuousMap.mul_apply, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  have h1 : AddCircle.fourier (m + 1) θ = AddCircle.fourier m θ * (AddCircle.toCircle θ : ℂ) := by
+    rw [AddCircle.fourier_add, AddCircle.fourier_one]
+  have h2 : AddCircle.fourier (m - 1) θ = AddCircle.fourier m θ * conj (AddCircle.toCircle θ : ℂ) := by
+    rw [sub_eq_add_neg, AddCircle.fourier_add, AddCircle.fourier_neg, AddCircle.fourier_one]
+  simp only [mul_apply, add_apply, smul_apply,
     smul_eq_mul, h1, h2]
-  change (((1 + Real.cos x * (AddCircle.toCircle θ : ℂ).re) / 2 : ℝ) : ℂ) * fourier m θ = _
+  change (((1 + Real.cos x * (AddCircle.toCircle θ : ℂ).re) / 2 : ℝ) : ℂ) * AddCircle.fourier m θ = _
   rw [Complex.ofReal_div, Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_mul,
     Complex.re_eq_add_conj]
   push_cast

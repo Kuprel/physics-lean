@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Absorptive part of a massive scalar bubble
@@ -77,7 +78,7 @@ theorem closed_channel {m s : ℝ} (hm : 0 < m) (hs : s ≤ 0) :
       (mul_nonpos_of_nonpos_of_nonneg hs hx.1) (sub_nonneg.mpr hx.2)) (by positivity))
   have he : (∫ x in Icc (0:ℝ) 1, if denom m s x < 0 then -π else (0:ℝ)) = 0 := by
     trans ∫ _x in Icc (0:ℝ) 1, (0:ℝ)
-    · exact integral_congr_ae (hp.mono fun _ hx => if_neg (not_lt.mpr hx.le))
+    · exact integral_congr_ae (hp.mono fun _ hx => ite_eq_right (not_lt.mpr hx.le))
     · simp
   have ht := absorption m s (hp.mono fun _ hx => hx.ne')
   rwa [he] at ht

@@ -171,7 +171,7 @@ theorem negate_unit {a c : Axis} (h : c ≠ a) : negate a (unit c) = unit c := b
 
 theorem reflect_same (a : Axis) (v : Axis → ℤ) :
     reflectAlong a x (v,a) = (x (negate a (v + unit a),a))⁻¹ := by
-  simp only [reflectAlong,if_true]
+  simp only [reflectAlong,ite_true]
   congr 3
   funext i
   by_cases h : i = a
@@ -180,7 +180,7 @@ theorem reflect_same (a : Axis) (v : Axis → ℤ) :
 
 theorem reflect_other {a c : Axis} (h : c ≠ a) (v : Axis → ℤ) :
     reflectAlong a x (v,c) = x (negate a v,c) := by
-  simp only [reflectAlong,if_neg h]
+  simp only [reflectAlong,ite_eq_right h]
   rfl
 
 theorem leg_reflect_other {a c : Axis} (h : c ≠ a) (v : Axis → ℤ) (n : ℤ) :
@@ -210,8 +210,8 @@ theorem trek_reflect (a : Axis) (b : Axis → ℤ) (l : List Axis) (v : Axis →
     rw [trek,trek,ih,negate_add,negate_smul]
     by_cases h : c = a
     · subst h
-      rw [leg_reflect_same,negate_unit_self,negate_apply,if_pos rfl,smul_neg,neg_smul]
-    · rw [leg_reflect_other x h,negate_unit h,negate_apply,if_neg h]
+      rw [leg_reflect_same,negate_unit_self,negate_apply,ite_eq_left rfl,smul_neg,neg_smul]
+    · rw [leg_reflect_other x h,negate_unit h,negate_apply,ite_eq_right h]
 
 theorem way_reflect (a : Axis) (v b : Axis → ℤ) :
     way (reflectAlong a x) v b = way x (negate a v) (negate a b) := trek_reflect x a b _ v
@@ -287,7 +287,7 @@ theorem trek_same (h : Same lo hi x y) (l : List Axis) (nd : l.Nodup) {v : Axis 
       · exact (k i (by simp [j])).2
       · exact a' i
     rw [trek,trek,leg_same h a a' s s',ih nd s s' fun i hi => by
-      rw [e,if_neg (show ¬i = c from fun j => hc (j ▸ hi))]
+      rw [e,ite_eq_right (show ¬i = c from fun j => hc (j ▸ hi))]
       exact k i (List.mem_cons_of_mem c hi)]
 
 theorem way_same (h : Same lo hi x y) (a : lo ≤ v) (a' : v ≤ hi) (k : lo ≤ v + b) (k' : v + b ≤ hi) :

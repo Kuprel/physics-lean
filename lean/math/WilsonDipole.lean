@@ -88,11 +88,11 @@ theorem mirror_regauge (g : (Axis → ℤ) → G) (x : Cell → G) :
   have s := facing_site e
   rw [mirror_apply,regauge_apply,regauge_apply,mirror_apply]
   by_cases k : e.2 = 1
-  · rw [if_pos k] at s
-    rw [if_pos k,if_pos k,s,show (facing e).2 = 1 from k,turned_same,k]
+  · rw [ite_eq_left k] at s
+    rw [ite_eq_left k,ite_eq_left k,s,show (facing e).2 = 1 from k,turned_same,k]
     group
-  rw [if_neg k] at s
-  rw [if_neg k,if_neg k,s,show (facing e).2 = e.2 from rfl,turned_unit k]
+  rw [ite_eq_right k] at s
+  rw [ite_eq_right k,ite_eq_right k,s,show (facing e).2 = e.2 from rfl,turned_unit k]
 
 theorem beyond_regauge (D : ℕ) (g : (Axis → ℤ) → G) (x : Cell → G) :
     beyond D (regauge g x) = regauge (fun v => g (turned v + ahead D)) (beyond D x) := by
@@ -121,12 +121,12 @@ theorem path_mirrored (v : Axis → ℤ) (n : ℕ) (x : Cell → G) :
   | zero => rfl
   | succ n ih =>
     have s : (facing (v + n • unit 0,(0:Axis))).1 = turned v + n • unit 0 := by
-      rw [facing_site,if_neg ap]
+      rw [facing_site,ite_eq_right ap]
       funext b
       by_cases k : b = 1
       · subst k; simp only [turned,Function.update_self,Pi.add_apply,z,add_zero]
       simp [turned,k]
-    rw [path,path,ih,mirror_apply,if_neg ap,← s]
+    rw [path,path,ih,mirror_apply,ite_eq_right ap,← s]
     rfl
 
 /-- The mirror image of a later slice. -/

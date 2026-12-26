@@ -37,10 +37,10 @@ theorem recover : Fano.output (Fano.uniform (Fin W)) R.conditional = R.p := by
   funext x
   have hw : (W:ℝ) ≠ 0 := Nat.cast_ne_zero.mpr R.messages.ne'
   rw [Fano.output,Finset.sum_eq_single (R.tag x)]
-  · rw [Fano.uniform,Fintype.card_fin,conditional,if_pos rfl]
+  · rw [Fano.uniform,Fintype.card_fin,conditional,ite_eq_left rfl]
     field_simp
   · intro i _ ne
-    rw [conditional,if_neg (Ne.symm ne),mul_zero]
+    rw [conditional,ite_eq_right (Ne.symm ne),mul_zero]
   · simp
 
 def state (i : Fin W) := diagonal fun x => (R.conditional i x : ℂ)
@@ -68,7 +68,7 @@ theorem exact_decode :
   apply Finset.sum_eq_zero
   intro x _
   exact Finset.sum_eq_zero fun i hi => by
-    rw [conditional,if_neg (Ne.symm (Finset.mem_erase.mp hi).1),mul_zero]
+    rw [conditional,ite_eq_right (Ne.symm (Finset.mem_erase.mp hi).1),mul_zero]
 
 theorem mixture : average (Fano.uniform (Fin W)) R.state = diagonal (fun i => (R.p i : ℂ)) := by
   ext i j
@@ -76,7 +76,7 @@ theorem mixture : average (Fano.uniform (Fin W)) R.state = diagonal (fun i => (R
   by_cases h : i = j
   · subst j
     have eq := congrFun R.recover i
-    simp only [if_true,Complex.real_smul,← Complex.ofReal_mul,← Complex.ofReal_sum]
+    simp only [ite_true,Complex.real_smul,← Complex.ofReal_mul,← Complex.ofReal_sum]
     exact congrArg Complex.ofReal eq
   · simp [h]
 

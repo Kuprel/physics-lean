@@ -22,7 +22,7 @@ def inclusion : Matrix β α ℂ := Matrix.of fun i j => if i = e j then 1 else 
 omit [Fintype α] in
 theorem isometry : (inclusion e)ᴴ * inclusion e = 1 := by
   ext i j
-  simp [mul_apply, inclusion, one_apply, e.injective.eq_iff, eq_comm]
+  simp [Matrix.mul_apply, inclusion, Matrix.one_apply, e.injective.eq_iff, eq_comm]
 
 def padN : A →ₗ[ℝ] B where
   toFun X := inclusion e * X * (inclusion e)ᴴ

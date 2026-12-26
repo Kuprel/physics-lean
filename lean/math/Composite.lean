@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Pairs of systems: local tomography and no signalling
@@ -316,7 +317,7 @@ theorem mul_kronecker_one_apply (ρ : Matrix (m × n) (m × n) ℂ) (E : Matrix 
   refine Finset.sum_congr rfl fun k _ => ?_
   suffices ∑ l, ρ p (k, l) * (E ⊗ₖ (1 : Matrix n n ℂ)) (k, l) (i', j') =
       ρ p (k, j') * (E ⊗ₖ (1 : Matrix n n ℂ)) (k, j') (i', j') by
-    simp only [Matrix.kronecker_apply, Matrix.one_apply, if_true, mul_one] at this ⊢
+    simp only [Matrix.kronecker_apply, Matrix.one_apply, ite_true, mul_one] at this ⊢
     exact this
   apply Finset.sum_eq_single_of_mem j' (Finset.mem_univ _)
   intro l _ hl
@@ -397,10 +398,10 @@ private theorem ptraceA_slice_quadratic (ρ : Matrix (m × n) (m × n) ℂ)
   set v : m × n → ℂ := fun p => if p.1 = a then x p.2 else 0
   have hv0 : ∀ p, p.1 ≠ a → v p = 0 := by
     intro p hp
-    simp only [v, if_neg hp]
+    simp only [v, ite_eq_right hp]
   have hva : ∀ j, v (a, j) = x j := by
     intro j
-    simp only [v, if_pos rfl]
+    simp only [v, ite_eq_left rfl]
   have hexpand :
       star v ⬝ᵥ (ρ *ᵥ v) =
         ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q := by
@@ -444,10 +445,10 @@ private theorem ptraceB_slice_quadratic (ρ : Matrix (m × n) (m × n) ℂ)
   set v : m × n → ℂ := fun p => if p.2 = b then x p.1 else 0
   have hv0 : ∀ p, p.2 ≠ b → v p = 0 := by
     intro p hp
-    simp only [v, if_neg hp]
+    simp only [v, ite_eq_right hp]
   have hvb : ∀ i, v (i, b) = x i := by
     intro i
-    simp only [v, if_pos rfl]
+    simp only [v, ite_eq_left rfl]
   have hexpand :
       star v ⬝ᵥ (ρ *ᵥ v) =
         ∑ q : m × n, ∑ p : m × n, star (v p) * ρ p q * v q := by

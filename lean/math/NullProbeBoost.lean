@@ -59,13 +59,13 @@ theorem probe_motion (C D : Cut) (ℏ : ℝ) (z : ℂ) (u t s : ℝ) (n : ℕ)
   rw [shift_neg] at b
   rw [a,b,c]
   by_cases e : p.2 ∈ window z n
-  · rw [if_pos e,if_pos e,h _ e,← mul_assoc,← mul_assoc,← unit_add,← unit_add]
+  · rw [ite_eq_left e,ite_eq_left e,h _ e,← mul_assoc,← mul_assoc,← unit_add,← unit_add]
     rw [momentum_shift]
     simp only [ofReal_add,ofReal_zero,add_zero,add_comm ((↑(π*s : ℝ)):ℂ)]
     congr 2
     unfold zoom
     ring
-  rw [if_neg e,if_neg e,mul_zero,mul_zero]
+  rw [ite_eq_right e,ite_eq_right e,mul_zero,mul_zero]
 
 theorem inside (C : Cut) (z : ℂ) (A : ℝ) {y : ℂ} (h : y ∈ interior (Disk.disk z A))
     (t : ℝ) : ∀ᶠ n in atTop, ∀ p ∈ window y n,

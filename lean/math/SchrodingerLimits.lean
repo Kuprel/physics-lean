@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Limits of chosen representatives in complex L²
@@ -35,7 +36,7 @@ theorem l2_dominated {B : X → ℝ} (hbnd : MemLp B 2 μ)
   have meas (i : J) : AEStronglyMeasurable (D i) μ :=
     (((Lp.stronglyMeasurable (f i - g)).measurable.norm.pow_const 2).aestronglyMeasurable).congr (diff i)
   have integrable : Integrable (fun x => 4 * ‖B x‖ ^ 2) μ :=
-    ((memLp_two_iff_integrable_sq_norm hbnd.1).mp hbnd).const_mul _
+    ((memLp_two_iff_integrable_sq_norm hbnd.aestronglyMeasurable).mp hbnd).const_mul _
   have hb : ∀ᶠ i in l, ∀ᵐ x ∂μ, ‖D i x‖ ≤ 4 * ‖B x‖ ^ 2 := by
     filter_upwards [bound] with i hi
     filter_upwards [hi,end_bound] with x hx gx

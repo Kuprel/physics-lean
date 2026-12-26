@@ -48,7 +48,7 @@ theorem universal {x : Points 4} {γ : ℝ} (v : 0 < γ) (h : Strong ht γ x) : 
   have m (y : Points 4) : tensor (fun i => ⇑(g i)) y ≤ (∏ i, C i) * tensor (fun i => ⇑(f i)) y := by
     unfold tensor
     rw [← prod_mul_distrib]
-    exact prod_le_prod (fun i _ => q i _) (fun i _ => e i _)
+    exact prod_le_prod₀ (fun i _ => q i _) (fun i _ => e i _)
   have s := le_of_tendsto_of_tendsto' (SchwingerDefect.on_tensor ht hs g)
     ((SchwingerDefect.on_tensor ht hs f).const_mul (∏ i, C i)) (fun n => monotone ht n _ _ _ m)
   by_contra! n

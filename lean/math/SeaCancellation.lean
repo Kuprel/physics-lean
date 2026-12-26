@@ -33,7 +33,7 @@ theorem skip {M : Type*} [AddCommGroup M] (f : Fin n → M) (k : ℕ) :
     exact ⟨⟨j.val-k, by omega⟩,mem_filter.mpr ⟨mem_univ _,by dsimp; omega⟩,
       Fin.ext (Nat.sub_add_cancel b)⟩
   · intro j hj
-    exact dif_pos (mem_filter.mp hj).2
+    exact dite_eq_left (mem_filter.mp hj).2
 
 theorem prefix_sum {M : Type*} [AddCommGroup M] (f : Fin n → M) (k : ℕ) :
     (∑ j : Fin n, (f j - if h : j.val+k < n then f ⟨j.val+k,h⟩ else 0)) =

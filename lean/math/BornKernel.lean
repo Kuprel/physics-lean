@@ -93,7 +93,7 @@ theorem truncated_sub (R p : ℝ) (u v : Field) :
   change localField R p u x - localField R p v x = localField R p (u-v) x
   unfold localField
   rw [← integral_sub (local_integrable R p u x) (local_integrable R p v x)]
-  simp only [BoundedContinuousFunction.sub_apply, mul_sub]
+  simp only [sub_apply, mul_sub]
 
 def outgoing (p : ℝ) (u : Field) (x : Three) :=
   ∫ y, green p (x-y) * u y

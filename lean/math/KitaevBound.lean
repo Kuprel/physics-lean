@@ -212,7 +212,7 @@ theorem majorana_anti_lt {j k : Fin L} (hjk : j < k) (P R : BitMat)
     · have hk : m < k := h.trans hjk
       simp [h, hk]
     · exact absurd h hm
-    · simp only [show ¬ m < j from not_lt.mpr h.le, hm, if_false]
+    · simp only [show ¬ m < j from not_lt.mpr h.le, hm, ite_false]
       rcases lt_trichotomy m k with h2 | h2 | h2
       · simp [h2]
       · subst h2; simp
@@ -259,8 +259,8 @@ theorem cb_anti (j k : Fin L) : c j * b k = -(b k * c j) := by
 theorem b_anticomm (j k : Fin L) :
     b j * b k + b k * b j = if j = k then (2 : ℂ) • (1 : Register L) else 0 := by
   by_cases h : j = k
-  · subst h; rw [if_pos rfl, b_sq, two_smul]
-  · rw [if_neg h, b_anti h, neg_add_cancel]
+  · subst h; rw [ite_eq_left rfl, b_sq, two_smul]
+  · rw [ite_eq_right h, b_anti h, neg_add_cancel]
 
 theorem succ_ne [NeZero L] (hL : 2 ≤ L) (j : Fin L) : j + 1 ≠ j := by
   intro h
@@ -290,7 +290,7 @@ theorem family_sq {ι : Type*} [Fintype ι] [DecidableEq ι] (u : ι → ℂ) (�
     nth_rewrite 2 [h2]
     rw [← Finset.sum_add_distrib]
     simp_rw [← Finset.sum_add_distrib, ← smul_add, hsym, smul_ite, smul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true, ← Finset.sum_smul, smul_smul]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true, ← Finset.sum_smul, smul_smul]
     module
   rw [h1]
   exact smul_right_injective _ two_ne_zero h3
@@ -321,14 +321,14 @@ theorem cubic_b [NeZero L] (hL : 2 ≤ L) (j k : Fin L) :
   have hj := succ_ne hL j
   by_cases hk : k = j
   · subst hk
-    rw [if_pos rfl, if_neg (Ne.symm hj), add_zero]
+    rw [ite_eq_left rfl, ite_eq_right (Ne.symm hj), add_zero]
     exact anti_first (b_sq k) (b_anti hj) (cb_anti k k)
-  · rw [if_neg hk]
+  · rw [ite_eq_right hk]
     by_cases hk' : k = j + 1
     · subst hk'
-      rw [if_pos rfl, zero_add]
+      rw [ite_eq_left rfl, zero_add]
       exact anti_mid (b_sq (j + 1)) (b_anti hj) (cb_anti j (j + 1))
-    · rw [if_neg hk', add_zero]
+    · rw [ite_eq_right hk', add_zero]
       exact anti_three (b_anti hk) (b_anti hk') (bc_anti k j)
 
 theorem anticomm [NeZero L] (hL : 2 ≤ L) (α : ℝ) :
@@ -352,7 +352,7 @@ theorem anticomm [NeZero L] (hL : 2 ≤ L) (α : ℝ) :
       simp only [hq, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_add]
       abel
     simp_rw [hsplit, Finset.sum_add_distrib, ← Finset.smul_sum, cubic_b hL, b_anticomm,
-      Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [hopTerm, sub_mul]
     push_cast
     module
@@ -742,8 +742,8 @@ theorem critical_le_half (αc : ℝ)
 theorem c_anticomm (j k : Fin L) :
     c j * c k + c k * c j = if j = k then (2 : ℂ) • (1 : Register L) else 0 := by
   by_cases h : j = k
-  · subst h; rw [if_pos rfl, c_sq, two_smul]
-  · rw [if_neg h, c_anti h, neg_add_cancel]
+  · subst h; rw [ite_eq_left rfl, c_sq, two_smul]
+  · rw [ite_eq_right h, c_anti h, neg_add_cancel]
 
 /-- `B(u) = Σₖ uₖ bₖ` for a real vector `u`. -/
 def bComb (u : Fin L → ℝ) : Register L := ∑ k, (u k : ℂ) • b k
@@ -841,7 +841,7 @@ theorem hop_eq [NeZero L] :
   rw [← Finset.smul_sum, hopTerm]
   congr 1
   simp only [Complex.ofReal_sub, hc, sub_smul, ite_smul, one_smul, zero_smul,
-    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_mul]
+    Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_mul]
 
 /-! ### Trigonometric sums -/
 
@@ -960,21 +960,21 @@ theorem fourier [NeZero L] (hL : 2 ≤ L) (k j : Fin L) :
     rw [e1]
     by_cases h : k = j
     · have h0 : t = 0 := by rw [ht, h, sub_self]
-      rw [if_pos h, h0, Int.cast_zero, cosSum_zero]
-    · rw [if_neg h]
+      rw [ite_eq_left h, h0, Int.cast_zero, cosSum_zero]
+    · rw [ite_eq_right h]
       refine cosSum_int (by omega) t ?_ (by omega) (by omega)
       intro h'
       exact h (Fin.ext (by omega))
   have c2 : cosSum L (1 - ((k.val : ℝ) - j.val)) = if k = j + 1 then (L : ℝ) else 0 := by
     rw [e2]
     by_cases h : k = j + 1
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hv : k.val = (j + 1).val := congrArg Fin.val h
       rw [hs] at hv
       split_ifs at hv with h3
       · rw [show 1 - t = 0 by omega, Int.cast_zero, cosSum_zero]
       · rw [show 1 - t = (L : ℤ) by omega, Int.cast_natCast, cosSum_self (by omega)]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       have hv : k.val ≠ (j + 1).val := fun e => h (Fin.ext e)
       rw [hs] at hv
       refine cosSum_int (by omega) (1 - t) ?_ (by omega) ?_ <;> split_ifs at hv <;> omega

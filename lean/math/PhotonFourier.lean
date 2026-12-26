@@ -18,7 +18,7 @@ theorem event_volume (g : Lifted) : MeasurePreserving (event g) volume volume :=
   have linear : MeasurePreserving (Matrix.toLin' (spinFrames g.linear)) volume volume := by
     refine ⟨(frameMap g).continuous.measurable,?_⟩
     have h : (spinFrames g.linear).det = 1 := SpinFrame.proper g.linear
-    rw [Real.map_matrix_volume_pi_eq_smul_volume_pi (h.trans_ne one_ne_zero),h]
+    rw [Matrix.toLin'_apply',Real.map_matrix_volume_pi_eq_smul_volume_pi (h.trans_ne one_ne_zero),h]
     simp
   exact (measurePreserving_add_left volume g.shift).comp linear
 

@@ -153,7 +153,7 @@ theorem generator_iff [CompleteSpace E] (h : Stationary D) :
   apply (h.measurable_iff (TopologicalSpace.denseRange_denseSeq E)).mpr
   intro x
   refine (OrbitReading.uniform_of_dense h.isometry h.add
-    self.dense_domain.denseRange_val ?_ x).continuous
+    self.dense_domain.denseRange_subtypeVal ?_ x).continuous
   intro y ε hε
   have near := Metric.tendsto_nhds.mp (eq y 0).continuousAt ε hε
   change ∀ᶠ t in 𝓝 (0:ℝ), dist (reset D t y.val) (reset D 0 y.val) < ε at near

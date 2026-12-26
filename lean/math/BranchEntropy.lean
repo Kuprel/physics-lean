@@ -63,7 +63,7 @@ variable [DecidableEq I] [DecidableEq J]
 
 private theorem diagonal_le (T : Matrix J J ℂ) (j : J) : (T j j).re ≤ ‖T‖ := by
   let v : EuclideanSpace ℂ J := PiLp.single 2 j 1
-  have h := (PiLp.norm_apply_le _ j).trans (T.l2_opNorm_mulVec v)
+  have h := (PiLp.norm_apply_le _ j).trans (T.l2_opNorm_mulVec v.ofLp)
   change ‖(T *ᵥ v.ofLp) j‖ ≤ ‖T‖ * ‖v‖ at h
   refine (Complex.re_le_norm _).trans ?_
   simpa [v, PiLp.ofLp_single, Matrix.mulVec_single_one, Matrix.col] using h

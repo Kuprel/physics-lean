@@ -91,10 +91,10 @@ theorem tilt_pow (c : Cocycle a A m) (T : ℕ) (y : (Cell → G) × E) :
       Real.exp ⟪y.2,walk a A m T y.1⟫_ℝ := by
   induction T generalizing y with
   | zero =>
-    rw [pow_zero,Module.End.one_apply,walk,inner_zero_right,Real.exp_zero]
+    rw [pow_zero,one_apply_eq_self,walk,inner_zero_right,Real.exp_zero]
     rfl
   | succ T ih =>
-    rw [pow_succ',Module.End.mul_apply]
+    rw [pow_succ',mul_apply_eq_comp]
     change Real.exp ⟪y.2,m y.1⟫_ℝ * (((push c (weight c ⟨Real.exp,Real.continuous_exp⟩))^T) one).1
       (shift (unit a) y.1,A y.1 y.2) = _
     rw [ih,← Real.exp_add,walk,inner_add_right]
@@ -311,7 +311,7 @@ theorem push_grow (h : Limit R ν β P) (c : Cocycle a A m) {κ : Space G E a} {
       (pair E P ϑ) := pair_int ((cH.comp cs).pow 2)
     have e : ∫ y, H.1 (shift (unit a) y.1,A y.1 y.2)^2 ∂pair E P ϑ = ∫ y, H.1 y^2 ∂pair E P ϑ :=
       mean_comp (step_law h c) i.aestronglyMeasurable
-    rw [pow_succ',Module.End.mul_apply]
+    rw [pow_succ',mul_apply_eq_comp]
     calc ∫ y, (push c κ H).1 y^2 ∂pair E P ϑ
         ≤ ∫ y, s^2 * H.1 (shift (unit a) y.1,A y.1 y.2)^2 ∂pair E P ϑ := by
           refine integral_mono_ae (pair_int ((nice _).1.pow 2)) (i'.const_mul _) ?_

@@ -19,10 +19,10 @@ variable {I G : Type} [Group G] (A : Set I) (u v : I → G)
 def splice (u v : I → G) : I → G := fun i => if i ∈ A then u i else v i
 
 omit [Group G] in
-theorem inside {i : I} (h : i ∈ A) : splice A u v i = u i := if_pos h
+theorem inside {i : I} (h : i ∈ A) : splice A u v i = u i := ite_eq_left h
 
 omit [Group G] in
-theorem outside {i : I} (h : i ∉ A) : splice A u v i = v i := if_neg h
+theorem outside {i : I} (h : i ∉ A) : splice A u v i = v i := ite_eq_right h
 
 def join : ((I → G) × (I → G)) →* (I → G) where
   toFun p := splice A p.1 p.2
@@ -35,7 +35,7 @@ omit [Group G] in
 theorem splice_cont : Continuous (fun p : (I → G) × (I → G) => splice A p.1 p.2) := by
   apply continuous_pi
   intro i
-  by_cases h : i ∈ A <;> simp only [splice,h,if_true,if_false] <;> fun_prop
+  by_cases h : i ∈ A <;> simp only [splice,h,ite_true,ite_false] <;> fun_prop
 
 variable [Fintype I] [IsTopologicalGroup G] [CompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

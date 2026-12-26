@@ -29,7 +29,7 @@ def dress (b : E → ℤ) (X : Module.End ℂ W) : Module.End ℂ (State E W) wh
 theorem dress_mul (b c : E → ℤ) (X Y : Module.End ℂ W) :
     dress b X * dress c Y = dress (b + c) (X * Y) := by
   ext ψ a
-  simp [Module.End.mul_apply, sub_sub]
+  simp [mul_apply_eq_comp, sub_sub]
 
 @[simp] theorem dress_one : dress (0 : E → ℤ) (1 : Module.End ℂ W) = 1 := by
   ext ψ a
@@ -48,7 +48,7 @@ theorem diag_commute (f g : (E → ℤ) → ℂ) :
     Commute (diag f : Module.End ℂ (State E W)) (diag g) := by
   show _ * _ = _ * _
   ext ψ a
-  simp only [Module.End.mul_apply, diag_apply]
+  simp only [mul_apply_eq_comp, diag_apply]
   exact smul_comm _ _ _
 
 /-- A discrete derivative replaces the commutator with an electric observable. -/
@@ -56,7 +56,7 @@ theorem diag_bracket (f : (E → ℤ) → ℂ) (b : E → ℤ) (X : Module.End �
     diag f * dress b X - dress b X * diag f =
       diag (fun a => f a - f (a-b)) * dress b X := by
   ext ψ a
-  simp [Module.End.mul_apply, map_smul, sub_smul]
+  simp [mul_apply_eq_comp, map_smul, sub_smul]
 
 variable (D : Modes V W)
 
@@ -91,7 +91,7 @@ theorem flux_bracket (x : V) (b : E → ℤ) (X : Module.End ℂ W) :
       ((G.boundary b x : ℤ) : ℂ) • dress b X := by
   rw [flux, diag_bracket]
   ext ψ a
-  simp [Module.End.mul_apply, G.boundary_sub]
+  simp [mul_apply_eq_comp, G.boundary_sub]
 
 /-- The endpoint defect is exactly the failure of gauge invariance. -/
 theorem gauss_bracket (h : D.CurrentLaw) (x i j : V) (b : E → ℤ) :

@@ -61,7 +61,7 @@ theorem dirac (h : B • rest hm = p) (b : Bool) :
   have h₂ : (dual (mat B))ᴴ * mat B = 1 := mul_eq_one_comm.mp (left B)
   have h₃ (a b : Mat) (c : ℂ) : c • fromRows a b = fromRows (c • a) (c • b) := by
     ext i j; cases i <;> rfl
-  cases b <;> simp only [Bool.false_eq_true,if_true,if_false,slash,pol] <;>
+  cases b <;> simp only [Bool.false_eq_true,ite_true,ite_false,slash,pol] <;>
     simp only [↓ adj_neg, map_neg, (boosted h).1, ↓ (boosted h).2, Matrix.mul_smul,
       fromBlocks_mul_fromRows, Matrix.zero_mul, smul_zero, add_zero, neg_zero, zero_add,
       Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.smul_mul, Matrix.mul_assoc, h₁, h₂,
@@ -79,7 +79,7 @@ theorem spin_sum (h : B • rest hm = p) (b : Bool) :
       if b then -sum m (-p.momentum) else sum m p.momentum := by
   have t : (Real.sqrt m : ℂ) * (Real.sqrt m : ℂ) = m := by
     rw [← sq]; exact_mod_cast Real.sq_sqrt hm.le
-  cases b <;> simp only [Bool.false_eq_true,if_true,if_false,pol,conjTranspose_smul,
+  cases b <;> simp only [Bool.false_eq_true,ite_true,ite_false,pol,conjTranspose_smul,
     Complex.star_def,Complex.conj_ofReal,Matrix.smul_mul,Matrix.mul_smul,smul_smul,t,
     rows_adjoint,fromRows_mul_fromCols,conjTranspose_neg,Matrix.neg_mul,Matrix.mul_neg,
     left,right,neg_neg,fromBlocks_smul,smul_neg,sum,↓ adj_neg,map_neg,fromBlocks_neg,(boosted h).1,↓ (boosted h).2]

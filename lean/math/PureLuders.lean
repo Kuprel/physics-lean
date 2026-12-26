@@ -81,7 +81,7 @@ theorem block_reading (h : Projective P) (hl : Sharp P L)
       simp only [conjTranspose_mul,(h.hermitian i).eq,Matrix.mul_assoc]
     rw [pull,Matrix.mul_sum,Matrix.sum_mul]
     by_cases hk : k = i
-    · simp only [eq,s,if_pos hk]
+    · simp only [eq,s,ite_eq_left hk]
       subst k
       rfl
     · simp [eq,s,hk]
@@ -162,7 +162,7 @@ theorem degenerate_example :
     · intro i j h; cases i <;> cases j <;> try contradiction
       all_goals ext a b <;> fin_cases a <;> fin_cases b <;>
         simp [slot,Matrix.mul_apply,Fin.sum_univ_succ]
-    · ext a b; fin_cases a <;> fin_cases b <;> simp [Fintype.sum_bool,slot,one_apply]
+    · ext a b; fin_cases a <;> fin_cases b <;> simp [Fintype.sum_bool,slot,Matrix.one_apply]
   have s : Sharp slot flip := by
     intro i; cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
       simp [flip,slot,Matrix.mul_apply,Fin.sum_univ_succ]

@@ -145,7 +145,7 @@ theorem massive (h : MassiveSpin m s D) {L : Mat} (hL : Frame L) :
   rw [invariant hL,massive_square,← casimir,h.generators.square]
   apply LinearMap.ext
   intro v
-  simp only [LinearMap.smul_apply,Module.End.one_apply]
+  simp only [LinearMap.smul_apply,one_apply_eq_self]
   rw [← smul_assoc,real_smul,← IsScalarTower.algebraMap_smul ℂ (-(m^2)*s*(s+1)) v]
   change _ = (↑(-(m^2)*s*(s+1):ℝ):ℂ) • v
   push_cast

@@ -30,9 +30,9 @@ theorem converges :
   intro i
   change Tendsto (fun n => (profile n).val (s i)) atTop (𝓝 (requested (s i)))
   by_cases h : s i = 20
-  · rw [h,requested,if_pos rfl]
+  · rw [h,requested,ite_eq_left rfl]
     exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => (initial n).symm)
-  rw [requested,if_neg h]
+  rw [requested,ite_eq_right h]
   exact off_center _ h
 
 theorem correct {δ : ℝ} (d : 0 < δ) :
@@ -54,7 +54,7 @@ theorem correct {δ : ℝ} (d : 0 < δ) :
     sub_sub,sub_right_inj,← map_add] at q
   refine ⟨g n,p,⟨fun i => congrFun (congrArg Prod.fst (congrArg Prod.fst q)) i,
     fun i v => ?_⟩,congrArg Prod.snd (congrArg Prod.fst q)⟩
-  exact (congrFun (congrArg Prod.snd q) i).trans (if_neg v)
+  exact (congrFun (congrArg Prod.snd q) i).trans (ite_eq_right v)
 
 end Saturation
 

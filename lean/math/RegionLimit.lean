@@ -47,7 +47,7 @@ theorem decay (a : Poly f) : Summable (fun j => f j * exp (-(j:ℝ)/16)) := by
   have h (k : ℕ) : Summable (fun j : ℕ => exp (-(j:ℝ)/16) * (j:ℝ)^k) := by
     have p : ‖exp (-(1:ℝ)/16)‖ < 1 := by rw [norm_eq_abs,abs_exp,exp_lt_one_iff]; norm_num
     refine (summable_pow_mul_geometric_of_norm_lt_one k p).congr fun j => ?_
-    rw [← exp_nat_mul,mul_comm,show j*(-(1:ℝ)/16) = -(j:ℝ)/16 by ring]
+    rw [← exp_natCast_mul,mul_comm,show j*(-(1:ℝ)/16) = -(j:ℝ)/16 by ring]
   simpa only [pow_zero,mul_one] using a.weighted _ h 0
 
 theorem moments (a : Poly f) (k : ℕ) : Poly (fun j => gauss (f j) k) := by
@@ -206,7 +206,7 @@ theorem volume (hw : Region w) (j : ℕ) : Local (inside w (j+1)) (area j) := by
 theorem vanishes (w : Site n → ℝ) (j : ℕ) (i : Site n) (h : radius i ≤ 2*j) :
     band w j i = 0 := by
   have e : radius i ≤ 2*((j+1:ℕ):ℝ) := by rw [Nat.cast_succ]; linarith only [h]
-  rw [band,Pi.sub_apply,inside,if_pos e,inside,if_pos h,sub_self]
+  rw [band,Pi.sub_apply,inside,ite_eq_left e,inside,ite_eq_left h,sub_self]
 
 theorem localBand (hw : Region w) (j : ℕ) : Local (band w j) (area j) := by
   have a := volume hw j
@@ -216,7 +216,7 @@ theorem localBand (hw : Region w) (j : ℕ) : Local (band w j) (area j) := by
     (sum_le_sum fun i _ => q i).trans a.area⟩
   by_cases h : radius i ≤ 2*j
   · exact (vanishes w j i h).ge
-  rw [band,Pi.sub_apply,show inside w j i = 0 from if_neg h,sub_zero]
+  rw [band,Pi.sub_apply,show inside w j i = 0 from ite_eq_right h,sub_zero]
   exact a.nonneg i
 
 def Supported (f : Site n → ℝ) (r : ℝ) := ∀ i, f i ≠ 0 → radius i ≤ r
@@ -265,7 +265,7 @@ theorem full (hw : Region w) (t : ℝ) (f : Site n → ℝ) (p i : ℕ) :
   have d : (a:ℝ) ≤ j := by exact_mod_cast le_max_left a i
   ext z
   have e := b (Set.mem_range_self z)
-  exact if_pos (by linarith only [u,d,e,Nat.cast_nonneg (α := ℝ) j] : radius z ≤ 2*j)
+  exact ite_eq_left (by linarith only [u,d,e,Nat.cast_nonneg (α := ℝ) j] : radius z ≤ 2*j)
 
 end
 end Theory.RegionLimit

@@ -61,12 +61,12 @@ theorem Supported.step {x : Space n} (h : Supported x k) (a b : ℕ → ℝ) :
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : k < j.val
   · rw [h j hj,mul_zero]
-  simp only [path,if_neg (show i.val ≠ j.val by omega),
-    if_neg (show i.val ≠ j.val + 1 by omega),if_neg (show j.val ≠ i.val + 1 by omega),zero_mul]
+  simp only [path,ite_eq_right (show i.val ≠ j.val by omega),
+    ite_eq_right (show i.val ≠ j.val + 1 by omega),ite_eq_right (show j.val ≠ i.val + 1 by omega),zero_mul]
 
 theorem support (n : ℕ) (a b : ℕ → ℝ) (k : ℕ) : Supported (orbit n a b k) k := by
   induction k with
-  | zero => intro i hi; exact if_neg hi.ne'
+  | zero => intro i hi; exact ite_eq_right hi.ne'
   | succ k ih => exact ih.step a b
 
 def weight (b : ℕ → ℝ) (k : ℕ) := ∏ j ∈ Finset.range k, b j
@@ -89,8 +89,8 @@ theorem leading (a b : ℕ → ℝ) (i : Fin (n+1)) :
       have ne : m.val ≠ k := fun e => hne (Fin.ext e)
       by_cases hm : k < m.val
       · rw [support n a b k m hm,mul_zero]
-      simp only [path,if_neg (show j.val ≠ m.val by omega),
-        if_neg (show j.val ≠ m.val + 1 by omega),if_neg (show m.val ≠ j.val + 1 by omega),zero_mul]
+      simp only [path,ite_eq_right (show j.val ≠ m.val by omega),
+        ite_eq_right (show j.val ≠ m.val + 1 by omega),ite_eq_right (show m.val ≠ j.val + 1 by omega),zero_mul]
     · simp
 
 def Prefix (a b c d : ℕ → ℝ) (k : ℕ) : Prop :=
@@ -199,7 +199,7 @@ theorem total (a : ℕ → ℝ) (hb : Positive b n) :
     exact this _ i rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro i hi
     have e := hx m
     rw [PiLp.inner_apply,Finset.sum_eq_single i] at e

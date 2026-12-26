@@ -121,7 +121,7 @@ theorem copies_noise {m : ℕ} (hm : 0 < m) {l : ℝ} (l0 : 0 < l) (s : 2*((m:�
   have x0 : 0 ≤ x := by positivity
   have a : (1 + 2*(m*l))^m ≤ Real.exp x := by
     have e : x = m * (2*(m*l)) := by change 2*((m:ℝ)^2*l) = _; ring
-    rw [e,Real.exp_nat_mul]
+    rw [e,Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (by linarith only [Real.add_one_le_exp (2*(m*l))]) m
   have b : Real.exp x - 1 ≤ x * Real.exp x := by
     have k := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-x)) (Real.exp_pos x).le

@@ -49,7 +49,7 @@ theorem uncentered (N : ℕ) :
   rcases q.eq_zero_or_pos with h|h
   · rw [h,(filling N).count]
     simp [constantTrace,upperTrace,lowerTrace]
-  rw [total,if_neg h.ne',(filling N).moment_eq,constantTrace,if_neg h.ne',add_zero,
+  rw [total,ite_eq_right h.ne',(filling N).moment_eq,constantTrace,ite_eq_right h.ne',add_zero,
     upperTrace,lowerTrace,← sum_sub_distrib]
   exact sum_congr rfl fun j _ => diagonal_eq _ _
 

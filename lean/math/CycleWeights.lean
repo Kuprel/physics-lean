@@ -49,7 +49,7 @@ theorem insert_succ {k : ℕ} (σ : Perm (Fin k)) (i : Fin k) :
   refine sum_congr rfl fun c _ => ?_
   simp only [Fin.prod_univ_succ, Fin.consEquiv_apply, decomposeFin_symm_apply_zero,
     decomposeFin_symm_apply_succ, Fin.cons_zero, Fin.cons_succ, ite_mul, zero_mul, sum_ite_eq',
-    mem_univ, if_true, one_mul]
+    mem_univ, ite_true, one_mul]
   apply prod_congr rfl
   intro j _
   by_cases h : σ j = i
@@ -72,7 +72,7 @@ theorem total_fin (k : ℕ) (s : Bool) :
         factors (Fintype.card D) s k * (Fintype.card D + (if s then -1 else 1) * (k:ℂ)) by unfold factors; rw [prod_range_succ],
       ← ih, sum_mul]
     simp only [insert_zero, insert_succ, sgn, decomposeFin.symm_sign, Fin.succ_ne_zero,
-      if_false, if_true, one_mul, Units.val_mul, Units.val_neg, Units.val_one, Int.cast_mul,
+      ite_false, ite_true, one_mul, Units.val_mul, Units.val_neg, Units.val_one, Int.cast_mul,
       Int.cast_neg, Int.cast_one, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
       mul_sum, ← sum_add_distrib]
     refine sum_congr rfl fun σ _ => ?_

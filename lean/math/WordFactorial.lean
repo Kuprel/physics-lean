@@ -49,7 +49,7 @@ theorem wick_bound (p : Slots k → I) (e : Wick k) :
   rw [value,norm_prod]
   calc
     _ ≤ ∏ i, (‖x (p i)‖ * ‖x (p (e i))‖) :=
-      Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun _ _ => norm_inner_le_norm _ _)
+      Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun _ _ => norm_inner_le_norm _ _)
     _ = _ := by rw [Finset.prod_mul_distrib,Equiv.prod_comp e (fun i => ‖x (p i)‖),weight,sq]
 
 theorem base (s : Realizes t x f) (d : ‖t‖ ≤ 1) (p : Slots k → I) :

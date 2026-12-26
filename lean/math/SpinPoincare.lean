@@ -86,7 +86,7 @@ abbrev Ordinary := Motion realFrames
 abbrev Lifted := Motion spinFrames
 
 theorem real_continuous : Continuous realFrames :=
-  Units.continuous_val.comp (continuous_subtype_val.comp continuous_subtype_val)
+  Units.continuous_val.comp (continuous_subtypeVal.comp continuous_subtypeVal)
 
 instance ordinary_group : IsTopologicalGroup Ordinary := topological real_continuous
 instance lifted_group : IsTopologicalGroup Lifted := topological SpinTopology.continuous_matrix

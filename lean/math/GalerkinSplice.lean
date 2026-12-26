@@ -20,11 +20,11 @@ def splice (a : ℝ) (ψ φ : ℝ → H) (t : ℝ) := if t ≤ a then ψ t else 
 
 theorem Equation.splice_at (h : Equation B ψ) (g : Equation B φ) (e : ψ a = φ a) :
     Equation B (splice a ψ φ) := by
-  have l (t : ℝ) (p : t ≤ a) : splice a ψ φ t = ψ t := if_pos p
+  have l (t : ℝ) (p : t ≤ a) : splice a ψ φ t = ψ t := ite_eq_left p
   have r (t : ℝ) (p : a ≤ t) : splice a ψ φ t = φ t := by
     rcases p.eq_or_lt with rfl|v
     · exact (l _ le_rfl).trans e
-    exact if_neg v.not_ge
+    exact ite_eq_right v.not_ge
   intro y t
   have left (p : t ≤ a) : HasDerivWithinAt (fun u => ⟪splice a ψ φ u,y.val⟫_ℂ)
       ⟪splice a ψ φ t,B t y⟫_ℂ (Iic a) t := by
@@ -51,25 +51,25 @@ theorem CompleteLaw.interval (h : Equation B ψ) (u : a ≤ b)
   have i : Equation B w := (p.solves _ _).splice_at h e
   have r : w b = ψ b := by
     rcases u.eq_or_lt with rfl|k
-    · exact (if_pos le_rfl).trans e
-    exact if_neg k.not_ge
+    · exact (ite_eq_left le_rfl).trans e
+    exact ite_eq_right k.not_ge
   have k := i.splice_at (p.solves b (ψ b)) (r.trans z.symm)
   have d : Bounded (splice b w g) := by
     refine ⟨M,(norm_nonneg _).trans (v a ⟨le_rfl,u⟩),fun t => ?_⟩
     by_cases l : t ≤ b
-    · rw [splice,if_pos l]
+    · rw [splice,ite_eq_left l]
       by_cases c : t ≤ a
       · change ‖splice a f ψ t‖ ≤ M
-        rw [splice,if_pos c]
+        rw [splice,ite_eq_left c]
         exact (p.short a (ψ a) t).trans (v _ ⟨le_rfl,u⟩)
-      have eq : w t = ψ t := if_neg c
+      have eq : w t = ψ t := ite_eq_right c
       rw [eq]
       exact v _ ⟨(not_le.mp c).le,l⟩
-    rw [splice,if_neg l]
+    rw [splice,ite_eq_right l]
     exact (p.short b (ψ b) t).trans (v _ ⟨u,le_rfl⟩)
   have q := congrFun (p.identify a k d (x := ψ a) (by
-    rw [splice,if_pos u]; exact (if_pos le_rfl).trans e)) b
-  rw [splice,if_pos le_rfl,r] at q
+    rw [splice,ite_eq_left u]; exact (ite_eq_left le_rfl).trans e)) b
+  rw [splice,ite_eq_left le_rfl,r] at q
   exact q
 
 theorem CompleteLaw.continuous_solution (h : Equation B ψ) (c : Continuous ψ)

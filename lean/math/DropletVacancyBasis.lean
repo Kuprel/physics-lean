@@ -27,7 +27,7 @@ theorem state_coord (h : m ≤ N) (r : ℕ) :
   rw [coord,state_apply h,dual]
   by_cases t : m = r
   · subst r
-    rw [if_pos rfl,if_pos rfl,mul_inv_cancel₀ (mul_ne_zero (pow_ne_zero _ (by norm_num)) d)]
+    rw [ite_eq_left rfl,ite_eq_left rfl,mul_inv_cancel₀ (mul_ne_zero (pow_ne_zero _ (by norm_num)) d)]
   simp [t]
 
 theorem expand (x : Hole N) :
@@ -38,7 +38,7 @@ theorem expand (x : Hole N) :
     funext i
     rw [Finset.sum_apply,sum_eq_single_of_mem i.val (mem_range.mpr i.isLt)]
     · have d : (i.val.factorial:ℂ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
-      rw [state_apply (Nat.le_of_lt_succ i.isLt),Pi.smul_apply,smul_eq_mul,dual,if_pos rfl]
+      rw [state_apply (Nat.le_of_lt_succ i.isLt),Pi.smul_apply,smul_eq_mul,dual,ite_eq_left rfl]
       field_simp
     intro j _ d
     simp [dual,Ne.symm d]

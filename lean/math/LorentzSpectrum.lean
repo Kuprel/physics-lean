@@ -32,9 +32,9 @@ def axis (a b : ℕ) (p : Four) : Mom := if b ≤ a then p.1 else p.1.swap
 
 theorem parity (a b : ℕ) : (-1:ℂ)^magnitude a b = (-1:ℂ)^(a+b) := by
   by_cases h : b ≤ a
-  · rw [magnitude,if_pos h,show a+b = a-b+2*b by omega,pow_add,pow_mul,
+  · rw [magnitude,ite_eq_left h,show a+b = a-b+2*b by omega,pow_add,pow_mul,
       neg_one_sq,one_pow,mul_one]
-  · rw [magnitude,if_neg h,show a+b = b-a+2*a by omega,pow_add,pow_mul,
+  · rw [magnitude,ite_eq_right h,show a+b = b-a+2*a by omega,pow_add,pow_mul,
       neg_one_sq,one_pow,mul_one]
 
 private theorem bound {x r : ℝ} (hx : 0 ≤ x) (hr : 0 < r) (d : ℕ) :
@@ -76,13 +76,14 @@ theorem covariance {x : ℝ} (hx : 0 < x) :
   · have hh : boost x ∘ axis a b = axis a b ∘ change x := by
       funext p
       simp [axis,he,change]
-    rw [hh,← Measure.map_map (measurable_axis a b) (hc x),S.real_boost _ hx,Measure.map_smul,
-      magnitude,if_pos he,pow_sub₀ x hx.ne' he,div_eq_mul_inv]
+    rw [hh,← Measure.map_map (measurable_axis a b) (hc x),S.real_boost _ hx,
+      Measure.map_smul _ (measurable_axis a b).aemeasurable,
+      magnitude,ite_eq_left he,pow_sub₀ x hx.ne' he,div_eq_mul_inv]
   · have hh : boost x ∘ axis a b = axis a b ∘ change x⁻¹ := by
       funext p
       simp [axis,he,change,boost]
     rw [hh,← Measure.map_map (measurable_axis a b) (hc _),S.real_boost _ (inv_pos.mpr hx),
-      Measure.map_smul,magnitude,if_neg he,pow_sub₀ x hx.ne' (by omega : a ≤ b),
+      Measure.map_smul _ (measurable_axis a b).aemeasurable,magnitude,ite_eq_right he,pow_sub₀ x hx.ne' (by omega : a ≤ b),
       inv_pow,inv_pow,inv_div_inv,div_eq_mul_inv]
 
 def projected : Spectrum (magnitude a b) where

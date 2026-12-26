@@ -66,7 +66,7 @@ theorem spot_time (c y : ℕ) : spot c y 0 = 0 := by simp [spot,axis10.symm,axis
 theorem spot_inj {c y c' y' : ℕ} (h : spot c y = spot c' y') : c = c' ∧ y = y' := by
   have a := congrFun h 1
   have b := congrFun h 2
-  simp only [spot,if_true,if_neg axis21] at a b
+  simp only [spot,ite_true,ite_eq_right axis21] at a b
   exact ⟨by exact_mod_cast a,by exact_mod_cast b⟩
 
 theorem across_inj {c y c' y' : ℕ} (h : across c y = across c' y') : c = c' ∧ y = y' :=
@@ -104,7 +104,7 @@ theorem up_route (c y n : ℕ) : Route (spot c y) (up c y n) (spot c (y+n)) := b
   | succ n ih =>
     refine ih.append ?_
     have a := Route.cons (a := (upward c (y+n),true)) (Route.nil _)
-    simp only [source,target,if_true,upward,spot_up_one] at a
+    simp only [source,target,ite_true,upward,spot_up_one] at a
     exact a
 
 theorem down_route (c y n : ℕ) : Route (spot c (y+n)) (down c y n) (spot c y) := by
@@ -112,8 +112,8 @@ theorem down_route (c y n : ℕ) : Route (spot c (y+n)) (down c y n) (spot c y) 
   | zero => exact Route.nil _
   | succ n ih =>
     have a := Route.cons (a := (upward c (y+n),false)) (l := down c y n) (q := spot c y)
-      (by simpa only [target,Bool.false_eq_true,if_false,upward] using ih)
-    simp only [source,Bool.false_eq_true,if_false,upward,spot_up_one] at a
+      (by simpa only [target,Bool.false_eq_true,ite_false,upward] using ih)
+    simp only [source,Bool.false_eq_true,ite_false,upward,spot_up_one] at a
     exact a
 
 theorem climb_route (c y z : ℕ) : Route (spot c y) (climb c y z) (spot c z) := by
@@ -130,8 +130,8 @@ theorem stair_route (h : ℕ → ℕ) (n : ℕ) :
     refine ih.append ?_
     have a := Route.cons (a := (across n (h n),true)) (l := climb (n+1) (h n) (h (n+1)))
       (q := spot (n+1) (h (n+1))) (by
-        simpa only [target,if_true,across,spot_right_one] using climb_route (n+1) (h n) (h (n+1)))
-    simpa only [source,if_true,across] using a
+        simpa only [target,ite_true,across,spot_right_one] using climb_route (n+1) (h n) (h (n+1)))
+    simpa only [source,ite_true,across] using a
 
 theorem mem_up {c y n : ℕ} {e : Cell} (h : e ∈ (up c y n).map Prod.fst) :
     ∃ i, y ≤ i ∧ i < y+n ∧ e = upward c i := by
@@ -260,7 +260,7 @@ theorem common_stair (h k : ℕ → ℕ) (n : ℕ) :
       intro z
       have := Finset.mem_Ico.mp hi'
       omega
-    rw [if_pos q]
+    rw [ite_eq_left q]
     exact Finset.mem_image.mpr ⟨i,hi,r.symm⟩
   refine (Finset.card_le_card s).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add Finset.card_image_le (Finset.card_biUnion_le.trans
@@ -319,7 +319,7 @@ theorem hol_stair (h : ℕ → ℕ) (n : ℕ) (x : Cell → G) :
   induction n with
   | zero => simp [stair,hol,track]
   | succ n ih =>
-    rw [stair,hol_append,ih,hol,hol_climb,track,rung,if_pos rfl]
+    rw [stair,hol_append,ih,hol,hol_climb,track,rung,ite_eq_left rfl]
     group
 
 /-- A piece of constant height. -/

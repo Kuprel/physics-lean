@@ -46,9 +46,9 @@ theorem scaled_limit {z : ℂ} (hz : ‖z‖ ≠ 1) :
     Tendsto (fun n => scaled n z) atTop (𝓝 (black z)) := by
   simp only [scaled_eq, black, Set.indicator, mem_ball, dist_zero_right, Pi.one_apply]
   rcases hz.lt_or_gt with h|h
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact limit_inside (sq_nonneg _) (by nlinarith [norm_nonneg z])
-  · rw [if_neg h.not_gt]
+  · rw [ite_eq_right h.not_gt]
     exact limit_outside (by nlinarith)
 
 theorem scaled_ae : ∀ᵐ z : ℂ, Tendsto (fun n => scaled n z) atTop (𝓝 (black z)) := by

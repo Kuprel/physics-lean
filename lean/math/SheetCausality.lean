@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # The part of a spacelike slice covered by a null sheet
@@ -59,7 +60,7 @@ theorem spacelike (hL : ∀ y, 0 < L y) (h : C.reach (slice L y x) (slice L z w)
   have e : x / L y = w / L z := le_antisymm hv (neg_le_neg_iff.mp hu)
   have he : y = z := C.separated h (congrArg Neg.neg e) e
   subst z
-  exact ⟨rfl, (div_left_inj' (hL y).ne').mp e⟩
+  exact ⟨rfl, (div_left_inj₀ (hL y).ne').mp e⟩
 
 def InPast (L : X → ℝ) (p : Event X) : Prop :=
   ∃ z t, t ∈ Icc 0 (L z) ∧ C.reach p (generator L z t)

@@ -28,7 +28,7 @@ theorem inverse {p ε : ℝ} (hw : |2*ε*p| < 1) (V : Space → ℝ) (x : Space)
   have hn : diag p ε a ≠ 0 := by
     obtain ⟨h1,h2⟩ := abs_lt.mp hw
     fin_cases a <;> simp [diag, sgn] <;> linarith
-  simp only [inv, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp only [inv, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   simp only [g, hp, mul_ite, inv_mul_cancel₀ hn, mul_zero]
 
 def axis : I → Space := Fin.cases 0 (fun i => EuclideanSpace.single i 1)
@@ -47,7 +47,7 @@ theorem derivative {V : Space → ℝ} {F x : Space} (hv : HasGradientAt V F x)
   · subst b
     have h := (hv.hasFDerivAt.const_mul (2*ε)).const_sub (sgn a)
     unfold dg g diag
-    simp only [if_true, h.fderiv]
+    simp only [ite_true, h.fderiv]
     simp [component]
   · unfold dg g
     simp [he]
@@ -62,7 +62,7 @@ def scaled (p : ℝ) (F : Space) (ε : ℝ) : Symbol := fun a b c =>
 
 theorem connection {V : Space → ℝ} {F x : Space} (hv : HasGradientAt V F x)
     (ε : ℝ) (a b c : I) : gamma V x ε a b c = ε * scaled (V x) F ε a b c := by
-  simp only [gamma, inv, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+  simp only [gamma, inv, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
     derivative hv, scaled]
   split_ifs <;> ring
 
@@ -76,7 +76,7 @@ theorem metric_source (ε G M : ℝ) (i j : I) (φ : Test) :
     rw [show metric G M i i = metric G M 0 0 by simp [isotropic], time_component,
       ← MeasureTheory.integral_smul]
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [g, diag, eta, if_true, smul_smul]
+    simp only [g, diag, eta, ite_true, smul_smul]
     congr 1
     ring
   · simp [g, eta, he, isotropic]

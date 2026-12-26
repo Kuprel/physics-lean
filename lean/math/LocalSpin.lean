@@ -86,7 +86,7 @@ theorem boundary {x : ℝ} (hx : x ≠ 0) :
   have hc : ContinuousAt (fun t => angle t x) 0 := by
     have hr := radius_pos (t := 0) (Or.inr hx)
     unfold angle
-    exact ContinuousAt.div (by fun_prop) (by unfold radius; fun_prop) (Complex.ofReal_ne_zero.mpr hr.ne')
+    exact ContinuousAt.div₀ (by fun_prop) (by unfold radius; fun_prop) (Complex.ofReal_ne_zero.mpr hr.ne')
   have hh := (hc.continuousWithinAt (s := Set.Ioi 0)).tendsto
   have he := (hh.pow n).mul (Complex.continuous_ofReal.continuousAt.tendsto.comp (mass_limit S hx))
   refine Tendsto.congr' ?_ (by simpa [angle,radius,Real.sqrt_sq_eq_abs] using he)

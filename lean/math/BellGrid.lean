@@ -68,7 +68,7 @@ theorem near (hN : 0 < N) (u : Dir) :
     exact Finset.sum_le_sum fun k _ => by rw [e]; exact sq_le_sq.mpr (hf k)
   have hq : ∑ k, raw N i k ^ 2 ≤ 1 := by exact_mod_cast ht
   refine ⟨i,fun k => ?_⟩
-  rw [point,if_pos hq,e]
+  rw [point,ite_eq_left hq,e]
   exact he k
 
 theorem short (N : ℕ) (i : Fin (size N)) (k : Fin 3) :

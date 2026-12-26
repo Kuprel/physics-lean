@@ -30,7 +30,7 @@ theorem part_apply (h : keeps σ A) (x : X) : part σ A h x = if x ∈ A then σ
 def mark : ℂ := if h : keeps σ A then sgn (part σ A h) else 0
 
 theorem mark_block (t : Block A) : mark (liftBlock A t) A = sgn t.1 := by
-  rw [mark,dif_pos (show keeps (liftBlock A t) A from block_mem A t)]
+  rw [mark,dite_eq_left (show keeps (liftBlock A t) A from block_mem A t)]
   have e : (liftBlock A t).subtypePerm (p := (· ∈ A)) (block_mem A t) = t.1 := by
     ext x
     simp
@@ -39,7 +39,7 @@ theorem mark_block (t : Block A) : mark (liftBlock A t) A = sgn t.1 := by
 theorem mark_empty : mark σ ∅ = 1 := by
   have h : keeps σ ∅ := by simp [keeps]
   have e : part σ ∅ h = 1 := by ext; simp [part_apply]
-  rw [mark,dif_pos h,e,sgn_one]
+  rw [mark,dite_eq_left h,e,sgn_one]
 
 omit [DecidableEq X] in
 theorem constant_on (h : keeps σ A) {x y : X} (hy : σ.SameCycle x y) :
@@ -52,6 +52,7 @@ theorem constant_on (h : keeps σ A) {x y : X} (hy : σ.SameCycle x y) :
 
 def orbit (x : X) := univ.filter (σ.SameCycle x)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp] theorem mem_orbit (x y : X) : y ∈ orbit σ x ↔ σ.SameCycle x y := by simp [orbit]
 
 theorem orbit_sgn (x : X) :
@@ -62,9 +63,9 @@ theorem orbit_sgn (x : X) :
       rw [mem_orbit,mem_singleton]
       exact ⟨fun k => (k.eq_of_left h).symm, fun e => e.symm.sameCycle _⟩
     rw [(cycleOf_eq_one_iff σ).mpr h,sgn_one,e,card_singleton]; norm_num
-  · have e : (σ.cycleOf x).support = orbit σ x := by
+  · have e : (σ.cycleOf x).supportFinset = orbit σ x := by
       ext y
-      rw [mem_support_cycleOf_iff,mem_orbit,mem_support]; simp [h]
+      rw [mem_supportFinset_cycleOf_iff,mem_orbit,mem_supportFinset_iff]; simp [h]
     simp [sgn,(isCycle_cycleOf σ h).sign,e]
 
 def term := (-1:ℂ)^A.card * mark σ A
@@ -82,7 +83,7 @@ theorem insert_orbit (x : X) (h : keeps σ A) (hx : x ∉ A) :
     · have ne : ¬ σ.SameCycle x y := fun he => hx ((constant_on σ A h he).mpr hy)
       simp [hy,sameCycle_apply_right,ne]
     · simp [hy]
-  rw [term,term,mark,mark,dif_pos hu,dif_pos h,e,sgn_mul,orbit_sgn,
+  rw [term,term,mark,mark,dite_eq_left hu,dite_eq_left h,e,sgn_mul,orbit_sgn,
     card_union_of_disjoint disj,pow_add]
   have ep : (-1:ℂ)^(orbit σ x).card * (-1)^(orbit σ x).card = 1 := by
     rw [← mul_pow]; simp
@@ -154,16 +155,16 @@ theorem rooted_iff {k : ℕ} (π : Perm (Fin (k+2))) :
     apply rooted_yes
     intro x
     rw [sameCycle_conj]
-    exact isCycle_finRotate.sameCycle (mem_support.mp (by rw [support_finRotate]; simp))
-      (mem_support.mp (by rw [support_finRotate]; simp))
+    exact isCycle_finRotate.sameCycle (mem_supportFinset_iff.mp (by rw [supportFinset_finRotate]; simp))
+      (mem_supportFinset_iff.mp (by rw [supportFinset_finRotate]; simp))
   · next h =>
     by_cases all : ∀ x, π.SameCycle 0 x
     · have nz : π 0 ≠ 0 := fun h0 =>
         zero_ne_one ((all 1).eq_of_left h0)
       have c : π.IsCycle := ⟨0,nz,fun y _ => all y⟩
-      have su : π.support = univ := by
+      have su : π.supportFinset = univ := by
         ext y
-        simp only [mem_support,mem_univ,iff_true]
+        simp only [mem_supportFinset_iff,mem_univ,iff_true]
         exact fun e => nz ((all y).apply_eq_self_iff.mpr e)
       exact (h (by rw [c.cycleType,su,card_univ,Fintype.card_fin])).elim
     · push Not at all

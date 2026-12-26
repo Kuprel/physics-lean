@@ -24,7 +24,7 @@ theorem independent (X : I → StrongDual ℝ E) (Y : J → StrongDual ℝ E)
   apply HasGaussianLaw.indepFun_of_covariance_eval (X := fun i => ⇑(X i))
     (Y := fun j => ⇑(Y j)) _ h
   change HasGaussianLaw ⇑((bundle X).prod (bundle Y)) μ
-  exact IsGaussian.hasGaussianLaw
+  exact IsGaussian.hasGaussianLaw ((bundle X).prod (bundle Y)).continuous.aemeasurable
 
 theorem identical (h : Centered μ) (X Y : I → StrongDual ℝ E)
     (c : ∀ i j, cov[X i,X j; μ] = cov[Y i,Y j; μ]) :

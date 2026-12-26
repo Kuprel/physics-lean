@@ -41,7 +41,7 @@ def kernel (δ : ℝ) : TimeKernel.Kernel c.size ℂ := fun r y =>
 
 theorem read (δ : ℝ) (r : Times c.size) (p : 0 < y) (g : Profiles c.size) :
     c.kernel A δ r y g = c.factor A r y |δ| g := by
-  rw [kernel,dif_pos p]
+  rw [kernel,dite_eq_left p]
   rfl
 
 theorem positive (a : 0 < δ) (r : Times c.size) (p : 0 < y) (g : Profiles c.size) :

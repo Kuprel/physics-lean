@@ -258,7 +258,7 @@ theorem vanish : Tendsto budget atTop (𝓝 0) := by
   have b (k : ℕ) : Summable (fun j : ℕ => exp (-(j:ℝ)/32) * (j:ℝ)^k) := by
     have p : ‖exp (-(1:ℝ)/32)‖ < 1 := by rw [norm_eq_abs,abs_exp,exp_lt_one_iff]; norm_num
     refine (summable_pow_mul_geometric_of_norm_lt_one k p).congr fun j => ?_
-    rw [← exp_nat_mul,mul_comm,show j*(-(1:ℝ)/32) = -(j:ℝ)/32 by ring]
+    rw [← exp_natCast_mul,mul_comm,show j*(-(1:ℝ)/32) = -(j:ℝ)/32 by ring]
   unfold budget
   simpa only [pow_zero,mul_one,mul_assoc] using (a.weighted _ b 0).tendsto_atTop_zero
 

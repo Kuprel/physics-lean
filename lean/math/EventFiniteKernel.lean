@@ -98,16 +98,16 @@ theorem vanish [Fintype ι] [Fintype κ] (k : ι → Kernel) (s : κ → ℝ)
     change Tendsto (fun n => (u n).val (s i)) atTop (𝓝 (out i))
     simp only [out]
     by_cases h : s i = R
-    · rw [if_pos h,h]
+    · rw [ite_eq_left h,h]
       exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => (v n).symm)
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact z _ h
   obtain ⟨c,a,h⟩ := correction _ (onWindow R) t
   filter_upwards [h.norm.eventually_lt_const
     (by simpa using d : ‖(0 : C(window R,ℝ × ℝ))‖ < δ)] with n g
   refine ⟨u n - c n,fun i => congrFun (congrArg Prod.fst (congrArg Prod.fst (a n))) i,
     congrArg Prod.snd (congrArg Prod.fst (a n)),fun i x => ?_,fun r => ?_⟩
-  · exact (congrFun (congrArg Prod.snd (a n)) i).trans (if_neg x)
+  · exact (congrFun (congrArg Prod.snd (a n)) i).trans (ite_eq_right x)
   change |((u n).val r).1-(((u n).val r).1-((c n).val r).1)| < δ ∧
     |((u n).val r).2-(((u n).val r).2-((c n).val r).2)| < δ
   rw [sub_sub_cancel,sub_sub_cancel]

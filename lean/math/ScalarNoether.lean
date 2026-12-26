@@ -23,7 +23,7 @@ theorem smooth (hW : ContDiff ℝ ∞ W) : ContDiff ℝ ∞ (density c W) := by
   apply ContDiff.sub
   · apply ContDiff.sum
     intro i _
-    exact contDiff_const.mul (((contDiff_apply ℝ ℂ i).comp contDiff_snd).norm_sq ℂ)
+    exact contDiff_const.mul (((contDiff_apply ℝ (fun _ => ℂ) i).comp contDiff_snd).norm_sq ℂ)
   · exact hW.comp (contDiff_fst.norm_sq ℂ)
 
 def generator := I • ContinuousLinearMap.id ℝ ℂ

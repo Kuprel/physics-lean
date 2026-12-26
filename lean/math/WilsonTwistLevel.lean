@@ -70,8 +70,8 @@ theorem skew_matrix (h : Limit R ν β P) {a c : Axis} {j q : ℕ} {δ : ℝ}
       (hub m j c (field R x) 0 : Matrix N N ℂ)) δ := by
   have := h.prob
   refine k.of_norm_le (cont_int P ?_).aestronglyMeasurable fun x => (norm_norm _).ge
-  exact (continuous_subtype_val.comp (((twist_beam a m j c).cont 0).comp (field_cont R))).sub
-    (continuous_subtype_val.comp (((hub_beam m j c).cont 0).comp (field_cont R)))
+  exact (continuous_subtypeVal.comp (((twist_beam a m j c).cont 0).comp (field_cont R))).sub
+    (continuous_subtypeVal.comp (((hub_beam m j c).cont 0).comp (field_cont R)))
 
 omit [IsTopologicalGroup G] [T2Space G] [IsProbabilityMeasure ν] [ν.IsHaarMeasure] in
 theorem drag_matrix (h : Limit R ν β P) {a c : Axis} {j q : ℕ} {s : ℤ} {δ : ℝ}
@@ -81,7 +81,7 @@ theorem drag_matrix (h : Limit R ν β P) {a c : Axis} {j q : ℕ} {s : ℤ} {δ
         (poles a m j (field R x) (wide m ^ j • unit c) s)⁻¹ : Uni N)) δ := by
   have := h.prob
   refine k.of_norm_le (cont_int P ?_).aestronglyMeasurable fun x => ?_
-  · exact ((continuous_subtype_val.comp (cord_cont _ c m j 0)).sub (continuous_subtype_val.comp
+  · exact ((continuous_subtypeVal.comp (cord_cont _ c m j 0)).sub (continuous_subtypeVal.comp
       (((poles_cont a m j 0 s).mul (cord_cont _ c m j _)).mul (poles_cont a m j _ s).inv))).comp
         (field_cont R)
   · rw [drag,zero_add,zero_add]

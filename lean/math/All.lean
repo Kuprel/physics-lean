@@ -177,6 +177,7 @@ import math.AxialParametrix
 import math.AxialProduct
 import math.AxialSpin
 import math.AxialTransport
+import math.AxiomScan
 import math.AxisSpectrum
 import math.BCSPairing
 import math.BFSSPressure
@@ -2464,6 +2465,7 @@ import math.IntervalReplica
 import math.InvariantChannels
 import math.InvariantFlow
 import math.InvisibleMixing
+import math.Irreducible
 import math.IrregularClock
 import math.IsingChain
 import math.IslandTransition

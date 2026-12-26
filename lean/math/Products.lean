@@ -40,7 +40,6 @@ theorem slice_ext {t u : A.Space ⊗[ℝ] B.Space} (h : slice t = slice u) : t =
       (q : Module.Dual ℝ B.Space) :
       TensorProduct.dualDistrib ℝ _ _ (p ⊗ₜ q) v = q (slice v p) := by
     induction v with
-    | zero => simp [slice]
     | tmul x y => rw [slice_product, TensorProduct.dualDistrib_apply, map_smul, smul_eq_mul]
     | add x y hx hy =>
       rw [map_add, hx, hy]
@@ -48,6 +47,8 @@ theorem slice_ext {t u : A.Space ⊗[ℝ] B.Space} (h : slice t = slice u) : t =
   apply (Module.evalEquiv ℝ _).injective
   apply (TensorProduct.dualDistribEquiv ℝ A.Space B.Space).dualMap.injective
   ext p q
+  change TensorProduct.dualDistribEquiv ℝ A.Space B.Space (p ⊗ₜ q) t = TensorProduct.dualDistribEquiv ℝ A.Space B.Space (p ⊗ₜ q) u
+  rw [← LinearEquiv.coe_toLinearMap, TensorProduct.toLinearMap_dualDistribEquiv]
   exact (eq t p q).trans ((congrArg (fun f : Module.Dual ℝ A.Space →ₗ[ℝ] B.Space =>
     q (f p)) h).trans (eq u p q).symm)
 

@@ -17,7 +17,7 @@ theorem occupied (h : k ≤ N) (m : ℕ) (hm : m ≤ N) (ne : m ≠ N-k) :
     ∃ j, levels (singleColumn N k h) j = m := by
   rcases lt_or_gt_of_ne ne with a|a
   · refine ⟨⟨m,by omega⟩,?_⟩
-    rw [column_levels,if_neg (not_le.mpr a)]
+    rw [column_levels,ite_eq_right (not_le.mpr a)]
   refine ⟨⟨m-1,by omega⟩,?_⟩
   rw [column_levels]
   dsimp only
@@ -63,15 +63,15 @@ theorem fall_physical (h : k ≤ N) (d : q ≤ k) (j : ℕ) (b : j ≤ q) (u : 0
     ⟪signal N (physical N (k-q) (by omega)).val,
       signal N (fall N j ((fall N 1 ^ (q-j)) (columnTable N k h)))⟫_ℂ =
       -(-1:ℂ)^j * (retained N (k-q):ℂ) * N.descFactorial k := by
-  rw [← Module.End.mul_apply,mixed_fall h d b,map_smul,inner_smul_right,overlap_physical,
-    jumpSign,if_neg u.ne',← split_weight h d,Nat.cast_mul]
+  rw [← mul_apply_eq_comp,mixed_fall h d b,map_smul,inner_smul_right,overlap_physical,
+    jumpSign,ite_eq_right u.ne',← split_weight h d,Nat.cast_mul]
   ring
 
 theorem initial_sensor (h : k ≤ N) (d : q ≤ k) (u : 0 < q) (v : q ≤ r) (hy : 0 < y) :
     sensor (filterMode q r y) (columnTable N k h) (physical N (k-q) (by omega)).val =
       (Husimi.average (N-k+q) r y:ℂ) * rawAmplitude N k q := by
   rw [raw_sensor h u v hy,rawAmplitude]
-  simpa only [Nat.sub_self,pow_zero,Module.End.one_apply] using
+  simpa only [Nat.sub_self,pow_zero,one_apply_eq_self] using
     congrArg (fun z => (Husimi.average (N-k+q) r y:ℂ) * z) (fall_physical h d q le_rfl u)
 
 theorem next_sensor (h : k ≤ N) (d : q+1 ≤ k) (u : 0 < q) (v : q ≤ r) (hy : 0 < y) :

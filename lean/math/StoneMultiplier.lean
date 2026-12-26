@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A regularized exponential on the compact spectrum
@@ -35,7 +36,7 @@ theorem joint : Continuous (fun p : ℝ × X => value r b p.1 p.2) := by
     fun_prop (disch := exact h)
 
 def mode (t : ℝ) : C(X, ℂ) :=
-  ⟨value r b t, (joint r b).comp (continuous_const.prodMk continuous_id)⟩
+  ⟨value r b t, Continuous.uncurry_left (f := value r b) t (joint r b)⟩
 
 theorem continuous_mode : Continuous (mode r b) :=
   ContinuousMap.continuous_of_continuous_uncurry _ (joint r b)
@@ -45,7 +46,7 @@ theorem mode_zero : mode r b 0 = r := by ext x : 1; simp [mode, value]
 theorem mode_mul (s t : ℝ) :
     mode r b s * mode r b t = mode r b (s + t) * r := by
   ext x : 1
-  simp only [ContinuousMap.mul_apply, mode, ContinuousMap.coe_mk, value, ofReal_add,
+  simp only [mul_apply, mode, ContinuousMap.coe_mk, value, ofReal_add,
     mul_add, Complex.exp_add]
   ring
 
@@ -53,7 +54,7 @@ theorem mode_star (t : ℝ) : star (mode r b t) * mode r b t = star r * r := by
   ext x : 1
   have h (z : ℂ) : star z * z = ↑(‖z‖ ^ 2) := by
     rw [mul_comm, Complex.star_def, mul_conj, normSq_eq_norm_sq]
-  simp only [ContinuousMap.mul_apply, ContinuousMap.star_apply, h, mode,
+  simp only [mul_apply, ContinuousMap.star_apply, h, mode,
     ContinuousMap.coe_mk, norm_value]
 
 /-- Real spectral values away from the missing point of the Cayley transform. -/
@@ -67,7 +68,7 @@ theorem point_derivative (hr : RealRatio r b) (x : X) (t : ℝ) :
     have hd := (((hasDerivAt_id' t).ofReal_comp.const_mul
       (-I * ((b x / r x).re : ℂ))).cexp.const_mul (r x)).mul_const (r x)
     apply hd.congr_deriv
-    simp only [ContinuousMap.smul_apply, ContinuousMap.mul_apply, smul_eq_mul, mode,
+    simp only [smul_apply, mul_apply, smul_eq_mul, mode,
       ContinuousMap.coe_mk, value, he, ofReal_one]
     field_simp
 

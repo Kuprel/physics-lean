@@ -39,12 +39,12 @@ variable {β : ℝ} {v : Mode}
 
 theorem positive_frequency (hb : 0 < β) (hv : 0 < energy v) :
     thermal β (energy v) = energy v * density β β v := by
-  rw [thermal,if_neg hv.ne',planck hb hv,mul_one_div]
+  rw [thermal,ite_eq_right hv.ne',planck hb hv,mul_one_div]
 
 theorem reverse {w : ℝ} (hb : 0 < β) (hw : 0 < w) :
     thermal β (-w) = w + thermal β w := by
   have hp := Real.one_lt_exp_iff.mpr (mul_pos hb hw)
-  rw [thermal,thermal,if_neg (neg_ne_zero.mpr hw.ne'),if_neg hw.ne',
+  rw [thermal,thermal,ite_eq_right (neg_ne_zero.mpr hw.ne'),ite_eq_right hw.ne',
     mul_neg,Real.exp_neg]
   rw [show (exp (β*w))⁻¹ - 1 = -(exp (β*w)-1)/exp (β*w) by field_simp; ring]
   rw [div_div_eq_mul_div,neg_mul,neg_div_neg_eq,div_eq_iff (sub_ne_zero.mpr hp.ne'),
@@ -69,7 +69,7 @@ theorem measurable (β : ℝ) : Measurable (thermal β) := by
 
 theorem bounded {w : ℝ} (hb : 0 < β) (hw : 0 < w) : 0 < thermal β w ∧ thermal β w ≤ β⁻¹ := by
   have he : 0 < exp (β*w) - 1 := sub_pos.mpr (one_lt_exp_iff.mpr (mul_pos hb hw))
-  rw [thermal,if_neg hw.ne']
+  rw [thermal,ite_eq_right hw.ne']
   refine ⟨div_pos hw he,?_⟩
   rw [div_le_iff₀ he,← mul_le_mul_iff_right₀ hb,mul_inv_cancel_left₀ hb.ne']
   linarith [Real.add_one_le_exp (β*w)]

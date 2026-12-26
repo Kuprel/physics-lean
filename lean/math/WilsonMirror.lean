@@ -71,7 +71,7 @@ theorem turn_time (s : Site L) {j : Axis} (h : j ≠ 0) :
   funext k
   by_cases e : k = 0
   · subst e
-    simp only [turn,Function.update_self,if_neg h,if_true,Pi.add_apply,side_time]
+    simp only [turn,Function.update_self,ite_eq_right h,ite_true,Pi.add_apply,side_time]
     ring
   · simp [turn,e,side_apart e]
 
@@ -80,7 +80,7 @@ theorem turn_back (s : Site L) {j : Axis} (h : j ≠ 0) :
   funext k
   by_cases e : k = 0
   · subst e
-    simp only [turn,Function.update_self,if_neg h,if_true,Pi.add_apply,side_time]
+    simp only [turn,Function.update_self,ite_eq_right h,ite_true,Pi.add_apply,side_time]
     ring
   · simp [turn,e,side_apart e]
 
@@ -109,10 +109,10 @@ theorem second {i j : Axis} (h : i < j) : j ≠ 0 := by
 variable {G : Type} [Group G]
 
 theorem time_link (x : Link L → G) (s : Site L) :
-    mirror x (s,0) = (x (turn 0 s,0))⁻¹ := if_pos rfl
+    mirror x (s,0) = (x (turn 0 s,0))⁻¹ := ite_eq_left rfl
 
 theorem space_link (x : Link L → G) (s : Site L) {i : Axis} (h : i ≠ 0) :
-    mirror x (s,i) = x (turn i s,i) := if_neg h
+    mirror x (s,i) = x (turn i s,i) := ite_eq_right h
 
 theorem mirror_mirror (x : Link L → G) : mirror (mirror x) = x := by
   funext ⟨s,i⟩
@@ -125,9 +125,9 @@ theorem mirror_cont [TopologicalSpace G] [IsTopologicalGroup G] :
     Continuous (mirror (G := G) (L := L)) := by
   refine continuous_pi fun e => ?_
   by_cases h : e.2 = 0
-  · simp only [mirror,if_pos h]
+  · simp only [mirror,ite_eq_left h]
     exact (continuous_apply _).inv
-  · simp only [mirror,if_neg h]
+  · simp only [mirror,ite_eq_right h]
     exact continuous_apply _
 
 /-- The reflection as a continuous map. -/
@@ -251,8 +251,8 @@ theorem closed_upper (e : Link L) (h : upper H e) : e ∈ front L H ∪ walls L 
   obtain ⟨s,i⟩ := e
   by_cases k : i = 0
   · subst k
-    exact (closed_time s).mpr (by simpa only [upper,height,if_true] using h)
-  · exact (closed_space s k).mpr (by simpa only [upper,height,if_neg k] using h)
+    exact (closed_time s).mpr (by simpa only [upper,height,ite_true] using h)
+  · exact (closed_space s k).mpr (by simpa only [upper,height,ite_eq_right k] using h)
 
 theorem height_side (s : Site L) {i : Axis} (h : i ≠ 0) :
     height (s + side L i) = height s := by
@@ -275,7 +275,7 @@ theorem height_step (hL : L = 2*H) (s : Site L) :
 
 theorem height_turn (s : Site L) {i : Axis} (h : i ≠ 0) :
     height (turn i s) = if height s = 0 then 0 else L - height s := by
-  simp only [height,turn,if_neg h,Function.update_self,ZMod.neg_val,ZMod.val_eq_zero]
+  simp only [height,turn,ite_eq_right h,Function.update_self,ZMod.neg_val,ZMod.val_eq_zero]
 
 theorem height_back (hL : L = 2*H) (s : Site L) (h : height s < H) :
     H ≤ height (turn 0 s) := by

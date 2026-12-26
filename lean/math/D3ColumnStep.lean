@@ -25,7 +25,7 @@ theorem mixed_fall (h : k ≤ N) (d : q ≤ k) (u : j ≤ q) :
       (N-k+1).ascFactorial q := by
     rw [show N-(k-(q-j))+1 = N-k+1+(q-j) by omega,Nat.ascFactorial_mul_ascFactorial,
       Nat.sub_add_cancel u]
-  rw [Module.End.mul_apply,iterated_fall h (by omega : q-j ≤ k),map_smul,
+  rw [mul_apply_eq_comp,iterated_fall h (by omega : q-j ≤ k),map_smul,
     jump_column _ (by omega : j ≤ k-(q-j)),smul_smul]
   simp only [r,← p,Nat.cast_mul]
   rw [mul_left_comm]

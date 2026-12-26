@@ -97,7 +97,7 @@ theorem curvature_form (l : L ≠ 0) (x : Pt) :
   simp only [rm,LightSheets.atEvent,Matrix.mul_apply,Rays.LC,
     AntiDeSitter.smooth_ads_curvature 3 l,smul_sub,smul_ite,smul_zero,mul_sub,
     mul_ite,mul_zero,Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true,map_sub,map_mul,map_smul,smul_eq_mul,atPoint,Matrix.map_apply,sy]
+    ite_true,map_sub,map_mul,map_smul,smul_eq_mul,atPoint,Matrix.map_apply,sy]
   ring
 
 theorem scalar_value (l : L ≠ 0) (x : Pt) :

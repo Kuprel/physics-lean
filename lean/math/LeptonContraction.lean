@@ -35,7 +35,7 @@ theorem metric_trace (a b : Four) (m : ℂ) :
     (∑ i, sign i * bilinear a b m (unit i) (unit i)) = -2*g a b - 4*m^2 := by
   have he (i : Fin 4) : sign i * bilinear a b m (unit i) (unit i) =
       2 * (sign i * g (unit i) a * g (unit i) b) - (g a b+m^2) := by
-    rw [bilinear,metric,if_pos rfl]
+    rw [bilinear,metric,ite_eq_left rfl]
     linear_combination -(g a b+m^2) * sign_sq i
   simp only [he,Finset.sum_sub_distrib,← Finset.mul_sum,contracted,Finset.sum_const,
     Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]

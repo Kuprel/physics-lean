@@ -56,7 +56,7 @@ theorem upper {t : Finset (Fin N)} (h : Function.Injective (bump (base N) t))
       by_contra out
       have q : b.val+1 = a.val := by dsimp [b]; omega
       have r := p (show b < a from Fin.lt_def.mpr (by omega))
-      rw [bump,bump,if_pos (ih b rfl),if_neg out,base] at r
+      rw [bump,bump,ite_eq_left (ih b rfl),ite_eq_right out,base] at r
       omega
   exact ne (d (j.val-i.val) j (by omega))
 

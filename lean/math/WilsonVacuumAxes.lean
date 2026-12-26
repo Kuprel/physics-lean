@@ -202,8 +202,8 @@ theorem reflect_turn [Group G] (a : Axis) (x : Cell → G) :
   rw [k,Equiv.swap_apply_left]
   unfold reflectAlong
   by_cases q : e.2 = a
-  · simp only [if_pos (h.mpr q),if_pos q]
-  simp only [if_neg (h.not.mpr q),if_neg q]
+  · simp only [ite_eq_left (h.mpr q),ite_eq_left q]
+  simp only [ite_eq_right (h.not.mpr q),ite_eq_right q]
 
 theorem shift_turn (a : Axis) (n : ℤ) (x : Cell → G) :
     turn (swap a) (shift (Pi.single 0 n) (turn (swap a) x)) = shift (Pi.single a n) x := by

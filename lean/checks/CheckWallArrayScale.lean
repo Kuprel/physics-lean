@@ -71,12 +71,12 @@ theorem spectral_array_seed (h : Energy.Scale M R c) (p : 0 < k) (a : 0 < α) (b
     fun j => ((patch_mem _ _).mp (u j)).2
   refine ⟨y,∑ j, D j,?_,((L^2:ℕ):ℝ)*B,by positivity,?_,?_⟩
   · intro U V e
-    simp only [ContinuousMap.sum_apply,fun j => u j U V e]
+    simp only [sum_apply,fun j => u j U V e]
   · rw [show (∑ j, D j).comp (frame σ G.val y) = ∑ j, F j from
-      ContinuousMap.ext (fun U => by simp only [F,ContinuousMap.comp_apply,ContinuousMap.sum_apply])]
+      ContinuousMap.ext (fun U => by simp only [F,ContinuousMap.comp_apply,sum_apply])]
     exact array_cost _ _ _ F ev wall v
   rw [show (∑ j, D j).comp (frame σ G.val y) = ∑ j, F j from
-    ContinuousMap.ext (fun U => by simp only [F,ContinuousMap.comp_apply,ContinuousMap.sum_apply]),
+    ContinuousMap.ext (fun U => by simp only [F,ContinuousMap.comp_apply,sum_apply]),
     array_response _ _ _ F ev wall,Nat.cast_pow]
   have z := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => q j)
   rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_pow] at z

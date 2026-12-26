@@ -69,14 +69,14 @@ def contract (t i : Index) (f : Index → ℝ → ℝ) (r : ℝ) :=
 
 @[simp] theorem contract_zero (t i : Index) (f : Index → ℝ → ℝ) :
     contract t i f 0 = f t 0 := by
-  simp [contract,plane_zero,one_apply]
+  simp [contract,plane_zero,Matrix.one_apply]
 
 theorem contract_diff (a : i ≠ t) {f : Index → ℝ → ℝ} {g : Index → ℝ}
     (h : ∀ j, HasDerivAt (f j) (g j) 0) :
     HasDerivAt (contract t i f) (f i 0 + g t) 0 := by
   have k := HasDerivAt.fun_sum (u:=Finset.univ) (fun j _ => (entry_diff a j).mul (h j))
-  simpa only [plane_zero,one_apply,ite_mul,one_mul,zero_mul,Finset.sum_add_distrib,
-    Finset.sum_ite_eq',Finset.mem_univ,if_true] using! k
+  simpa only [plane_zero,Matrix.one_apply,ite_mul,one_mul,zero_mul,Finset.sum_add_distrib,
+    Finset.sum_ite_eq',Finset.mem_univ,ite_true] using! k
 
 
 

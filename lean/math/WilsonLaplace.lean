@@ -103,7 +103,7 @@ theorem d_euler (h : Regular t F) (p : x ∈ above t) (b : i ∈ side t) :
   rw [d_sum i (side t) (B:=fun j y => y j * D j F y)
     (fun j _ => (coord j).contDiffAt.mul (h.d j _ p))]
   simp only [d_coord i _ (h.d _ _ p),d_swap (h x p) i,Finset.sum_add_distrib]
-  rw [Finset.sum_ite_eq' _ i (fun j => D j F x),if_pos b]
+  rw [Finset.sum_ite_eq' _ i (fun j => D j F x),ite_eq_left b]
 
 theorem euler_axis (t : Index) (F : V → ℝ) (r : ℝ) : Euler t F (spine t r) = 0 :=
   Finset.sum_eq_zero fun _ a => by rw [spine_side a,zero_mul]
@@ -135,10 +135,10 @@ theorem Balance.second (h : Balance t F P) (p : x ∈ above t) (b : i ∈ side t
       fun y => y i * D t F y + (-4) * P i y :=
     ((up_open t).eventually_mem p).mono fun _ q => h.rotate _ q i b
   have e := d_same a i
-  rw [d_coord _ _ (h.regular.d i x p),if_neg (side_iff.mp b).symm,add_zero,
+  rw [d_coord _ _ (h.regular.d i x p),ite_eq_right (side_iff.mp b).symm,add_zero,
     d_add _ ((coord i).contDiffAt.mul (h.regular.d t x p))
       (contDiffAt_const.mul (h.components i x p)),
-    d_coord _ _ (h.regular.d t x p),if_pos rfl,d_const _ _ (h.components i x p)] at e
+    d_coord _ _ (h.regular.d t x p),ite_eq_left rfl,d_const _ _ (h.components i x p)] at e
   exact e
 
 theorem Balance.identity (h : Balance t F P) (p : x ∈ above t) :
@@ -161,7 +161,7 @@ theorem Balance.third (h : Balance t F P) (p : x ∈ above t) (b : i ∈ side t)
       fun y => 7 * D t F y + Euler t (D t F) y :=
     ((up_open t).eventually_mem p).mono fun _ q => h.identity q
   have e := d_same a i
-  rw [d_coord _ _ (h.regular.lap x p),if_neg (side_iff.mp b).symm,add_zero,
+  rw [d_coord _ _ (h.regular.lap x p),ite_eq_right (side_iff.mp b).symm,add_zero,
     d_add _ (contDiffAt_const.mul (h.regular.d t x p))
       ((h.regular.d t).euler x p),d_const _ _ (h.regular.d t x p)] at e
   exact e
@@ -173,7 +173,7 @@ theorem Balance.fourth (h : Balance t F P) (p : 0 < r) (b : i ∈ side t) :
       fun y => 7 * D i (D t F) y + D i (Euler t (D t F)) y :=
     ((up_open t).eventually_mem q).mono fun _ w => h.third w b
   have e := d_same a i
-  rw [d_coord _ _ (h.regular.lap.d i _ q),if_neg (side_iff.mp b).symm,add_zero,spine_self,
+  rw [d_coord _ _ (h.regular.lap.d i _ q),ite_eq_right (side_iff.mp b).symm,add_zero,spine_self,
     d_add _ (contDiffAt_const.mul ((h.regular.d t).d i _ q))
       ((h.regular.d t).euler.d i _ q),d_const _ _ ((h.regular.d t).d i _ q),
     d2_euler (h.regular.d t) p b] at e

@@ -22,7 +22,7 @@ variable {ι : Type*} [Fintype ι] {H : ι → Type*}
     {A : Type*} [Ring A] [Algebra ℂ A]
     (U : ∀ i, SharpMass.Action (H i)) (hu : ∀ i, SharpMass.Eligible (U i))
     (ε : ι → ℂ) (p : ∀ i l, Represents (U i) l → Probe A (index l) (ε i))
-    (V : MultilinearMap ℂ H ℂ) (hv : ∃ w, V w ≠ 0)
+    (V : MultilinearMap (RingHom.id ℂ) H ℂ) (hv : ∃ w, V w ≠ 0)
     (sym : ∀ w, V (fun i => U i fullTurn (w i)) = V w)
 
 include hu p hv sym

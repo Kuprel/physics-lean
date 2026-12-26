@@ -48,7 +48,7 @@ theorem bessel_plus (h : l.val = 2*T) (v : InSlab T f) (A : Fin N → C(Configur
   let B := fun i => c i • A i
   have y : ∀ i, OnWalls T (B i) := by
     intro i U V e
-    simp only [B,ContinuousMap.smul_apply,w i U V e]
+    simp only [B,smul_apply,w i U V e]
   have t : ∀ i j, i ≠ j → rp ν β (B i) (B j) ≤ 0 := by
     intro i j ne
     unfold B rp

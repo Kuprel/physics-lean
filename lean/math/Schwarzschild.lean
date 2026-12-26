@@ -99,7 +99,7 @@ theorem ricci_of_sectional (K : Matrix (Fin n) (Fin n) A)
     (h : ∀ a b c d, curvature δ Γ c d a b =
       K c d * ((if a = c then g d b else 0) - (if a = d then g c b else 0))) (b d : Fin n) :
     ricci δ Γ b d = (∑ a, K a d - K d d) * g d b := by
-  simp only [ricci, h, if_true, mul_sub, mul_ite, mul_zero, Finset.sum_sub_distrib,
+  simp only [ricci, h, ite_true, mul_sub, mul_ite, mul_zero, Finset.sum_sub_distrib,
     Finset.sum_ite_eq', Finset.mem_univ, Finset.sum_mul, sub_mul]
 
 /-- One entry of the curvature, written out. -/
@@ -483,7 +483,7 @@ noncomputable def sinhFn : SmoothFn 4 := (1 / 2 : ℝ) • (expCoord 2 1 - expCo
 noncomputable def sine : SmoothFn 4 :=
   ⟨fun x => (Real.cosh (x 2))⁻¹, by
     change ContDiff ℝ ∞ (fun x : Fin 4 → ℝ => (Real.cosh (x 2))⁻¹)
-    exact ContDiff.inv (by fun_prop) fun x => (Real.cosh_pos _).ne'⟩
+    exact ContDiff.fun_inv (by fun_prop) fun x => (Real.cosh_pos _).ne'⟩
 
 /-- `cos θ = -tanh (x 2)`. -/
 noncomputable def cosine : SmoothFn 4 := -(sine * sinhFn)
@@ -555,7 +555,7 @@ noncomputable def radius (m : ℝ) : SmoothFn 4 := constFn (2 * m) + expCoord 1 
 noncomputable def reciprocal (m : ℝ) (hm : 0 ≤ m) : SmoothFn 4 :=
   ⟨fun x => (2 * m + Real.exp (x 1))⁻¹, by
     change ContDiff ℝ ∞ (fun x : Fin 4 → ℝ => (2 * m + Real.exp (x 1))⁻¹)
-    exact ContDiff.inv (by fun_prop) fun x =>
+    exact ContDiff.fun_inv (by fun_prop) fun x =>
       (add_pos_of_nonneg_of_pos (by linarith) (Real.exp_pos _)).ne'⟩
 
 /-- The function `1/f = r e^{-ρ}`. -/

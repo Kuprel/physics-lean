@@ -134,7 +134,7 @@ theorem realize (h : Identifies O L) (hn : 0 < N) (t : Finset I) (ht : t.Nonempt
   refine ⟨r,fun i hi => ?_⟩
   have eq : dec (enc i) = i := by
     unfold dec enc
-    rw [dif_pos hi,e.injective.extend_apply]
+    rw [dite_eq_left hi,e.injective.extend_apply]
   unfold Reader.correct
   change ∑ y with dec y = i, c.e y (c.x (enc i)) = 1
   simp only [c.decodes]

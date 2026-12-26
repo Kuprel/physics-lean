@@ -270,7 +270,7 @@ theorem LocalOp.adjoint (a : LocalOp T R A) (h : T.Reconstructed) :
     obtain ⟨X,hx,x⟩ := l
     obtain ⟨Y,hy,y⟩ := r
     refine ⟨Y*X,.mul hy hx,fun v w => ?_⟩
-    rw [Module.End.mul_apply, x, y, Module.End.mul_apply]
+    rw [mul_apply_eq_comp, x, y, mul_apply_eq_comp]
   | smul c _ ih =>
     obtain ⟨X,hx,x⟩ := ih
     refine ⟨_,.smul (starRingEnd ℂ c) hx,fun v w => ?_⟩
@@ -365,7 +365,7 @@ theorem move_field (h : T.Reconstructed) (z : Spacetime)
       T.theory.fields.field (P.onLabels (P.pureTranslation z) a)
         (P.onTests (P.pureTranslation z) f) * move h z := by
     refine LinearMap.ext fun v => Subtype.ext ?_
-    simp only [Module.End.mul_apply, move, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_mk,
+    simp only [mul_apply_eq_comp, move, LinearMap.coe_mk, AddHom.coe_mk, Submodule.coe_mk,
       ← T.theory.translationCompatibility]
     exact h.axioms.w2.fieldCovariance _ a f v
   rw [eq, mul_assoc, move_inverse, mul_one]
@@ -405,7 +405,7 @@ theorem local_commutator (h : T.Reconstructed) (ha : LocalOp T R A) (hb : LocalO
       charFun (T.theory.energyMomentum.diagonal (create T B)) (-z) := by
   let Ω := T.theory.fields.vacuum
   have comm := DFunLike.congr_fun (exchange h ha hb z ht hd).eq Ω
-  simp only [Module.End.mul_apply, show move h (-z) Ω = Ω from move_vacuum h _] at comm
+  simp only [mul_apply_eq_comp, show move h (-z) Ω = Ω from move_vacuum h _] at comm
   have inv (w : T.theory.fields.domain) : ⟪Ω.val,(move h z w).val⟫_ℂ = ⟪Ω.val,w.val⟫_ℂ := by
     have q := move_inner h z Ω w
     rw [show move h z Ω = Ω from move_vacuum h _] at q
@@ -525,7 +525,7 @@ open scoped Matrix.Norms.Frobenius
 
 def colour (g : GaugeGroup) : WilsonTransfer.Colour g.image (Fin (g.n+1)) where
   ρ := { toFun := fun x => x.val.val, map_one' := rfl, map_mul' := fun _ _ => rfl }
-  cont := continuous_subtype_val.comp continuous_subtype_val
+  cont := continuous_subtypeVal.comp continuous_subtypeVal
   unitary x := Matrix.UnitaryGroup.inv_val x.val
 
 theorem compact (g : GaugeGroup) : CompactSpace g.image := by

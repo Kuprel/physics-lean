@@ -93,7 +93,7 @@ theorem dichotomy (b : C₂) : b = 1 ∨ b = odd := by
 
 def signAction {G : Type*} [Group G] (a : G) (ha : a*a = 1) : C₂ →* G where
   toFun b := if b = 1 then 1 else a
-  map_one' := if_pos rfl
+  map_one' := ite_eq_left rfl
   map_mul' b c := by
     have h : odd ≠ 1 := by decide
     have ht : odd * odd = 1 := by decide

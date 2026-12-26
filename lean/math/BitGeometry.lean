@@ -51,7 +51,7 @@ theorem reduce {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   let _ : Nonempty A := ⟨o⟩
   let e := AffineIsometryEquiv.vaddConst ℝ o
   let a := A.subtype.comp e.toAffineEquiv.toAffineMap
-  have iso : Isometry a := isometry_subtype_coe.comp e.isometry
+  have iso : Isometry a := isometry_subtypeVal.comp e.isometry
   have ran : range a = (A : Set V) := by
     ext x
     constructor

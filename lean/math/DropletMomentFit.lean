@@ -88,7 +88,7 @@ theorem gain_only (h : allowed N s) (inj : Set.InjOn Prod.snd (s : Set (ℕ × �
   have f (z : ℕ × ℕ) (hz : z ∈ s) : g z.2 = target N z.1 z.2 := by
     have p : P z.2 := ⟨z,hz,rfl⟩
     have k := inj p.choose_spec.1 hz p.choose_spec.2
-    simp only [g,dif_pos p,k]
+    simp only [g,dite_eq_left p,k]
   refine realize unit (g := g) ?_ (fun z hz => by simp [f z hz])
   intro q
   by_cases e : P q

@@ -36,7 +36,7 @@ theorem bound (c : Bool) {M D R : ℝ} (hm : 0 < M) (hd : M ≤ D) (hr : 0 ≤ R
   obtain ⟨h₁,h₂⟩ := delta_bound hm hd hr
   obtain ⟨h₃,h₄⟩ := delta_bound hm hd (R := 2*R) (by positivity)
   unfold delta at *
-  cases c <;> simp only [regulator,Bool.false_eq_true,if_false,if_true,pvLog,openLog] <;>
+  cases c <;> simp only [regulator,Bool.false_eq_true,ite_false,ite_true,pvLog,openLog] <;>
     rw [abs_le] <;> constructor <;> linarith
 
 theorem pointwise (c : Bool) {M D : ℝ} (hm : 0 < M) (hd : M ≤ D) :

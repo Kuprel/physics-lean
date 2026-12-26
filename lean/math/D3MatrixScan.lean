@@ -55,9 +55,9 @@ theorem matrixScan_eq (N k q : ℕ) (hy : 0 < Y) :
     matrixScan N k q Y = interior N k q Y := by
   by_cases h : 0 < N ∧ k ≤ N
   · let : NeZero N := ⟨h.1.ne'⟩
-    simp only [matrixScan,interior,scan,dif_pos h,matrix_integral_eq h.2 q hy,
+    simp only [matrixScan,interior,scan,dite_eq_left h,matrix_integral_eq h.2 q hy,
       ← giant_boundary,← quantum_light,LinearIsometryEquiv.norm_map]
-  simp only [matrixScan,interior,scan,dif_neg h]
+  simp only [matrixScan,interior,scan,dite_eq_right h]
 
 theorem matrixRatio_eq (N k q : ℕ) (hy : 0 < Y) (hz : 0 < Z) :
     matrixRatio N k q Y Z = contrast N k q Y Z := by

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Constrained variations on a complex orbital space
@@ -51,7 +52,7 @@ theorem rotation {u : ι → H} (hu : Orthonormal ℂ u) (i : ι) {z : H}
   intro j k
   by_cases hj : j = i <;> by_cases hk : k = i
   · subst j k
-    simp only [vary,Function.update_self,circle,if_true]
+    simp only [vary,Function.update_self,circle,ite_true]
     rw [inner_add_left,inner_add_right,inner_add_right]
     simp only [inner_smul_left,inner_smul_right,hz,hz',Complex.conj_ofReal]
     simp only [inner_self_eq_norm_sq_to_K,hu.norm_eq_one,hn]
@@ -84,10 +85,10 @@ theorem variation {u : ι → H} (i : ι)
     simpa using h.smul (u i) 0 0
   let y := ((‖z‖:ℂ)⁻¹) • z
   have ny : ‖y‖ = 1 := by simp [y,norm_smul,hn]
-  have oy (j) : ⟪u j,y⟫_ℂ = 0 := by simp [y,hz]
+  have oy (j) : ⟪u j,y⟫_ℂ = 0 := by simp [inner_smul_right, y,hz]
   have a := congrArg Complex.re (aux y oy ny)
   have b := congrArg Complex.re (aux (I • y)
-    (fun j => by simp [oy]) (by simp [norm_smul,ny]))
+    (fun j => by simp [inner_smul_right, oy]) (by simp [norm_smul,ny]))
   simp [h.smul] at a b
   have zero : F (u i) y = 0 := Complex.ext (by simp; linarith) (by simp; linarith)
   rw [show z = (‖z‖:ℂ) • y by simp [y,smul_smul,hn], h.smul,zero,mul_zero]
@@ -97,7 +98,7 @@ theorem weak_eq {u : ι → H} (hu : Orthonormal ℂ u) {F : H → H → ℂ}
     (v : H) : F (u i) v = ∑ j, ⟪u j,v⟫_ℂ * F (u i) (u j) := by
   let p := fun j => ⟪u j,v⟫_ℂ • u j
   have ho (j) : ⟪u j,v - ∑ k, p k⟫_ℂ = 0 := by
-    simp [p,orthonormal_iff_ite.mp hu]
+    simp [p,inner_sub_right,inner_sum,inner_smul_right,orthonormal_iff_ite.mp hu]
   let L : H →ₗ[ℂ] ℂ := { toFun := F (u i), map_add' := h.add _, map_smul' := fun c y => h.smul _ y c }
   have e : L (v - ∑ k, p k) = 0 := hz _ ho
   rw [map_sub,map_sum,sub_eq_zero] at e

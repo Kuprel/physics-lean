@@ -23,7 +23,7 @@ theorem analytic_match {D : Set ℝ} (s : IsPreconnected D) (h0 : 0 ∈ D)
   suffices h : ∀ᶠ z in 𝓝 (0 : ℝ), (f - g) z = 0 from
     h.mono fun z hz => sub_eq_zero.mp hz
   by_contra ne
-  obtain ⟨k,q,aq,nq,eq⟩ := c.exists_eventuallyEq_pow_smul_nonzero_iff.mpr ne
+  obtain ⟨k,q,aq,nq,eq⟩ := c.exists_eventuallyEq_pow_smul_ne_zero_iff.mpr ne
   have t : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
   apply nq

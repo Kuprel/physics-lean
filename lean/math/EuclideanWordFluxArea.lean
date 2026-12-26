@@ -107,7 +107,7 @@ theorem u1Limit_pair (τ : ℝ) (hτ : 0 ≤ τ) (x y : ℝ) :
       ((Real.exp (-(τ * ((m : ℝ) ^ 2 / 2))) : ℝ) : ℂ) ^ 2 = (Real.exp (-τ) : ℂ) := by
     intro m hm
     have hm' : (m : ℝ) ^ 2 = 1 := by exact_mod_cast hm
-    rw [hm', ← Complex.ofReal_pow, ← Real.exp_nat_mul]
+    rw [hm', ← Complex.ofReal_pow, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring
@@ -176,7 +176,7 @@ theorem su2Limit_pair (τ : ℝ) (hτ : 0 ≤ τ) (x y : ℝ) :
         (Real.exp (-(3 * τ)) : ℂ) := by
     intro j hj
     subst hj
-    rw [← Complex.ofReal_pow, ← Real.exp_nat_mul]
+    rw [← Complex.ofReal_pow, ← Real.exp_natCast_mul]
     congr 2
     push_cast
     ring

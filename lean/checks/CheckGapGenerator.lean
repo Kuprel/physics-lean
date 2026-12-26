@@ -60,7 +60,7 @@ theorem collapse_charge (T : Hierarchy C) (u : Smearing d f c q)
   · have e : J timeAxis = q := by
       apply SchwartzMap.ext
       intro x
-      simp only [j,velocity,if_true,Complex.ofReal_one,one_mul,u.agrees]
+      simp only [j,velocity,ite_true,Complex.ofReal_one,one_mul,u.agrees]
     rw [e]
     rfl
   · intro b _ hb
@@ -80,7 +80,7 @@ theorem collapse_derivative (a : T.labels.carrier) (m : YangMills.TestFunction)
   · have e : D timeAxis = dt m := by
       apply SchwartzMap.ext
       intro x
-      simp only [j,velocity,if_true,Complex.ofReal_one,one_mul,dt_apply]
+      simp only [j,velocity,ite_true,Complex.ofReal_one,one_mul,dt_apply]
     rw [e]
   · intro b _ hb
     have e : D b = 0 := by

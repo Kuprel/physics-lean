@@ -74,7 +74,7 @@ theorem extends_radial {u : ℝ → ℝ} (hu : ContDiff ℝ 2 u) :
   have hm : v ∈ (spatial b a).domain := by
     change Memℓp (fun n => (eigen b a n:ℂ) * v n) 2
     rw [he]
-    exact w.property
+    exact (lp.memℓp w)
   exact ⟨⟨v,hm⟩,rfl,lp.ext he⟩
 
 open AdSScalar in

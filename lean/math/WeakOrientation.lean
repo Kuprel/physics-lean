@@ -21,7 +21,7 @@ private theorem orient_pair (a b : ℂ) (r : ℝ) (hr : 0 < r)
   refine ⟨U,?_,?_,?_⟩
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [U,Matrix.mul_apply,Fin.sum_univ_two,one_apply] <;>
+      simp [U,Matrix.mul_apply,Fin.sum_univ_two,Matrix.one_apply] <;>
       field_simp <;> ring_nf <;> linear_combination h
   · rw [Matrix.det_fin_two]
     simp [U]

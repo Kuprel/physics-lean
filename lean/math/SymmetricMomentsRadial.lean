@@ -28,7 +28,7 @@ theorem terms {x : ℝ} (p : 0 ≤ x) (u : k < m) :
   rcases p.eq_or_lt with rfl|r
   · simp [zero_pow (by omega : m ≠ 0),zero_pow (by omega : m-k ≠ 0),
       zero_pow (by omega : m+k ≠ 0)]
-  rw [exp_neg,exp_nat_mul,exp_log r,pow_add]
+  rw [exp_neg,exp_natCast_mul,exp_log r,pow_add]
   refine ⟨?_,rfl⟩
   rw [← div_eq_mul_inv,div_eq_iff (pow_ne_zero _ r.ne'),← pow_add,Nat.sub_add_cancel u.le]
 
@@ -54,7 +54,7 @@ theorem realizes_powers (m : ℕ) (p : 0 < w) (q : w < 1) (t : ℝ) :
   have e : powers m w t = fun j => (w*exp (-(m*t)))*(exp t)^j +
       ((1-w)*exp (m*t))*(exp (-t))^j := by
     funext j
-    simp only [powers,mix,← exp_nat_mul,mul_assoc,← exp_add]
+    simp only [powers,mix,← exp_natCast_mul,mul_assoc,← exp_add]
     congr 3 <;> ring
   rw [e]
   exact (atom (mul_pos p (exp_pos _)) (exp_pos _)).add

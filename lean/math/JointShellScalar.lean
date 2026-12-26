@@ -47,7 +47,7 @@ theorem integrand_damp (r : ℝ) (q : 0 ≤ x) :
   funext E
   by_cases a : x < E
   · rw [indicator_of_mem (mem_Ioi.mpr a)]
-    simp only [integrand,density,if_pos a,coefficient,Nat.mul_zero,pow_zero,one_mul,scalarWeight,
+    simp only [integrand,density,ite_eq_left a,coefficient,Nat.mul_zero,pow_zero,one_mul,scalarWeight,
       damp,MassProfile.shell,RadialShell.weight,
       RadialShell.momentum,neg_add,add_mul,exp_add,neg_one_mul]
     have u : (E^2-x^2)^2 = (√(E^2-x^2))^4 := by

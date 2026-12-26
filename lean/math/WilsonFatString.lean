@@ -119,8 +119,8 @@ theorem _root_.Theory.WilsonVacuum.Limit.cable_small (h : Limit R ν β P) {m j 
   have c1 := (detour_cont m j s 0).comp ((WilsonAxial.along_cont 0).comp cy)
   have c2 := (cable_cont m j ((s:ℤ) • unit 1)).comp cy
   have c3 := (detour_cont m j s ((2 * wide m ^ j) • unit 0)).comp cy
-  exact (continuous_subtype_val.comp ((cable_cont m j 0).comp cy)).sub
-    (continuous_subtype_val.comp ((c1.mul c2).mul c3.inv))
+  exact (continuous_subtypeVal.comp ((cable_cont m j 0).comp cy)).sub
+    (continuous_subtypeVal.comp ((c1.mul c2).mul c3.inv))
 
 end
 

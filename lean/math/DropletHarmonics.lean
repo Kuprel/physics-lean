@@ -43,7 +43,7 @@ theorem wave_mean {q : ℕ} (hq : 0 < q) (x y : ℝ) :
     (∫ t in (0:ℝ)..2*π, wave q x y t) = 0 := by
   have a := cycle_cos q
   have b := cycle_sin q
-  simp only [Int.cast_natCast,Int.natCast_eq_zero,if_neg hq.ne'] at a b
+  simp only [Int.cast_natCast,Int.natCast_eq_zero,ite_eq_right hq.ne'] at a b
   unfold wave
   rw [integral_add (Continuous.intervalIntegrable (by fun_prop) _ _)
       (Continuous.intervalIntegrable (by fun_prop) _ _),integral_const_mul,integral_const_mul,
@@ -69,7 +69,7 @@ theorem orthogonal {q p : ℕ} (hq : 0 < q) (x y u v : ℝ) :
     integral_add (f := fun t => _ * sin _) (Continuous.intervalIntegrable (by fun_prop) _ _)
       (Continuous.intervalIntegrable (by fun_prop) _ _)]
   simp only [intervalIntegral.integral_const_mul,cycle_cos,cycle_sin,sub_eq_zero,
-    Int.natCast_inj,if_neg (by omega : (q:ℤ)+p ≠ 0)]
+    Int.natCast_inj,ite_eq_right (by omega : (q:ℤ)+p ≠ 0)]
   split <;> ring
 
 end

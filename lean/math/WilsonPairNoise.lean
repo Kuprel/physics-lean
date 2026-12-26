@@ -42,7 +42,7 @@ theorem kick_reflect {b : ℝ} (hb : 0 < b) (s t : ι → Uni N) {h : (ι → Un
   rw [← kick_shift hb4 s mh]
   exact bell_reflect (flat (Matrix N N ℂ) (4*b)) b (fun i => (s i : Matrix N N ℂ))
     (fun i => (t i : Matrix N N ℂ)) (h := fun y => h fun i => near (y i))
-    (mh.comp (measurable_pi_lambda _ fun i => near_meas.comp (measurable_pi_apply i)))
+    (mh.comp (Measurable.of_eval fun i => near_meas.comp (measurable_pi_apply i)))
 
 end
 
@@ -85,7 +85,7 @@ theorem joint_symm (hK : Squares K) (p q : X) : joint b w K u (p,q) = joint b w 
 
 omit [Fintype ι] in
 theorem entry_cont (cu : Continuous u) (i : ι) : Continuous fun x => (u x i : Matrix N N ℂ) :=
-  continuous_subtype_val.comp ((continuous_apply i).comp cu)
+  continuous_subtypeVal.comp ((continuous_apply i).comp cu)
 
 theorem joint_cont (cw : Continuous w) (hK : Squares K) (cu : Continuous u) :
     Continuous (joint b w K u) := by
@@ -123,14 +123,14 @@ theorem joint_mix (hb : 0 < b) (cw : Continuous w) (w0 : ∀ x, 0 ≤ w x) (hK :
   · refine ((cw.measurable.ennreal_ofReal.comp measurable_snd).mul (mψ.comp
       ((measurable_fst.comp measurable_fst).prodMk measurable_snd))).mul ?_
     exact Finset.measurable_prod _ fun i _ => (bell_meas _).comp ((mx i).sub (mz i))
-  · exact measurable_pi_lambda _ fun i => near_meas.comp (((mz i).const_smul (2:ℝ)).sub (mx i))
+  · exact Measurable.of_eval fun i => near_meas.comp (((mz i).const_smul (2:ℝ)).sub (mx i))
   have m1 : Measurable fun z => ψ z p * ψ z q :=
     (mψ.comp measurable_prodMk_right).mul (mψ.comp measurable_prodMk_right)
   have m2 : Measurable fun z : ι → Matrix N N ℂ =>
       (∏ i, bell (2*b) ((u p i : Matrix N N ℂ) - z i)) *
         (∏ i, bell (2*b) ((u q i : Matrix N N ℂ) - z i)) *
           h (fun i => near ((2:ℝ) • z i - (u q i : Matrix N N ℂ))) :=
-    ((mB p).mul (mB q)).mul (mh.comp (measurable_pi_lambda _ fun i => near_meas.comp
+    ((mB p).mul (mB q)).mul (mh.comp (Measurable.of_eval fun i => near_meas.comp
       (((measurable_pi_apply i).const_smul (2:ℝ)).sub measurable_const)))
   have k (z : Z × (ι → Matrix N N ℂ)) :
       ENNReal.ofReal (w p) * ψ z.1 p * (∏ i, bell (2*b) ((u p i : Matrix N N ℂ) - z.2 i)) *

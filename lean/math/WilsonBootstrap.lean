@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # A four-dimensional purity bootstrap
@@ -363,7 +364,7 @@ theorem Transfer.ratio_between {Z : Shape → ℝ} (t : Transfer Z) {x y : Shape
   push_cast
   have m : (volume y:ℝ) ≤ 16 * volume x := by
     have v : volume y ≤ volume (both x) :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun j _ => show (y j).val ≤ (both x j).val from b j)
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun j _ => show (y j).val ≤ (both x j).val from b j)
     rw [volume_both] at v
     exact_mod_cast v
   have c := t.decreasing (both_le_both b)

@@ -55,7 +55,7 @@ theorem orbit {c : ℂ} (e : c = Complex.I ∨ c = -Complex.I) (i : I) :
     Orbit (pairs f g) c (s.iterates c i) := by
   have p : -c * c = 1 := by rcases e with rfl|rfl <;> simp
   intro n
-  rw [iterates,iterates,pow_succ',Module.End.mul_apply,LinearMap.smul_apply,
+  rw [iterates,iterates,pow_succ',mul_apply_eq_comp,LinearMap.smul_apply,
     Submodule.coe_smul_of_tower,smul_smul,p,one_smul]
   exact s.acts _
 

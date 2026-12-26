@@ -95,7 +95,7 @@ theorem decompose (l : c ≠ s) (t : ℝ) :
   · simp [BoostAxis.second,along,show Fin.last 3 = (3 : Fin 4) from rfl]
   · simp [BoostAxis.third,along,show Fin.last 3 = (3 : Fin 4) from rfl]
   simp only [PiLp.add_apply,BoostAxis.last,along,show Fin.last 3 = (3 : Fin 4) from rfl,
-    PiLp.single_apply,if_true,show (0:Fin 4) ≠ 3 by decide,if_false,mul_zero,add_zero]
+    PiLp.single_apply,ite_true,show (0:Fin 4) ≠ 3 by decide,ite_false,mul_zero,add_zero]
   rw [← mul_div_assoc,← mul_div_assoc,← add_div,eq_div_iff j]
   ring
 

@@ -38,7 +38,7 @@ theorem subshell (b : 0 ≤ x) (p : 0 < c) (g : ℝ → ℝ) :
       mul_div_cancel_right₀ _ p.ne']
   have j : InjOn f (Ioi x) := by
     intro u a v d e
-    have q := (div_left_inj' p.ne').mp (show (u^2-x^2)/c = (v^2-x^2)/c from e)
+    have q := (div_left_inj₀ p.ne').mp (show (u^2-x^2)/c = (v^2-x^2)/c from e)
     apply (sq_eq_sq₀ (b.trans (le_of_lt a)) (b.trans (le_of_lt d))).mp
     linarith only [q]
   have k (u : ℝ) : HasDerivAt f (2*u/c) u := by

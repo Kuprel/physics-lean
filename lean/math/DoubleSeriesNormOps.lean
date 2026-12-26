@@ -42,11 +42,11 @@ theorem coeff₂_J1 (U : Formal) (m n : ℕ) :
   coeff₂_mk _ m n
 
 theorem coeff₂_J1_zero (U : Formal) (m : ℕ) : coeff₂ (J1 U) m 0 = 0 := by
-  rw [coeff₂_J1, if_pos rfl]
+  rw [coeff₂_J1, ite_eq_left rfl]
 
 theorem coeff₂_J1_succ (U : Formal) (m n : ℕ) :
     coeff₂ (J1 U) m (n + 1) = coeff₂ U m n / ((n : ℝ) + 1) := by
-  rw [coeff₂_J1, if_neg (Nat.add_one_ne_zero n), Nat.add_sub_cancel, Nat.cast_add_one]
+  rw [coeff₂_J1, ite_eq_right (Nat.add_one_ne_zero n), Nat.add_sub_cancel, Nat.cast_add_one]
 
 theorem coeff₂_J2 (U : Formal) (m n : ℕ) :
     coeff₂ (J2 U) m n = coeff₂ U m n / ((n : ℝ) + 2) :=
@@ -54,7 +54,7 @@ theorem coeff₂_J2 (U : Formal) (m n : ℕ) :
 
 /-- The coefficient of `tᵐ` in the derivative in `y`. -/
 theorem coeff_dy (U : Formal) (m : ℕ) :
-    PowerSeries.coeff m (dy U) = PowerSeries.derivative ℝ (PowerSeries.coeff m U) :=
+    PowerSeries.coeff m (dy U) = PowerSeries.derivative (R := ℝ) (PowerSeries.coeff m U) :=
   PowerSeries.coeff_mk m _
 
 theorem coeff₂_dy (U : Formal) (m n : ℕ) :

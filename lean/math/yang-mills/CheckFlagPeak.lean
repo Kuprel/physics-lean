@@ -59,7 +59,7 @@ theorem peak_empty (h : flags R.p.threshold U = ∅) (o : Site c) (δ : ℝ) :
   apply le_antisymm _ (peak_nonneg ..)
   apply ciSup_le
   intro J
-  rw [offer,if_neg]
+  rw [offer,ite_eq_right]
   rintro ⟨a,b⟩
   exact a.ne_empty (Finset.subset_empty.mp (h ▸ b))
 
@@ -99,7 +99,7 @@ theorem peak_failure (h : 0 < R.eval U) (b : 0 < δ) (e : U ∈ failure o R δ n
     have z : (k : ℝ) ≤ (↑(max n k) : ℝ) := by exact_mod_cast le_max_right n k
     nlinarith
   apply lt_of_lt_of_le _ (mul_le_mul_of_nonneg_left (le_peak o R δ U J) (exp_pos _).le)
-  rw [offer,if_pos ⟨r,u⟩,← mul_assoc,← exp_add,neg_mul,neg_mul,← neg_add,exp_neg,
+  rw [offer,ite_eq_left ⟨r,u⟩,← mul_assoc,← exp_add,neg_mul,neg_mul,← neg_add,exp_neg,
     inv_mul_eq_div,lt_div_iff₀ (exp_pos _)]
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (exp_le_exp.mpr s) (gas_pos h).le) q
 

@@ -29,7 +29,7 @@ theorem triangle_sum {f : ℕ × ℕ → ℂ} {a : ℂ}
     (hz : ∀ p m, p.1+p.2 = 2*m → f p = 0) :
     HasSum (fun p => if p.1 < p.2 then f p else 0) a := by
   apply (increasing_injective.hasSum_iff ?_).mp
-  · simpa only [Function.comp_def,if_pos (increasing_lt _)] using hf
+  · simpa only [Function.comp_def,ite_eq_left (increasing_lt _)] using hf
   intro p hp
   split
   · rename_i h

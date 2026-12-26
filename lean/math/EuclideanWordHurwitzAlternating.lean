@@ -44,8 +44,8 @@ theorem euler_monomial (N : ℕ) (β : Fin N →₀ ℕ) :
 
 /-- `euler N` multiplies the coefficient of `x^α` by `∑ᵢ αᵢ²`. -/
 theorem coeff_euler (N : ℕ) (α : Fin N →₀ ℕ) (F : Poly N) :
-    MvPolynomial.coeff α (euler N F) =
-      (∑ i, ((α i : ℕ) : ℚ) ^ 2) * MvPolynomial.coeff α F := by
+    (euler N F).coeff α =
+      (∑ i, ((α i : ℕ) : ℚ) ^ 2) * F.coeff α := by
   induction F using MvPolynomial.induction_on' with
   | monomial β c =>
     have hm : MvPolynomial.monomial β c = c • MvPolynomial.monomial β (1 : ℚ) := by
@@ -54,9 +54,9 @@ theorem coeff_euler (N : ℕ) (α : Fin N →₀ ℕ) (F : Poly N) :
       MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
     simp only [smul_eq_mul]
     by_cases h : β = α
-    · rw [if_pos h, h]
+    · rw [ite_eq_left h.symm, h]
       ring
-    · rw [if_neg h]
+    · rw [ite_eq_right (Ne.symm h)]
       ring
   | add p q hp hq =>
     rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, mul_add]
@@ -75,9 +75,9 @@ theorem rename_cycleSum {N n : ℕ} (π : Perm (Fin N)) (σ : Perm (Fin n)) :
   have hiff : (∀ k, π (f (σ k)) = π (f k)) ↔ ∀ k, f (σ k) = f k :=
     forall_congr' fun k => π.injective.eq_iff
   by_cases h : ∀ k, f (σ k) = f k
-  · rw [if_pos h, if_pos (hiff.mpr h), map_prod]
+  · rw [ite_eq_left h, ite_eq_left (hiff.mpr h), map_prod]
     exact Finset.prod_congr rfl fun k _ => MvPolynomial.rename_X _ _
-  · rw [if_neg h, if_neg (fun h' => h (hiff.mp h')), map_zero]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mp h')), map_zero]
 
 /-- Renaming the variables by a permutation multiplies the Vandermonde product by the sign of
 the permutation. -/
@@ -117,12 +117,12 @@ theorem cycleSum_isHomogeneous (N : ℕ) {n : ℕ} (σ : Perm (Fin n)) :
   unfold cycleSum
   refine MvPolynomial.IsHomogeneous.sum _ _ _ fun f _ => ?_
   by_cases h : ∀ k, f (σ k) = f k
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have h1 := MvPolynomial.IsHomogeneous.prod univ
       (fun k : Fin n => (MvPolynomial.X (f k) : Poly N)) (fun _ => 1)
       (fun k _ => MvPolynomial.isHomogeneous_X ℚ (f k))
     rwa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at h1
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact MvPolynomial.isHomogeneous_zero (Fin N) ℚ n
 
 /-- The Vandermonde product is not the zero polynomial. -/
@@ -150,14 +150,14 @@ theorem alternating_vandermonde_mul {N : ℕ} {S : Poly N}
 `F` at the permuted exponent vector is the coefficient at the original one. -/
 theorem coeff_mapDomain_of_rename {N : ℕ} {F : Poly N} {π : Perm (Fin N)} {c : ℚ}
     (h : MvPolynomial.rename π F = c • F) (d : Fin N →₀ ℕ) :
-    c * MvPolynomial.coeff (d.mapDomain π) F = MvPolynomial.coeff d F := by
+    c * F.coeff (d.mapDomain π) = F.coeff d := by
   have h1 := MvPolynomial.coeff_rename_mapDomain (π : Fin N → Fin N) π.injective F d
   rw [h, MvPolynomial.coeff_smul, smul_eq_mul] at h1
   exact h1
 
 /-- An alternating polynomial has no monomial with two equal exponents. -/
 theorem coeff_eq_zero_of_not_injective {N : ℕ} {F : Poly N} (hF : Alternating F)
-    {d : Fin N →₀ ℕ} (hd : ¬Function.Injective d) : MvPolynomial.coeff d F = 0 := by
+    {d : Fin N →₀ ℕ} (hd : ¬Function.Injective d) : F.coeff d = 0 := by
   obtain ⟨i, j, hij, hne⟩ := Function.not_injective_iff.mp hd
   have hfix : d.mapDomain (Equiv.swap i j) = d := by
     ext a
@@ -177,9 +177,9 @@ theorem coeff_eq_zero_of_not_injective {N : ℕ} {F : Poly N} (hF : Alternating 
 vanishes if its coefficients at the strictly decreasing exponent vectors with the same sum of
 entries vanish: sort the entries. -/
 theorem coeff_eq_zero_of_injective {N E : ℕ} {F : Poly N} (hF : Alternating F)
-    (hcoeff : ∀ α : Fin N →₀ ℕ, StrictAnti α → ∑ i, α i = E → MvPolynomial.coeff α F = 0)
+    (hcoeff : ∀ α : Fin N →₀ ℕ, StrictAnti α → ∑ i, α i = E → F.coeff α = 0)
     {d : Fin N →₀ ℕ} (hd : ∑ i, d i = E) (hinj : Function.Injective d) :
-    MvPolynomial.coeff d F = 0 := by
+    F.coeff d = 0 := by
   have hmono : StrictMono ((d : Fin N → ℕ) ∘ Tuple.sort (d : Fin N → ℕ)) :=
     (Tuple.monotone_sort (d : Fin N → ℕ)).strictMono_of_injective
       (hinj.comp (Tuple.sort (d : Fin N → ℕ)).injective)
@@ -189,7 +189,7 @@ theorem coeff_eq_zero_of_injective {N E : ℕ} {F : Poly N} (hF : Alternating F)
     ⟨Fin.revPerm.trans (Tuple.sort (d : Fin N → ℕ)), fun _ => rfl⟩
   have hβ : ∀ i, d.mapDomain π.symm i = d (π i) := fun i =>
     Finsupp.mapDomain_equiv_apply (f := π.symm) d i
-  have h0 : MvPolynomial.coeff (d.mapDomain π.symm) F = 0 := by
+  have h0 : F.coeff (d.mapDomain π.symm) = 0 := by
     refine hcoeff _ ?_ ?_
     · intro i j hij
       rw [hβ i, hβ j, hπ i, hπ j]
@@ -207,7 +207,7 @@ theorem eq_zero_of_coeff_strictAnti {N D : ℕ} {S : Poly N}
     (hsym : ∀ π : Perm (Fin N), MvPolynomial.rename π S = S) (hhom : S.IsHomogeneous D)
     (hcoeff : ∀ α : Fin N →₀ ℕ, StrictAnti α →
       ∑ i, α i = (∑ i : Fin N, (N - 1 - (i : ℕ))) + D →
-      MvPolynomial.coeff α (vandermonde N * S) = 0) : S = 0 := by
+      (vandermonde N * S).coeff α = 0) : S = 0 := by
   have halt := alternating_vandermonde_mul hsym
   have hF : (vandermonde N * S).IsHomogeneous ((∑ i : Fin N, (N - 1 - (i : ℕ))) + D) :=
     (vandermonde_isHomogeneous N).mul hhom

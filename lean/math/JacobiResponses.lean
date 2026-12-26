@@ -79,7 +79,9 @@ theorem same_vector (h : Prefix a b c d k) (f : ∀ i, i ≤ k → E i = F i)
     (n : ℕ) (v : List Label) (le : order v ≤ k) :
     excited n E a b v = excited n F c d v := by
   induction v with
-  | nil => rfl
+  | nil =>
+    exact (show excited n E a b [] = vac n from rfl).trans
+      (show excited n F c d [] = vac n from rfl).symm
   | cons i v ih =>
     rcases i with t|_
     · change evolve E t (excited n E a b v) = evolve F t (excited n F c d v)

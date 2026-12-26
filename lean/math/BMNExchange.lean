@@ -55,7 +55,7 @@ theorem reduce_three {a b c : G} (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
   have casesY := classify y
   rcases casesX with A|B|C|⟨D,E,H⟩ <;>
     rcases casesY with I|K|L|⟨M,N,O⟩ <;>
-    simp only [localTwo,bond,permute,swap_apply_def, *, if_true,if_false] <;> ring
+    simp only [localTwo,bond,permute,swap_apply_def, *, ite_true,ite_false] <;> ring
 
 
 variable [AddCommGroup G] [Fintype G]

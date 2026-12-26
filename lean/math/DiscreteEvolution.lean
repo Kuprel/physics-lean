@@ -31,15 +31,15 @@ def count : Seq ι ≃ₗᵢ[ℂ] Space ι where
   toFun := toCount
   map_add' x y := by
     apply Lp.ext
-    rw [coe_count,lp.coeFn_add,← coe_count x,← coe_count y]
+    rw [coe_count,FunLike.coe_add,← coe_count x,← coe_count y]
     exact (Lp.coeFn_add _ _).symm
   map_smul' c x := by
     apply Lp.ext
-    rw [coe_count,lp.coeFn_smul,← coe_count x]
+    rw [coe_count,FunLike.coe_smul,← coe_count x]
     exact (Lp.coeFn_smul _ _).symm
   invFun y := ⟨⇑y,mem.mpr (Lp.memLp y)⟩
-  left_inv x := Subtype.ext (coe_count x)
-  right_inv y := Lp.ext (by rw [coe_count])
+  left_inv x := lp.ext (coe_count x)
+  right_inv y := Lp.ext (Filter.Eventually.of_forall fun i => congrFun (coe_count _) i)
   norm_map' x := by
     rw [norm_eq_sqrt_re_inner (𝕜 := ℂ),norm_eq_sqrt_re_inner (𝕜 := ℂ) x,L2.inner_def,
       integral_countable (L2.integrable_inner (𝕜 := ℂ) _ _),lp.inner_eq_tsum]
@@ -52,8 +52,7 @@ def coordinates := b.repr.trans count
 
 theorem apply_coordinates (x : E) (i : ι) :
     coordinates b x i = ⟪b i,x⟫_ℂ := by
-  change toCount (b.repr x) i = _
-  rw [coe_count,b.repr_apply_apply]
+  exact (congrFun (coe_count (b.repr x)) i).trans (b.repr_apply_apply x i)
 
 def flow : Stone.Flow E := Multiplier.flow (coordinates b) (measurable_of_countable r)
 

@@ -47,7 +47,7 @@ theorem poly_total {a b : ℝ} (hb : 0 < b) (ha : 0 < a)
   apply moments_interval hg
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     have hi (k : ℕ) : IntegrableOn (fun x : ℝ => (coeff b a n k:ℂ) * ((x:ℂ)^k * g x))
         (Ioo 0 1) := by
       have hc : Continuous (fun x : ℝ => (x:ℂ)^k) := by fun_prop

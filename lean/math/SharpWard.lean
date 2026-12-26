@@ -39,7 +39,7 @@ theorem positive (h : axis s ∈ tube k) (i : Fin k) : 0 < s i := by
     have b : 0 < j.val := by omega
     have c : 0 < s u := ih u (by unfold u; simp [p])
     have e : s u < s j := by
-      rw [TimeGaps.gaps,TimeGaps.previous,dif_pos b] at a
+      rw [TimeGaps.gaps,TimeGaps.previous,dite_eq_left b] at a
       change (axis s j - axis s u).im < 0 at a
       simp only [axis,sub_im,mul_im,neg_re,ofReal_re,I_im,mul_one,neg_im,
         ofReal_im,neg_zero,I_re,mul_zero,add_zero] at a

@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Real-time tests for low energies
@@ -92,7 +93,7 @@ theorem cosine_unique {μ ν : Measure Momentum} [IsFiniteMeasure μ] [IsFiniteM
       (s : Set Momentum) (hs : MeasurableSet s) :
       (m + m.map Neg.neg) (s ∩ energy ⁻¹' Ioi 0) = m (s \ {0}) := by
     have hm : MeasurableSet (s ∩ energy ⁻¹' Ioi 0) := hs.inter (measurableSet_Ioi.preimage (show Measurable energy by unfold energy; fun_prop))
-    rw [Measure.add_apply, Measure.map_apply (by fun_prop) hm]
+    rw [add_apply, Measure.map_apply (by fun_prop) hm]
     have zero : m (Neg.neg ⁻¹' (s ∩ energy ⁻¹' Ioi 0)) = 0 := by
       have a : ∀ᵐ p ∂m, p ∉ Neg.neg ⁻¹' (s ∩ energy ⁻¹' Ioi 0) := by
         filter_upwards [w] with p hp k
@@ -104,14 +105,14 @@ theorem cosine_unique {μ ν : Measure Momentum} [IsFiniteMeasure μ] [IsFiniteM
     rw [zero,add_zero]
     apply measure_congr
     filter_upwards [w] with p hp
-    change (p ∈ s ∩ energy ⁻¹' Ioi 0) = (p ∈ s \ {0})
+    change p ∈ s ∩ energy ⁻¹' Ioi 0 ↔ p ∈ s \ {0}
     rcases hp with g|rfl
     · have ne : p ≠ 0 := by intro t; simp [t,energy] at g
       simp [ne,g]
     simp [energy]
   have origin (m : Measure Momentum) :
       (m + m.map Neg.neg) {0} = m {0} + m {0} := by
-    rw [Measure.add_apply, Measure.map_apply (by fun_prop) (measurableSet_singleton _)]
+    rw [add_apply, Measure.map_apply (by fun_prop) (measurableSet_singleton _)]
     simp
   have mass : μ {0} = ν {0} := by
     have e := (origin μ).symm.trans (by rw [eq,origin])

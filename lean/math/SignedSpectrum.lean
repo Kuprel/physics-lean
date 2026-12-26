@@ -43,13 +43,13 @@ theorem value_weight (x : ι → Letter) {j : ℕ} (hw : weight x = 2*j) :
     wordValue x = (-3)^j * 3^(Fintype.card ι - 2*j) := by
   have hg : (∏ i ∈ univ.filter (fun i => x i ≠ 0), value (x i)) = δ^weight x := by
     rw [weight,← prod_const]
-    exact prod_congr rfl fun i hi => if_neg (mem_filter.mp hi).2
+    exact prod_congr rfl fun i hi => ite_eq_right (mem_filter.mp hi).2
   have hl : (∏ i ∈ univ.filter (fun i => ¬ x i ≠ 0), value (x i)) =
       3^(Fintype.card ι - weight x) := by
     have hcard := card_filter_add_card_filter_not (s:=univ) (fun i => x i ≠ 0)
     rw [card_univ] at hcard
     rw [weight,← hcard,Nat.add_sub_cancel_left,← prod_const]
-    exact prod_congr rfl fun i hi => if_pos (not_not.mp (mem_filter.mp hi).2)
+    exact prod_congr rfl fun i hi => ite_eq_left (not_not.mp (mem_filter.mp hi).2)
   rw [wordValue,← prod_filter_mul_prod_filter_not (p:=fun i => x i ≠ 0),hg,hl,hw,pow_mul,δ_sq]
 
 theorem spectrum_total (h : Isotropic C) (len : Fintype.card ι = 2*m+1)

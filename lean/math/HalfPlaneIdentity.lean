@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-!
 # Uniqueness from a continuous zero boundary on a line
@@ -22,11 +23,11 @@ def pad (f : ℂ → ℂ) (z : ℂ) := if 0 < z.im then f z else 0
 variable {f : ℂ → ℂ}
 
 theorem agrees {z : ℂ} (h : 0 < z.im) : pad f =ᶠ[𝓝 z] f :=
-  (upper_open.eventually_mem h).mono fun _ w => if_pos w
+  (upper_open.eventually_mem h).mono fun _ w => ite_eq_left w
 
 theorem off {z : ℂ} (h : z.im < 0) : pad f =ᶠ[𝓝 z] fun _ => 0 :=
   ((isOpen_lt continuous_im continuous_const).eventually_mem h).mono
-    fun _ w => if_neg (not_lt.mpr (le_of_lt w))
+    fun _ w => ite_eq_right (not_lt.mpr (le_of_lt w))
 
 theorem pastes (d : DifferentiableOn ℂ f above)
     (b : ∀ z : ℂ, z.im = 0 → Tendsto f (𝓝[above] z) (𝓝 0)) :
@@ -35,15 +36,15 @@ theorem pastes (d : DifferentiableOn ℂ f above)
   intro z
   rcases lt_trichotomy 0 z.im with h|h|h
   · exact (d.continuousOn.continuousAt (upper_open.mem_nhds h)).congr (agrees h).symm
-  · have a : pad f z = 0 := if_neg (not_lt.mpr h.ge)
+  · have a : pad f z = 0 := ite_eq_right (not_lt.mpr h.ge)
     have l : ContinuousWithinAt (pad f) above z := by
       rw [ContinuousWithinAt,a]
       apply (b z h.symm).congr'
-      filter_upwards [self_mem_nhdsWithin] with w hw using (if_pos (show 0 < w.im from hw)).symm
+      filter_upwards [self_mem_nhdsWithin] with w hw using (ite_eq_left (show 0 < w.im from hw)).symm
     have r : ContinuousWithinAt (pad f) aboveᶜ z := by
       rw [ContinuousWithinAt,a]
       apply tendsto_const_nhds.congr'
-      filter_upwards [self_mem_nhdsWithin] with w hw using (if_neg (show ¬ 0 < w.im from hw)).symm
+      filter_upwards [self_mem_nhdsWithin] with w hw using (ite_eq_right (show ¬ 0 < w.im from hw)).symm
     simpa only [union_compl_self,continuousWithinAt_univ] using l.union r
   exact continuousAt_const.congr (off h).symm
 
@@ -51,7 +52,7 @@ theorem side (d : DifferentiableOn ℂ f above) (c : Continuous (pad f)) (a b r 
     (∫ x : ℝ in a..b, pad f (x + r * I)) =
       I • (∫ y : ℝ in 0..r, pad f (b + y * I)) -
       I • (∫ y : ℝ in 0..r, pad f (a + y * I)) := by
-  have e : ∀ x : ℝ, pad f x = 0 := fun _ => if_neg (lt_irrefl 0)
+  have e : ∀ x : ℝ, pad f x = 0 := fun _ => ite_eq_right (lt_irrefl 0)
   have q := integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn
     (pad f) (a:ℂ) ⟨b,r⟩ c.continuousOn (by
       intro z hz
@@ -86,7 +87,7 @@ theorem unique (d : DifferentiableOn ℂ f above)
   have a : pad f = fun _ => 0 := (k.analyticOnNhd isOpen_univ).eq_of_eventuallyEq
     analyticOnNhd_const (off (z := -I) (by simp))
   intro z hz
-  exact (if_pos (show 0 < z.im from hz) : pad f z = f z).symm.trans (congrFun a z)
+  exact (ite_eq_left (show 0 < z.im from hz) : pad f z = f z).symm.trans (congrFun a z)
 
 end
 end Theory.HalfPlaneIdentity

@@ -66,7 +66,7 @@ def measurements (n : ℕ) : Data n := fun k y =>
 theorem calibrated (n : ℕ) [NeZero n] : Reads (measurements n) := by
   intro k y u v
   by_cases h : 0 < y
-  · rw [measurements,if_pos h,if_pos h,particle_reading k h]
+  · rw [measurements,ite_eq_left h,ite_eq_left h,particle_reading k h]
   simp [measurements,h]
 
 theorem unique_data (n : ℕ) [NeZero n] : ∃! D : Data n, Reads D :=

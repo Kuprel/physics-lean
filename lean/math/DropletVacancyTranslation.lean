@@ -34,7 +34,7 @@ theorem wave_eq (N k : ℕ) :
     ← mul_pow,neg_mul_neg,one_mul]
 
 theorem raw_mass (h : k ≤ N) : Cell.mass (wave (column N k)) = raw N k := by
-  rw [Cell.mass,raw,if_pos h,wave_eq]
+  rw [Cell.mass,raw,ite_eq_left h,wave_eq]
   have e (z : ℂ) : ‖Flux.Position.wave N k z‖^2 * PlaneGaussian.gaussian z =
       Husimi.weightAt (N-k) z := by
     rw [Flux.Position.wave,norm_pow,Husimi.weightAt,← pow_mul,Nat.mul_comm]

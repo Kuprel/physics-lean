@@ -203,7 +203,7 @@ theorem thermal_filter (hb : 0 < β) :
   · simp [hw]
   have e := exp_pos (β*w)
   have h : exp (β*w)-1 ≠ 0 := sub_ne_zero.mpr (by simpa using mul_ne_zero hb.ne' hw)
-  rw [thermal,thermal,if_neg hw,if_neg (neg_ne_zero.mpr hw),mul_neg,exp_neg,
+  rw [thermal,thermal,ite_eq_right hw,ite_eq_right (neg_ne_zero.mpr hw),mul_neg,exp_neg,
     show (exp (β*w))⁻¹-1 = -(exp (β*w)-1)/exp (β*w) by field_simp; ring]
   field_simp
 

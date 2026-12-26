@@ -1,4 +1,5 @@
 import Mathlib
+import math.Irreducible
 
 /-! # Spinor components under a complex boost and a half-turn -/
 namespace Theory.CPT

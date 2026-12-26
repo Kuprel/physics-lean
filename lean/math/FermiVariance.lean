@@ -46,7 +46,7 @@ theorem series {a x : ℝ} (ha : 0 < a) (hx : 0 < x) :
     exact neg_neg_of_pos (mul_pos ha hx)
   apply ((hasSum_coe_mul_geometric_of_norm_lt_one he).mul_left (x^2)).congr_fun
   intro n
-  rw [boseTerm,← Real.exp_nat_mul,show (n:ℝ) * -(a*x) = -(n*a)*x by ring]
+  rw [boseTerm,← Real.exp_natCast_mul,show (n:ℝ) * -(a*x) = -(n*a)*x by ring]
   ring
 
 theorem bose_integral {a : ℝ} (ha : 0 < a) :
