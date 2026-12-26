@@ -26,6 +26,8 @@ import results
 
 STANDARD = ("propext", "Classical.choice", "Quot.sound")
 LAYERS = ("math", "physics")
+# Only attributes, no declarations, so the export has no rows for it.
+EMPTY = {"math/Irreducible.lean"}
 
 
 def run(file, **kwargs):
@@ -113,8 +115,8 @@ def input_paths(name, graph, local, targets, found, domains):
 def index(rows, logical, registry, expected):
     local = {n: r["module"].replace(".", "/") + ".lean" for n, r in rows.items()}
     actual = set(local.values())
-    if not expected or expected != actual:
-        raise ValueError(f"Imported modules differ from the proof index: {expected ^ actual}")
+    if not expected or expected - EMPTY != actual:
+        raise ValueError(f"Imported modules differ from the proof index: {(expected - EMPTY) ^ actual}")
     proofs = {name for name, row in rows.items() if row["theorem"]}
     if proofs != logical.keys():
         raise ValueError(f"Logical and dependency exports disagree on {len(proofs ^ logical.keys())} proofs")
