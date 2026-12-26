@@ -19,7 +19,9 @@ Update this file when a result lands, the plan changes or the session ends.
 **State.** All files compile on Lean 4.38.0-rc2: `math`, `physics`, `checks`, the yang-mills checks and the public Wilson definitions.
 The area law moved from `math/area-law` to `physics/IntervalAreaLaw.lean` and no longer needs QICLean. The yang-mills checks moved from
 `math` to `physics/yang-mills`, and their general facts are in `math/WilsonCheckFacts.lean`. The axiom audits of the whole library pass with the three standard axioms only.
-The record of the full release check (`release.py`) and of the separate Wilson checks goes into `lean/audits` when they end.
+The full release check passed on 26 December, and so did the 211 separate Wilson checks and `physics/yang-mills/check.sh`. The record is
+`lean/audits/2026-12-26.json`. The 631 check files ran on the sources of `823ccb7a`, before the two moves above. The moves changed none of
+the statements they import, and the axiom audits, the proof graph and the results table were run again after them.
 `CheckOctober` was not compiled. It belongs to the October version of the public Wilson files.
 
 **Where.** On conductor, in memory (lost at a reboot): `/dev/shm/brett-jepa-lib438/src` is the source and `build` has the compiled files. The tools and

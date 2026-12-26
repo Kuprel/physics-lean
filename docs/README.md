@@ -52,9 +52,9 @@ checks that import the public Wilson definitions, because Lake does not
 build those. Run them with
 `python3 checks/check_wilson_frontier.py /path/to/checkout`. If a new check
 fits neither script, the release stops and names it. The audits and the
-source digest cover the top level of `math` and `physics`. The subfolders are
-[separate builds](#questions-and-separate-builds). The release lists their Lean
-files in `subfolders.txt` in the output directory.
+source digest cover the top level of `math` and `physics`. The subfolder
+`physics/yang-mills` is a [separate build](#questions-and-separate-builds). The
+release lists its Lean files in `subfolders.txt` in the output directory.
 
 The [argument check](../lean/checks/CheckResultArguments.lean) inspects compiled
 proof terms even where the file disables Lean’s unused-variable warning.

@@ -1,0 +1,15 @@
+{
+  "toolchain": "leanprover/lean4:v4.38.0-rc2",
+  "sources_sha256": "64e0c7463f03960a3c046b1948e6ea2524a44fc2f3b8b5ce5d77718cea99fc8e",
+  "modules": 5891,
+  "check_files": 631,
+  "wilson_check_files": 211,
+  "yang_mills_proofs": 2863,
+  "proofs": 98682,
+  "logical_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_axioms_sha256": "e4fa4a5f6b0d00760fdd6efc944129371ea38cf9975d442b9b59c41f0984e309"
+}
