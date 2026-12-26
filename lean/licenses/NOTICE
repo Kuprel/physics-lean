@@ -32,7 +32,99 @@ A60/Transfer.lean
   Adapted the orbit subgroup and Haar averaging proof to the 4p frequencies
   and moment coordinates. Instantiated the transfer with the new phase law.
 
-The Apache-2.0 terms apply to these three files. The other original source
+It also includes material adapted from QICLean, Copyright (c) 2026 QICLean
+contributors, distributed under the Apache License, Version 2.0. The upstream
+snapshot is
+https://github.com/LionSR/QICLean/tree/671b31d0515a8b1b25e5b8fb20fd543e7dd774cf
+
+The files below keep only what the entropy bound for gapped spin chains needs.
+Changed imports, namespaces (Entropy is now Theory.Buffer, ManyBody is now
+Theory.Sites) and headers, removed the other declarations, and adapted a few
+proofs to Mathlib 4.38. Strong subadditivity, subadditivity, concavity of the
+entropy, the dimension bound and the equal entropies of the two halves of a
+pure state are proved from this library in math/SpectralEntropy.lean.
+Paths are relative to the snapshot.
+
+math/MatrixReductions.lean
+  QICLean/Algebra/Matrix/MatrixAux.lean
+  QICLean/Algebra/Matrix/MatrixTracePairing.lean
+  QICLean/Algebra/PartialTrace.lean
+  QICLean/Algebra/Unitary/MatrixUnitaryBetween.lean
+  QICLean/Analysis/FunctionalCalculus/CfcConjugation.lean
+  QICLean/Analysis/FunctionalCalculus/TraceCFC.lean
+  QICLean/Analysis/Isometry/FramePerturbation.lean
+  QICLean/Analysis/Norm/ApproximateProjector.lean
+  QICLean/Analysis/Norm/BipartiteDecomposition.lean
+  QICLean/Analysis/Norm/L2OpNormReindex.lean
+  QICLean/Analysis/TraceNorm/TraceDistance.lean
+  QICLean/Spectral/Eigenvalue/MatrixSpectralDecomp.lean
+  QICLean/Spectral/Eigenvalue/GlobalGap.lean
+math/TraceHolder.lean
+  QICLean/Analysis/Optimization/DensitySimplex.lean
+  QICLean/Analysis/TraceInequality/TraceHolder.lean
+math/StripQuadratic.lean
+  QICLean/Analysis/Complex/StripQuadratic.lean
+math/ModularExpectation.lean
+  QICLean/Analysis/FunctionalCalculus/ModularExpectation.lean
+math/SchmidtTilt.lean
+  QICLean/Analysis/Real/LogClipping.lean
+  QICLean/Channel/Schmidt/SurprisalMoment.lean
+  QICLean/Channel/Schmidt/SchmidtTilt.lean
+  QICLean/Channel/Schmidt/FilterConjugation.lean
+math/SpectralEntropy.lean
+  QICLean/Entropy/VonNeumann/Entropy.lean
+  QICLean/Entropy/VonNeumann/EntropySubadditivity.lean
+  QICLean/Entropy/StrongSubadditivity/UnnormalizedStrongSubadditivity.lean
+  QICLean/Entropy/StrongSubadditivity/Basic.lean
+  QICLean/Entropy/VonNeumann/Bipartite.lean
+  QICLean/Entropy/Conditional/ConditionalEntropy.lean
+physics/SurprisalTails.lean
+  QICLean/Entropy/Surprisal/GapSurprisal.lean
+  QICLean/Entropy/Surprisal/MarginalTails.lean
+  QICLean/Entropy/Surprisal/FilterMoment.lean
+  QICLean/Entropy/Surprisal/FilterEnergy.lean
+physics/SiteRegions.lean
+  QICLean/ManyBody/Sites/Config.lean
+  QICLean/ManyBody/Sites/Cut.lean
+  QICLean/ManyBody/Sites/Support.lean
+  QICLean/ManyBody/Sites/Placement/Basic.lean
+  QICLean/ManyBody/Sites/RegionMatrix.lean
+  QICLean/ManyBody/Sites/SupportedDecomposition.lean
+  QICLean/ManyBody/Sites/RegionUnion.lean
+  QICLean/ManyBody/Sites/RegionState.lean
+physics/ChainIntervals.lean
+  QICLean/ManyBody/Sites/Lattice/Chain.lean
+  QICLean/ManyBody/Sites/Lattice/ChainCut.lean
+physics/RegionFilters.lean
+  QICLean/ManyBody/Entropy/Filter/Stationarity.lean
+  QICLean/ManyBody/Entropy/Filter/Clipping.lean
+physics/FilterChains.lean
+  QICLean/ManyBody/Entropy/SupportedMarginalTails.lean
+  QICLean/ManyBody/Entropy/Filter/Optimizer.lean
+  QICLean/ManyBody/Entropy/Filter/Chain.lean
+  QICLean/ManyBody/Entropy/Filter/Maximizer.lean
+  QICLean/ManyBody/Entropy/Filter/ChainEnergy.lean
+physics/RegionEntropy.lean
+  QICLean/ManyBody/Entropy/Filter/SchmidtPinning.lean
+  QICLean/ManyBody/Entropy/RegionEntropy.lean
+  QICLean/ManyBody/Entropy/RegionEntropyInequalities.lean
+physics/BufferDiscount.lean
+  QICLean/ManyBody/Entropy/Filter/Prefix.lean
+  QICLean/ManyBody/Entropy/Filter/Power.lean
+  QICLean/ManyBody/Entropy/Filter/ZeroFloor.lean
+  QICLean/ManyBody/Entropy/Filter/BufferDiscount.lean
+physics/IntervalAreaLaw.lean
+  QICLean/ManyBody/Hamiltonian/GroundSpace.lean
+
+In math/SpectralEntropy.lean, vonNeumannEntropy_real_smul and
+sum_vonNeumannEntropy_sub_negMulLog_le come to QICLean from OpenAI's math
+repository, distributed under the Apache License, Version 2.0:
+https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/MathematicalPhysics/PEPSMove
+
+The lines about training corpora in math/SpectralEntropy.lean are part of the
+upstream files and must stay.
+
+The Apache-2.0 terms apply to the files listed above. The other original source
 code is provided under the MIT license in LICENSE. The article and its
 typesetting source are separate from the software licenses.
 

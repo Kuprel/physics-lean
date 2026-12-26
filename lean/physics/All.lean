@@ -68,6 +68,7 @@ import physics.BlackHoleReadings
 import physics.BoundaryReadings
 import physics.BoundaryTransport
 import physics.BoundedInteraction
+import physics.BufferDiscount
 import physics.BulkCorrelations
 import physics.BulkDistribution
 import physics.BulkPackets
@@ -100,6 +101,7 @@ import physics.CanonicalUnits
 import physics.CaptureReadings
 import physics.ChainBoundary
 import physics.ChainFields
+import physics.ChainIntervals
 import physics.ChainLaw
 import physics.ChainSpace
 import physics.ChainTube
@@ -254,6 +256,7 @@ import physics.FieldCalibration
 import physics.FieldFrames
 import physics.FieldLocality
 import physics.FieldProducts
+import physics.FilterChains
 import physics.FiniteClock
 import physics.FiniteControls
 import physics.FiniteCutoff
@@ -296,6 +299,7 @@ import physics.IdlePlacement
 import physics.ImaginaryAverages
 import physics.ImaginaryUnique
 import physics.InteriorReadings
+import physics.IntervalAreaLaw
 import physics.InvariantChannels
 import physics.JointFields
 import physics.JointOutcomes
@@ -483,6 +487,8 @@ import physics.ReconstructionObstruction
 import physics.RecordSignals
 import physics.ReducedLaboratories
 import physics.ReferenceLocality
+import physics.RegionEntropy
+import physics.RegionFilters
 import physics.RegionLimit
 import physics.RegionProducts
 import physics.RegisterAscent
@@ -589,6 +595,7 @@ import physics.SignalOrdinary
 import physics.SignalPairs
 import physics.SignalTube
 import physics.SignalWitness
+import physics.SiteRegions
 import physics.SlabContraction
 import physics.SlabCutoff
 import physics.SlabMoments
@@ -632,6 +639,7 @@ import physics.StorageReadings
 import physics.StripAverage
 import physics.StripTwice
 import physics.SurfaceReadings
+import physics.SurprisalTails
 import physics.TaggedReadings
 import physics.TestConditions
 import physics.TestExtension

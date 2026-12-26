@@ -16,9 +16,10 @@ Update this file when a result lands, the plan changes or the session ends.
 
 ### 25 December 2026: the library runs on Lean 4.38.0-rc2
 
-**State.** All 7,234 files compile on Lean 4.38.0-rc2: `math`, `physics`, `checks`, the two yang-mills builds and the public Wilson definitions.
-`math/area-law` keeps its own pin. The axiom audits of the whole library pass with the three standard axioms only. The full release check
-(`release.py`, the separate Wilson checks) and the new proof index and pages follow in a second commit.
+**State.** All files compile on Lean 4.38.0-rc2: `math`, `physics`, `checks`, the yang-mills checks and the public Wilson definitions.
+The area law moved from `math/area-law` to `physics/IntervalAreaLaw.lean` and no longer needs QICLean. The yang-mills checks moved from
+`math` to `physics/yang-mills`, and their general facts are in `math/WilsonCheckFacts.lean`. The axiom audits of the whole library pass with the three standard axioms only.
+The record of the full release check (`release.py`) and of the separate Wilson checks goes into `lean/audits` when they end.
 `CheckOctober` was not compiled. It belongs to the October version of the public Wilson files.
 
 **Where.** On conductor, in memory (lost at a reboot): `/dev/shm/brett-jepa-lib438/src` is the source and `build` has the compiled files. The tools and
@@ -1832,7 +1833,7 @@ Several sessions edit `~/quantum` at once.
 
 - Never use a blanket `git add`, `git reset`, `git clean` or checkout. Preserve other sessions' edits and deletions.
 - Other sessions own these areas:
-  - Yang–Mills: `lean/math/yang-mills/` and the `Wilson*.lean` files. Import them, never edit them.
+  - Yang–Mills: `lean/physics/yang-mills/` and the `Wilson*.lean` files. Import them, never edit them.
   - The Event files and relational clocks (stage 9). On 2026-12-20 the user asked to merge efforts.
     Use these results by import, adding new modules for joint proofs. The combined research table is
     `docs/HolographyAndClocks.md`. Keep the physical meanings of the two models separate.
@@ -2599,7 +2600,7 @@ reports only the three standard axioms. Individual audits cover the supporting r
 
 The full statements are in `todo.txt` and `lean/math/UnsolvedTargets.lean`. The user
 requested work toward all of U23–U32, including the U18 gap. The latter has its own
-ongoing work in `lean/math/Wilson*.lean` and `lean/math/yang-mills`. Use those by
+ongoing work in `lean/math/Wilson*.lean` and `lean/physics/yang-mills`. Use those by
 import. Keep new results in separate files. Leave the map and site to their owners.
 
 The applications to the public Wilson definitions live in `lean/checks`.

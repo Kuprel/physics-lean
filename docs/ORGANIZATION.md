@@ -14,6 +14,12 @@ there too. A mixed module can keep its general part in math and import
 that part from its physics counterpart. Ordinary numerals in a formula,
 local proof steps and functions of parameters can stay in math.
 
+Definitions that describe a physical system belong in `lean/physics/` too: sites,
+Hamiltonians, gaps, ground states and the entropy of a region. So do checks that build on
+the definitions of another project. Keep their general lemmas in `lean/math/`. That folder
+has no nested folders, because `checks/AuditMath.lean` reads only the files that
+`math/All.lean` lists.
+
 Two files in `lean/math/` prove nothing. `AxiomScan.lean` is a tool for the audits in
 `lean/checks/`, and checks of pure mathematics may not import physics.
 `Irreducible.lean` stops Lean from unfolding the real numbers and other basic

@@ -133,7 +133,7 @@ groups of counterexamples for the 25 laws.
 The graph check requires a compiled declaration for every U entry in
 the registry. U18 specifies a
 matched construction and a single refinement. The separate
-[Wilson check](../lean/math/yang-mills/CheckMatched.lean) instantiates it with
+[Wilson check](../lean/physics/yang-mills/CheckMatched.lean) instantiates it with
 the public definitions and proves the equivalence with the criterion
 on the bundled model.
 
@@ -186,18 +186,17 @@ certificates. Whether the chain has a single transition, between $0.46$ and
 $0.47$, remains open. The [proof notes](KitaevLimit.md) describe this stronger
 conjecture and an independent Python check.
 
-Two mathematical projects have separate dependencies. The interval area
-law uses the QICLean revision pinned in its own [manifest](../lean/math/area-law/lake-manifest.json).
-The Wilson checks compile the public definitions from the
+The library depends on Lean and Mathlib only. The Wilson checks in
+[physics/yang-mills](../lean/physics/yang-mills/) are built separately. They
+compile the public definitions from the
 [October](https://github.com/yang-mills-group/OpenAI-YM-20261028/tree/3456e5e75cf8d4cd558955a5c7638fba2d68f464)
 or [November](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317)
 checkout. The November check connects U18 to the matched Wilson model.
 Its mass gap remains open.
 
 ```sh
-(cd math/area-law && lake exe cache get && lake build IntervalArea)
-bash math/yang-mills/check.sh /path/to/OpenAI-YM-20261028
-bash math/yang-mills/check.sh ~/yang-mills-existence
+bash physics/yang-mills/check.sh /path/to/OpenAI-YM-20261028
+bash physics/yang-mills/check.sh ~/yang-mills-existence
 ```
 
 Run standalone OQM projects in their own repositories under `~/oqm/solved/`

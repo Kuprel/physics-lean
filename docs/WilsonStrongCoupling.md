@@ -19,7 +19,7 @@ A sixth fact concerns the other end: as \(\beta\to\infty\) the lattice mass
 infinite-volume limits on this page.
 
 The first five are also proved for `wilsonLaw`, the law in the
-[public statement](../lean/math/yang-mills/) behind U18. There the first two
+[public statement](../lean/physics/yang-mills/) behind U18. There the first two
 facts hold for every gauge group. The bound for every \(\beta>0\) and the gap
 hold for every gauge group with more than one element, so for every simple one.
 

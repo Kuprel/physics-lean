@@ -61,6 +61,8 @@ run_cmd do
       if ci.isTheorem then proofs := proofs + 1
   let mut files : Nat := 0
   for entry in ← System.FilePath.readDir "math" do
+    -- math.All does not import nested folders, so this audit would miss them.
+    if ← entry.path.isDir then throwError "Nested folder {entry.path} belongs in physics"
     if entry.path.extension != some "lean" then continue
     let some stem := entry.path.fileStem | throwError "Invalid math source path {entry.path}"
     let name := Name.str `math stem

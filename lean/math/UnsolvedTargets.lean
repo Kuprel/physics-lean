@@ -188,7 +188,7 @@ def orderTest {X Y A B : Type} (plusCoherent plusMixed : ℝ)
 -- expansions for this run. Use one strictly increasing choice of periods
 -- for the hierarchy and the Hamiltonian. The spectrum must have a vacuum,
 -- a positive energy and an open interval separating the two.
--- math/yang-mills/CheckMatched.lean fixes the four parameters to the
+-- physics/yang-mills/CheckMatched.lean fixes the four parameters to the
 -- public definitions and proves the equivalent bundled formulation.
 -- U18 yang-mills-gap
 def yangMillsGap {G : Type} (simple : G → Prop) (Run : G → Type*)

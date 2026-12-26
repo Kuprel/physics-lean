@@ -140,7 +140,7 @@ A green border marks the proved [Kitaev chain bounds](docs/KitaevLimit.md)
 at U6, the only solved result in the Unsolved row.
 The [mathematical targets](lean/math/UnsolvedTargets.lean) include U18,
 the Yang–Mills mass gap. The separate
-[Wilson check](lean/math/yang-mills/CheckMatched.lean) specializes U18
+[Wilson check](lean/physics/yang-mills/CheckMatched.lean) specializes U18
 to the public definitions and proves the equivalent statement for a
 matched model. The mass gap itself remains open.
 For SU(n) on the infinite lattice at fixed spacing and
@@ -155,9 +155,9 @@ as a continuum limit needs. No rate is proved.
 
 The physics library includes [entropy growth in an expanding test
 gas](lean/physics/GasArrow.lean). The mathematical library includes [dispersion in the free spin-two
-model](lean/math/GravitonDispersion.lean). The [interval area
-law](lean/math/area-law/) and [Yang–Mills](lean/math/yang-mills/) have
-separate builds under the same library.
+model](lean/math/GravitonDispersion.lean). The physics library also has an [area
+law](lean/physics/IntervalAreaLaw.lean) for gapped spin chains. The
+[Yang–Mills checks](lean/physics/yang-mills/) have a separate build.
 
 ## Links inside the mathematical foundation
 

@@ -2826,6 +2826,7 @@ import math.MatrixMotion
 import math.MatrixObservations
 import math.MatrixOscillator
 import math.MatrixProbe
+import math.MatrixReductions
 import math.MatrixSingleParticle
 import math.MatrixSymbol
 import math.MatrixSymmetries
@@ -2974,6 +2975,7 @@ import math.ModelExamples
 import math.ModelOperations
 import math.ModularAnalytic
 import math.ModularCut
+import math.ModularExpectation
 import math.ModularExtension
 import math.ModularFlow
 import math.ModularGraph
@@ -3919,6 +3921,7 @@ import math.SchmidtArea
 import math.SchmidtConversion
 import math.SchmidtLocc
 import math.SchmidtProtocol
+import math.SchmidtTilt
 import math.Schrodinger3
 import math.SchrodingerDomain
 import math.SchrodingerDriven
@@ -4221,6 +4224,7 @@ import math.SpectralBounds
 import math.SpectralBudgets
 import math.SpectralCharacters
 import math.SpectralEnergy
+import math.SpectralEntropy
 import math.SpectralFields
 import math.SpectralGrid
 import math.SpectralMass
@@ -4342,6 +4346,7 @@ import math.StripAverage
 import math.StripIntegral
 import math.StripKernel
 import math.StripMatrix
+import math.StripQuadratic
 import math.StripSeparation
 import math.StripTransforms
 import math.StripTwice
@@ -4501,6 +4506,7 @@ import math.TraceFullPair
 import math.TraceGolden
 import math.TraceGraphRecovery
 import math.TraceGrid
+import math.TraceHolder
 import math.TraceHusimi
 import math.TraceInfraredLimit
 import math.TraceInfraredMoment
@@ -4835,6 +4841,7 @@ import math.WilsonCharacter
 import math.WilsonCharge
 import math.WilsonCharges
 import math.WilsonChebyshev
+import math.WilsonCheckFacts
 import math.WilsonClamp
 import math.WilsonClimbLevel
 import math.WilsonClimbMean
